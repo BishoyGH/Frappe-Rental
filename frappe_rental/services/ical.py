@@ -138,6 +138,9 @@ def sync(unit: str, text: str | None = None) -> dict:
 	for uid, event in wanted.items():
 		if uid in have:
 			continue
+		if not availability.is_available(unit, event["start"], event["end"]):
+			out["conflicts"].append({"uid": uid, "from": event["start"], "to": event["end"]})
+			continue
 		block = frappe.get_doc(
 			{
 				"doctype": "Rental Block",
@@ -150,13 +153,8 @@ def sync(unit: str, text: str | None = None) -> dict:
 			}
 		)
 		block.flags.ignore_permissions = True  # system import of a calendar staff configured
-		frappe.db.savepoint("ical_block")
-		try:
-			block.insert()
-			out["added"].append(uid)
-		except availability.UnavailableError:
-			frappe.db.rollback(save_point="ical_block")
-			out["conflicts"].append({"uid": uid, "from": event["start"], "to": event["end"]})
+		block.insert()
+		out["added"].append(uid)
 	return out
 
 
