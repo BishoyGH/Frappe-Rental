@@ -12,6 +12,8 @@
   "column_break_1",
   "min_duration",
   "max_duration",
+  "arrival_days",
+  "departure_days",
   "buffer_before",
   "buffer_after",
   "allow_quantity",
@@ -87,6 +89,18 @@
    "fieldname": "max_duration",
    "fieldtype": "Float",
    "label": "Max Duration (0 = unlimited)"
+  },
+  {
+   "fieldname": "arrival_days",
+   "fieldtype": "Data",
+   "label": "Arrival Days",
+   "description": "Weekdays a booking may start, e.g. Sat,Sun. Empty means any day."
+  },
+  {
+   "fieldname": "departure_days",
+   "fieldtype": "Data",
+   "label": "Departure Days",
+   "description": "Weekdays a booking may end, e.g. Sat,Sun. Empty means any day."
   },
   {
    "default": "0",

@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import discount_rules, pricing, rounding
+from frappe_rental.services import discount_rules, pricing, rounding, stay_rules
 from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
@@ -33,6 +33,7 @@ def validate_booking(doc) -> None:
 	for line in doc.lines:
 		_validate_line(doc, line, rtype)
 	_validate_duration(doc, rtype)
+	stay_rules.validate_booking(doc, rtype)
 
 
 def _set_defaults(doc, rtype) -> None:

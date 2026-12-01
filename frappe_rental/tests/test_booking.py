@@ -114,6 +114,26 @@ class TestRentalBooking(FrappeTestCase):
 		self.assertEqual((doc.net_total, doc.grand_total), (320, 320))
 		self.assertEqual(doc.deposit_required, 32)
 
+	def test_turnover_days(self):
+		rtype = frappe.get_doc("Rental Type", "T12 Device")
+		self.addCleanup(self._set_turnover, "", "")
+		with self.assertRaises(frappe.ValidationError):
+			self._set_turnover("Funday", "")
+		self._set_turnover("Mon", "Thu")  # 2026-03-02 is a Monday, 03-05 a Thursday
+		self.assertEqual(self.booking().insert().status, "Draft")
+		self._set_turnover("Sat,Sun", "")
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self._set_turnover("Mon", "Fri")
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self.assertTrue(rtype.name)
+
+	def _set_turnover(self, arrival, departure):
+		rtype = frappe.get_doc("Rental Type", "T12 Device")
+		rtype.arrival_days, rtype.departure_days = arrival, departure
+		rtype.save()
+
 	def test_reprice_on_change_keeps_manual_charge(self):
 		doc = self.booking().insert()
 		doc.append("charges", {"description": "Delivery", "amount": 15, "is_manual": 1})

@@ -131,7 +131,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F006** Booking amendment history with diff view and who changed what. (M)
 - [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
 - [ ] **F008** Minimum and maximum stay rules per season and per day of week. (M)
-- [ ] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
+- [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
 - [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Filter UI deferred.
 - [ ] **F011** Internal notes and @mentions on bookings. (S)
 - [ ] **F012** Booking tags and colour labels shown on the calendar. (S)
