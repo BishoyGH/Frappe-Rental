@@ -306,7 +306,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### J. Mobile and field (157-168)
 
-- [ ] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
+- [x] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
 - [ ] **F158** Technician mobile view for visits and checklists. (M)
 - [ ] **F159** Offline handover with sync on reconnect. (L)
 - [ ] **F160** Photo annotation for damage. (M)

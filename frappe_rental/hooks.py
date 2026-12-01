@@ -56,4 +56,6 @@ scheduler_events = {
 	],
 }
 
+page_renderer = ["frappe_rental.pwa.ServiceWorkerRenderer"]
+
 website_route_rules = [{"from_route": "/rental/<path:app_path>", "to_route": "rental"}]
