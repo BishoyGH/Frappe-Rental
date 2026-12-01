@@ -203,8 +203,11 @@ class TestRentalBooking(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			rule(percent=0)
 
-		rule(kind="Long Stay", days=7, percent=12)
-		rule(kind="Long Stay", days=30, percent=25)
+		for long_stay in (
+			rule(kind="Long Stay", days=7, percent=12),
+			rule(kind="Long Stay", days=30, percent=25),
+		):
+			self.addCleanup(frappe.delete_doc, "Rental Discount Rule", long_stay.name, force=True)
 		stay = discount_rules.best_percent
 		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-16"), 0)
 		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-17"), 12)
