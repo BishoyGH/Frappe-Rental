@@ -28,6 +28,7 @@
   "coupon_code",
   "promo_code",
   "series_id",
+  "preferences",
   "lines_section",
   "lines",
   "charges_section",
@@ -345,6 +346,12 @@
    "label": "Contract allocation",
    "depends_on": "rental_contract",
    "description": "Allocation row this booking draws on"
+  },
+  {
+   "fieldname": "preferences",
+   "fieldtype": "Small Text",
+   "label": "Customer Preferences",
+   "description": "Copied from the customer when the booking is created; edit freely"
   },
   {
    "fieldname": "series_id",

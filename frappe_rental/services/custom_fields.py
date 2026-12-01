@@ -79,6 +79,14 @@ CUSTOM_FIELDS = {
 			"module": "Rental",
 		},
 		{
+			"fieldname": "rental_preferences",
+			"label": "Rental Preferences",
+			"description": "Copied to new bookings, e.g. accessible room, quiet floor",
+			"fieldtype": "Small Text",
+			"insert_after": "rental_consolidate_invoices",
+			"module": "Rental",
+		},
+		{
 			"fieldname": "rental_whatsapp_number",
 			"label": "WhatsApp Number",
 			"description": "International format, e.g. +201001234567",

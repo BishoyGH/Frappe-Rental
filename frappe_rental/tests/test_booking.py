@@ -114,6 +114,17 @@ class TestRentalBooking(FrappeTestCase):
 		self.assertEqual((doc.net_total, doc.grand_total), (320, 320))
 		self.assertEqual(doc.deposit_required, 32)
 
+	def test_customer_preferences_carry_to_bookings(self):
+		frappe.db.set_value("Customer", self.customer, "rental_preferences", "Quiet floor")
+		self.addCleanup(frappe.db.set_value, "Customer", self.customer, "rental_preferences", None)
+		doc = self.booking().insert()
+		self.assertEqual(doc.preferences, "Quiet floor")
+		doc.preferences = "Quiet floor, late arrival"
+		frappe.db.set_value("Customer", self.customer, "rental_preferences", "Accessible room")
+		doc.save()
+		self.assertEqual(doc.preferences, "Quiet floor, late arrival")  # edits are kept
+		self.assertEqual(self.booking(preferences="Ground floor").insert().preferences, "Ground floor")
+
 	def test_turnover_days(self):
 		rtype = frappe.get_doc("Rental Type", "T12 Device")
 		self.addCleanup(self._set_turnover, "", "")

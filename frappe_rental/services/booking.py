@@ -37,6 +37,8 @@ def validate_booking(doc) -> None:
 
 
 def _set_defaults(doc, rtype) -> None:
+	if doc.is_new() and not doc.get("preferences") and doc.customer:
+		doc.preferences = frappe.db.get_value("Customer", doc.customer, "rental_preferences")
 	settings = frappe.get_cached_doc("Rental Settings")
 	if doc.location and not doc.company:
 		doc.company = frappe.db.get_value("Rental Location", doc.location, "company")
