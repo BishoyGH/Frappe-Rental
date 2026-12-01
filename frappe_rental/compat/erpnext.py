@@ -85,6 +85,7 @@ def _ensure_company_accounts(company: str | None) -> None:
 		cost_center = frappe.db.get_value("Company", company, "cost_center")
 		if cost_center:
 			frappe.db.set_value("Company", company, "round_off_cost_center", cost_center)
+	frappe.clear_document_cache("Company", company)
 
 
 def _ensure_selling_price_list(company: str | None) -> None:
