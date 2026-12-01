@@ -25,4 +25,25 @@ def rental_demo(context, with_bookings=False, basic=False):
 		frappe.destroy()
 
 
-commands = [rental_demo]
+@click.command("rental-install-industries")
+@click.option("--category", help="Only this category, for example Vehicles")
+@click.argument("keys", nargs=-1)
+@pass_context
+def rental_install_industries(context, keys, category=None):
+	"""Install industry presets (all, one category, or the given keys). Safe to run twice."""
+	import frappe
+
+	site = get_site(context)
+	frappe.init(site=site)
+	frappe.connect()
+	try:
+		from frappe_rental.services.industry_presets import install
+
+		created = install(list(keys) or None, category)
+		frappe.db.commit()
+		click.echo(f"Installed {len(created)} industry presets")
+	finally:
+		frappe.destroy()
+
+
+commands = [rental_demo, rental_install_industries]
