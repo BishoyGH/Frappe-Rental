@@ -249,7 +249,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### G. Notifications and communication (109-122)
 
-- [ ] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
+- [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
 - [ ] **F110** SMS adapter (Twilio and regional). (M)
 - [ ] **F111** Notification preferences per customer (channel, language). (S)
 - [ ] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S)

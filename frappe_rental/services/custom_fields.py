@@ -77,7 +77,22 @@ CUSTOM_FIELDS = {
 			"fieldtype": "Check",
 			"insert_after": "customer_group",
 			"module": "Rental",
-		}
+		},
+		{
+			"fieldname": "rental_whatsapp_number",
+			"label": "WhatsApp Number",
+			"description": "International format, e.g. +201001234567",
+			"fieldtype": "Data",
+			"insert_after": "rental_consolidate_invoices",
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_whatsapp_opt_in",
+			"label": "Agreed to WhatsApp Messages",
+			"fieldtype": "Check",
+			"insert_after": "rental_whatsapp_number",
+			"module": "Rental",
+		},
 	],
 	"Journal Entry": [_link("rental_deposit", "Rental Deposit", "Rental Deposit", "voucher_type")],
 	"Serial No": [

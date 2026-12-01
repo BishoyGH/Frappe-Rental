@@ -32,7 +32,12 @@
   "alert_rules",
   "webhooks_section",
   "chat_webhook_url",
-  "chat_webhook_events"
+  "chat_webhook_events",
+  "whatsapp_section",
+  "whatsapp_provider",
+  "whatsapp_phone_number_id",
+  "whatsapp_token",
+  "whatsapp_templates"
  ],
  "fields": [
   {
@@ -206,6 +211,37 @@
    "fieldtype": "Small Text",
    "label": "Events",
    "description": "Event names separated by commas or new lines. Empty means the staff alert events."
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp"
+  },
+  {
+   "fieldname": "whatsapp_provider",
+   "fieldtype": "Select",
+   "label": "WhatsApp provider",
+   "options": "\nCloud API",
+   "description": "Messages go only to customers who agreed to WhatsApp messages."
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone number ID",
+   "depends_on": "eval:doc.whatsapp_provider"
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "fieldtype": "Password",
+   "label": "Access token",
+   "depends_on": "eval:doc.whatsapp_provider"
+  },
+  {
+   "fieldname": "whatsapp_templates",
+   "fieldtype": "Small Text",
+   "label": "Templates",
+   "depends_on": "eval:doc.whatsapp_provider",
+   "description": "One per line: event=template_name or event=template_name:language (default en). Each template takes the customer name and the reference as its two variables."
   }
  ],
  "issingle": 1,
