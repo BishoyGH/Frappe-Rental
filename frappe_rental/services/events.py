@@ -69,10 +69,11 @@ def emit(event: str, doc, key: str | None = None, extra: dict | None = None) -> 
 		log.insert()
 	except frappe.UniqueValidationError:
 		return None  # a parallel request fired it first
-	from frappe_rental.services import chat_webhooks, staff_alerts
+	from frappe_rental.services import automation, chat_webhooks, staff_alerts
 
 	staff_alerts.dispatch(log)
 	chat_webhooks.dispatch(log)
+	automation.run(log)
 	for handler in frappe.get_hooks("rental_event_handlers") or []:
 		frappe.get_attr(handler)(event, log)
 	return log.name

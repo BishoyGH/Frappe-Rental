@@ -414,7 +414,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### R. Automation and AI assistance (241-250)
 
-- [ ] **F241** ⭐ Rule engine: "when X then Y" automations with UI (tags, fees, alerts). (L)
+- [x] **F241** ⭐ Rule engine: "when X then Y" automations with UI (tags, fees, alerts). (L) Rules with condition on the document: notify role, add tag, post to chat; fee and field-set actions deferred.
 - [ ] **F242** AI draft of replies to customer messages. (M)
 - [ ] **F243** AI damage photo comparison between handover and return. (L)
 - [ ] **F244** Natural-language search ("2 bedroom Cairo next weekend"). (M)
