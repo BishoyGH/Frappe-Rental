@@ -98,8 +98,8 @@ class TestBookingViews(FrappeTestCase):
 			{
 				"customer": self.customer,
 				"rental_type": self.rtype,
-				"from_datetime": "2026-08-01 10:00",
-				"to_datetime": "2026-08-03 10:00",
+				"from_datetime": "2026-09-01 10:00",
+				"to_datetime": "2026-09-03 10:00",
 				"lines": [
 					{"rental_item": self.item, "rental_unit": self.unit(), "group_label": "Sales team"},
 					{"rental_item": self.item, "rental_unit": self.unit(), "group_label": "Sales team"},
