@@ -177,7 +177,7 @@ class TestBookingViews(FrappeTestCase):
 		self.assertEqual((copy.customer, copy.rental_type), (original.customer, original.rental_type))
 		self.assertEqual(copy.lines[0].rental_item, original.lines[0].rental_item)
 		self.assertEqual(copy.lines[0].rental_unit, original.lines[0].rental_unit)  # free on the new dates
-		again = api.rebook(first, "2026-11-01 12:00", "2026-11-01 20:00")  # overlaps the original
+		again = api.rebook(first, "2026-11-01 12:00", "2026-11-02 12:00")  # overlaps the original
 		busy = frappe.get_doc("Rental Booking", again["name"])
 		self.assertFalse(busy.lines[0].rental_unit)
 		with self.assertRaises(frappe.ValidationError):
