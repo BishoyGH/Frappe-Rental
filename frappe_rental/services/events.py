@@ -26,6 +26,7 @@ EVENTS = (
 	"handover_done",
 	"returned",
 	"overdue",
+	"payment_reminder",
 	"waitlist_available",
 	"contract_signature_requested",
 	"contract_signature_reminder",
@@ -153,6 +154,10 @@ TEMPLATES = {
 	"overdue": (
 		"Rental: return overdue",
 		"Booking {{ doc.reference_name }} is overdue. Please return the item.",
+	),
+	"payment_reminder": (
+		"Rental: payment reminder",
+		"Invoice {{ doc.reference_name }} is overdue. Please pay as soon as you can.",
 	),
 	"invoice_created": ("Rental: invoice", "Invoice {{ doc.reference_name }} is ready."),
 	"waitlist_available": (

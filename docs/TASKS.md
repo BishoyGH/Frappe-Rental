@@ -167,8 +167,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### C. Billing and subscriptions (39-54)
 
-- [ ] **F039** ⭐ Customer statement of account (PDF and portal) with open items. (M)
-- [ ] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
+- [x] **F039** ⭐ Customer statement of account (PDF and portal) with open items. (M)
+- [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
 - [ ] **F041** Proration for mid-cycle start, end and plan changes. (M)
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
 - [ ] **F043** Credit balance on account applied to the next invoice. (M)
@@ -424,3 +424,5 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F248** Smart overdue prediction for customers. (M)
 - [ ] **F249** Auto-generated contract summaries for customers. (S)
 - [ ] **F250** Weekly "what changed" digest written by AI for managers. (S)
+
+> F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.

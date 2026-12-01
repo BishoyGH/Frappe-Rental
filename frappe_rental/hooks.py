@@ -42,6 +42,7 @@ scheduler_events = {
 	},
 	"daily": [
 		"frappe_rental.services.invoicing.run_due_invoices",
+		"frappe_rental.services.statement.send_reminders",
 		"frappe_rental.services.waitlist.expire",
 		"frappe_rental.services.esign.remind_unsigned",
 		"frappe_rental.services.renewal.run",

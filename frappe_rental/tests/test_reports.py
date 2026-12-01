@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, flt, nowdate
 
 from frappe_rental.api import dashboard
-from frappe_rental.services import erpnext_sync, reports
+from frappe_rental.api import statement as statement_api
+from frappe_rental.services import erpnext_sync, reports, statement
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 
@@ -97,5 +98,29 @@ class TestReports(FrappeTestCase):
 		try:
 			with self.assertRaises(frappe.PermissionError):
 				dashboard.today()
+		finally:
+			frappe.set_user("Administrator")
+
+	def test_statement_and_payment_reminders(self):
+		self.assertEqual(statement.bucket_for(0), "current")
+		self.assertEqual(statement.bucket_for(30), "1_30")
+		self.assertEqual(statement.bucket_for(45), "31_60")
+		self.assertEqual(statement.bucket_for(200), "over_90")
+		doc = self.booking(taxes=False)
+		invoice = erpnext_sync.make_sales_invoice(doc)
+		late = add_days(nowdate(), 200)
+		data = statement.statement(doc.customer, late)
+		row = next(r for r in data["invoices"] if r.name == invoice)
+		self.assertEqual(row["bucket"], "over_90")
+		self.assertEqual(
+			data["total_outstanding"], flt(sum(flt(r.outstanding_amount) for r in data["invoices"]), 2)
+		)
+		self.assertEqual(statement.statement(doc.customer, nowdate())["buckets"]["over_90"], 0)
+		self.assertGreaterEqual(statement.send_reminders(late), 1)
+		self.assertEqual(statement.send_reminders(late), 0)  # idempotent: same stage fires once
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				statement_api.get(doc.customer)
 		finally:
 			frappe.set_user("Administrator")

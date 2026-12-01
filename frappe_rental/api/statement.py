@@ -1,0 +1,21 @@
+"""Statement of account endpoints (F039)."""
+
+import frappe
+from frappe import _
+
+from frappe_rental.services import statement
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get(customer: str, as_of: str | None = None) -> dict:
+	"""Staff: a customer's open rental invoices and ageing."""
+	statement.check_permission(customer)
+	return statement.statement(customer, as_of)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def mine() -> list[dict]:
+	"""Portal: statements for the customers the signed-in user acts for."""
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Log in to see your statement"), frappe.PermissionError)
+	return statement.mine()
