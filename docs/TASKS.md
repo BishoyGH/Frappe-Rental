@@ -375,7 +375,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### O. Onboarding and documentation (211-218)
 
-- [ ] **F211** ⭐ Guided setup wizard by business type with sample data. (M)
+- [x] **F211** ⭐ Guided setup wizard by business type with sample data. (M) Wizard buttons on Getting started.
 - [ ] **F212** In-app product tour and tooltips. (M)
 - [ ] **F213** Sample data reset and clear buttons. (S)
 - [ ] **F214** Import wizard with column mapping and dry run. (M)

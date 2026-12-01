@@ -20,11 +20,20 @@
           <a v-if="!s.done" :href="newUrl(s.doctype)" class="text-ink-blue-3 hover:underline">{{ __('Start') }}</a>
         </li>
       </ol>
+      <section class="mt-6 max-w-xl rounded border p-3" data-testid="wizard">
+        <h3 class="mb-1 font-semibold">{{ __('Quick start by business type') }}</h3>
+        <p class="mb-2 text-ink-gray-6">{{ __('Installs the matching item types and one sample item for each. Safe to run again.') }}</p>
+        <div class="flex flex-wrap gap-2">
+          <Button v-for="o in kinds" :key="o.key" :label="o.label" :loading="busy === o.key" :data-testid="`wizard-${o.key}`" @click="run(o.key)" />
+        </div>
+        <p v-if="result" class="mt-2 text-green-800" data-testid="wizard-result">{{ result }}</p>
+      </section>
     </template>
   </div>
 </template>
 
 <script setup>
+import { Button } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
@@ -32,10 +41,27 @@ import { __ } from '../lib/translate'
 
 const data = ref(null)
 const error = ref('')
+const kinds = ref([])
+const busy = ref('')
+const result = ref('')
+async function run(key) {
+  busy.value = key
+  result.value = ''
+  try {
+    const out = await api('setup.wizard_apply', { kind: key })
+    result.value = __('Created {0} items and {1} units', [out.items.length, out.units.length])
+    data.value = await api('alerts.onboarding')
+  } catch (e) {
+    error.value = e.message
+  } finally {
+    busy.value = ''
+  }
+}
 const newUrl = (dt) => `/app/${dt.toLowerCase().replaceAll(' ', '-')}/new`
 onMounted(async () => {
   try {
     data.value = await api('alerts.onboarding')
+    kinds.value = await api('setup.wizard_options')
   } catch (e) {
     error.value = e.message
   }
