@@ -42,8 +42,9 @@ def make_sales_order(booking) -> str:
 				"taxes_and_charges": booking.taxes_and_charges,
 			}
 		)
-		if booking.price_list:
-			so.selling_price_list = booking.price_list
+		price_list = booking.price_list or _fallback_price_list(booking.currency)
+		if price_list:
+			so.selling_price_list = price_list
 		if booking.cost_center and so.meta.has_field("cost_center"):
 			so.cost_center = booking.cost_center
 		for row in _item_rows(booking):
@@ -58,6 +59,18 @@ def make_sales_order(booking) -> str:
 	if booking.sales_order != name:
 		booking.db_set("sales_order", name, update_modified=False)
 	return name
+
+
+def _fallback_price_list(currency: str | None) -> str | None:
+	"""A selling price list when neither the booking nor Rental Settings names one: ERPNext's default,
+	else any enabled selling list in the booking currency (sites whose setup wizard ran late have no default)."""
+	default = frappe.db.get_single_value("Selling Settings", "selling_price_list")
+	if default:
+		return default
+	filters = {"selling": 1, "enabled": 1}
+	if currency:
+		filters["currency"] = currency
+	return frappe.db.get_value("Price List", filters, "name", order_by="creation asc")
 
 
 def make_sales_invoice(booking, submit: bool = True) -> str:
