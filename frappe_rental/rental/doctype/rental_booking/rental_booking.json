@@ -26,6 +26,7 @@
   "currency",
   "price_list",
   "coupon_code",
+  "promo_code",
   "lines_section",
   "lines",
   "charges_section",
@@ -184,6 +185,12 @@
    "fieldtype": "Link",
    "label": "Coupon Code",
    "options": "Coupon Code"
+  },
+  {
+   "fieldname": "promo_code",
+   "fieldtype": "Link",
+   "label": "Promo Code",
+   "options": "Rental Promo Code"
   },
   {
    "fieldname": "lines_section",

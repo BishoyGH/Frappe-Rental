@@ -162,6 +162,36 @@ class TestRentalBooking(FrappeTestCase):
 		doc = self.booking(coupon_code=coupon).insert()
 		self.assertEqual(doc.lines[0].amount, 240)
 
+	def _promo(self, **kw):
+		code = f"PROMO-{random_string(5)}"
+		values = {"doctype": "Rental Promo Code", "code": code, "discount_type": "Percent", "value": 10}
+		values.update(kw)
+		frappe.get_doc(values).insert()
+		return code
+
+	def test_promo_percent_and_fixed(self):
+		self.assertEqual(self.booking(promo_code=self._promo()).insert().lines[0].amount, 270)
+		fixed = self._promo(discount_type="Fixed", value=60)
+		self.assertEqual(self.booking(promo_code=fixed).insert().lines[0].amount, 240)
+		huge = self._promo(discount_type="Fixed", value=100000)
+		self.assertEqual(self.booking(promo_code=huge).insert().lines[0].amount, 0)
+
+	def test_promo_rules(self):
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(valid_to="2020-01-01")).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(min_amount=100000)).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(enabled=0)).insert()
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc(
+				{"doctype": "Rental Promo Code", "code": "BAD", "discount_type": "Percent", "value": 150}
+			).insert()
+		once = self._promo(max_uses=1)
+		self.booking(promo_code=once).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=once).insert()
+
 	def test_type_rules(self):
 		cases = {
 			"end before start": dict(to_datetime="2026-03-01 10:00:00"),

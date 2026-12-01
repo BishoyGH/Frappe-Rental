@@ -9,6 +9,7 @@ from frappe import _
 from frappe.utils import flt, get_datetime
 
 from frappe_rental.services import pricing
+from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
 TYPE_UNIT_TO_PRICING = {"Night": "Day"}
@@ -97,30 +98,24 @@ def _validate_duration(doc, rtype) -> None:
 def apply_pricing(doc) -> None:
 	"""Price every line, rebuild automatic charges, then taxes, totals and deposit. Safe to rerun."""
 	precision = _precision(doc)
-	customer_group = frappe.db.get_value("Customer", doc.customer, "customer_group")
-	timezone = doc.location and frappe.db.get_value("Rental Location", doc.location, "timezone")
 	coupon_pct = coupon_discount_pct(doc.coupon_code)
 	manual = [c for c in doc.charges or [] if c.is_manual]
+	if doc.get("promo_code"):
+		# first pass without the promo gives the base a fixed amount is turned into a percent of
+		base = sum(
+			flt(r["base_amount"]) - flt(r["discount_amount"]) for _line, r in _quote_lines(doc, coupon_pct)
+		)
+		promo = promo_service.check(
+			doc.promo_code,
+			rental_type=doc.rental_type,
+			on_date=doc.from_datetime,
+			amount=base,
+			booking=None if doc.is_new() else doc.name,
+		)
+		promo_pct = promo_service.percent_for(promo, base)
+		coupon_pct = 100 * (1 - (1 - coupon_pct / 100) * (1 - promo_pct / 100))
 	auto = []
-	for line in doc.lines:
-		card = load_rate_card(_rate_card_for(line))
-		start, end = _line_range(doc, line)
-		request = {
-			"from_datetime": start,
-			"to_datetime": end,
-			"timezone": timezone,
-			"qty": line.qty,
-			"rental_unit": line.rental_unit,
-			"customer_group": customer_group,
-			"seasons": card["seasons"],
-			"group_discount_pct": line.discount_pct,
-			"coupon_discount_pct": coupon_pct,
-			"precision": precision,
-		}
-		try:
-			result = pricing.quote_with_hooks(request, card)
-		except pricing.PricingError as e:
-			frappe.throw(_("Row {0}: {1}").format(line.idx, _(str(e))))
+	for line, result in _quote_lines(doc, coupon_pct):
 		line.time_unit = result["time_unit"]
 		line.units = result["units"]
 		line.rate = result["rate"]
@@ -146,6 +141,34 @@ def apply_pricing(doc) -> None:
 	doc.grand_total = flt(doc.net_total + doc.total_taxes, precision)
 	doc.deposit_required = deposit_amount(doc.rental_type, doc.grand_total, precision)
 	doc.balance = flt(doc.grand_total - flt(doc.deposit_paid), precision)
+
+
+def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
+	"""Quote every line of the booking; returns ``(line, result)`` pairs."""
+	precision = _precision(doc)
+	customer_group = frappe.db.get_value("Customer", doc.customer, "customer_group")
+	timezone = doc.location and frappe.db.get_value("Rental Location", doc.location, "timezone")
+	out = []
+	for line in doc.lines:
+		card = load_rate_card(_rate_card_for(line))
+		start, end = _line_range(doc, line)
+		request = {
+			"from_datetime": start,
+			"to_datetime": end,
+			"timezone": timezone,
+			"qty": line.qty,
+			"rental_unit": line.rental_unit,
+			"customer_group": customer_group,
+			"seasons": card["seasons"],
+			"group_discount_pct": line.discount_pct,
+			"coupon_discount_pct": coupon_pct,
+			"precision": precision,
+		}
+		try:
+			out.append((line, pricing.quote_with_hooks(request, card)))
+		except pricing.PricingError as e:
+			frappe.throw(_("Row {0}: {1}").format(line.idx, _(str(e))))
+	return out
 
 
 def load_rate_card(name: str) -> dict:

@@ -122,6 +122,12 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
+	"Rental Promo Code": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 	"Rental Cancellation Policy": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "r",
