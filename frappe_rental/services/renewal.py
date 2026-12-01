@@ -61,7 +61,7 @@ def _end(doc) -> None:
 
 def _terms(doc, term_months=None, indexation_percent=None) -> tuple:
 	"""(start, end, months, indexation percent) of the next term, with optional overrides."""
-	months = int(term_months) if term_months else (doc.renewal_term_months or 12)
+	months = int(term_months) if term_months is not None else (doc.renewal_term_months or 12)
 	if months < 1 or months > 120:
 		frappe.throw(_("The renewal term must be between 1 and 120 months"))
 	pct = flt(doc.indexation_percent if indexation_percent is None else indexation_percent)
