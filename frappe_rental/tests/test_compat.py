@@ -62,6 +62,7 @@ class TestErpnextShim(FrappeTestCase):
 		company = ensure_setup_complete()
 		self.assertTrue(frappe.db.exists("Company", company))
 		self.assertEqual(ensure_setup_complete(), company)  # idempotent
+		self.assertTrue(frappe.db.exists("Price List", {"selling": 1, "enabled": 1}))
 
 
 class TestSerialSwitch(FrappeTestCase):

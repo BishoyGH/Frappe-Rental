@@ -17,6 +17,7 @@ def ensure_setup_complete() -> str:
 	"""
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	if company:
+		_ensure_selling_price_list(company)
 		return company
 
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
@@ -41,7 +42,31 @@ def ensure_setup_complete() -> str:
 		}
 	)
 	frappe.clear_cache()
-	return frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+	_ensure_selling_price_list(company)
+	return company
+
+
+def _ensure_selling_price_list(company: str | None) -> None:
+	"""Make sure a selling Price List exists, which Sales Orders require.
+
+	Versions: the v15 setup wizard creates "Standard Selling"; on v16 a site that only ran
+	``setup_complete`` can have none, so Sales Orders fail with a missing Price List. Detected by
+	feature (is there an enabled selling list?). Removal: when v16 always creates one.
+	"""
+	if frappe.db.exists("Price List", {"selling": 1, "enabled": 1}):
+		return
+	currency = (company and frappe.db.get_value("Company", company, "default_currency")) or "USD"
+	frappe.get_doc(
+		{
+			"doctype": "Price List",
+			"price_list_name": "Standard Selling",
+			"currency": currency,
+			"selling": 1,
+			"enabled": 1,
+		}
+	).insert(ignore_permissions=True)
+	frappe.db.set_single_value("Selling Settings", "selling_price_list", "Standard Selling")
 
 
 def template_taxes(template: str | None) -> list[dict]:
