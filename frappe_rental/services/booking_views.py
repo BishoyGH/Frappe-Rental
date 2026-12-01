@@ -296,3 +296,33 @@ def create_booking(data: dict) -> str:
 	)
 	doc.insert()
 	return doc.name
+
+
+def rebook_data(name: str, from_datetime, to_datetime) -> dict:
+	"""Booking form values for "book again" (F004): same customer, type, location and items on new dates.
+
+	A line keeps its unit only when that unit is free on the new dates; otherwise the unit is left empty so a
+	free one can be chosen. The booking is read through normal permissions.
+	"""
+	from frappe_rental.services import availability
+
+	doc = frappe.get_doc("Rental Booking", name)
+	doc.check_permission("read")
+	if not from_datetime or not to_datetime or get_datetime(to_datetime) <= get_datetime(from_datetime):
+		frappe.throw(_("Choose a start and an end"))
+	lines = []
+	for ln in doc.lines:
+		line = {"rental_item": ln.rental_item, "qty": ln.qty, "group_label": ln.get("group_label")}
+		if ln.rental_unit and availability.is_available(
+			ln.rental_unit, from_datetime, to_datetime, ln.qty or 1, doc.rental_type
+		):
+			line["rental_unit"] = ln.rental_unit
+		lines.append(line)
+	return {
+		"customer": doc.customer,
+		"rental_type": doc.rental_type,
+		"location": doc.location,
+		"from_datetime": from_datetime,
+		"to_datetime": to_datetime,
+		"lines": lines,
+	}

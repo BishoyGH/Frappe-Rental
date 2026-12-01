@@ -168,6 +168,21 @@ class TestBookingViews(FrappeTestCase):
 		held = api.get_list(filters=frappe.as_json({"status": "Hold", "search": b}))
 		self.assertEqual([r.name for r in held["rows"]], [b])
 
+	def test_rebook_copies_items_on_new_dates(self):
+		first = self.create(start="2026-11-01 10:00", end="2026-11-02 10:00", hold=1)
+		out = api.rebook(first, "2026-11-10 10:00", "2026-11-11 10:00")
+		self.assertNotEqual(out["name"], first)
+		copy = frappe.get_doc("Rental Booking", out["name"])
+		original = frappe.get_doc("Rental Booking", first)
+		self.assertEqual((copy.customer, copy.rental_type), (original.customer, original.rental_type))
+		self.assertEqual(copy.lines[0].rental_item, original.lines[0].rental_item)
+		self.assertEqual(copy.lines[0].rental_unit, original.lines[0].rental_unit)  # free on the new dates
+		again = api.rebook(first, "2026-11-01 12:00", "2026-11-01 20:00")  # overlaps the original
+		busy = frappe.get_doc("Rental Booking", again["name"])
+		self.assertFalse(busy.lines[0].rental_unit)
+		with self.assertRaises(frappe.ValidationError):
+			api.rebook(first, "2026-11-12 10:00", "2026-11-11 10:00")
+
 	def test_booking_source_filter_and_grouping(self):
 		a = self.create(start="2026-10-01 10:00", end="2026-10-02 10:00", source="Walk-in")
 		b = self.create(start="2026-10-05 10:00", end="2026-10-06 10:00", source="Partner")

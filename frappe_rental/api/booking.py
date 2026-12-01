@@ -158,6 +158,17 @@ def create(booking: str | dict, hold: int = 0, idempotency_key: str | None = Non
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=CREATE_LIMIT, seconds=60)
+def rebook(booking: str, from_datetime: str, to_datetime: str) -> dict:
+	"""Book again: a new draft with the same customer and items on new dates."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	data = booking_views.rebook_data(booking, from_datetime, to_datetime)
+	data["source"] = "Desk"
+	return _state(frappe.get_doc("Rental Booking", booking_views.create_booking(data)))
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
 def create_series(
 	booking: str | dict, frequency: str, count: int, interval: int = 1, series_id: str | None = None
 ) -> dict:
