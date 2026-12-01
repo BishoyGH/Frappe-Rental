@@ -153,6 +153,50 @@ class TestReports(FrappeTestCase):
 		finally:
 			frappe.set_user("Administrator")
 
+	def test_report_builder(self):
+		from frappe_rental.api import report_builder as rb
+
+		doc = self.booking(taxes=False)
+		self.assertIn("Rental Booking", [s["doctype"] for s in rb.sources()])
+		plain = rb.run(
+			"Rental Booking",
+			columns=["name", "status", "grand_total"],
+			filters=[{"field": "name", "value": doc.name}],
+		)
+		self.assertEqual([r["name"] for r in plain["rows"]], [doc.name])
+		grouped = rb.run("Rental Booking", group_by="status", measures=["grand_total"])
+		everything = rb.run("Rental Booking", columns=["name", "grand_total"])
+		self.assertEqual(sum(g["count"] for g in grouped["rows"]), len(everything["rows"]))
+		self.assertAlmostEqual(
+			sum(g["grand_total"] for g in grouped["rows"]),
+			sum(flt(r["grand_total"]) for r in everything["rows"]),
+			places=1,
+		)
+		monthly = rb.run("Rental Booking", group_by="from_datetime", period="month")
+		self.assertTrue(all(len(r["from_datetime"]) in (0, 7) for r in monthly["rows"]))
+		text = rb.export(
+			"Rental Booking",
+			columns='["name", "status"]',
+			filters=f'[{{"field": "name", "value": "{doc.name}"}}]',
+		)
+		self.assertIn(doc.name, text)
+		for bad in (
+			dict(doctype="User"),
+			dict(doctype="Rental Booking", columns=["owner"]),
+			dict(doctype="Rental Booking", group_by="owner"),
+			dict(doctype="Rental Booking", filters=[{"field": "name", "op": "; drop", "value": "x"}]),
+			dict(doctype="Rental Booking", filters=[{"field": "password", "value": "x"}]),
+			dict(doctype="Rental Booking", period="year", group_by="status"),
+		):
+			with self.subTest(bad), self.assertRaises(frappe.ValidationError):
+				rb.run(**bad)
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				rb.run("Rental Booking")
+		finally:
+			frappe.set_user("Administrator")
+
 	def test_customer_360(self):
 		from frappe_rental.api import customer as customer_api
 

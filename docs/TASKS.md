@@ -266,7 +266,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### H. Reporting and analytics (123-140)
 
-- [ ] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L)
+- [x] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L) Fixed set of sources; saving report definitions deferred.
 - [ ] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M)
 - [ ] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S)
 - [ ] **F126** Cohort and repeat-customer report. (M)
