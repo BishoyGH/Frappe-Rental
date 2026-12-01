@@ -11,6 +11,7 @@
   "auto_invoice",
   "late_return_section",
   "grace_period_minutes",
+  "no_show_after_hours",
   "late_fee_rate",
   "accounts_section",
   "rental_income_account",
@@ -80,7 +81,14 @@
    "fieldname": "grace_period_minutes",
    "fieldtype": "Int",
    "label": "Grace Period (minutes)"
+  },  {
+   "fieldname": "no_show_after_hours",
+   "fieldtype": "Int",
+   "label": "Mark No Show After (hours)",
+   "default": "0",
+   "description": "Confirmed bookings not collected this many hours after their start become No Show and free their units. 0 turns it off."
   },
+
   {
    "default": "0",
    "fieldname": "late_fee_rate",

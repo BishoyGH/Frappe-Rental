@@ -49,6 +49,7 @@ scheduler_events = {
 		"frappe_rental.services.maintenance.run",
 	],
 	"hourly": [
+		"frappe_rental.services.lifecycle.mark_no_shows",
 		"frappe_rental.services.handover.check_overdue",
 		"frappe_rental.services.visits.check_sla",
 		"frappe_rental.services.housekeeping.check_overdue",

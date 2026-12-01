@@ -10,7 +10,7 @@ Every step is idempotent: reserving replaces the booking's previous rows, releas
 
 import frappe
 from frappe import _
-from frappe.utils import add_to_date, flt, get_datetime, now_datetime
+from frappe.utils import add_to_date, cint, flt, get_datetime, now_datetime
 
 from frappe_rental.services import (
 	availability,
@@ -121,6 +121,35 @@ def expire_holds(now=None) -> list[str]:
 		frappe.db.set_value(SOURCE, name, {"status": "Draft", "hold_expires_on": None})
 		doc = frappe.get_doc(SOURCE, name)
 		doc.add_comment("Info", _("Hold expired; units released"))
+		items += [ln.rental_item for ln in doc.lines if ln.rental_item]
+	if items:
+		waitlist.check(items)
+	return names
+
+
+def mark_no_shows(now=None) -> list[str]:
+	"""Scheduler job (F018): confirmed bookings never collected within ``no_show_after_hours`` of their start
+	become No Show and free their units. Off when the setting is 0. Safe to run twice.
+
+	The no-show fee is not charged here; staff cancel under the policy when a fee applies.
+	"""
+	hours = cint(frappe.db.get_single_value("Rental Settings", "no_show_after_hours"))
+	if hours <= 0:
+		return []
+	cutoff = add_to_date(now or now_datetime(), hours=-hours)
+	names = frappe.get_all(
+		SOURCE,
+		filters={"docstatus": 1, "status": "Confirmed", "from_datetime": ["<", cutoff]},
+		pluck="name",
+	)
+	items = []
+	for name in names:
+		availability.release(SOURCE, name)
+		frappe.db.set_value(SOURCE, name, "status", "No Show")
+		doc = frappe.get_doc(SOURCE, name)
+		doc.add_comment(
+			"Info", _("Not collected within {0} hours of the start; marked No Show").format(hours)
+		)
 		items += [ln.rental_item for ln in doc.lines if ln.rental_item]
 	if items:
 		waitlist.check(items)

@@ -140,7 +140,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F015** Booking merge and split tools for staff. (M)
 - [ ] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M)
 - [ ] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
-- [ ] **F018** No-show detection job with fee and unit release. (S)
+- [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
 - [ ] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M)
 - [ ] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S)
 

@@ -128,6 +128,22 @@ class TestLifecycle(FrappeTestCase):
 		self.assertNotIn(doc.name, lifecycle.expire_holds(now=add_to_date(now_datetime(), days=1)))
 		lifecycle.place_hold(self.twin(doc))  # unit is free again
 
+	def test_no_show_job(self):
+		doc = self.booking(start="2026-05-10 10:00", end="2026-05-12 10:00")
+		lifecycle.place_hold(doc)
+		api.confirm(doc.name)
+		after = "2026-05-10 20:00"  # ten hours after the start
+		frappe.db.set_single_value("Rental Settings", "no_show_after_hours", 0)
+		self.assertEqual(lifecycle.mark_no_shows(now=after), [])  # off by default
+		frappe.db.set_single_value("Rental Settings", "no_show_after_hours", 12)
+		self.addCleanup(frappe.db.set_single_value, "Rental Settings", "no_show_after_hours", 0)
+		self.assertNotIn(doc.name, lifecycle.mark_no_shows(now=after))  # grace not over yet
+		self.assertEqual(self.rows(doc), 1)
+		self.assertIn(doc.name, lifecycle.mark_no_shows(now="2026-05-11 00:00"))
+		self.assertEqual(frappe.db.get_value("Rental Booking", doc.name, "status"), "No Show")
+		self.assertEqual(self.rows(doc), 0)
+		self.assertNotIn(doc.name, lifecycle.mark_no_shows(now="2026-05-11 00:00"))
+
 	def test_expired_hold_cannot_confirm(self):
 		doc = self.booking()
 		lifecycle.place_hold(doc)
