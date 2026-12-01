@@ -27,6 +27,7 @@
   "price_list",
   "coupon_code",
   "promo_code",
+  "series_id",
   "lines_section",
   "lines",
   "charges_section",
@@ -344,6 +345,15 @@
    "label": "Contract allocation",
    "depends_on": "rental_contract",
    "description": "Allocation row this booking draws on"
+  },
+  {
+   "fieldname": "series_id",
+   "fieldtype": "Data",
+   "label": "Series",
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1,
+   "description": "Shared by bookings created together as a recurring series"
   }
  ],
  "links": [],

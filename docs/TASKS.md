@@ -123,7 +123,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### A. Bookings (1-20)
 
-- [ ] **F001** ⭐ Recurring bookings: weekly or monthly repeat rule that creates a series of bookings with conflict report. (L)
+- [x] **F001** ⭐ Recurring bookings: weekly or monthly repeat rule that creates a series of bookings with conflict report. (L) API and service; repeat controls in the booking form deferred.
 - [x] **F002** ⭐ Group and multi-unit bookings: one booking, many units, split by guest or department. (M)
 - [ ] **F003** Booking templates: save a line set (unit, extras, duration) and reuse it. (S)
 - [ ] **F004** Quick rebook: "book again" from a past booking with new dates. (S)

@@ -4,6 +4,7 @@ from frappe.utils import random_string
 
 from frappe_rental.api import booking as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
+from frappe_rental.services import recurrence
 from frappe_rental.services.setup import create_defaults
 from frappe_rental.tests.test_lifecycle import make_type
 from frappe_rental.tests.test_staff_app import make_user
@@ -114,6 +115,35 @@ class TestBookingViews(FrappeTestCase):
 		self.assertEqual(groups["Sales team"]["amount"], 2 * groups["Finance"]["amount"])
 		self.assertEqual(detail["groups"][-1]["group"], "")  # unlabelled last
 		self.assertEqual(sum(g["amount"] for g in detail["groups"]), detail["net_total"])
+
+	def test_recurring_series_skips_busy_weeks_and_is_idempotent(self):
+		unit = self.unit()
+		data = {
+			"customer": self.customer,
+			"rental_type": self.rtype,
+			"from_datetime": "2026-10-05 10:00",
+			"to_datetime": "2026-10-06 10:00",
+			"lines": [{"rental_item": self.item, "rental_unit": unit}],
+		}
+		# the second Monday is already taken by someone else
+		api.create({**data, "from_datetime": "2026-10-12 10:00", "to_datetime": "2026-10-13 10:00"}, hold=1)
+		out = api.create_series(data, "Weekly", 3, series_id="s-t-1")
+		self.assertEqual(len(out["created"]), 2)
+		self.assertEqual(len(out["conflicts"]), 1)
+		self.assertIn("2026-10-12", str(out["conflicts"][0]["from_datetime"]))
+		starts = [str(frappe.db.get_value("Rental Booking", n, "from_datetime")) for n in out["created"]]
+		self.assertEqual([s[:10] for s in starts], ["2026-10-05", "2026-10-19"])
+		again = api.create_series(data, "Weekly", 3, series_id="s-t-1")
+		self.assertEqual(again["created"], out["created"])
+		monthly = recurrence.occurrences("2026-01-31 10:00", "2026-02-01 10:00", "Monthly", 3)
+		self.assertEqual([str(m[0])[:10] for m in monthly], ["2026-01-31", "2026-02-28", "2026-03-31"])
+		for bad in (
+			dict(frequency="Daily", count=3),
+			dict(frequency="Weekly", count=1),
+			dict(frequency="Weekly", count=500),
+		):
+			with self.subTest(bad), self.assertRaises(frappe.ValidationError):
+				api.create_series(data, **bad)
 
 	def test_create_requires_lines(self):
 		with self.assertRaises(frappe.ValidationError):

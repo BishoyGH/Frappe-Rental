@@ -6,7 +6,7 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
 from frappe_rental.services import booking as booking_service
-from frappe_rental.services import booking_views, cancellation, erpnext_sync, lifecycle
+from frappe_rental.services import booking_views, cancellation, erpnext_sync, lifecycle, recurrence
 from frappe_rental.services.idempotency import idempotent
 
 # Create calls: at most this many per IP per minute (frappe.rate_limiter, Redis backed).
@@ -154,6 +154,17 @@ def create(booking: str | dict, hold: int = 0, idempotency_key: str | None = Non
 	if int(hold):
 		lifecycle.place_hold(doc)
 	return _state(doc)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
+def create_series(
+	booking: str | dict, frequency: str, count: int, interval: int = 1, series_id: str | None = None
+) -> dict:
+	"""Create a weekly or monthly series of draft bookings. Busy occurrences are skipped and reported."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return recurrence.create_series(_dict_arg(booking, _("Booking")), frequency, count, interval, series_id)
 
 
 LINK_SEARCH = {
