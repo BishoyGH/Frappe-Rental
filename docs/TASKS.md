@@ -160,7 +160,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
 - [ ] **F033** Bulk price update with preview (raise all rates 5% from a date). (M)
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
-- [ ] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
+- [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [ ] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S)
 - [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
 - [ ] **F038** Price change audit log and rollback. (S)

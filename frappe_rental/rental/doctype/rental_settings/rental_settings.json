@@ -21,6 +21,7 @@
   "rented_out_warehouse",
   "submit_scheduled_invoices",
   "payments_section",
+  "price_rounding",
   "payment_provider",
   "payment_account",
   "column_break_payments",
@@ -138,6 +139,13 @@
    "fieldname": "payments_section",
    "fieldtype": "Section Break",
    "label": "Online payments"
+  },
+  {
+   "fieldname": "price_rounding",
+   "fieldtype": "Select",
+   "label": "Price rounding",
+   "options": "\nNearest 1\nNearest 5\nNearest 10\nEnds in .99",
+   "description": "Rounds each booking line's price after discounts."
   },
   {
    "fieldname": "payment_provider",

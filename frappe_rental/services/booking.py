@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import discount_rules, pricing
+from frappe_rental.services import discount_rules, pricing, rounding
 from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
@@ -118,12 +118,15 @@ def apply_pricing(doc) -> None:
 		promo_pct = promo_service.percent_for(promo, base)
 		coupon_pct = 100 * (1 - (1 - coupon_pct / 100) * (1 - promo_pct / 100))
 	auto = []
+	rounding_rule = rounding.current_rule()
 	for line, result in _quote_lines(doc, coupon_pct):
 		line.time_unit = result["time_unit"]
 		line.units = result["units"]
 		line.rate = result["rate"]
 		line.discount_amount = result["discount_amount"]
-		line.amount = flt(result["base_amount"] - result["discount_amount"], precision)
+		line.amount = rounding.round_amount(
+			result["base_amount"] - result["discount_amount"], rounding_rule, precision
+		)
 		line.applied_rule = result["applied_rule"]
 		auto += [
 			{"charge": c["charge"], "description": c["charge"], "amount": c["amount"]}
