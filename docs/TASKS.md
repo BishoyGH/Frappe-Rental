@@ -142,7 +142,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
 - [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
 - [ ] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M)
-- [ ] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S)
+- [x] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S) API only; list checkboxes and export deferred.
 
 ### B. Pricing and promotions (21-38)
 

@@ -183,6 +183,28 @@ class TestBookingViews(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			api.rebook(first, "2026-11-12 10:00", "2026-11-11 10:00")
 
+	def test_bulk_actions_report_each_booking(self):
+		a = self.create(start="2026-12-05 10:00", end="2026-12-06 10:00")
+		b = self.create(start="2026-12-08 10:00", end="2026-12-09 10:00")
+		out = api.bulk_action([a, b, "NO-SUCH-BOOKING", a], "hold")
+		self.assertEqual(out["done"], [a, b])  # duplicates run once
+		self.assertEqual([f["name"] for f in out["failed"]], ["NO-SUCH-BOOKING"])
+		self.assertEqual(frappe.db.get_value("Rental Booking", b, "status"), "Hold")
+		again = api.bulk_action([a], "hold")  # already held
+		self.assertEqual(again["done"] + [f["name"] for f in again["failed"]], [a])
+		tagged = api.bulk_action([a, b], "tag", tag="vip")
+		self.assertEqual(tagged["done"], [a, b])
+		self.assertIn("vip", (frappe.db.get_value("Rental Booking", a, "_user_tags") or ""))
+		cancelled = api.bulk_action([a, b], "cancel")
+		self.assertEqual(cancelled["done"], [a, b])
+		for bad in (
+			lambda: api.bulk_action([], "hold"),
+			lambda: api.bulk_action([a], "explode"),
+			lambda: api.bulk_action([a], "tag"),
+		):
+			with self.assertRaises(frappe.ValidationError):
+				bad()
+
 	def test_booking_source_filter_and_grouping(self):
 		a = self.create(start="2026-10-01 10:00", end="2026-10-02 10:00", source="Walk-in")
 		b = self.create(start="2026-10-05 10:00", end="2026-10-06 10:00", source="Partner")

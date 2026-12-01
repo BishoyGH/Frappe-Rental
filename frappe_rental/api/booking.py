@@ -156,6 +156,41 @@ def create(booking: str | dict, hold: int = 0, idempotency_key: str | None = Non
 	return _state(doc)
 
 
+BULK_LIMIT = 100
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=30, seconds=60)
+def bulk_action(names: str | list, action: str, tag: str | None = None) -> dict:
+	"""Run hold, confirm, cancel or tag on many bookings (F020). Each booking is its own unit of work: one that
+	fails is rolled back and reported, the others still go through."""
+	names = frappe.parse_json(names) if isinstance(names, str) else names
+	if not isinstance(names, list) or not names or len(names) > BULK_LIMIT:
+		frappe.throw(_("Choose between 1 and {0} bookings").format(BULK_LIMIT))
+	steps = {"hold": create_hold, "confirm": confirm, "cancel": cancel}
+	if action == "tag":
+		if not (tag or "").strip():
+			frappe.throw(_("Enter a tag"))
+	elif action not in steps:
+		frappe.throw(_("Unknown bulk action"))
+	done, failed = [], []
+	for name in dict.fromkeys(str(n) for n in names):
+		frappe.db.savepoint("rental_bulk")
+		try:
+			if action == "tag":
+				_get(name, "write")
+				from frappe.desk.doctype.tag.tag import add_tag
+
+				add_tag(tag.strip(), "Rental Booking", name)
+			else:
+				steps[action](name)
+			done.append(name)
+		except Exception as e:
+			frappe.db.rollback(save_point="rental_bulk")
+			failed.append({"name": name, "error": str(e)})
+	return {"done": done, "failed": failed}
+
+
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=CREATE_LIMIT, seconds=60)
 def rebook(booking: str, from_datetime: str, to_datetime: str) -> dict:
