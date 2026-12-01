@@ -186,7 +186,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### D. Payments (55-68)
 
-- [ ] **F055** ⭐ Card pre-authorisation hold and capture on check-in (T54 scope). (L)
+- [x] **F055** ⭐ Card pre-authorisation hold and capture on check-in (T54 scope). (L) Stripe manual-capture adapter; UI for the check-in screen deferred.
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
 - [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
 - [ ] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S)
