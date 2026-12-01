@@ -53,6 +53,13 @@ const routes = [
     meta: { title: 'Book', public: true },
   },
   {
+    path: '/customer/:name',
+    name: 'CustomerDetail',
+    component: () => import('./pages/CustomerDetail.vue'),
+    props: true,
+    meta: { title: 'Customer', section: 'Customers' },
+  },
+  {
     path: '/contracts/:name',
     name: 'ContractDetail',
     component: () => import('./pages/ContractDetail.vue'),

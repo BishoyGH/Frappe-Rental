@@ -125,6 +125,26 @@ class TestReports(FrappeTestCase):
 		finally:
 			frappe.set_user("Administrator")
 
+	def test_customer_360(self):
+		from frappe_rental.api import customer as customer_api
+
+		doc = self.booking(taxes=False)
+		erpnext_sync.make_sales_invoice(doc)
+		data = customer_api.overview(doc.customer)
+		self.assertEqual(data["customer"]["name"], doc.customer)
+		self.assertIn(doc.name, [b.name for b in data["bookings"]])
+		self.assertGreaterEqual(data["summary"]["bookings"], 1)
+		self.assertGreater(data["summary"]["outstanding"], 0)
+		self.assertEqual(data["statement"]["customer"], doc.customer)
+		with self.assertRaises(frappe.DoesNotExistError):
+			customer_api.overview("No Such Customer 360")
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				customer_api.overview(doc.customer)
+		finally:
+			frappe.set_user("Administrator")
+
 	def test_global_search_and_invoice_preview(self):
 		from frappe_rental.api import ops
 

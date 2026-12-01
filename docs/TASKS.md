@@ -236,7 +236,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S)
 - [ ] **F097** Inline edit on lists. (M)
 - [ ] **F098** Bulk CSV export from every list. (S)
-- [ ] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
+- [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
 - [ ] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M)
 - [ ] **F101** Activity feed of everything happening, filterable. (M)
 - [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
