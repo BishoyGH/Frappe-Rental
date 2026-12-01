@@ -18,7 +18,7 @@ def ensure_setup_complete() -> str:
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	if company:
 		_ensure_selling_price_list(company)
-		_ensure_default_cash_account(company)
+		_ensure_company_accounts(company)
 		return company
 
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
@@ -45,23 +45,46 @@ def ensure_setup_complete() -> str:
 	frappe.clear_cache()
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	_ensure_selling_price_list(company)
-	_ensure_default_cash_account(company)
+	_ensure_company_accounts(company)
 	return company
 
 
-def _ensure_default_cash_account(company: str | None) -> None:
-	"""Give the company a default cash account if setup left it empty (seen on current v16).
+# Company field -> filters of the account that should fill it when setup left it empty.
+_COMPANY_ACCOUNTS = {
+	"default_cash_account": {"account_type": "Cash"},
+	"default_bank_account": {"account_type": "Bank"},
+	"default_receivable_account": {"account_type": "Receivable"},
+	"default_income_account": {"account_type": "Income Account"},
+	"default_expense_account": {"account_type": "Expense Account"},
+	"round_off_account": {"account_type": "Round Off"},
+	"write_off_account": {"root_type": "Expense", "account_type": "Expense Account"},
+}
 
-	Versions: v15's wizard sets ``default_cash_account``; later v16 builds may not. Detected by feature.
-	Removal: when v16 always sets it.
+
+def _ensure_company_accounts(company: str | None) -> None:
+	"""Fill the company's default accounts that setup left empty (seen on current v16).
+
+	Versions: v15's wizard sets these; later v16 builds may leave some empty, which breaks invoicing
+	("Income Account None does not belong to the company", "Please mention Round Off Account").
+	Detected by feature (is the field empty?). Removal: when v16 always sets them.
 	"""
-	if not company or frappe.db.get_value("Company", company, "default_cash_account"):
+	if not company:
 		return
-	account = frappe.db.get_value(
-		"Account", {"company": company, "account_type": "Cash", "is_group": 0}, "name"
-	)
-	if account:
-		frappe.db.set_value("Company", company, "default_cash_account", account)
+	meta = frappe.get_meta("Company")
+	for field, filters in _COMPANY_ACCOUNTS.items():
+		if not meta.has_field(field) or frappe.db.get_value("Company", company, field):
+			continue
+		account = frappe.db.get_value(
+			"Account", {"company": company, "is_group": 0, **filters}, "name", order_by="lft asc"
+		)
+		if account:
+			frappe.db.set_value("Company", company, field, account)
+	if meta.has_field("round_off_cost_center") and not frappe.db.get_value(
+		"Company", company, "round_off_cost_center"
+	):
+		cost_center = frappe.db.get_value("Company", company, "cost_center")
+		if cost_center:
+			frappe.db.set_value("Company", company, "round_off_cost_center", cost_center)
 
 
 def _ensure_selling_price_list(company: str | None) -> None:
