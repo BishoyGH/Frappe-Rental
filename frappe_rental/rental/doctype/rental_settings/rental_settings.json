@@ -26,6 +26,8 @@
   "column_break_payments",
   "stripe_secret_key",
   "stripe_webhook_secret",
+  "tap_secret_key",
+  "tap_webhook_secret",
   "alerts_section",
   "alert_rules",
   "webhooks_section",
@@ -136,7 +138,7 @@
    "fieldname": "payment_provider",
    "fieldtype": "Select",
    "label": "Payment provider",
-   "options": "\nStripe",
+   "options": "\nStripe\nTap",
    "description": "Customers pay deposits and balances online through this provider."
   },
   {
@@ -162,6 +164,19 @@
    "label": "Stripe webhook signing secret",
    "depends_on": "eval:doc.payment_provider=='Stripe'",
    "description": "Point a Stripe webhook at /api/method/frappe_rental.api.payment.stripe_webhook for checkout.session.completed, checkout.session.expired and checkout.session.async_payment_failed."
+  },
+  {
+   "fieldname": "tap_secret_key",
+   "fieldtype": "Password",
+   "label": "Tap secret key",
+   "depends_on": "eval:doc.payment_provider=='Tap'"
+  },
+  {
+   "fieldname": "tap_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Tap webhook secret",
+   "depends_on": "eval:doc.payment_provider=='Tap'",
+   "description": "Point Tap's webhook at /api/method/frappe_rental.api.payment.tap_webhook."
   },
   {
    "fieldname": "alerts_section",

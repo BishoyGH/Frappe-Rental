@@ -53,3 +53,14 @@ def stripe_webhook() -> dict:
 	payload = frappe.request.get_data() if frappe.request else b""
 	with checkout._as_system():  # signature verified before anything is posted
 		return payments.handle_webhook("Stripe", payload, frappe.request.headers)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@rate_limit(limit=600, seconds=60)
+def tap_webhook() -> dict:
+	"""Tap webhook. Trust comes from the HMAC signature checked in ``services.payments``."""
+	from frappe_rental.services import checkout, payments
+
+	payload = frappe.request.get_data() if frappe.request else b""
+	with checkout._as_system():
+		return payments.handle_webhook("Tap", payload, frappe.request.headers)
