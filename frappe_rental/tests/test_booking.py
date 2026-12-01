@@ -5,7 +5,7 @@ from frappe.utils import random_string
 from frappe_rental.api.booking import quote as api_quote
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services import booking as svc
-from frappe_rental.services import lifecycle
+from frappe_rental.services import discount_rules, lifecycle
 from frappe_rental.services.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
@@ -175,6 +175,33 @@ class TestRentalBooking(FrappeTestCase):
 		self.assertEqual(self.booking(promo_code=fixed).insert().lines[0].amount, 240)
 		huge = self._promo(discount_type="Fixed", value=100000)
 		self.assertEqual(self.booking(promo_code=huge).insert().lines[0].amount, 0)
+
+	def test_discount_rules_by_lead_time(self):
+		def rule(**kw):
+			values = {
+				"doctype": "Rental Discount Rule",
+				"title": f"R-{random_string(5)}",
+				"days": 30,
+				"percent": 10,
+			}
+			values.update(kw)
+			return frappe.get_doc(values).insert()
+
+		rule(kind="Early Bird", days=30, percent=10)
+		rule(kind="Early Bird", days=60, percent=20)
+		rule(kind="Last Minute", days=3, percent=15)
+		rule(kind="Early Bird", days=1, percent=50, enabled=0)
+		rule(kind="Early Bird", days=1, percent=50, rental_type="T12 Tent")
+		best = discount_rules.best_percent
+		today = "2026-06-01"
+		self.assertEqual(best("T12 Device", "2026-06-02", today), 0)
+		self.assertEqual(best("T12 Device", "2026-06-03", today), 15)
+		self.assertEqual(best("T12 Device", "2026-06-20", today), 0)
+		self.assertEqual(best("T12 Device", "2026-07-10", today), 10)
+		self.assertEqual(best("T12 Device", "2026-09-01", today), 20)
+		self.assertEqual(best("T12 Device", "2026-05-30", today), 0)
+		with self.assertRaises(frappe.ValidationError):
+			rule(percent=0)
 
 	def test_promo_rules(self):
 		with self.assertRaises(frappe.ValidationError):
