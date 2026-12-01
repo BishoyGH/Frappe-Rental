@@ -49,7 +49,8 @@ def overview(customer: str, limit: int = LIMIT) -> dict:
 			"docstatus": ["<", 2],
 			"status": ["not in", ("Cancelled", "No Show", "Draft")],
 		},
-		fields=["count(name) as bookings", "sum(grand_total) as total"],
+		fields=["name", "grand_total"],
+		limit=0,
 	)
 	contracts = frappe.get_list(
 		"Rental Contract",
@@ -78,8 +79,8 @@ def overview(customer: str, limit: int = LIMIT) -> dict:
 	return {
 		"customer": info,
 		"summary": {
-			"bookings": int((lifetime[0].bookings if lifetime else 0) or 0),
-			"lifetime_value": flt(lifetime[0].total if lifetime else 0, 2),
+			"bookings": len(lifetime),
+			"lifetime_value": flt(sum(flt(b.grand_total) for b in lifetime), 2),
 			"open_bookings": sum(1 for b in bookings if b.status in OPEN_STATUSES),
 			"deposits_held": flt(sum(flt(d.balance_held) for d in deposits), 2),
 			"outstanding": account["total_outstanding"] if account else None,
