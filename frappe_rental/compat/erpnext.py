@@ -18,6 +18,7 @@ def ensure_setup_complete() -> str:
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	if company:
 		_ensure_selling_price_list(company)
+		_ensure_default_cash_account(company)
 		return company
 
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
@@ -44,7 +45,23 @@ def ensure_setup_complete() -> str:
 	frappe.clear_cache()
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	_ensure_selling_price_list(company)
+	_ensure_default_cash_account(company)
 	return company
+
+
+def _ensure_default_cash_account(company: str | None) -> None:
+	"""Give the company a default cash account if setup left it empty (seen on current v16).
+
+	Versions: v15's wizard sets ``default_cash_account``; later v16 builds may not. Detected by feature.
+	Removal: when v16 always sets it.
+	"""
+	if not company or frappe.db.get_value("Company", company, "default_cash_account"):
+		return
+	account = frappe.db.get_value(
+		"Account", {"company": company, "account_type": "Cash", "is_group": 0}, "name"
+	)
+	if account:
+		frappe.db.set_value("Company", company, "default_cash_account", account)
 
 
 def _ensure_selling_price_list(company: str | None) -> None:

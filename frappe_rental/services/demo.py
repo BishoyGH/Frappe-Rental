@@ -110,7 +110,15 @@ def _serial_no(serial: str) -> str:
 			}
 		).insert()
 	if not frappe.db.exists("Serial No", serial):
-		frappe.get_doc({"doctype": "Serial No", "serial_no": serial, "item_code": SERIAL_ITEM}).insert()
+		frappe.get_doc(
+			{
+				"doctype": "Serial No",
+				"serial_no": serial,
+				"item_code": SERIAL_ITEM,
+				# v16 makes company mandatory on Serial No; v15 accepts it too
+				"company": frappe.db.get_value("Company", {}, "name", order_by="creation asc"),
+			}
+		).insert()
 	return serial
 
 
