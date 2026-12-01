@@ -315,6 +315,17 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Promo Code",
+   "link_count": 0,
+   "link_to": "Rental Promo Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Cancellation Policy",
    "link_count": 0,
    "link_to": "Rental Cancellation Policy",
