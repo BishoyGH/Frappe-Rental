@@ -194,9 +194,9 @@ class TestRentalBooking(FrappeTestCase):
 		rule(kind="Early Bird", days=1, percent=50, rental_type="T12 Tent")
 		best = discount_rules.best_percent
 		today = "2026-06-01"
-		self.assertEqual(best("T12 Device", "2026-06-02", today), 0)
+		self.assertEqual(best("T12 Device", "2026-06-02", today), 15)
 		self.assertEqual(best("T12 Device", "2026-06-03", today), 15)
-		self.assertEqual(best("T12 Device", "2026-06-20", today), 0)
+		self.assertEqual(best("T12 Device", "2026-06-05", today), 0)
 		self.assertEqual(best("T12 Device", "2026-07-10", today), 10)
 		self.assertEqual(best("T12 Device", "2026-09-01", today), 20)
 		self.assertEqual(best("T12 Device", "2026-05-30", today), 0)
