@@ -158,7 +158,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [ ] **F031** Tourist or city tax per person per night line. (S)
 - [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
-- [ ] **F033** Bulk price update with preview (raise all rates 5% from a date). (M)
+- [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; screen deferred.
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [ ] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S)
