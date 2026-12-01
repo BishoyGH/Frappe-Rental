@@ -139,17 +139,17 @@ class TestReports(FrappeTestCase):
 				"data": json.dumps({"changed": [["source", "Web", "=cmd|' /C calc'!A0"]]}),
 			}
 		).insert(ignore_permissions=True)  # test fixture: a change log row
-		rows = audit_api.changes(doctype="Rental Booking", name=doc.name)
+		rows = audit_api.trail(doctype="Rental Booking", name=doc.name)
 		self.assertEqual([(r["field"], r["old"]) for r in rows], [("source", "Web")])
-		self.assertEqual(audit_api.changes(name=doc.name, from_date="2999-01-01"), [])
+		self.assertEqual(audit_api.trail(name=doc.name, from_date="2999-01-01"), [])
 		csv_text = audit_api.export(name=doc.name)
 		self.assertIn("'=cmd", csv_text)  # formulas are neutralised
 		with self.assertRaises(frappe.ValidationError):
-			audit_api.changes(doctype="Customer")
+			audit_api.trail(doctype="Customer")
 		frappe.set_user("Guest")
 		try:
 			with self.assertRaises(frappe.PermissionError):
-				audit_api.changes()
+				audit_api.trail()
 		finally:
 			frappe.set_user("Administrator")
 

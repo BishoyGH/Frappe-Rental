@@ -55,7 +55,7 @@ const params = () => Object.fromEntries(Object.entries(filters).filter(([, v]) =
 async function load() {
   error.value = ''
   try {
-    rows.value = await api('audit.changes', params())
+    rows.value = await api('audit.trail', params())
     loaded.value = true
   } catch (e) {
     error.value = e.message

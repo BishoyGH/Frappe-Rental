@@ -6,7 +6,7 @@ from frappe_rental.services import audit
 
 
 @frappe.whitelist(methods=["GET", "POST"])
-def changes(
+def trail(
 	doctype: str | None = None,
 	name: str | None = None,
 	user: str | None = None,
