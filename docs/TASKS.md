@@ -203,7 +203,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### E. Customer portal and website (69-88)
 
-- [ ] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L)
+- [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
 - [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
 - [ ] **F071** Saved guest profiles and companions. (S)
 - [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
