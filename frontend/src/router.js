@@ -11,6 +11,7 @@ const built = {
   Handovers: () => import('./pages/HandoversPage.vue'),
   Contracts: () => import('./pages/ContractsList.vue'),
   Dashboard: () => import('./pages/DashboardPage.vue'),
+  Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
 }
 const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']

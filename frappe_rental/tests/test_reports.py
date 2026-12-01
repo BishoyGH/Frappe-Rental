@@ -125,6 +125,34 @@ class TestReports(FrappeTestCase):
 		finally:
 			frappe.set_user("Administrator")
 
+	def test_audit_trail(self):
+		import json
+
+		from frappe_rental.api import audit as audit_api
+
+		doc = self.booking(taxes=False)
+		frappe.get_doc(
+			{
+				"doctype": "Version",
+				"ref_doctype": "Rental Booking",
+				"docname": doc.name,
+				"data": json.dumps({"changed": [["source", "Web", "=cmd|' /C calc'!A0"]]}),
+			}
+		).insert(ignore_permissions=True)  # test fixture: a change log row
+		rows = audit_api.changes(doctype="Rental Booking", name=doc.name)
+		self.assertEqual([(r["field"], r["old"]) for r in rows], [("source", "Web")])
+		self.assertEqual(audit_api.changes(name=doc.name, from_date="2999-01-01"), [])
+		csv_text = audit_api.export(name=doc.name)
+		self.assertIn("'=cmd", csv_text)  # formulas are neutralised
+		with self.assertRaises(frappe.ValidationError):
+			audit_api.changes(doctype="Customer")
+		frappe.set_user("Guest")
+		try:
+			with self.assertRaises(frappe.PermissionError):
+				audit_api.changes()
+		finally:
+			frappe.set_user("Administrator")
+
 	def test_customer_360(self):
 		from frappe_rental.api import customer as customer_api
 

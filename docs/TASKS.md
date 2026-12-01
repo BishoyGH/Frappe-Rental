@@ -321,7 +321,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### K. Security and compliance (169-180)
 
-- [ ] **F169** ⭐ Audit trail UI: who viewed or changed sensitive fields, exportable. (M)
+- [x] **F169** ⭐ Audit trail UI: who viewed or changed sensitive fields, exportable. (M) Change log API and CSV export; "who viewed" is not recorded by Frappe core, deferred.
 - [ ] **F170** Two-factor enforcement for staff roles. (S)
 - [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
 - [ ] **F172** GDPR tools: export and erase a customer's data. (M)
