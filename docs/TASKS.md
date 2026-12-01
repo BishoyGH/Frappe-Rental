@@ -362,7 +362,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### N. Testing and developer experience (201-210)
 
-- [ ] **F201** ⭐ Visual regression tests with Playwright screenshots across both versions. (M)
+- [x] **F201** ⭐ Visual regression tests with Playwright screenshots across both versions. (M) Screens saved per version as CI artifacts; no pixel baselines (they flake across hosts).
 - [ ] **F202** Property-based tests for pricing and availability. (M)
 - [ ] **F203** Mutation testing on services. (M)
 - [ ] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S)

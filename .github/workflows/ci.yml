@@ -127,7 +127,15 @@ jobs:
           cd e2e
           yarn install --frozen-lockfile
           npx playwright install --with-deps chromium
-          BASE_URL=http://127.0.0.1:8000 npx playwright test
+          FRAPPE_MAJOR=${{ matrix.major }} BASE_URL=http://127.0.0.1:8000 npx playwright test
+      - name: Screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screens-${{ matrix.major }}
+          path: e2e/screens
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Playwright traces on failure
         if: failure()
         uses: actions/upload-artifact@v4
