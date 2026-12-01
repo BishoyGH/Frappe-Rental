@@ -74,6 +74,36 @@ def run_due_invoices(today=None) -> list[str]:
 	return made
 
 
+def preview(today=None) -> list[dict]:
+	"""What ``run_due_invoices`` would bill on ``today``, one entry per Planned row. Creates nothing."""
+	today = getdate(today or nowdate())
+	rows = frappe.get_all(
+		ROW,
+		filters={"parenttype": "Rental Booking", "status": "Planned", "invoice_date": ["<=", today]},
+		fields=["name", "parent", "invoice_date", "amount"],
+		order_by="invoice_date asc, idx asc",
+	)
+	out = []
+	for row in rows:
+		b = frappe.db.get_value(
+			"Rental Booking", row.parent, ["docstatus", "customer", "currency"], as_dict=True
+		)
+		if not b or b.docstatus != 1:
+			continue
+		out.append(
+			{
+				"row": row.name,
+				"booking": row.parent,
+				"customer": b.customer,
+				"currency": b.currency,
+				"invoice_date": row.invoice_date,
+				"amount": flt(row.amount),
+				"consolidated": bool(consolidates(b.customer) and _is_period_row(row.name)),
+			}
+		)
+	return out
+
+
 def _is_period_row(row_name: str) -> bool:
 	"""A positive row that is not the whole booking (those keep their own invoice path)."""
 	row = frappe.db.get_value(ROW, row_name, ["parent", "amount"], as_dict=True)

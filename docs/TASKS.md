@@ -172,7 +172,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F041** Proration for mid-cycle start, end and plan changes. (M)
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
 - [ ] **F043** Credit balance on account applied to the next invoice. (M)
-- [ ] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
+- [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
 - [ ] **F045** Pause and resume a subscription with billing holiday. (M)
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
@@ -227,7 +227,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### F. Staff app UX (89-108)
 
 - [x] **F089** ⭐ Real dashboard replacing the placeholder: today arrivals, departures, overdue, revenue, occupancy. (L)
-- [ ] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
+- [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
 - [ ] **F091** Saved filters and views per user. (M)
 - [ ] **F092** Keyboard shortcuts and command palette. (S)
 - [ ] **F093** Dark mode. (S)

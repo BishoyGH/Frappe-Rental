@@ -124,3 +124,20 @@ class TestReports(FrappeTestCase):
 				statement_api.get(doc.customer)
 		finally:
 			frappe.set_user("Administrator")
+
+	def test_global_search_and_invoice_preview(self):
+		from frappe_rental.api import ops
+
+		doc = self.booking(taxes=False)
+		self.assertEqual(ops.search("x"), [])  # too short
+		hits = ops.search(doc.name)
+		self.assertIn(("Rental Booking", doc.name), {(h["doctype"], h["name"]) for h in hits})
+		self.assertTrue(all(h["route"].startswith("/") for h in hits))
+		frappe.set_user("Guest")
+		try:
+			self.assertEqual(ops.search(doc.name), [])
+			with self.assertRaises(frappe.PermissionError):
+				ops.invoice_preview()
+		finally:
+			frappe.set_user("Administrator")
+		self.assertIsInstance(ops.invoice_preview(add_days(nowdate(), 400)), list)
