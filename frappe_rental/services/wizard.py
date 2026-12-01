@@ -10,6 +10,7 @@ from frappe import _
 from frappe.utils import flt
 
 from frappe_rental.services import rental_type
+from frappe_rental.services.booking import TYPE_UNIT_TO_PRICING
 from frappe_rental.services.setup import create_defaults
 
 # type -> (sample item, sample rate per time unit, unit names)
@@ -105,14 +106,15 @@ def apply(kind: str, location: str | None = None, sample: bool = True) -> dict:
 		)
 		if not type_doc:
 			continue
-		card = f"{item_name} {type_doc.time_unit}"
+		unit = TYPE_UNIT_TO_PRICING.get(type_doc.time_unit, type_doc.time_unit)
+		card = f"{item_name} {unit}"
 		if not frappe.db.exists("Rental Rate Card", card):
 			frappe.get_doc(
 				{
 					"doctype": "Rental Rate Card",
 					"card_name": card,
 					"currency": currency,
-					"rates": [{"time_unit": type_doc.time_unit, "rate": flt(rate)}],
+					"rates": [{"time_unit": unit, "rate": flt(rate)}],
 				}
 			).insert()
 			created["rate_cards"].append(card)
