@@ -1,5 +1,9 @@
 from frappe.model.document import Document
 
+from frappe_rental.services import chat_webhooks
+
 
 class RentalSettings(Document):
-	pass
+	def validate(self):
+		if self.chat_webhook_url:
+			self.chat_webhook_url = chat_webhooks.validate_url(self.chat_webhook_url)

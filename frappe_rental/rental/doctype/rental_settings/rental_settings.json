@@ -27,7 +27,10 @@
   "stripe_secret_key",
   "stripe_webhook_secret",
   "alerts_section",
-  "alert_rules"
+  "alert_rules",
+  "webhooks_section",
+  "chat_webhook_url",
+  "chat_webhook_events"
  ],
  "fields": [
   {
@@ -171,6 +174,23 @@
    "label": "Alert rules",
    "options": "Rental Alert Rule",
    "description": "Who is alerted for each event. Empty means the defaults."
+  },
+  {
+   "fieldname": "webhooks_section",
+   "fieldtype": "Section Break",
+   "label": "Chat webhooks"
+  },
+  {
+   "fieldname": "chat_webhook_url",
+   "fieldtype": "Data",
+   "label": "Slack or Teams webhook URL",
+   "description": "An https incoming-webhook URL. Leave empty to turn chat notifications off."
+  },
+  {
+   "fieldname": "chat_webhook_events",
+   "fieldtype": "Small Text",
+   "label": "Events",
+   "description": "Event names separated by commas or new lines. Empty means the staff alert events."
   }
  ],
  "issingle": 1,

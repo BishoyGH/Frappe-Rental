@@ -258,7 +258,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F115** Automated review request after return. (S)
 - [ ] **F116** Pre-arrival message with check-in instructions and door code. (S)
 - [ ] **F117** Escalation rules: alert unread for N hours goes to manager. (S)
-- [ ] **F118** ⭐ Slack and Teams webhooks for key events. (S)
+- [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
 - [ ] **F119** Calendar invite (ICS) attached to confirmations. (S)
 - [ ] **F120** Inbound email to booking thread. (M)
 - [ ] **F121** Quiet hours and rate limits for outbound messages. (S)
