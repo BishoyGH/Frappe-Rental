@@ -386,7 +386,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### P. Assets, maintenance and fleet (219-230)
 
-- [ ] **F219** ⭐ Preventive maintenance schedules per unit (hours, days, usage) with auto tasks. (L)
+- [x] **F219** ⭐ Preventive maintenance schedules per unit (hours, days, usage) with auto tasks. (L) Day-based intervals; usage-based intervals deferred.
 - [ ] **F220** Maintenance work orders and cost tracking. (M)
 - [ ] **F221** Spare parts and consumables stock link to ERPNext stock. (M)
 - [ ] **F222** Unit lifecycle: purchase cost, depreciation, resale. (M)

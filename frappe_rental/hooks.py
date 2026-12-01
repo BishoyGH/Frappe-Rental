@@ -46,6 +46,7 @@ scheduler_events = {
 		"frappe_rental.services.waitlist.expire",
 		"frappe_rental.services.esign.remind_unsigned",
 		"frappe_rental.services.renewal.run",
+		"frappe_rental.services.maintenance.run",
 	],
 	"hourly": [
 		"frappe_rental.services.handover.check_overdue",
