@@ -51,13 +51,17 @@ def ensure_setup_complete() -> str:
 
 # Company field -> filters of the account that should fill it when setup left it empty.
 _COMPANY_ACCOUNTS = {
-	"default_cash_account": {"account_type": "Cash"},
-	"default_bank_account": {"account_type": "Bank"},
-	"default_receivable_account": {"account_type": "Receivable"},
-	"default_income_account": {"account_type": "Income Account"},
-	"default_expense_account": {"account_type": "Expense Account"},
-	"round_off_account": {"account_type": "Round Off"},
-	"write_off_account": {"root_type": "Expense", "account_type": "Expense Account"},
+	"default_cash_account": [{"account_type": "Cash"}],
+	"default_bank_account": [{"account_type": "Bank"}],
+	"default_receivable_account": [{"account_type": "Receivable"}],
+	"default_income_account": [{"account_type": "Income Account"}, {"root_type": "Income"}],
+	"default_expense_account": [{"account_type": "Expense Account"}, {"root_type": "Expense"}],
+	"round_off_account": [{"account_type": "Round Off"}, {"root_type": "Expense"}],
+	"write_off_account": [
+		{"root_type": "Expense", "account_type": "Expense Account"},
+		{"root_type": "Expense"},
+	],
+	"stock_adjustment_account": [{"account_type": "Stock Adjustment"}, {"root_type": "Expense"}],
 }
 
 
@@ -71,14 +75,16 @@ def _ensure_company_accounts(company: str | None) -> None:
 	if not company:
 		return
 	meta = frappe.get_meta("Company")
-	for field, filters in _COMPANY_ACCOUNTS.items():
+	for field, candidates in _COMPANY_ACCOUNTS.items():
 		if not meta.has_field(field) or frappe.db.get_value("Company", company, field):
 			continue
-		account = frappe.db.get_value(
-			"Account", {"company": company, "is_group": 0, **filters}, "name", order_by="lft asc"
-		)
-		if account:
-			frappe.db.set_value("Company", company, field, account)
+		for filters in candidates:
+			account = frappe.db.get_value(
+				"Account", {"company": company, "is_group": 0, **filters}, "name", order_by="lft asc"
+			)
+			if account:
+				frappe.db.set_value("Company", company, field, account)
+				break
 	if meta.has_field("round_off_cost_center") and not frappe.db.get_value(
 		"Company", company, "round_off_cost_center"
 	):
