@@ -99,7 +99,7 @@ def apply_pricing(doc) -> None:
 	"""Price every line, rebuild automatic charges, then taxes, totals and deposit. Safe to rerun."""
 	precision = _precision(doc)
 	coupon_pct = coupon_discount_pct(doc.coupon_code)
-	auto_pct = discount_rules.best_percent(doc.rental_type, doc.from_datetime)
+	auto_pct = discount_rules.best_percent(doc.rental_type, doc.from_datetime, end=doc.to_datetime)
 	if auto_pct:
 		coupon_pct = 100 * (1 - (1 - coupon_pct / 100) * (1 - auto_pct / 100))
 	manual = [c for c in doc.charges or [] if c.is_manual]

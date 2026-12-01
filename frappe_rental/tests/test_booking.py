@@ -203,6 +203,13 @@ class TestRentalBooking(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			rule(percent=0)
 
+		rule(kind="Long Stay", days=7, percent=12)
+		rule(kind="Long Stay", days=30, percent=25)
+		stay = discount_rules.best_percent
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-16"), 0)
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-17"), 12)
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-07-10"), 25)
+
 	def test_promo_rules(self):
 		with self.assertRaises(frappe.ValidationError):
 			self.booking(promo_code=self._promo(valid_to="2020-01-01")).insert()

@@ -32,10 +32,10 @@
    "fieldname": "kind",
    "fieldtype": "Select",
    "label": "Kind",
-   "options": "Early Bird\nLast Minute",
+   "options": "Early Bird\nLast Minute\nLong Stay",
    "default": "Early Bird",
    "in_list_view": 1,
-   "description": "Early Bird: booked at least N days ahead. Last Minute: starts within N days."
+   "description": "Early Bird: booked at least N days ahead. Last Minute: starts within N days. Long Stay: stays of at least N days."
   },
   {
    "fieldname": "days",

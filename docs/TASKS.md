@@ -150,7 +150,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F022** ⭐ Promo codes: percent, fixed, free night, usage limits, validity dates. (M)
 - [ ] **F023** Dynamic pricing by occupancy: price rises as availability falls. (L)
 - [x] **F024** ⭐ Last-minute and early-bird discount rules. (M)
-- [ ] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
+- [x] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
 - [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
 - [ ] **F027** Loyalty points: earn on spend, redeem as discount. (L)
 - [ ] **F028** Gift cards and vouchers sold on the website. (L)
