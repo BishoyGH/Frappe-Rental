@@ -54,13 +54,14 @@ class TestBookingViews(FrappeTestCase):
 			.name
 		)
 
-	def create(self, start="2026-07-01 10:00", end="2026-07-03 10:00", hold=0):
+	def create(self, start="2026-07-01 10:00", end="2026-07-03 10:00", hold=0, source=None):
 		return api.create(
 			{
 				"customer": self.customer,
 				"rental_type": self.rtype,
 				"from_datetime": start,
 				"to_datetime": end,
+				"source": source,
 				"lines": [{"rental_item": self.item, "rental_unit": self.unit()}],
 			},
 			hold=hold,
@@ -166,6 +167,19 @@ class TestBookingViews(FrappeTestCase):
 		self.assertGreaterEqual(groups.get("Hold", 0), 1)
 		held = api.get_list(filters=frappe.as_json({"status": "Hold", "search": b}))
 		self.assertEqual([r.name for r in held["rows"]], [b])
+
+	def test_booking_source_filter_and_grouping(self):
+		a = self.create(start="2026-10-01 10:00", end="2026-10-02 10:00", source="Walk-in")
+		b = self.create(start="2026-10-05 10:00", end="2026-10-06 10:00", source="Partner")
+		out = api.get_list(filters={"rental_type": self.rtype, "source": "Walk-in"}, group_by="source")
+		self.assertEqual([r.name for r in out["rows"]], [a])
+		self.assertEqual(out["rows"][0].source, "Walk-in")
+		groups = {
+			g["value"] for g in api.get_list(filters={"rental_type": self.rtype}, group_by="source")["groups"]
+		}
+		self.assertTrue({"Walk-in", "Partner"} <= groups)
+		self.assertIn("Partner", api.list_options()["sources"])
+		self.assertTrue(b)
 
 	def test_list_rejects_unknown_inputs(self):
 		with self.assertRaises(frappe.ValidationError):

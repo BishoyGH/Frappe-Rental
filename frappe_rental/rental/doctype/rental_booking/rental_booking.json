@@ -92,7 +92,7 @@
    "fieldname": "source",
    "fieldtype": "Select",
    "label": "Source",
-   "options": "Desk\nPortal\nAPI\nPhone",
+   "options": "Desk\nPortal\nAPI\nPhone\nWalk-in\nPartner",
    "default": "Desk"
   },
   {

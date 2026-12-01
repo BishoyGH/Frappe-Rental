@@ -9,8 +9,8 @@ from frappe import _
 from frappe.utils import cint, flt, get_datetime, now_datetime
 
 STATUSES = ("Draft", "Hold", "Confirmed", "Checked Out", "Returned", "Closed", "Cancelled", "No Show")
-FILTER_FIELDS = ("status", "rental_type", "location", "customer", "company")
-GROUP_FIELDS = ("status", "rental_type", "location", "customer")
+FILTER_FIELDS = ("status", "rental_type", "location", "customer", "company", "source")
+GROUP_FIELDS = ("status", "rental_type", "location", "customer", "source")
 SORT_FIELDS = ("creation", "modified", "from_datetime", "to_datetime", "grand_total", "name")
 LIST_FIELDS = (
 	"name",
@@ -18,12 +18,14 @@ LIST_FIELDS = (
 	"rental_type",
 	"location",
 	"status",
+	"source",
 	"from_datetime",
 	"to_datetime",
 	"currency",
 	"grand_total",
 	"docstatus",
 )
+SOURCES = ("Desk", "Portal", "API", "Phone", "Walk-in", "Partner")
 MAX_PAGE = 500
 
 
@@ -259,6 +261,7 @@ def options() -> dict:
 		"statuses": list(STATUSES),
 		"rental_types": frappe.get_list("Rental Type", pluck="name", order_by="name asc"),
 		"locations": frappe.get_list("Rental Location", pluck="name", order_by="name asc"),
+		"sources": SOURCES,
 		"group_fields": list(GROUP_FIELDS),
 		"sort_fields": list(SORT_FIELDS),
 	}
