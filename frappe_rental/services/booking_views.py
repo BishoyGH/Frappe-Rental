@@ -6,7 +6,7 @@ only for parents the user may already read.
 
 import frappe
 from frappe import _
-from frappe.utils import cint, get_datetime, now_datetime
+from frappe.utils import cint, flt, get_datetime, now_datetime
 
 STATUSES = ("Draft", "Hold", "Confirmed", "Checked Out", "Returned", "Closed", "Cancelled", "No Show")
 FILTER_FIELDS = ("status", "rental_type", "location", "customer", "company")
@@ -177,6 +177,7 @@ def get_detail(doc) -> dict:
 			"rental_unit": ln.rental_unit,
 			"unit_name": unit_titles.get(ln.rental_unit, ln.rental_unit),
 			"qty": ln.qty,
+			"group_label": ln.get("group_label"),
 			"time_unit": ln.time_unit,
 			"units": ln.units,
 			"rate": ln.rate,
@@ -185,6 +186,7 @@ def get_detail(doc) -> dict:
 		}
 		for ln in doc.lines
 	]
+	out["groups"] = group_totals(doc)
 	out["charges"] = [
 		{"charge": c.charge, "description": c.description, "amount": c.amount} for c in doc.charges
 	]
@@ -262,6 +264,17 @@ def options() -> dict:
 	}
 
 
+def group_totals(doc) -> list[dict]:
+	"""Line count and amount per group label (F002); unlabelled lines are listed under an empty label."""
+	totals: dict[str, dict] = {}
+	for ln in doc.lines:
+		label = (ln.get("group_label") or "").strip()
+		row = totals.setdefault(label, {"group": label, "lines": 0, "amount": 0.0})
+		row["lines"] += 1
+		row["amount"] = flt(row["amount"] + flt(ln.amount), 2)
+	return sorted(totals.values(), key=lambda r: (r["group"] == "", r["group"]))
+
+
 def create_booking(data: dict) -> str:
 	"""Insert a draft booking from the create form. Only booking fields the form offers are accepted."""
 	allowed = ("customer", "rental_type", "location", "from_datetime", "to_datetime", "coupon_code", "source")
@@ -273,7 +286,8 @@ def create_booking(data: dict) -> str:
 			"doctype": "Rental Booking",
 			**{k: data.get(k) for k in allowed if data.get(k)},
 			"lines": [
-				{k: ln.get(k) for k in ("rental_item", "rental_unit", "qty") if ln.get(k)} for ln in lines
+				{k: ln.get(k) for k in ("rental_item", "rental_unit", "qty", "group_label") if ln.get(k)}
+				for ln in lines
 			],
 		}
 	)

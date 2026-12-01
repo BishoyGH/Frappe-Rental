@@ -19,10 +19,11 @@
       </div>
 
       <h3 class="mb-2 font-semibold">{{ __('Items') }}</h3>
-      <div v-for="(l, i) in form.lines" :key="l.key" class="mb-2 grid grid-cols-[minmax(0,2fr)_minmax(0,2fr)_80px_32px] items-end gap-2" data-testid="line">
+      <div v-for="(l, i) in form.lines" :key="l.key" class="mb-2 grid grid-cols-[minmax(0,2fr)_minmax(0,2fr)_80px_minmax(0,1fr)_32px] items-end gap-2" data-testid="line">
         <LinkPicker v-model="l.rental_item" doctype="Rental Item" :placeholder="__('Item')" data-testid="line-item" />
         <LinkPicker v-model="l.rental_unit" doctype="Rental Unit" :rental-item="l.rental_item" :placeholder="__('Unit (optional)')" data-testid="line-unit" />
         <FormControl v-model="l.qty" type="number" min="1" />
+        <FormControl v-model="l.group_label" type="text" :placeholder="__('Group (optional)')" data-testid="line-group" />
         <Button :disabled="form.lines.length === 1" :tooltip="__('Remove')" @click="form.lines.splice(i, 1)">
           <LucideX class="h-4 w-4" />
         </Button>
@@ -66,7 +67,7 @@ import { __ } from '../lib/translate'
 
 const router = useRouter()
 let seq = 0
-const newLine = () => ({ key: ++seq, rental_item: '', rental_unit: '', qty: 1 })
+const newLine = () => ({ key: ++seq, rental_item: '', rental_unit: '', qty: 1, group_label: '' })
 const form = reactive({ customer: '', rental_type: '', location: '', from_datetime: '', to_datetime: '', lines: [newLine()] })
 const addLine = () => form.lines.push(newLine())
 const options = reactive({ rental_types: [], locations: [] })
@@ -86,7 +87,7 @@ const payload = () => ({
   to_datetime: toServer(form.to_datetime),
   lines: form.lines
     .filter((l) => l.rental_item)
-    .map((l) => ({ rental_item: l.rental_item, rental_unit: l.rental_unit || undefined, qty: Number(l.qty) || 1 })),
+    .map((l) => ({ rental_item: l.rental_item, rental_unit: l.rental_unit || undefined, qty: Number(l.qty) || 1, group_label: l.group_label || undefined })),
 })
 const ready = computed(() => form.customer && form.rental_type && form.from_datetime && form.to_datetime && form.lines.some((l) => l.rental_item))
 

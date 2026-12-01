@@ -93,6 +93,28 @@ class TestBookingViews(FrappeTestCase):
 		self.assertEqual(detail["status"], "Confirmed")
 		self.assertIn("invoice", detail["actions"])
 
+	def test_group_labels_split_the_total(self):
+		name = api.create(
+			{
+				"customer": self.customer,
+				"rental_type": self.rtype,
+				"from_datetime": "2026-08-01 10:00",
+				"to_datetime": "2026-08-03 10:00",
+				"lines": [
+					{"rental_item": self.item, "rental_unit": self.unit(), "group_label": "Sales team"},
+					{"rental_item": self.item, "rental_unit": self.unit(), "group_label": "Sales team"},
+					{"rental_item": self.item, "rental_unit": self.unit(), "group_label": "Finance"},
+					{"rental_item": self.item, "rental_unit": self.unit()},
+				],
+			}
+		)["name"]
+		detail = api.get_detail(name)
+		groups = {g["group"]: g for g in detail["groups"]}
+		self.assertEqual(groups["Sales team"]["lines"], 2)
+		self.assertEqual(groups["Sales team"]["amount"], 2 * groups["Finance"]["amount"])
+		self.assertEqual(detail["groups"][-1]["group"], "")  # unlabelled last
+		self.assertEqual(sum(g["amount"] for g in detail["groups"]), detail["net_total"])
+
 	def test_create_requires_lines(self):
 		with self.assertRaises(frappe.ValidationError):
 			api.create({"customer": self.customer, "rental_type": self.rtype, "lines": []})
