@@ -79,7 +79,7 @@ def _booking_events(units: list[str], start, end) -> list[dict]:
 		for b in frappe.get_list(
 			"Rental Booking",
 			filters={"name": ["in", list({r.parent for r in rows})]},
-			fields=["name", "customer", "status", "docstatus"],
+			fields=["name", "customer", "status", "docstatus", "colour"],
 			limit_page_length=0,
 		)
 	}
@@ -103,6 +103,7 @@ def _booking_events(units: list[str], start, end) -> list[dict]:
 				"name": b.name,
 				"label": customers.get(b.customer, b.customer),
 				"status": b.status,
+				"colour": b.colour,
 				"movable": b.status in MOVABLE and b.docstatus == 0,
 				"start": r.line_from or r.from_datetime,
 				"end": r.line_to or r.to_datetime,

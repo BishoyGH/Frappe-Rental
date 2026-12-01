@@ -134,7 +134,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
 - [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Filter UI deferred.
 - [ ] **F011** Internal notes and @mentions on bookings. (S)
-- [ ] **F012** Booking tags and colour labels shown on the calendar. (S)
+- [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
 - [ ] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M)
 - [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
 - [ ] **F015** Booking merge and split tools for staff. (M)

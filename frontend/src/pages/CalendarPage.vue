@@ -161,10 +161,14 @@ onMounted(async () => {
   }
 })
 
+const COLOURS = { Red: '#dc2626', Orange: '#ea580c', Yellow: '#ca8a04', Green: '#16a34a', Blue: '#2563eb', Purple: '#9333ea', Grey: '#6b7280' }
+
 function barStyle(e) {
   const s = Math.max((parseDt(e.start) - start.value) / DAY_MS, 0)
   const f = Math.min((parseDt(e.end) - start.value) / DAY_MS, DAYS)
-  return { left: `calc(${(s / DAYS) * 100}% + 2px)`, width: `calc(${(Math.max(f - s, 0.15) / DAYS) * 100}% - 4px)` }
+  const style = { left: `calc(${(s / DAYS) * 100}% + 2px)`, width: `calc(${(Math.max(f - s, 0.15) / DAYS) * 100}% - 4px)` }
+  if (COLOURS[e.colour]) style.borderLeft = `4px solid ${COLOURS[e.colour]}`
+  return style
 }
 
 // Instant client-side check; the server checks again and has the final word.

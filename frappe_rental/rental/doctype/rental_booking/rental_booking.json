@@ -29,6 +29,7 @@
   "promo_code",
   "series_id",
   "preferences",
+  "colour",
   "lines_section",
   "lines",
   "charges_section",
@@ -346,6 +347,13 @@
    "label": "Contract allocation",
    "depends_on": "rental_contract",
    "description": "Allocation row this booking draws on"
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Select",
+   "label": "Colour Label",
+   "options": "\nRed\nOrange\nYellow\nGreen\nBlue\nPurple\nGrey",
+   "description": "Shown as a coloured edge on the calendar"
   },
   {
    "fieldname": "preferences",
