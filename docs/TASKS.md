@@ -287,7 +287,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### I. Integrations (141-156)
 
-- [ ] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L)
+- [x] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L) iCal in and out; OTA connector interface deferred.
 - [ ] **F142** Google Calendar and Outlook two-way sync for staff. (M)
 - [ ] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M)
 - [ ] **F144** Smart lock integration (door codes issued per booking). (L)

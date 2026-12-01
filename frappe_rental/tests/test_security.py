@@ -14,6 +14,7 @@ GUEST_METHODS = {
 	"public.quote",
 	"public.calendar",
 	"payment.stripe_webhook",
+	"ical.feed",
 }
 
 
