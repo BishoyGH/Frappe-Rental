@@ -401,7 +401,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 ### Q. Contracts and services (231-240)
 
-- [ ] **F231** ⭐ Contract renewal proposals with side-by-side changes and e-sign. (M)
+- [x] **F231** ⭐ Contract renewal proposals with side-by-side changes and e-sign. (M) Preview and accept API with term and indexation overrides; side-by-side screen and customer e-sign of proposals deferred.
 - [ ] **F232** Contract amendments approval workflow. (M)
 - [ ] **F233** Service level tracking and credit for missed SLA. (L)
 - [ ] **F234** Provider payouts and commission statements. (L)

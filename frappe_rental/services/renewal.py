@@ -59,19 +59,70 @@ def _end(doc) -> None:
 	events.emit("contract_ended", doc)
 
 
-def renew(doc) -> str:
+def _terms(doc, term_months=None, indexation_percent=None) -> tuple:
+	"""(start, end, months, indexation percent) of the next term, with optional overrides."""
+	months = int(term_months) if term_months else (doc.renewal_term_months or 12)
+	if months < 1 or months > 120:
+		frappe.throw(_("The renewal term must be between 1 and 120 months"))
+	pct = flt(doc.indexation_percent if indexation_percent is None else indexation_percent)
+	if not -50 <= pct <= 100:
+		frappe.throw(_("Indexation must be between -50 and 100 percent"))
+	start = add_days(doc.end_date, 1)
+	return start, add_days(add_months(start, months), -1), months, pct
+
+
+def preview(doc, term_months=None, indexation_percent=None) -> dict:
+	"""Side by side view of the current and the proposed term. Changes nothing (F231)."""
+	start, end, months, pct = _terms(doc, term_months, indexation_percent)
+	factor = 1 + pct / 100
+	changes = [
+		{"label": _("Start date"), "current": str(doc.start_date), "proposed": str(start)},
+		{"label": _("End date"), "current": str(doc.end_date), "proposed": str(end)},
+		{"label": _("Term (months)"), "current": doc.renewal_term_months, "proposed": months},
+		{"label": _("Indexation (%)"), "current": flt(doc.indexation_percent), "proposed": pct},
+	]
+	for row in doc.billing_plan or []:
+		if flt(row.period_amount):
+			changes.append(
+				{
+					"label": _("{0} billing amount").format(row.frequency),
+					"current": flt(row.period_amount),
+					"proposed": flt(row.period_amount * factor, 2),
+				}
+			)
+	for row in doc.allocations or []:
+		if row.status in ("Reserved", "Active") and flt(row.rate_override):
+			changes.append(
+				{
+					"label": _("Rate for {0}").format(row.rental_unit or row.rental_item),
+					"current": flt(row.rate_override),
+					"proposed": flt(row.rate_override * factor, 2),
+				}
+			)
+	return {
+		"contract": doc.name,
+		"customer": doc.customer,
+		"signed_by": doc.signed_by,
+		"changes": changes,
+		"already_renewed": frappe.db.get_value("Rental Contract", {"renewal_of": doc.name}),
+	}
+
+
+def renew(doc, term_months=None, indexation_percent=None) -> str:
 	"""Create the next term. Safe to run twice: an existing renewal is returned."""
 	existing = frappe.db.get_value("Rental Contract", {"renewal_of": doc.name})
 	if existing:
 		return existing
-	factor = 1 + flt(doc.indexation_percent) / 100
-	start = add_days(doc.end_date, 1)
+	start, end, months, pct = _terms(doc, term_months, indexation_percent)
+	factor = 1 + pct / 100
 	new = frappe.copy_doc(doc)
 	new.update(
 		{
 			"renewal_of": doc.name,
 			"start_date": start,
-			"end_date": add_days(add_months(start, doc.renewal_term_months or 12), -1),
+			"end_date": end,
+			"renewal_term_months": months,
+			"indexation_percent": pct,
 			"status": "Draft",
 			"erpnext_contract": None,
 			"amendments": [],

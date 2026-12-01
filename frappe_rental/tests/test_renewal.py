@@ -66,6 +66,34 @@ class TestRenewal(FrappeTestCase):
 		self.assertFalse(availability.is_available(unit, "2027-06-01 10:00", "2027-06-02 10:00"))
 		self.assertEqual(renewal.renew(frappe.get_doc("Rental Contract", doc.name)), new.name)  # idempotent
 
+	def test_renewal_proposal_matches_the_renewal(self):
+		from frappe_rental.api import contract as contract_api
+
+		doc = self.active(
+			auto_renew=1,
+			renewal_term_months=12,
+			indexation_percent=5,
+			billing_plan=[{"frequency": "Monthly", "period_amount": 1000}],
+		)
+		view = contract_api.renewal_preview(doc.name, term_months=6, indexation_percent=10)
+		by_label = {c["label"]: c for c in view["changes"]}
+		self.assertEqual(by_label["Monthly billing amount"]["proposed"], 1100)
+		self.assertEqual(by_label["Term (months)"]["proposed"], 6)
+		self.assertIsNone(view["already_renewed"])
+		self.assertIsNone(frappe.db.get_value("Rental Contract", {"renewal_of": doc.name}))  # no side effects
+		for bad in (dict(term_months=0), dict(term_months=500), dict(indexation_percent=500)):
+			with self.subTest(bad), self.assertRaises(frappe.ValidationError):
+				contract_api.renewal_preview(doc.name, **bad)
+		new = contract_api.renew_now(doc.name, term_months=6, indexation_percent=10)["renewal"]
+		doc_new = frappe.get_doc("Rental Contract", new)
+		self.assertEqual(flt(doc_new.billing_plan[0].period_amount), 1100)
+		self.assertEqual(
+			(str(doc_new.start_date), str(doc_new.end_date)),
+			(by_label["Start date"]["proposed"], by_label["End date"]["proposed"]),
+		)
+		self.assertEqual(contract_api.renew_now(doc.name)["renewal"], new)  # idempotent
+		self.assertEqual(contract_api.renewal_preview(doc.name)["already_renewed"], new)
+
 	def test_early_termination_fee_is_billed(self):
 		doc = self.active(minimum_term_months=12, early_termination_fee=300)
 		event = renewal.terminate(doc, "Moving abroad", "2026-04-01")
