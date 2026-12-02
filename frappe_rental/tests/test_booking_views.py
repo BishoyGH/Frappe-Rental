@@ -2,6 +2,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
+from frappe_rental.api import attachments as attachments_api
 from frappe_rental.api import booking as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services import recurrence
@@ -113,6 +114,21 @@ class TestBookingViews(FrappeTestCase):
 		frappe.set_user(outsider)
 		with self.assertRaises(frappe.PermissionError):
 			api.add_note(name, "hello")
+
+	def test_attachments(self):
+		import base64
+
+		name = self.create()
+		png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode()
+		out = attachments_api.add_file("Rental Booking", name, "Damage photo.png", png)
+		self.assertTrue(out["file_name"].endswith(".png"))
+		self.assertEqual(frappe.db.get_value("File", out["name"], "is_private"), 1)
+		self.assertEqual(
+			[f["name"] for f in attachments_api.list_files("Rental Booking", name)], [out["name"]]
+		)
+		frappe.set_user(make_user())
+		with self.assertRaises(frappe.PermissionError):
+			attachments_api.list_files("Rental Booking", name)
 
 	def test_group_labels_split_the_total(self):
 		name = api.create(

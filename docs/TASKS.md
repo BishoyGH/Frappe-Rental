@@ -241,7 +241,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F101** Activity feed of everything happening, filterable. (M)
 - [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
 - [ ] **F103** Undo toast for destructive actions. (S)
-- [ ] **F104** Drag-and-drop attachments with preview. (S)
+- [x] **F104** Drag-and-drop attachments with preview. (S) Private files on bookings, handovers and damage reports (`api.attachments`); the upload widget is deferred.
 - [ ] **F105** Role-based home screens (front desk, manager, technician). (M)
 - [x] **F106** User preferences: timezone, date format, default location. (S) Stored per user (`api.preferences`); the SPA settings screen is deferred.
 - [x] **F107** Favourites and recent items sidebar. (S) Favourites and recent list API; the sidebar UI is deferred.
