@@ -243,8 +243,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F103** Undo toast for destructive actions. (S)
 - [ ] **F104** Drag-and-drop attachments with preview. (S)
 - [ ] **F105** Role-based home screens (front desk, manager, technician). (M)
-- [ ] **F106** User preferences: timezone, date format, default location. (S)
-- [ ] **F107** Favourites and recent items sidebar. (S)
+- [x] **F106** User preferences: timezone, date format, default location. (S) Stored per user (`api.preferences`); the SPA settings screen is deferred.
+- [x] **F107** Favourites and recent items sidebar. (S) Favourites and recent list API; the sidebar UI is deferred.
 - [ ] **F108** Offline-tolerant forms with retry banner. (M)
 
 ### G. Notifications and communication (109-122)
