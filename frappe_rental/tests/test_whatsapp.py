@@ -58,6 +58,25 @@ class TestWhatsApp(FrappeTestCase):
 		with patch.object(whatsapp.CloudApiAdapter, "_post", side_effect=RuntimeError("down")):
 			self.assertTrue(events.emit("sla_breached", doc, key="wa3"))
 
+	def test_customer_preferences(self):
+		doc = active(sla_response_hours=1, sla_resolution_hours=2)
+		frappe.db.set_value(
+			"Customer",
+			doc.customer,
+			{
+				"rental_whatsapp_number": "+201001234567",
+				"rental_whatsapp_opt_in": 1,
+				"rental_notify_language": "fr",
+			},
+		)
+		self.assertEqual(whatsapp.preferences(doc.customer), ("fr", set()))
+		with patch.object(whatsapp.CloudApiAdapter, "_post", return_value={}) as post:
+			events.emit("sla_breached", doc, key="wa4")
+			self.assertEqual(post.call_args.args[2]["template"]["language"]["code"], "fr")
+			frappe.db.set_value("Customer", doc.customer, "rental_muted_events", "sla_breached\n")
+			events.emit("sla_breached", doc, key="wa5")
+		post.assert_called_once()
+
 
 class TestPaymentLink(FrappeTestCase):
 	def test_link_is_sent_with_opt_in_and_template(self):

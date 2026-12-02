@@ -251,7 +251,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
 - [ ] **F110** SMS adapter (Twilio and regional). (M)
-- [ ] **F111** Notification preferences per customer (channel, language). (S)
+- [x] **F111** Notification preferences per customer (channel, language). (S) Language override and muted events on the customer; applied to WhatsApp messages (email and SMS follow the same fields when added).
 - [ ] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S)
 - [ ] **F113** Push notifications for staff (PWA). (M)
 - [ ] **F114** Template editor with live preview and test send. (M)

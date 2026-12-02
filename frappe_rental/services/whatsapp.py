@@ -82,6 +82,19 @@ def recipient(customer: str | None) -> tuple[str | None, str | None]:
 	return normalise_number(row.rental_whatsapp_number), row.customer_name
 
 
+def preferences(customer: str | None) -> tuple[str | None, set[str]]:
+	"""(preferred language, muted event names) from the customer record (F111)."""
+	if not customer:
+		return None, set()
+	row = frappe.db.get_value(
+		"Customer", customer, ["rental_notify_language", "rental_muted_events"], as_dict=True
+	)
+	if not row:
+		return None, set()
+	muted = {line.strip() for line in (row.rental_muted_events or "").splitlines() if line.strip()}
+	return (row.rental_notify_language or "").strip() or None, muted
+
+
 def deliver(to: str, template: str, language: str, params: list) -> bool:
 	try:
 		name = frappe.db.get_single_value("Rental Settings", "whatsapp_provider")
@@ -109,6 +122,10 @@ def dispatch(log) -> None:
 	if not number:
 		return
 	template, language = templates[log.event]
+	preferred, muted = preferences(log.customer)
+	if log.event in muted:
+		return
+	language = preferred or language
 	params = [name, log.reference_name]
 	if frappe.flags.in_test:
 		deliver(number, template, language, params)

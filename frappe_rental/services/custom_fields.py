@@ -101,6 +101,22 @@ CUSTOM_FIELDS = {
 			"insert_after": "rental_whatsapp_number",
 			"module": "Rental",
 		},
+		{
+			"fieldname": "rental_notify_language",
+			"label": "Message Language",
+			"description": "Overrides the template language for this customer, e.g. ar or en",
+			"fieldtype": "Data",
+			"insert_after": "rental_whatsapp_opt_in",
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_muted_events",
+			"label": "Muted Notifications",
+			"description": "Event names (one per line) this customer does not want messages for",
+			"fieldtype": "Small Text",
+			"insert_after": "rental_notify_language",
+			"module": "Rental",
+		},
 	],
 	"Journal Entry": [_link("rental_deposit", "Rental Deposit", "Rental Deposit", "voucher_type")],
 	"Serial No": [
