@@ -1,5 +1,6 @@
 <template>
   <PageHeader :title="__('Bookings')">
+    <Button :label="__('Export CSV')" data-testid="export" @click="exportCsv" />
     <Button variant="solid" :label="__('Create')" data-testid="create" @click="router.push({ name: 'BookingNew' })">
       <template #prefix><LucidePlus class="h-4 w-4" /></template>
     </Button>
@@ -146,6 +147,16 @@ const groups = ref([])
 const loading = ref(false)
 const error = ref('')
 const PAGE = 50
+
+async function exportCsv() {
+  const text = await api('booking.export_list', { filters: JSON.stringify(filters) })
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'bookings.csv'
+  a.click()
+  URL.revokeObjectURL(url)
+}
 
 async function load(more = false) {
   loading.value = true

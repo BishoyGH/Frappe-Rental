@@ -326,3 +326,23 @@ def rebook_data(name: str, from_datetime, to_datetime) -> dict:
 		"to_datetime": to_datetime,
 		"lines": lines,
 	}
+
+
+EXPORT_LIMIT = 5000
+
+
+def export_csv(filters: dict | None = None, order_by: str = "creation", order: str = "desc") -> str:
+	"""The bookings list as CSV text (F098): same filters and permissions as the list, up to EXPORT_LIMIT rows."""
+	import csv
+	import io
+
+	from frappe_rental.services.report_builder import _safe
+
+	rows = list_bookings(filters, order_by, order, 0, EXPORT_LIMIT)["rows"]
+	columns = [*LIST_FIELDS[:-1], "customer_name", "item"]
+	buffer = io.StringIO()
+	writer = csv.writer(buffer)
+	writer.writerow(columns)
+	for row in rows:
+		writer.writerow([_safe(row.get(c)) for c in columns])
+	return buffer.getvalue()

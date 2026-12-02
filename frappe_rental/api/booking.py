@@ -213,6 +213,14 @@ def create_series(
 	return recurrence.create_series(_dict_arg(booking, _("Booking")), frequency, count, interval, series_id)
 
 
+@frappe.whitelist(methods=["GET", "POST"])
+@rate_limit(limit=20, seconds=60)
+def export_list(filters: str | dict | None = None, order_by: str = "creation", order: str = "desc") -> str:
+	"""The filtered bookings list as CSV text."""
+	_require_read()
+	return booking_views.export_csv(_dict_arg(filters, _("Filters")), order_by, order)
+
+
 LINK_SEARCH = {
 	"Customer": ("customer_name", {"disabled": 0}),
 	"Rental Item": ("item_name", {}),

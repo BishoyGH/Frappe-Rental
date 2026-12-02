@@ -205,6 +205,16 @@ class TestBookingViews(FrappeTestCase):
 			with self.assertRaises(frappe.ValidationError):
 				bad()
 
+	def test_export_list_csv(self):
+		name = self.create(start="2027-02-01 10:00", end="2027-02-02 10:00", source="Phone")
+		text = api.export_list(filters={"rental_type": self.rtype, "source": "Phone"})
+		lines = text.strip().splitlines()
+		self.assertTrue(lines[0].startswith("name,customer,"))
+		self.assertTrue(any(line.startswith(name) for line in lines[1:]))
+		self.assertEqual(len([ln for ln in lines[1:] if "Phone" not in ln]), 0)
+		with self.assertRaises(frappe.ValidationError):
+			api.export_list(filters={"owner": "x"})
+
 	def test_booking_source_filter_and_grouping(self):
 		a = self.create(start="2026-10-01 10:00", end="2026-10-02 10:00", source="Walk-in")
 		b = self.create(start="2026-10-05 10:00", end="2026-10-06 10:00", source="Partner")
