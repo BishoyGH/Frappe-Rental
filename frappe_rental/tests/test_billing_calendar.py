@@ -14,6 +14,7 @@ T23 = t23.TestInvoicing.__dict__
 
 
 class TestBillingCalendar(FrappeTestCase):
+	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
 	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
 	monthly_booking = T23["monthly_booking"]
 
