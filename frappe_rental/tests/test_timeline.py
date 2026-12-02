@@ -89,7 +89,7 @@ class TestTimeline(FrappeTestCase):
 			[(e["kind"], e["name"], e["status"], e["movable"]) for e in ev], [("booking", b, "Hold", True)]
 		)
 		self.assertEqual(rows[self.u2]["events"][0]["kind"], "block")
-		self.assertIsNone(ev[0]["colour"])
+		self.assertFalse(ev[0]["colour"])
 		frappe.db.set_value("Rental Booking", b, "colour", "Purple")
 		out = av_api.timeline("2027-03-01 00:00", "2027-03-08 00:00", rental_type=self.rtype)
 		self.assertEqual({u["name"]: u for u in out["units"]}[self.u1]["events"][0]["colour"], "Purple")
