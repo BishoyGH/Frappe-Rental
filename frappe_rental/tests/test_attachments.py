@@ -21,4 +21,4 @@ class TestAttachments(FrappeTestCase):
 			attachments.add(doc, "a.exe", "data:application/x-msdownload;base64,AAAA")
 		with self.assertRaises(frappe.ValidationError):
 			attachments.add(doc, "a.png", "data:image/png;base64," + "A" * (8 * 1024 * 1024))
-		self.assertEqual(attachments._safe_name("../../etc/passwd.sh", "png"), "passwd.png")
+		self.assertEqual(attachments._safe_name("../../etc/passwd.sh", "png"), "etc_passwd.png")
