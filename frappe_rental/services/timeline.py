@@ -37,6 +37,7 @@ def timeline(start, end, location: str | None = None, rental_type: str | None = 
 			{
 				"name": u.name,
 				"unit_name": u.unit_name,
+				"status": u.status,
 				"item_name": u.item_name,
 				"rental_item": u.rental_item,
 				"rental_type": u.rental_type,

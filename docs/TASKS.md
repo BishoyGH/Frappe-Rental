@@ -233,7 +233,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F093** Dark mode. (S)
 - [ ] **F094** Today board: kanban of arrivals, in-house, departures. (M)
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
-- [ ] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S)
+- [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
 - [ ] **F097** Inline edit on lists. (M)
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)

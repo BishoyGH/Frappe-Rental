@@ -28,7 +28,7 @@
 
       <template v-for="u in units" :key="u.name">
         <div class="truncate border-t px-2 py-2 font-medium text-ink-gray-8" data-testid="cal-row" :data-unit="u.name">
-          {{ u.unit_name }}<small class="block truncate font-normal text-ink-gray-5">{{ u.item_name }}</small>
+          <span class="mr-1 inline-block h-2 w-2 rounded-full" :class="UNIT_DOT[u.status] || 'bg-gray-300'" :title="__(u.status || '')" data-testid="unit-status"></span>{{ u.unit_name }}<small class="block truncate font-normal text-ink-gray-5">{{ u.item_name }}</small>
         </div>
         <div class="relative col-span-full col-start-2 grid border-t" :style="{ gridTemplateColumns: `repeat(${DAYS}, minmax(40px, 1fr))` }">
           <div
@@ -161,6 +161,7 @@ onMounted(async () => {
   }
 })
 
+const UNIT_DOT = { Available: 'bg-green-500', Occupied: 'bg-blue-500', Turnaround: 'bg-amber-500' }
 const COLOURS = { Red: '#dc2626', Orange: '#ea580c', Yellow: '#ca8a04', Green: '#16a34a', Blue: '#2563eb', Purple: '#9333ea', Grey: '#6b7280' }
 
 function barStyle(e) {
