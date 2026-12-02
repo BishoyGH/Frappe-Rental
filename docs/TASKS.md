@@ -176,7 +176,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F045** Pause and resume a subscription with billing holiday. (M)
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
-- [ ] **F048** Billing calendar view: all upcoming invoices by date and total. (S)
+- [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
 - [ ] **F049** Invoice batching by customer email schedule. (S)
 - [ ] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S)
 - [ ] **F051** Rent escalation by index with automatic notice letter. (M)

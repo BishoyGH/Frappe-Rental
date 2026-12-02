@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import statement
+from frappe_rental.services import billing_calendar, statement
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -19,3 +19,10 @@ def mine() -> list[dict]:
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Log in to see your statement"), frappe.PermissionError)
 	return statement.mine()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def upcoming(from_date: str | None = None, to_date: str | None = None, customer: str | None = None) -> dict:
+	"""Staff: planned invoices by date with day totals (F048)."""
+	billing_calendar.check_permission()
+	return billing_calendar.calendar(from_date, to_date, customer)
