@@ -95,6 +95,25 @@ class TestBookingViews(FrappeTestCase):
 		self.assertEqual(detail["status"], "Confirmed")
 		self.assertIn("invoice", detail["actions"])
 
+	def test_notes_and_mentions(self):
+		name = self.create()
+		colleague = make_user("Rental Manager")
+		outsider = make_user()
+		out = api.add_note(name, f"Check the keys <b> @{colleague} @{outsider} @nobody@example.com")
+		self.assertEqual(out["mentioned"], [colleague])
+		texts = [e["text"] for e in api.get_detail(name)["activity"]]
+		self.assertTrue(any("Check the keys" in t for t in texts))
+		self.assertTrue(
+			frappe.db.exists(
+				"Notification Log", {"for_user": colleague, "document_name": name, "type": "Mention"}
+			)
+		)
+		with self.assertRaises(frappe.ValidationError):
+			api.add_note(name, "   ")
+		frappe.set_user(outsider)
+		with self.assertRaises(frappe.PermissionError):
+			api.add_note(name, "hello")
+
 	def test_group_labels_split_the_total(self):
 		name = api.create(
 			{

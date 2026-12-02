@@ -6,7 +6,14 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
 from frappe_rental.services import booking as booking_service
-from frappe_rental.services import booking_views, cancellation, erpnext_sync, lifecycle, recurrence
+from frappe_rental.services import (
+	booking_notes,
+	booking_views,
+	cancellation,
+	erpnext_sync,
+	lifecycle,
+	recurrence,
+)
 from frappe_rental.services.idempotency import idempotent
 
 # Create calls: at most this many per IP per minute (frappe.rate_limiter, Redis backed).
@@ -189,6 +196,12 @@ def bulk_action(names: str | list, action: str, tag: str | None = None) -> dict:
 			frappe.db.rollback(save_point="rental_bulk")
 			failed.append({"name": name, "error": str(e)})
 	return {"done": done, "failed": failed}
+
+
+@frappe.whitelist(methods=["POST"])
+def add_note(name: str, text: str) -> dict:
+	"""Internal note on a booking; ``@email`` mentions notify the named users (F011)."""
+	return booking_notes.add_note(_get(name, "write"), text)
 
 
 @frappe.whitelist(methods=["POST"])
