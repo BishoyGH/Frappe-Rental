@@ -122,3 +122,23 @@ def dispatch(log) -> None:
 			enqueue_after_commit=True,
 			queue="short",
 		)
+
+
+def send_payment_link(booking, purpose: str = "Balance") -> dict:
+	"""Send the customer a hosted payment page for what the booking owes (F058, F065).
+
+	Needs a template mapped to ``payment_link`` in Rental Settings (variables: name, booking, link), an opt-in
+	and a number. The link is created either way, so staff can also copy it. ``sent`` says whether a message left.
+	"""
+	from frappe_rental.services import payments
+
+	success, cancel = payments.urls(booking.name)
+	started = payments.start(booking, purpose, success, cancel)
+	out = {"payment": started["payment"], "payment_url": started["payment_url"], "sent": False}
+	template = parse_templates(frappe.db.get_single_value("Rental Settings", "whatsapp_templates")).get(
+		"payment_link"
+	)
+	number, name = recipient(booking.customer)
+	if template and number and frappe.db.get_single_value("Rental Settings", "whatsapp_provider"):
+		out["sent"] = deliver(number, template[0], template[1], [name, booking.name, started["payment_url"]])
+	return out

@@ -189,14 +189,14 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F055** ⭐ Card pre-authorisation hold and capture on check-in (T54 scope). (L) Stripe manual-capture adapter; UI for the check-in screen deferred.
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
 - [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
-- [ ] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S)
+- [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
 - [ ] **F059** Partial and instalment payment plans on a booking. (M)
 - [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
 - [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
 - [ ] **F062** Refund workflow with approval threshold. (M)
 - [ ] **F063** Chargeback tracking and evidence pack. (M)
 - [ ] **F064** Apple Pay and Google Pay via gateway wallets. (M)
-- [ ] **F065** Pay-by-link for deposits only. (S)
+- [x] **F065** Pay-by-link for deposits only. (S)
 - [ ] **F066** Payment reconciliation report per gateway payout. (M)
 - [ ] **F067** Security deposit alternative: waiver insurance fee. (M)
 - [ ] **F068** Surcharge for card payments, configurable per method. (S)

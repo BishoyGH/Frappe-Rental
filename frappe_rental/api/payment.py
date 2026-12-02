@@ -64,3 +64,15 @@ def tap_webhook() -> dict:
 	payload = frappe.request.get_data() if frappe.request else b""
 	with checkout._as_system():
 		return payments.handle_webhook("Tap", payload, frappe.request.headers)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=20, seconds=60)
+def send_link(name: str, purpose: str = "Balance") -> dict:
+	"""Staff: create the payment page for a booking's balance or deposit and send it by WhatsApp."""
+	booking = frappe.get_doc("Rental Booking", name)
+	if not frappe.has_permission("Rental Booking", "write", booking):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import whatsapp
+
+	return whatsapp.send_payment_link(booking, purpose)

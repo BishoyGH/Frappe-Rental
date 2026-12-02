@@ -57,3 +57,37 @@ class TestWhatsApp(FrappeTestCase):
 		)
 		with patch.object(whatsapp.CloudApiAdapter, "_post", side_effect=RuntimeError("down")):
 			self.assertTrue(events.emit("sla_breached", doc, key="wa3"))
+
+
+class TestPaymentLink(FrappeTestCase):
+	def test_link_is_sent_with_opt_in_and_template(self):
+		from types import SimpleNamespace
+		from unittest.mock import patch
+
+		from frappe_rental.services import payments
+
+		frappe.set_user("Administrator")
+		doc = active(sla_response_hours=1, sla_resolution_hours=2)
+		settings = frappe.get_single("Rental Settings")
+		settings.whatsapp_provider = "Cloud API"
+		settings.whatsapp_phone_number_id = "1234"
+		settings.whatsapp_token = "tok"
+		settings.whatsapp_templates = "payment_link=pay_now"
+		settings.save()
+		self.addCleanup(frappe.db.set_single_value, "Rental Settings", "whatsapp_provider", None)
+		frappe.db.set_value(
+			"Customer", doc.customer, {"rental_whatsapp_number": "+201001234567", "rental_whatsapp_opt_in": 1}
+		)
+		booking = SimpleNamespace(name="RB-TEST", customer=doc.customer)
+		started = {"payment": "RPAY-1", "payment_url": "https://pay.test/abc"}
+		with (
+			patch.object(payments, "start", return_value=started),
+			patch.object(whatsapp.CloudApiAdapter, "_post", return_value={}) as post,
+		):
+			out = whatsapp.send_payment_link(booking)
+			self.assertTrue(out["sent"])
+			texts = [p["text"] for p in post.call_args.args[2]["template"]["components"][0]["parameters"]]
+			self.assertEqual(texts[1:], ["RB-TEST", "https://pay.test/abc"])
+			frappe.db.set_value("Customer", doc.customer, "rental_whatsapp_opt_in", 0)
+			again = whatsapp.send_payment_link(booking)
+		self.assertEqual((again["sent"], again["payment_url"]), (False, "https://pay.test/abc"))
