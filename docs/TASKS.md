@@ -219,7 +219,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F082** Add-on shop: buy extras after booking. (M)
 - [ ] **F083** Referral links with reward. (M)
 - [ ] **F084** Magic-link login for guests. (S)
-- [ ] **F085** Portal: download invoices, receipts and contracts in one place. (S)
+- [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [ ] **F086** Portal: report an issue during the rental, with photo. (M)
 - [ ] **F087** Portal: request extension and see the price instantly. (M)
 - [ ] **F088** Branded white-label theme settings (logo, colours, domain). (M)

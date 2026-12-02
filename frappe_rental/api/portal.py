@@ -19,6 +19,13 @@ def listing(start: int = 0, page_length: int = 20) -> dict:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
+def documents() -> list[dict]:
+	"""All invoices and contracts of my bookings in one place (F085)."""
+	_signed_in()
+	return portal.documents_index()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
 def detail(name: str) -> dict:
 	_signed_in()
 	return portal.detail(name)
