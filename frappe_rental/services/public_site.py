@@ -4,6 +4,8 @@ Everything here is safe for Guest: it reads published Rental Items, their prices
 counts. Callers in ``api.public`` add rate limits.
 """
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import cint, flt, get_datetime
@@ -133,6 +135,7 @@ def item_context(doc) -> dict:
 	from_rate = rates[0] if rates else None
 	description = frappe.utils.strip_html(doc.description or "")[:160]
 	return {
+		"structured_data": structured_data(doc, gallery, description, from_rate, card),
 		"gallery": gallery,
 		"from_rate": {"rate": from_rate.rate, "time_unit": from_rate.time_unit, "currency": card.currency}
 		if from_rate
@@ -144,3 +147,24 @@ def item_context(doc) -> dict:
 			"og:type": "product",
 		},
 	}
+
+
+def structured_data(doc, gallery, description, from_rate, card) -> str:
+	"""schema.org Product with an Offer for the item page (F078), as JSON safe to place inside a script tag."""
+	data = {
+		"@context": "https://schema.org",
+		"@type": "Product",
+		"name": doc.item_name,
+		"description": description or doc.item_name,
+		"url": frappe.utils.get_url(f"/{doc.route}") if doc.get("route") else frappe.utils.get_url(),
+	}
+	if gallery:
+		data["image"] = [frappe.utils.get_url(i) for i in gallery]
+	if from_rate:
+		data["offers"] = {
+			"@type": "Offer",
+			"price": flt(from_rate.rate),
+			"priceCurrency": card.currency,
+			"availability": "https://schema.org/InStock",
+		}
+	return json.dumps(data).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

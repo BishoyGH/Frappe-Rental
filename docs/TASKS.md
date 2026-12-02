@@ -212,7 +212,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F075** Photo galleries with 360 or video embed. (S)
 - [ ] **F076** Item calendar widget showing free dates on the public page. (S)
 - [ ] **F077** Multi-language public catalogue with per-language item text. (M)
-- [ ] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S)
+- [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
 - [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
 - [ ] **F080** Customer chat or message thread per booking. (M)
 - [ ] **F081** Upsell step in the booking flow (extras, insurance). (S)
