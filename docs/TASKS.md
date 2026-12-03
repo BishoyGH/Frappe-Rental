@@ -153,7 +153,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
 - [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
 - [ ] **F027** Loyalty points: earn on spend, redeem as discount. (L)
-- [ ] **F028** Gift cards and vouchers sold on the website. (L)
+- [x] **F028** Gift cards and vouchers sold on the website. (L) Staff issue cards (`api.gift_card.issue_card`), the holder redeems a code once into credit (F043); expiry job; codes are 12 characters without look-alikes. Deferred: selling cards on the website (needs a payment provider) and the emailed card design.
 - [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
