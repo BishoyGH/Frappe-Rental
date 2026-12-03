@@ -410,7 +410,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F237** Clause library versions with change comparison. (M)
 - [ ] **F238** Bulk contract generation from templates. (M)
 - [ ] **F239** Customer-specific price override on contracts. (S)
-- [ ] **F240** Contract expiry heatmap and renewal pipeline. (S)
+- [x] **F240** Contract expiry heatmap and renewal pipeline. (S) `contract.renewal_pipeline` API (ending per month, auto-renew count); heatmap screen deferred.
 
 ### R. Automation and AI assistance (241-250)
 
@@ -422,7 +422,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F246** Anomaly alerts (unusual refunds, discount abuse). (M)
 - [ ] **F247** Auto-categorise incoming documents. (M)
 - [ ] **F248** Smart overdue prediction for customers. (M)
-- [ ] **F249** Auto-generated contract summaries for customers. (S)
-- [ ] **F250** Weekly "what changed" digest written by AI for managers. (S)
+- [x] **F249** Auto-generated contract summaries for customers. (S) `contract.summary` builds the text from contract fields; customer portal block deferred.
+- [x] **F250** Weekly "what changed" digest written by AI for managers. (S) Monday email of weekly counts vs the week before, for managers with the daily digest on; AI-written wording deferred.
 
 > F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.
