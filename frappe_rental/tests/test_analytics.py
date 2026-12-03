@@ -1,0 +1,84 @@
+"""Management analytics (F127 to F135) and unread-alert escalation (F117)."""
+
+from datetime import timedelta
+
+import frappe
+from frappe.tests.utils import FrappeTestCase
+from frappe.utils import now_datetime
+
+from frappe_rental.api import analytics as api
+from frappe_rental.services import analytics, staff_alerts
+from frappe_rental.tests import test_erpnext_sync as t16
+from frappe_rental.tests import test_handover as t27
+from frappe_rental.tests.test_staff_alerts import staff_user, unread
+
+
+class TestAnalytics(FrappeTestCase):
+	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
+	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
+	book = t27.TestHandover.book
+	handover = t27.TestHandover.handover
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.make_fixtures()
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+
+	def test_source_and_cancellations(self):
+		booking, _unit = self.book("None", start="2031-03-01 10:00", end="2031-03-03 10:00")
+		frappe.db.set_value("Rental Booking", booking.name, "source", "Partner")
+		rows = {r.source: r for r in analytics.source_performance("2031-03-01", "2031-03-31")}
+		self.assertEqual(rows["Partner"].confirmed, 1)
+		self.assertGreater(rows["Partner"].value, 0)
+		frappe.db.set_value("Rental Booking", booking.name, "status", "No Show")
+		month = analytics.cancellations("2031-03-01", "2031-03-31")[0]
+		self.assertEqual(month.month, "2031-03")
+		self.assertEqual(month.no_show, 1)
+		self.assertEqual(month.no_show_rate, 100)
+		self.assertEqual(api.cancellations("2031-03-01", "2031-03-31")[0].bookings, 1)
+
+	def test_damage_cost_and_deposit_aging_and_tax(self):
+		booking, unit = self.book("None", start="2031-04-01 10:00", end="2031-04-03 10:00")
+		self.handover(booking, "Check-out", "2031-04-01 10:00", unit=unit.name)
+		back = self.handover(booking, "Return", "2031-04-03 10:00", unit=unit.name, condition="Damaged")
+		name = frappe.db.get_value("Rental Damage Report", {"rental_handover": back.name})
+		doc = frappe.get_doc("Rental Damage Report", name)
+		doc.estimate_amount = 120
+		doc.save()
+		today = str(now_datetime().date())
+		rows = {r["group"]: r for r in analytics.damage_cost(today, today, "rental_unit")}
+		self.assertEqual(rows[unit.name].reports, 1)
+		self.assertEqual(rows[unit.name].cost, 120)
+		with self.assertRaises(frappe.ValidationError):
+			analytics.damage_cost(today, today, "status")
+		self.assertEqual([r["bucket"] for r in analytics.deposit_aging()], ["0-30", "31-60", "61-90", "90+"])
+		self.assertIsInstance(analytics.tax_summary(today, today), list)
+
+	def test_escalation_goes_to_managers_once(self):
+		agent = staff_user("Rental Agent")
+		manager = staff_user("Rental Manager")
+		frappe.db.set_single_value("Rental Settings", "escalate_after_hours", 0)
+		self.assertEqual(staff_alerts.escalate_unread(), 0)
+		frappe.db.set_single_value("Rental Settings", "escalate_after_hours", 2)
+		alert = frappe.get_doc(
+			{
+				"doctype": "Notification Log",
+				"for_user": agent,
+				"type": "Alert",
+				"subject": "Return overdue: booking X",
+				"document_type": "Rental Booking",
+				"document_name": "ESC-1",
+			}
+		)
+		alert.flags.ignore_permissions = True
+		alert.insert()
+		self.assertEqual(staff_alerts.escalate_unread(), 0)  # not old enough
+		later = now_datetime() + timedelta(hours=3)
+		self.assertGreaterEqual(staff_alerts.escalate_unread(later), 1)
+		self.assertEqual(len(unread(manager, "ESC-1")), 1)
+		self.assertEqual(unread(agent, "ESC-1"), ["Return overdue: booking X"])
+		self.assertEqual(staff_alerts.escalate_unread(later), 0)
+		frappe.db.set_single_value("Rental Settings", "escalate_after_hours", 0)
