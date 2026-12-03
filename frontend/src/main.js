@@ -9,3 +9,10 @@ import './index.css'
 setConfig('resourceFetcher', frappeRequest)
 
 createApp(App).use(router).use(translatePlugin).use(FrappeUI).mount('#app')
+
+// Installable app: the worker is served from /rental/ so it can control the whole app (F157).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/rental/sw.js', { scope: '/rental/' }).catch(() => {})
+  })
+}

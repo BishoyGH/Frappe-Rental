@@ -25,6 +25,9 @@
   "employee",
   "supplier",
   "working_hours",
+  "calendar_sync_section",
+  "ical_import_url",
+  "ical_token",
   "external_ids_section",
   "external_ids",
   "lft",
@@ -203,6 +206,25 @@
    "options": "Rental Unit",
    "hidden": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "calendar_sync_section",
+   "fieldtype": "Section Break",
+   "label": "Calendar sync"
+  },
+  {
+   "fieldname": "ical_import_url",
+   "fieldtype": "Data",
+   "label": "Import iCal URL",
+   "description": "An https calendar feed (Airbnb, Booking.com, Google). Its events block this unit."
+  },
+  {
+   "fieldname": "ical_token",
+   "fieldtype": "Data",
+   "label": "Export iCal Token",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
   }
  ],
  "links": [],

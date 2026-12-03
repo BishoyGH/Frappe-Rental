@@ -6,7 +6,15 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
 from frappe_rental.services import booking as booking_service
-from frappe_rental.services import booking_views, cancellation, erpnext_sync, lifecycle
+from frappe_rental.services import (
+	booking_notes,
+	booking_templates,
+	booking_views,
+	cancellation,
+	erpnext_sync,
+	lifecycle,
+	recurrence,
+)
 from frappe_rental.services.idempotency import idempotent
 
 # Create calls: at most this many per IP per minute (frappe.rate_limiter, Redis backed).
@@ -154,6 +162,96 @@ def create(booking: str | dict, hold: int = 0, idempotency_key: str | None = Non
 	if int(hold):
 		lifecycle.place_hold(doc)
 	return _state(doc)
+
+
+BULK_LIMIT = 100
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=30, seconds=60)
+def bulk_action(names: str | list, action: str, tag: str | None = None) -> dict:
+	"""Run hold, confirm, cancel or tag on many bookings (F020). Each booking is its own unit of work: one that
+	fails is rolled back and reported, the others still go through."""
+	names = frappe.parse_json(names) if isinstance(names, str) else names
+	if not isinstance(names, list) or not names or len(names) > BULK_LIMIT:
+		frappe.throw(_("Choose between 1 and {0} bookings").format(BULK_LIMIT))
+	steps = {"hold": create_hold, "confirm": confirm, "cancel": cancel}
+	if action == "tag":
+		if not (tag or "").strip():
+			frappe.throw(_("Enter a tag"))
+	elif action not in steps:
+		frappe.throw(_("Unknown bulk action"))
+	done, failed = [], []
+	for name in dict.fromkeys(str(n) for n in names):
+		frappe.db.savepoint("rental_bulk")
+		try:
+			if action == "tag":
+				_get(name, "write")
+				from frappe.desk.doctype.tag.tag import add_tag
+
+				add_tag(tag.strip(), "Rental Booking", name)
+			else:
+				steps[action](name)
+			done.append(name)
+		except Exception as e:
+			frappe.db.rollback(save_point="rental_bulk")
+			failed.append({"name": name, "error": str(e)})
+	return {"done": done, "failed": failed}
+
+
+@frappe.whitelist(methods=["POST"])
+def add_note(name: str, text: str) -> dict:
+	"""Internal note on a booking; ``@email`` mentions notify the named users (F011)."""
+	return booking_notes.add_note(_get(name, "write"), text)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_template(name: str, template_name: str, description: str | None = None) -> dict:
+	"""Keep this booking's items, units and duration as a reusable template (F003)."""
+	if not frappe.has_permission("Rental Booking Template", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return {"template": booking_templates.save_from_booking(_get(name, "read"), template_name, description)}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
+def create_from_template(template: str, customer: str, from_datetime: str) -> dict:
+	"""A new draft booking from a template for a customer, starting at ``from_datetime`` (F003)."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	data = booking_templates.booking_data(template, customer, from_datetime)
+	data["source"] = "Desk"
+	return _state(frappe.get_doc("Rental Booking", booking_views.create_booking(data)))
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
+def rebook(booking: str, from_datetime: str, to_datetime: str) -> dict:
+	"""Book again: a new draft with the same customer and items on new dates."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	data = booking_views.rebook_data(booking, from_datetime, to_datetime)
+	data["source"] = "Desk"
+	return _state(frappe.get_doc("Rental Booking", booking_views.create_booking(data)))
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
+def create_series(
+	booking: str | dict, frequency: str, count: int, interval: int = 1, series_id: str | None = None
+) -> dict:
+	"""Create a weekly or monthly series of draft bookings. Busy occurrences are skipped and reported."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return recurrence.create_series(_dict_arg(booking, _("Booking")), frequency, count, interval, series_id)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+@rate_limit(limit=20, seconds=60)
+def export_list(filters: str | dict | None = None, order_by: str = "creation", order: str = "desc") -> str:
+	"""The filtered bookings list as CSV text."""
+	_require_read()
+	return booking_views.export_csv(_dict_arg(filters, _("Filters")), order_by, order)
 
 
 LINK_SEARCH = {

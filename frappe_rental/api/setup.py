@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.services import rental_type as rental_type_service
-from frappe_rental.services import setup_ui
+from frappe_rental.services import setup_ui, wizard
 
 
 @frappe.whitelist(methods=["POST"])
@@ -13,6 +13,33 @@ def install_presets() -> list[str]:
 	if not frappe.has_permission("Rental Type", "create"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return rental_type_service.install_presets()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def wizard_options() -> list[dict]:
+	"""Business types the setup wizard offers."""
+	_wizard_permission()
+	return wizard.business_types()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def wizard_plan(kind: str) -> list[dict]:
+	"""What the wizard would create for a business type."""
+	_wizard_permission()
+	return wizard.plan(kind)
+
+
+@frappe.whitelist(methods=["POST"])
+def wizard_apply(kind: str, location: str | None = None, sample: int = 1) -> dict:
+	"""Run the wizard: install the types and (optionally) one sample item per type."""
+	_wizard_permission()
+	return wizard.apply(kind, location, bool(int(sample)))
+
+
+def _wizard_permission() -> None:
+	for doctype in ("Rental Type", "Rental Item", "Rental Rate Card"):
+		if not frappe.has_permission(doctype, "create"):
+			frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
 def _obj(value, label: str) -> dict:

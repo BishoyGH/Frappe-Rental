@@ -70,6 +70,42 @@ def booking_invoices(doc) -> list[dict]:
 	return [{**r, "paid": flt(r.outstanding_amount) <= 0} for r in rows]
 
 
+def documents_index(limit: int = 100) -> list[dict]:
+	"""Every invoice and signed contract of the customer's bookings in one list (F085), newest first.
+
+	Each row carries the ``booking`` so the SPA can reuse ``download(booking, kind, ref)``.
+	"""
+	customers = checkout.my_customers()
+	if not customers:
+		return []
+	out = []
+	with checkout._as_system():  # bookings are filtered to the customer's own just below
+		names = frappe.get_all(
+			"Rental Booking",
+			filters={"customer": ["in", customers], "docstatus": 1},
+			pluck="name",
+			order_by="creation desc",
+			limit=max(1, min(cint(limit) or 100, 200)),
+		)
+		for name in names:
+			doc = frappe.get_doc("Rental Booking", name)
+			invoices = booking_invoices(doc)
+			by_name = {i["name"]: i for i in invoices}
+			for d in _documents(doc, invoices):
+				row = by_name.get(d["ref"], {})
+				out.append(
+					{
+						**d,
+						"booking": name,
+						"date": row.get("posting_date"),
+						"amount": row.get("grand_total"),
+						"outstanding": row.get("outstanding_amount"),
+						"currency": row.get("currency"),
+					}
+				)
+	return out
+
+
 def _documents(doc, invoices: list[dict]) -> list[dict]:
 	out = [{"kind": "invoice", "ref": i["name"], "label": i["name"]} for i in invoices]
 	contract = doc.get("rental_contract")

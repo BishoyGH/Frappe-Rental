@@ -115,3 +115,314 @@ Work top to bottom. One task = one PR. Each task lists what to build (**Build**)
 > T12 notes: statuses exist on the doctype but transitions (Hold, Confirm, Cancel) are T14; availability is T13. Each line is priced from its Rental Item's rate card; booking-level charges come from each line's card, and manual charge rows (`is_manual`) survive repricing. Line `discount_pct` is the customer-group discount slot of the pricing engine; the coupon percent comes from the Coupon Code's Pricing Rule when it is a Discount Percentage rule. Tax is the sum of the template's On Net Total rows on the booking net total; full ERPNext tax calculation happens on the Sales Order/Invoice in T16. The Rental Type time unit Night is priced and validated as Day. Datetimes are treated as UTC and converted to the location timezone for pricing.
 
 > T13 notes: `services/availability.py` provides `is_available`, `free_units`, `reserve_booking`, `reserve_block` and `release`; T14 calls them on hold, confirm and cancel. Writers lock the Rental Unit row and then use a locking read of the cache, because a plain read under REPEATABLE READ missed a parallel writer's rows (the concurrency test caught this). Units are locked before any plain read, because MariaDB 11.8 snapshot isolation rejects a locking read of rows changed after the snapshot (error 1020); local MariaDB 10.11 needs `innodb_snapshot_isolation=ON` to reproduce it. Pooled units are checked by peak concurrent quantity, not the sum of all overlapping rows. A Rental Block fills the unit completely, whatever its mode. The "capacity" case is covered by pooled `quantity_available`; a separate per-person capacity check (Rental Item `capacity_people`) is not enforced yet.
+
+## Phase 7: Next-level features (approved 2026-11-27, all 250, one PR)
+
+Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ = built first. Items needing an external provider ship as an adapter interface with a test double.
+
+
+### A. Bookings (1-20)
+
+- [x] **F001** ⭐ Recurring bookings: weekly or monthly repeat rule that creates a series of bookings with conflict report. (L) API and service; repeat controls in the booking form deferred.
+- [x] **F002** ⭐ Group and multi-unit bookings: one booking, many units, split by guest or department. (M)
+- [x] **F003** Booking templates: save a line set (unit, extras, duration) and reuse it. (S) New DocType Rental Booking Template; `api.booking.save_template` and `create_from_template`; the SPA buttons are deferred.
+- [x] **F004** Quick rebook: "book again" from a past booking with new dates. (S) API only; button on booking detail deferred.
+- [ ] **F005** Early check-in and late check-out requests with approve flow and fee. (M)
+- [ ] **F006** Booking amendment history with diff view and who changed what. (M)
+- [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
+- [ ] **F008** Minimum and maximum stay rules per season and per day of week. (M)
+- [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
+- [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Filter UI deferred.
+- [x] **F011** Internal notes and @mentions on bookings. (S) Notes are comments (shown in activity); `@email` mentions notify users who can read the booking.
+- [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
+- [ ] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M)
+- [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
+- [ ] **F015** Booking merge and split tools for staff. (M)
+- [ ] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M)
+- [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
+- [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
+- [ ] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M)
+- [x] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S) API only; list checkboxes and export deferred.
+
+### B. Pricing and promotions (21-38)
+
+- [x] **F021** ⭐ Rate card editor UI replacing the placeholder, with season and weekday grid. (L)
+- [x] **F022** ⭐ Promo codes: percent, fixed, free night, usage limits, validity dates. (M)
+- [ ] **F023** Dynamic pricing by occupancy: price rises as availability falls. (L)
+- [x] **F024** ⭐ Last-minute and early-bird discount rules. (M)
+- [x] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
+- [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
+- [ ] **F027** Loyalty points: earn on spend, redeem as discount. (L)
+- [ ] **F028** Gift cards and vouchers sold on the website. (L)
+- [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
+- [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
+- [ ] **F031** Tourist or city tax per person per night line. (S)
+- [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
+- [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; screen deferred.
+- [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
+- [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
+- [ ] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S)
+- [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
+- [ ] **F038** Price change audit log and rollback. (S)
+
+### C. Billing and subscriptions (39-54)
+
+- [x] **F039** ⭐ Customer statement of account (PDF and portal) with open items. (M)
+- [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
+- [ ] **F041** Proration for mid-cycle start, end and plan changes. (M)
+- [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
+- [ ] **F043** Credit balance on account applied to the next invoice. (M)
+- [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
+- [ ] **F045** Pause and resume a subscription with billing holiday. (M)
+- [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
+- [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
+- [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
+- [ ] **F049** Invoice batching by customer email schedule. (S)
+- [ ] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S)
+- [ ] **F051** Rent escalation by index with automatic notice letter. (M)
+- [ ] **F052** Write-off wizard for small balances. (S)
+- [ ] **F053** Revenue recognition schedule for prepaid long stays. (L)
+- [ ] **F054** Self-billing statements for owners or providers. (M)
+
+### D. Payments (55-68)
+
+- [x] **F055** ⭐ Card pre-authorisation hold and capture on check-in (T54 scope). (L) Stripe manual-capture adapter; UI for the check-in screen deferred.
+- [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
+- [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
+- [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
+- [ ] **F059** Partial and instalment payment plans on a booking. (M)
+- [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
+- [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
+- [ ] **F062** Refund workflow with approval threshold. (M)
+- [ ] **F063** Chargeback tracking and evidence pack. (M)
+- [ ] **F064** Apple Pay and Google Pay via gateway wallets. (M)
+- [x] **F065** Pay-by-link for deposits only. (S)
+- [ ] **F066** Payment reconciliation report per gateway payout. (M)
+- [ ] **F067** Security deposit alternative: waiver insurance fee. (M)
+- [ ] **F068** Surcharge for card payments, configurable per method. (S)
+
+### E. Customer portal and website (69-88)
+
+- [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
+- [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
+- [ ] **F071** Saved guest profiles and companions. (S)
+- [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
+- [ ] **F073** Wishlist and compare items. (S)
+- [ ] **F074** Map view of rentals with location filters. (M)
+- [ ] **F075** Photo galleries with 360 or video embed. (S)
+- [ ] **F076** Item calendar widget showing free dates on the public page. (S)
+- [ ] **F077** Multi-language public catalogue with per-language item text. (M)
+- [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
+- [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
+- [ ] **F080** Customer chat or message thread per booking. (M)
+- [ ] **F081** Upsell step in the booking flow (extras, insurance). (S)
+- [ ] **F082** Add-on shop: buy extras after booking. (M)
+- [ ] **F083** Referral links with reward. (M)
+- [ ] **F084** Magic-link login for guests. (S)
+- [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
+- [ ] **F086** Portal: report an issue during the rental, with photo. (M)
+- [ ] **F087** Portal: request extension and see the price instantly. (M)
+- [ ] **F088** Branded white-label theme settings (logo, colours, domain). (M)
+
+### F. Staff app UX (89-108)
+
+- [x] **F089** ⭐ Real dashboard replacing the placeholder: today arrivals, departures, overdue, revenue, occupancy. (L)
+- [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
+- [ ] **F091** Saved filters and views per user. (M)
+- [ ] **F092** Keyboard shortcuts and command palette. (S)
+- [ ] **F093** Dark mode. (S)
+- [ ] **F094** Today board: kanban of arrivals, in-house, departures. (M)
+- [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
+- [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
+- [ ] **F097** Inline edit on lists. (M)
+- [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
+- [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
+- [ ] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M)
+- [ ] **F101** Activity feed of everything happening, filterable. (M)
+- [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
+- [ ] **F103** Undo toast for destructive actions. (S)
+- [x] **F104** Drag-and-drop attachments with preview. (S) Private files on bookings, handovers and damage reports (`api.attachments`); the upload widget is deferred.
+- [ ] **F105** Role-based home screens (front desk, manager, technician). (M)
+- [x] **F106** User preferences: timezone, date format, default location. (S) Stored per user (`api.preferences`); the SPA settings screen is deferred.
+- [x] **F107** Favourites and recent items sidebar. (S) Favourites and recent list API; the sidebar UI is deferred.
+- [ ] **F108** Offline-tolerant forms with retry banner. (M)
+
+### G. Notifications and communication (109-122)
+
+- [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
+- [ ] **F110** SMS adapter (Twilio and regional). (M)
+- [x] **F111** Notification preferences per customer (channel, language). (S) Language override and muted events on the customer; applied to WhatsApp messages (email and SMS follow the same fields when added).
+- [ ] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S)
+- [ ] **F113** Push notifications for staff (PWA). (M)
+- [ ] **F114** Template editor with live preview and test send. (M)
+- [ ] **F115** Automated review request after return. (S)
+- [ ] **F116** Pre-arrival message with check-in instructions and door code. (S)
+- [ ] **F117** Escalation rules: alert unread for N hours goes to manager. (S)
+- [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
+- [ ] **F119** Calendar invite (ICS) attached to confirmations. (S)
+- [ ] **F120** Inbound email to booking thread. (M)
+- [ ] **F121** Quiet hours and rate limits for outbound messages. (S)
+- [ ] **F122** Notification log with delivery status and resend. (S)
+
+### H. Reporting and analytics (123-140)
+
+- [x] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L) Fixed set of sources; saving report definitions deferred.
+- [ ] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M)
+- [ ] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S)
+- [ ] **F126** Cohort and repeat-customer report. (M)
+- [ ] **F127** Channel and source performance. (S)
+- [ ] **F128** Cancellation and no-show analytics. (S)
+- [ ] **F129** Damage cost per unit and per customer. (S)
+- [ ] **F130** Utilisation heatmap by unit and weekday. (M)
+- [ ] **F131** Price vs demand chart. (M)
+- [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
+- [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
+- [ ] **F134** Deposit liability and aging report. (S)
+- [ ] **F135** Tax summary report for filing. (S)
+- [ ] **F136** Booking funnel (search, quote, hold, confirm). (M)
+- [ ] **F137** Staff performance (bookings, handover time). (S)
+- [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
+- [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)
+- [ ] **F140** Benchmark against previous year with comparison toggles. (S)
+
+### I. Integrations (141-156)
+
+- [x] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L) iCal in and out; OTA connector interface deferred.
+- [ ] **F142** Google Calendar and Outlook two-way sync for staff. (M)
+- [ ] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M)
+- [ ] **F144** Smart lock integration (door codes issued per booking). (L)
+- [ ] **F145** IoT trackers (GPS, usage hours) feeding meter readings. (L)
+- [ ] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M)
+- [ ] **F147** Outgoing webhook UI with delivery log and retry. (M)
+- [ ] **F148** Public REST API keys with scopes and usage metering. (M)
+- [ ] **F149** OpenAPI spec and generated TypeScript client. (M)
+- [ ] **F150** Mailchimp or Brevo audience sync. (S)
+- [ ] **F151** Google Business Profile and Maps listing feed. (S)
+- [ ] **F152** ID verification provider (Onfido-style) adapter. (M)
+- [ ] **F153** Insurance provider adapter for add-on cover. (M)
+- [ ] **F154** Delivery partner adapter (courier for devices). (M)
+- [ ] **F155** ERPNext HR link: staff schedule vs handover load. (M)
+- [ ] **F156** ERPNext Project and Asset sync for long-term rentals. (M)
+
+### J. Mobile and field (157-168)
+
+- [x] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
+- [ ] **F158** Technician mobile view for visits and checklists. (M)
+- [ ] **F159** Offline handover with sync on reconnect. (L)
+- [ ] **F160** Photo annotation for damage. (M)
+- [ ] **F161** Signature pad optimised for touch. (S)
+- [ ] **F162** Voice notes on handover and visits. (M)
+- [ ] **F163** Geolocation stamp on handover and return. (S)
+- [ ] **F164** Route planning for deliveries and pickups. (M)
+- [ ] **F165** Mobile today view with swipe actions. (M)
+- [ ] **F166** NFC tag support for units. (M)
+- [ ] **F167** Biometric unlock for the PWA. (S)
+- [ ] **F168** Low-bandwidth mode. (S)
+
+### K. Security and compliance (169-180)
+
+- [x] **F169** ⭐ Audit trail UI: who viewed or changed sensitive fields, exportable. (M) Change log API and CSV export; "who viewed" is not recorded by Frappe core, deferred.
+- [ ] **F170** Two-factor enforcement for staff roles. (S)
+- [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
+- [ ] **F172** GDPR tools: export and erase a customer's data. (M)
+- [ ] **F173** Data retention policies with scheduled purge of ID images. (M)
+- [ ] **F174** IP allow-list for the staff app. (S)
+- [ ] **F175** Approval workflows (discount, refund, write-off over limits). (M)
+- [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
+- [ ] **F177** Rate limit dashboard and blocklist. (S)
+- [ ] **F178** Secrets rotation helper for gateway keys. (S)
+- [ ] **F179** Consent records (marketing, terms version) per customer. (S)
+- [ ] **F180** Penetration-test checklist and automated ZAP run in CI. (M)
+
+### L. Performance and reliability (181-190)
+
+- [ ] **F181** Redis cache for availability search hot paths. (M)
+- [ ] **F182** Background job dashboard (queued, failed, retry). (M)
+- [ ] **F183** Archive old bookings to cold tables. (L)
+- [ ] **F184** Search index with fast fuzzy match. (M)
+- [ ] **F185** Load tests in CI with budget thresholds. (M)
+- [ ] **F186** Health-check endpoint and status page. (S)
+- [ ] **F187** Idempotency keys on all public POSTs. (S)
+- [ ] **F188** Lock monitoring for availability contention. (M)
+- [ ] **F189** Database maintenance command (reindex, vacuum). (S)
+- [ ] **F190** Bundle size budget and lazy loaded routes. (S)
+
+### M. Accessibility and i18n (191-200)
+
+- [ ] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M)
+- [ ] **F192** Translation management screen with missing-string report. (M)
+- [ ] **F193** Hijri and Gregorian dual calendar display. (M)
+- [ ] **F194** Locale-aware number, date and currency formats everywhere. (S)
+- [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
+- [ ] **F196** High-contrast theme and reduced-motion mode. (S)
+- [ ] **F197** Keyboard-only booking flow audit. (S)
+- [ ] **F198** RTL check for PDFs and emails. (S)
+- [ ] **F199** Per-customer language on documents and notifications. (S)
+- [ ] **F200** Plain-language mode for the booking form. (S)
+
+### N. Testing and developer experience (201-210)
+
+- [x] **F201** ⭐ Visual regression tests with Playwright screenshots across both versions. (M) Screens saved per version as CI artifacts; no pixel baselines (they flake across hosts).
+- [ ] **F202** Property-based tests for pricing and availability. (M)
+- [ ] **F203** Mutation testing on services. (M)
+- [ ] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S)
+- [ ] **F205** Dev container and one-command setup. (M)
+- [ ] **F206** Storybook for shared Vue components. (M)
+- [ ] **F207** Compat shim inventory report in CI. (S)
+- [ ] **F208** API contract tests from OpenAPI. (M)
+- [ ] **F209** Flaky-test tracker. (S)
+- [ ] **F210** Changelog automation from commit messages. (S)
+
+### O. Onboarding and documentation (211-218)
+
+- [x] **F211** ⭐ Guided setup wizard by business type with sample data. (M) Wizard buttons on Getting started.
+- [ ] **F212** In-app product tour and tooltips. (M)
+- [ ] **F213** Sample data reset and clear buttons. (S)
+- [ ] **F214** Import wizard with column mapping and dry run. (M)
+- [ ] **F215** Template gallery (hotel, car, equipment, studio). (M)
+- [ ] **F216** Embedded help and docs search. (M)
+- [ ] **F217** Video walkthrough scripts and screenshots auto-generated. (S)
+- [ ] **F218** Setup health check page listing missing config. (S)
+
+### P. Assets, maintenance and fleet (219-230)
+
+- [x] **F219** ⭐ Preventive maintenance schedules per unit (hours, days, usage) with auto tasks. (L) Day-based intervals; usage-based intervals deferred.
+- [ ] **F220** Maintenance work orders and cost tracking. (M)
+- [ ] **F221** Spare parts and consumables stock link to ERPNext stock. (M)
+- [ ] **F222** Unit lifecycle: purchase cost, depreciation, resale. (M)
+- [ ] **F223** Warranty and service contract tracking. (S)
+- [ ] **F224** Fuel and charge level on handover. (S)
+- [ ] **F225** Odometer and hours capture with billing link. (S)
+- [ ] **F226** Inspection templates per type with pass or fail. (M)
+- [ ] **F227** Recall and out-of-service flag cascading to future bookings. (M)
+- [ ] **F228** Cleaning checklist with photo proof. (M)
+- [ ] **F229** Unit documents (insurance, registration) with expiry alerts. (S)
+- [ ] **F230** Total cost of ownership per unit. (M)
+
+### Q. Contracts and services (231-240)
+
+- [x] **F231** ⭐ Contract renewal proposals with side-by-side changes and e-sign. (M) Preview and accept API with term and indexation overrides; side-by-side screen and customer e-sign of proposals deferred.
+- [ ] **F232** Contract amendments approval workflow. (M)
+- [ ] **F233** Service level tracking and credit for missed SLA. (L)
+- [ ] **F234** Provider payouts and commission statements. (L)
+- [ ] **F235** Contract milestones and reminders. (S)
+- [ ] **F236** Multi-site contracts with per-site schedules. (M)
+- [ ] **F237** Clause library versions with change comparison. (M)
+- [ ] **F238** Bulk contract generation from templates. (M)
+- [ ] **F239** Customer-specific price override on contracts. (S)
+- [ ] **F240** Contract expiry heatmap and renewal pipeline. (S)
+
+### R. Automation and AI assistance (241-250)
+
+- [x] **F241** ⭐ Rule engine: "when X then Y" automations with UI (tags, fees, alerts). (L) Rules with condition on the document: notify role, add tag, post to chat; fee and field-set actions deferred.
+- [ ] **F242** AI draft of replies to customer messages. (M)
+- [ ] **F243** AI damage photo comparison between handover and return. (L)
+- [ ] **F244** Natural-language search ("2 bedroom Cairo next weekend"). (M)
+- [ ] **F245** Demand forecasting suggestions for pricing. (L)
+- [ ] **F246** Anomaly alerts (unusual refunds, discount abuse). (M)
+- [ ] **F247** Auto-categorise incoming documents. (M)
+- [ ] **F248** Smart overdue prediction for customers. (M)
+- [ ] **F249** Auto-generated contract summaries for customers. (S)
+- [ ] **F250** Weekly "what changed" digest written by AI for managers. (S)
+
+> F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.

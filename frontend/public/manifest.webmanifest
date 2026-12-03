@@ -1,0 +1,12 @@
+{
+  "name": "Rental",
+  "short_name": "Rental",
+  "start_url": "/rental",
+  "scope": "/rental/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f272e",
+  "icons": [
+    { "src": "/assets/frappe_rental/frontend/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

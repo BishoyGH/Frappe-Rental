@@ -136,6 +136,12 @@ class TestPortal(FrappeTestCase):
 		self.assertEqual([i["name"] for i in detail["invoices"]], [invoice])
 		self.assertEqual(detail["documents"][0], {"kind": "invoice", "ref": invoice, "label": invoice})
 		self.assertEqual(detail["balance_due"], detail["invoices"][0]["outstanding_amount"])
+		mine = api.documents()
+		self.assertEqual([(d["booking"], d["ref"], d["kind"]) for d in mine], [(name, invoice, "invoice")])
+		self.assertEqual(mine[0]["amount"], detail["invoices"][0]["grand_total"])
+		frappe.set_user(other_user)
+		self.assertEqual(api.documents(), [])  # the other customer has no invoice or contract
+		frappe.set_user(_user)
 		try:
 			portal.download(name, "invoice", invoice)
 		except Exception as e:  # wkhtmltopdf may be missing on a bare bench

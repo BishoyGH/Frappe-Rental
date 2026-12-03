@@ -17,6 +17,8 @@ def ensure_setup_complete() -> str:
 	"""
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	if company:
+		_ensure_selling_price_list(company)
+		_ensure_company_accounts(company)
 		return company
 
 	from frappe.desk.page.setup_wizard.setup_wizard import setup_complete
@@ -41,7 +43,77 @@ def ensure_setup_complete() -> str:
 		}
 	)
 	frappe.clear_cache()
-	return frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
+	_ensure_selling_price_list(company)
+	_ensure_company_accounts(company)
+	return company
+
+
+# Company field -> filters of the account that should fill it when setup left it empty.
+_COMPANY_ACCOUNTS = {
+	"default_cash_account": [{"account_type": "Cash"}],
+	"default_bank_account": [{"account_type": "Bank"}],
+	"default_receivable_account": [{"account_type": "Receivable"}],
+	"default_income_account": [{"account_type": "Income Account"}, {"root_type": "Income"}],
+	"default_expense_account": [{"account_type": "Expense Account"}, {"root_type": "Expense"}],
+	"round_off_account": [{"account_type": "Round Off"}, {"root_type": "Expense"}],
+	"write_off_account": [
+		{"root_type": "Expense", "account_type": "Expense Account"},
+		{"root_type": "Expense"},
+	],
+	"stock_adjustment_account": [{"account_type": "Stock Adjustment"}, {"root_type": "Expense"}],
+}
+
+
+def _ensure_company_accounts(company: str | None) -> None:
+	"""Fill the company's default accounts that setup left empty (seen on current v16).
+
+	Versions: v15's wizard sets these; later v16 builds may leave some empty, which breaks invoicing
+	("Income Account None does not belong to the company", "Please mention Round Off Account").
+	Detected by feature (is the field empty?). Removal: when v16 always sets them.
+	"""
+	if not company:
+		return
+	meta = frappe.get_meta("Company")
+	for field, candidates in _COMPANY_ACCOUNTS.items():
+		if not meta.has_field(field) or frappe.db.get_value("Company", company, field):
+			continue
+		for filters in candidates:
+			account = frappe.db.get_value(
+				"Account", {"company": company, "is_group": 0, **filters}, "name", order_by="lft asc"
+			)
+			if account:
+				frappe.db.set_value("Company", company, field, account)
+				break
+	if meta.has_field("round_off_cost_center") and not frappe.db.get_value(
+		"Company", company, "round_off_cost_center"
+	):
+		cost_center = frappe.db.get_value("Company", company, "cost_center")
+		if cost_center:
+			frappe.db.set_value("Company", company, "round_off_cost_center", cost_center)
+	frappe.clear_document_cache("Company", company)
+
+
+def _ensure_selling_price_list(company: str | None) -> None:
+	"""Make sure a selling Price List exists, which Sales Orders require.
+
+	Versions: the v15 setup wizard creates "Standard Selling"; on v16 a site that only ran
+	``setup_complete`` can have none, so Sales Orders fail with a missing Price List. Detected by
+	feature (is there an enabled selling list?). Removal: when v16 always creates one.
+	"""
+	if frappe.db.exists("Price List", {"selling": 1, "enabled": 1}):
+		return
+	currency = (company and frappe.db.get_value("Company", company, "default_currency")) or "USD"
+	frappe.get_doc(
+		{
+			"doctype": "Price List",
+			"price_list_name": "Standard Selling",
+			"currency": currency,
+			"selling": 1,
+			"enabled": 1,
+		}
+	).insert(ignore_permissions=True)
+	frappe.db.set_single_value("Selling Settings", "selling_price_list", "Standard Selling")
 
 
 def template_taxes(template: str | None) -> list[dict]:

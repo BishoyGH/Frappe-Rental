@@ -9,7 +9,8 @@
   "column_break_1",
   "from_datetime",
   "to_datetime",
-  "notes"
+  "notes",
+  "external_uid"
  ],
  "fields": [
   {
@@ -50,6 +51,14 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "external_uid",
+   "fieldtype": "Data",
+   "label": "External UID",
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1
   }
  ],
  "links": [],

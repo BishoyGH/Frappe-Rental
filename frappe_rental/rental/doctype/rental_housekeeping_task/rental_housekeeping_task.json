@@ -23,7 +23,8 @@
   "rental_booking",
   "rental_handover",
   "rental_block",
-  "notes"
+  "notes",
+  "maintenance_plan"
  ],
  "fields": [
   {
@@ -39,7 +40,7 @@
    "fieldname": "task_type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Cleaning\nInspection\nRestock",
+   "options": "Cleaning\nInspection\nRestock\nMaintenance",
    "default": "Cleaning",
    "in_list_view": 1
   },
@@ -101,6 +102,13 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "maintenance_plan",
+   "fieldtype": "Link",
+   "label": "Maintenance Plan",
+   "options": "Rental Maintenance Plan",
+   "read_only": 1
   }
  ],
  "naming_rule": "Expression",

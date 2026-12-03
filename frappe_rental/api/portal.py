@@ -19,6 +19,13 @@ def listing(start: int = 0, page_length: int = 20) -> dict:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
+def documents() -> list[dict]:
+	"""All invoices and contracts of my bookings in one place (F085)."""
+	_signed_in()
+	return portal.documents_index()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
 def detail(name: str) -> dict:
 	_signed_in()
 	return portal.detail(name)
@@ -56,3 +63,22 @@ def download(name: str, kind: str, ref: str) -> None:
 def download_contract(name: str) -> None:
 	_signed_in()
 	contract_views.download(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def checkin_status(name: str) -> dict:
+	from frappe_rental.services import self_checkin
+
+	_signed_in()
+	return self_checkin.status(name)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=10, seconds=60)
+def submit_checkin(
+	name: str, id_type: str, id_number: str, id_file: str, signed_by: str, accept: bool = False
+) -> dict:
+	from frappe_rental.services import self_checkin
+
+	_signed_in()
+	return self_checkin.submit(name, id_type, id_number, id_file, signed_by, frappe.parse_json(accept))

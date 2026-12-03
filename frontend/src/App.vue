@@ -7,12 +7,14 @@
     <main class="flex min-w-0 flex-1 flex-col">
       <router-view />
     </main>
+    <CommandPalette />
   </div>
 </template>
 
 <script setup>
 import { useRoute } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
+import CommandPalette from './components/CommandPalette.vue'
 
 const route = useRoute()
 </script>

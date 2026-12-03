@@ -115,6 +115,7 @@ def _candidate_units(rental_type, rental_item, location, filters, unit=None) -> 
 			unit_t.location,
 			unit_t.identification_mode,
 			unit_t.quantity_available,
+			unit_t.status,
 			item_t.item_name,
 			item_t.rental_type,
 		)

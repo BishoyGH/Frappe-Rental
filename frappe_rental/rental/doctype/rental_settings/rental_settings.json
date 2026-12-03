@@ -11,6 +11,7 @@
   "auto_invoice",
   "late_return_section",
   "grace_period_minutes",
+  "no_show_after_hours",
   "late_fee_rate",
   "accounts_section",
   "rental_income_account",
@@ -21,13 +22,24 @@
   "rented_out_warehouse",
   "submit_scheduled_invoices",
   "payments_section",
+  "price_rounding",
   "payment_provider",
   "payment_account",
   "column_break_payments",
   "stripe_secret_key",
   "stripe_webhook_secret",
+  "tap_secret_key",
+  "tap_webhook_secret",
   "alerts_section",
-  "alert_rules"
+  "alert_rules",
+  "webhooks_section",
+  "chat_webhook_url",
+  "chat_webhook_events",
+  "whatsapp_section",
+  "whatsapp_provider",
+  "whatsapp_phone_number_id",
+  "whatsapp_token",
+  "whatsapp_templates"
  ],
  "fields": [
   {
@@ -69,7 +81,14 @@
    "fieldname": "grace_period_minutes",
    "fieldtype": "Int",
    "label": "Grace Period (minutes)"
+  },  {
+   "fieldname": "no_show_after_hours",
+   "fieldtype": "Int",
+   "label": "Mark No Show After (hours)",
+   "default": "0",
+   "description": "Confirmed bookings not collected this many hours after their start become No Show and free their units. 0 turns it off."
   },
+
   {
    "default": "0",
    "fieldname": "late_fee_rate",
@@ -130,10 +149,17 @@
    "label": "Online payments"
   },
   {
+   "fieldname": "price_rounding",
+   "fieldtype": "Select",
+   "label": "Price rounding",
+   "options": "\nNearest 1\nNearest 5\nNearest 10\nEnds in .99",
+   "description": "Rounds each booking line's price after discounts."
+  },
+  {
    "fieldname": "payment_provider",
    "fieldtype": "Select",
    "label": "Payment provider",
-   "options": "\nStripe",
+   "options": "\nStripe\nTap",
    "description": "Customers pay deposits and balances online through this provider."
   },
   {
@@ -161,6 +187,19 @@
    "description": "Point a Stripe webhook at /api/method/frappe_rental.api.payment.stripe_webhook for checkout.session.completed, checkout.session.expired and checkout.session.async_payment_failed."
   },
   {
+   "fieldname": "tap_secret_key",
+   "fieldtype": "Password",
+   "label": "Tap secret key",
+   "depends_on": "eval:doc.payment_provider=='Tap'"
+  },
+  {
+   "fieldname": "tap_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Tap webhook secret",
+   "depends_on": "eval:doc.payment_provider=='Tap'",
+   "description": "Point Tap's webhook at /api/method/frappe_rental.api.payment.tap_webhook."
+  },
+  {
    "fieldname": "alerts_section",
    "fieldtype": "Section Break",
    "label": "Staff alerts"
@@ -171,6 +210,54 @@
    "label": "Alert rules",
    "options": "Rental Alert Rule",
    "description": "Who is alerted for each event. Empty means the defaults."
+  },
+  {
+   "fieldname": "webhooks_section",
+   "fieldtype": "Section Break",
+   "label": "Chat webhooks"
+  },
+  {
+   "fieldname": "chat_webhook_url",
+   "fieldtype": "Data",
+   "label": "Slack or Teams webhook URL",
+   "description": "An https incoming-webhook URL. Leave empty to turn chat notifications off."
+  },
+  {
+   "fieldname": "chat_webhook_events",
+   "fieldtype": "Small Text",
+   "label": "Events",
+   "description": "Event names separated by commas or new lines. Empty means the staff alert events."
+  },
+  {
+   "fieldname": "whatsapp_section",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp"
+  },
+  {
+   "fieldname": "whatsapp_provider",
+   "fieldtype": "Select",
+   "label": "WhatsApp provider",
+   "options": "\nCloud API",
+   "description": "Messages go only to customers who agreed to WhatsApp messages."
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "Phone number ID",
+   "depends_on": "eval:doc.whatsapp_provider"
+  },
+  {
+   "fieldname": "whatsapp_token",
+   "fieldtype": "Password",
+   "label": "Access token",
+   "depends_on": "eval:doc.whatsapp_provider"
+  },
+  {
+   "fieldname": "whatsapp_templates",
+   "fieldtype": "Small Text",
+   "label": "Templates",
+   "depends_on": "eval:doc.whatsapp_provider",
+   "description": "One per line: event=template_name or event=template_name:language (default en). Each template takes the customer name and the reference as its two variables."
   }
  ],
  "issingle": 1,

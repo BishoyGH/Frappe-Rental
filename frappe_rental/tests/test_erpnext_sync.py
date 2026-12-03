@@ -64,7 +64,25 @@ class TestErpnextSync(FrappeTestCase):
 			"Account", {"company": cls.company, "account_type": "Tax", "is_group": 0}, "name"
 		)
 		if not account:
-			return None
+			# current v16 charts of accounts ship no Tax-type account: create one under Duties and Taxes
+			parent = frappe.db.get_value(
+				"Account", {"company": cls.company, "account_name": "Duties and Taxes", "is_group": 1}, "name"
+			)
+			if not parent:
+				return None
+			account = (
+				frappe.get_doc(
+					{
+						"doctype": "Account",
+						"account_name": f"T16 VAT {random_string(4)}",
+						"parent_account": parent,
+						"company": cls.company,
+						"account_type": "Tax",
+					}
+				)
+				.insert()
+				.name
+			)
 		return (
 			frappe.get_doc(
 				{

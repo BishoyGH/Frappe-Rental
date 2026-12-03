@@ -24,6 +24,8 @@ export const sections = [
     items: [
       { label: 'Item types', route: 'ItemTypes', icon: 'settings-2' },
       { label: 'Rate cards', route: 'RateCards', icon: 'badge-dollar-sign' },
+      { label: 'Report builder', route: 'ReportBuilder', icon: 'file-text' },
+      { label: 'Audit trail', route: 'Audit', icon: 'file-text' },
       { label: 'Settings', route: 'Settings', icon: 'settings' },
     ],
   },

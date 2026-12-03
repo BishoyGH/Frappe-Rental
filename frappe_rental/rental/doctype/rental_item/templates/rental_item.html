@@ -3,6 +3,7 @@
 {% block title %}{{ doc.item_name }}{% endblock %}
 
 {% block page_content %}
+{% if structured_data %}<script type="application/ld+json">{{ structured_data | safe }}</script>{% endif %}
 <div class="rental-item" data-item="{{ doc.name }}">
 	<nav class="mb-3"><a href="/rentals">{{ _("All rentals") }}</a></nav>
 	<h1 class="mb-1">{{ doc.item_name }}</h1>
