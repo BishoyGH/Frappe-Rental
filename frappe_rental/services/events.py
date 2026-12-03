@@ -40,6 +40,7 @@ EVENTS = (
 	"unit_document_expiring",
 	"pre_arrival",
 	"review_requested",
+	"contract_milestone",
 )
 
 
