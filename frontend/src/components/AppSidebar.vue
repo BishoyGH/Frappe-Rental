@@ -28,7 +28,16 @@
     <div class="mt-auto flex items-center gap-2 rounded p-1.5 text-sm text-ink-gray-7">
       <Avatar :label="boot.full_name || boot.user" size="sm" />
       <span class="truncate">{{ boot.full_name || boot.user }}</span>
-      <a href="/app" class="ms-auto text-xs text-ink-gray-5 hover:underline">Desk</a>
+      <button
+        type="button"
+        class="ms-auto rounded px-1.5 py-0.5 text-xs text-ink-gray-6 hover:bg-surface-gray-2"
+        :title="__('Theme')"
+        data-testid="theme-toggle"
+        @click="cycleMode"
+      >
+        {{ __(modeLabel[mode]) }}
+      </button>
+      <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
   </aside>
 </template>
@@ -50,7 +59,11 @@ import LucideTag from '~icons/lucide/tag'
 import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
+import { __ } from '../lib/translate'
+import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
+
+const modeLabel = { auto: 'Auto', light: 'Light', dark: 'Dark' }
 
 const route = useRoute()
 const isActive = (item) => route.name === item.route || route.meta.section === item.route

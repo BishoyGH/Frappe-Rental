@@ -230,7 +230,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
 - [x] **F091** Saved filters and views per user. (M) `api.staff_views.list_filters/save_filter/delete_filter`; list screens do not use them yet.
 - [x] **F092** Keyboard shortcuts and command palette. (S) `api.staff_views.commands` lists the palette entries by permission; the Ctrl+K palette screen is deferred.
-- [ ] **F093** Dark mode. (S)
+- [x] **F093** Dark mode. (S) Light, dark and auto theme (follows the system), toggle in the sidebar, kept per browser. Some alert boxes still use fixed light colours.
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
