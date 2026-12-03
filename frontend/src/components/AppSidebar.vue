@@ -40,6 +40,7 @@ import LucideBox from '~icons/lucide/box'
 import LucideCalendar from '~icons/lucide/calendar'
 import LucideCalendarRange from '~icons/lucide/calendar-range'
 import LucideFileText from '~icons/lucide/file-text'
+import LucideLayers from '~icons/lucide/layers'
 import LucideLayoutDashboard from '~icons/lucide/layout-dashboard'
 import LucidePackage from '~icons/lucide/package'
 import LucideSearch from '~icons/lucide/search'
@@ -60,6 +61,7 @@ const icons = {
   calendar: LucideCalendar,
   'calendar-range': LucideCalendarRange,
   'file-text': LucideFileText,
+  layers: LucideLayers,
   'layout-dashboard': LucideLayoutDashboard,
   package: LucidePackage,
   search: LucideSearch,

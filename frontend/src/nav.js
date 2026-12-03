@@ -23,6 +23,7 @@ export const sections = [
     title: 'Setup',
     items: [
       { label: 'Item types', route: 'ItemTypes', icon: 'settings-2' },
+      { label: 'Industries', route: 'Industries', icon: 'layers' },
       { label: 'Rate cards', route: 'RateCards', icon: 'badge-dollar-sign' },
       { label: 'Settings', route: 'Settings', icon: 'settings' },
     ],

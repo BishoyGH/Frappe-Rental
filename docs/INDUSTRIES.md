@@ -22,6 +22,7 @@ Each install creates the Rental Type, a percent deposit rule, a terms template f
 library, custom fields and the checklist. It never changes a type that already exists.
 
 ## Use
+- Staff app: Setup, Industries (search, filter by category, install selected).
 - Desk: Rental Type list, **Industry Presets**.
 - Bench: `bench --site <site> rental-install-industries [--category Vehicles] [keys...]`
 - API: `frappe_rental.api.setup.industry_catalogue`, `install_industries`.

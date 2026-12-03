@@ -4,7 +4,7 @@ Versions follow semantic versioning. Schema changes ship as DocType JSON, so `be
 
 ## Unreleased
 
-- Industry presets: 158 ready-made Rental Types in 15 categories (cars to coworking to medical equipment), with deposit rules, terms, custom fields and handover checklists. Rental Types gain Minute, Year and Use time units, more meter units, a handover checklist and terminology. See `docs/INDUSTRIES.md`.
+- Industry presets: 158 ready-made Rental Types in 15 categories (cars to coworking to medical equipment), with deposit rules, terms, custom fields and handover checklists. Rental Types gain Minute, Year and Use time units, more meter units, a handover checklist and terminology. An Industries page in the staff app (Setup) lets you search, filter and install presets. See `docs/INDUSTRIES.md`.
 - Native Frappe onboarding: Module Onboarding "Rental" with seven Create Entry steps (type, rate card, item, units, booking, staff alert, contract) shown on the Rental workspace, completion kept in step with the data however records are created, and a Getting started page in the staff app.
 
 ## 1.0.0
