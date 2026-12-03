@@ -37,7 +37,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="r in rows" :key="r.name" class="border-b" data-testid="gc-row">
+        <tr v-for="r in visible" :key="r.name" class="border-b" data-testid="gc-row">
           <td class="py-1.5 pr-3 font-mono">{{ r.code }}</td>
           <td class="pr-3 text-end">{{ fmtMoney(r.amount) }}</td>
           <td class="pr-3"><Badge :label="__(r.status)" :theme="theme(r.status)" /></td>
@@ -53,14 +53,17 @@
 
 <script setup>
 import { Badge, Button, FormControl } from 'frappe-ui'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import LinkPicker from '../components/LinkPicker.vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
 import { fmtDate, fmtMoney } from '../lib/format'
+import { undoable } from '../lib/undo'
 import { __ } from '../lib/translate'
 
 const rows = ref([])
+const hidden = ref([]) // rows waiting for their Undo window to pass (F103)
+const visible = computed(() => rows.value.filter((r) => !hidden.value.includes(r.code)))
 const loaded = ref(false)
 const error = ref('')
 const busy = ref(false)
@@ -100,14 +103,22 @@ async function issue() {
     busy.value = false
   }
 }
-async function cancel(r) {
+function cancel(r) {
   error.value = ''
-  try {
-    await api('gift_card.cancel_card', { code: r.code })
-  } catch (e) {
-    error.value = errText(e)
-  }
-  await load()
+  hidden.value = [...hidden.value, r.code]
+  undoable(
+    __('Gift card cancelled'),
+    async () => {
+      try {
+        await api('gift_card.cancel_card', { code: r.code })
+      } catch (e) {
+        error.value = errText(e)
+      }
+      hidden.value = hidden.value.filter((c) => c !== r.code)
+      await load()
+    },
+    { onUndo: () => (hidden.value = hidden.value.filter((c) => c !== r.code)) },
+  )
 }
 onMounted(load)
 </script>

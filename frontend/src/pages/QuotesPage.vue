@@ -37,7 +37,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="r in rows" :key="r.name" class="border-b" data-testid="q-row">
+        <tr v-for="r in visible" :key="r.name" class="border-b" data-testid="q-row">
           <td class="py-1.5 pr-3">{{ r.name }}</td>
           <td class="pr-3">{{ r.customer }}</td>
           <td class="pr-3">{{ r.rental_item }}</td>
@@ -49,7 +49,7 @@
             <Button v-if="r.status === 'Draft'" size="sm" :label="__('Send')" data-testid="q-send" @click="act('send_quote', r)" />
             <template v-if="r.status === 'Sent'">
               <Button size="sm" variant="solid" :label="__('Accept')" data-testid="q-accept" @click="act('accept_quote', r)" />
-              <Button size="sm" class="ms-1" :label="__('Decline')" data-testid="q-decline" @click="act('decline_quote', r)" />
+              <Button size="sm" class="ms-1" :label="__('Decline')" data-testid="q-decline" @click="decline(r)" />
             </template>
             <router-link v-if="r.booking" :to="`/bookings/${r.booking}`" class="ms-2 text-ink-blue-3 hover:underline">{{ r.booking }}</router-link>
           </td>
@@ -61,14 +61,17 @@
 
 <script setup>
 import { Badge, Button, FormControl } from 'frappe-ui'
-import { onMounted, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import LinkPicker from '../components/LinkPicker.vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
 import { fmtDate, fmtMoney, fromInput } from '../lib/format'
+import { undoable } from '../lib/undo'
 import { __ } from '../lib/translate'
 
 const rows = ref([])
+const hidden = ref([]) // rows waiting for their Undo window to pass (F103)
+const visible = computed(() => rows.value.filter((r) => !hidden.value.includes(r.name)))
 const loaded = ref(false)
 const error = ref('')
 const busy = ref(false)
@@ -108,6 +111,17 @@ async function act(method, r) {
     error.value = errText(e)
   }
   await load()
+}
+function decline(r) {
+  hidden.value = [...hidden.value, r.name]
+  undoable(
+    __('Quote declined'),
+    async () => {
+      await act('decline_quote', r)
+      hidden.value = hidden.value.filter((n) => n !== r.name)
+    },
+    { onUndo: () => (hidden.value = hidden.value.filter((n) => n !== r.name)) },
+  )
 }
 onMounted(load)
 </script>
