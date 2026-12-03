@@ -40,6 +40,7 @@
               <th :class="th">{{ __('Unit') }}</th>
               <th :class="th">{{ __('Serial / barcode') }}</th>
               <th v-if="isReturn" :class="th">{{ __('Condition') }}</th>
+              <th :class="th">{{ __('Fuel / charge %') }}</th>
               <th v-if="isReturn" :class="th">{{ __('Notes') }}</th>
             </tr>
           </thead>
@@ -53,6 +54,7 @@
                   <option v-for="c in CONDITIONS" :key="c" :value="c">{{ __(c) }}</option>
                 </select>
               </td>
+              <td :class="td"><input v-model="l.fuel_level" type="number" min="0" max="100" :aria-label="__('Fuel / charge %')" class="w-20 rounded border-gray-300 py-1 text-base" :data-testid="`ho-fuel-${l.rental_unit}`" /></td>
               <td v-if="isReturn" :class="td"><input v-model="l.notes" :aria-label="__('Notes')" class="w-full rounded border-gray-300 py-1 text-base" /></td>
             </tr>
           </tbody>
@@ -60,6 +62,10 @@
         <div class="mt-3 flex gap-2">
           <Button variant="solid" :disabled="!picked.length" :loading="submitting" :label="submitLabel" data-testid="ho-submit" @click="submit" />
           <Button :label="__('Pick all')" @click="eligible.forEach((l) => (l.picked = true))" />
+          <Button :label="geo ? __('Location stamped') : __('Stamp my location')" :disabled="!!geo" data-testid="ho-locate" @click="locate" />
+        </div>
+        <div v-if="geo" class="mt-2 text-sm text-ink-gray-5" data-testid="ho-geo">
+          {{ geo.latitude.toFixed(5) }}, {{ geo.longitude.toFixed(5) }} (±{{ Math.round(geo.accuracy) }} m)
         </div>
       </template>
 
@@ -110,6 +116,7 @@ const loading = ref(false)
 const submitting = ref(false)
 const error = ref('')
 const message = ref('')
+const geo = ref(null)
 
 const isReturn = computed(() => booking.value?.next_step === 'Return')
 const eligible = computed(() => (booking.value?.lines || []).filter((l) => (isReturn.value ? l.out : !l.out)))
@@ -126,7 +133,22 @@ function load(state) {
     l.picked = false
     l.condition = 'Good'
     l.notes = ''
+    l.fuel_level = ''
   }
+  geo.value = null
+}
+
+function locate() {
+  error.value = ''
+  if (!navigator.geolocation) {
+    error.value = __('This device cannot share its location')
+    return
+  }
+  navigator.geolocation.getCurrentPosition(
+    (p) => (geo.value = { latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }),
+    () => (error.value = __('Location was not shared')),
+    { enableHighAccuracy: true, timeout: 10000 },
+  )
 }
 
 function matchLine(c) {
@@ -184,10 +206,11 @@ async function submit() {
   const lines = picked.value.map((l) => ({
     rental_unit: l.rental_unit,
     qty: l.qty,
+    ...(l.fuel_level !== '' && l.fuel_level != null ? { fuel_level: Number(l.fuel_level) } : {}),
     ...(isReturn.value ? { condition: l.condition, notes: l.notes } : {}),
   }))
   try {
-    const out = await api(isReturn.value ? 'booking.checkin' : 'booking.checkout', { name: booking.value.name, lines: JSON.stringify(lines) })
+    const out = await api(isReturn.value ? 'booking.checkin' : 'booking.checkout', { name: booking.value.name, lines: JSON.stringify(lines), ...(geo.value || {}) })
     message.value = __('{0} saved', [out.name])
     load(await api('ops.handover_state', { name: booking.value.name }))
   } catch (e) {
