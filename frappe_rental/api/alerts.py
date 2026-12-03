@@ -6,7 +6,6 @@ from frappe.utils import cint
 
 from frappe_rental.services import staff_alerts
 
-
 LIMIT_FIELDS = ("quiet_hours_start", "quiet_hours_end", "outbound_limit_per_hour", "escalate_after_hours")
 
 
