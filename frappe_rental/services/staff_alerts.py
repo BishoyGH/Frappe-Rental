@@ -8,7 +8,7 @@ An alert that cannot be delivered is logged and never breaks the business action
 
 import frappe
 from frappe import _
-from frappe.utils import cint
+from frappe.utils import add_to_date, cint, get_datetime, now_datetime
 
 ALERT_EVENTS = (
 	"damage_reported",
@@ -146,3 +146,60 @@ def save_rules(rows: list[dict]) -> list[dict]:
 	settings.set("alert_rules", clean)
 	settings.save()
 	return rules()
+
+
+ESCALATION_MARK = "rental_escalation"
+
+
+def escalate_unread(now=None) -> int:
+	"""Scheduler (hourly): repeat alerts still unread after ``escalate_after_hours`` to the Rental Managers (F117).
+
+	Each manager gets one escalation per alert; escalations are never escalated again.
+	"""
+	hours = cint(frappe.db.get_single_value("Rental Settings", "escalate_after_hours"))
+	if hours <= 0:
+		return 0
+	cutoff = add_to_date(get_datetime(now or now_datetime()), hours=-hours)
+	rows = frappe.get_all(
+		"Notification Log",
+		filters={
+			"type": "Alert",
+			"read": 0,
+			"document_type": ["in", list(REFERENCES)],
+			"creation": ["<", cutoff],
+		},
+		fields=["for_user", "subject", "document_type", "document_name", "email_content"],
+	)
+	managers = users_with_role("Rental Manager")
+	sent = 0
+	for row in rows:
+		if row.email_content == ESCALATION_MARK:
+			continue
+		for user in managers:
+			if user == row.for_user:
+				continue
+			if frappe.db.exists(
+				"Notification Log",
+				{
+					"for_user": user,
+					"document_type": row.document_type,
+					"document_name": row.document_name,
+					"email_content": ESCALATION_MARK,
+				},
+			):
+				continue
+			alert = frappe.get_doc(
+				{
+					"doctype": "Notification Log",
+					"for_user": user,
+					"type": "Alert",
+					"subject": _("Unread for {0} hours: {1}").format(hours, row.subject),
+					"document_type": row.document_type,
+					"document_name": row.document_name,
+					"email_content": ESCALATION_MARK,
+				}
+			)
+			alert.flags.ignore_permissions = True  # a system alert addressed to a user chosen by role
+			alert.insert()
+			sent += 1
+	return sent

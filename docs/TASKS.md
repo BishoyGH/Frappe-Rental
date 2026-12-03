@@ -257,7 +257,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F114** Template editor with live preview and test send. (M)
 - [x] **F115** Automated review request after return. (S) `review_requested` event one day after return; the review form itself is F072.
 - [x] **F116** Pre-arrival message with check-in instructions and door code. (S) `pre_arrival` event the day before; door codes are not stored yet, so the message carries the booking details only.
-- [ ] **F117** Escalation rules: alert unread for N hours goes to manager. (S)
+- [x] **F117** Escalation rules: alert unread for N hours goes to manager. (S) Hourly job; "Escalate unread alerts after (hours)" in Rental Settings (0 = off). Settings UI field deferred.
 - [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
 - [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
 - [ ] **F120** Inbound email to booking thread. (M)
@@ -268,22 +268,22 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L) Fixed set of sources; saving report definitions deferred.
 - [ ] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M)
-- [ ] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S)
+- [x] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S) API and tests; screen deferred.
 - [ ] **F126** Cohort and repeat-customer report. (M)
-- [ ] **F127** Channel and source performance. (S)
-- [ ] **F128** Cancellation and no-show analytics. (S)
-- [ ] **F129** Damage cost per unit and per customer. (S)
+- [x] **F127** Channel and source performance. (S) API and tests; report screens deferred.
+- [x] **F128** Cancellation and no-show analytics. (S) API and tests; report screens deferred.
+- [x] **F129** Damage cost per unit and per customer. (S) API and tests; report screens deferred.
 - [ ] **F130** Utilisation heatmap by unit and weekday. (M)
 - [ ] **F131** Price vs demand chart. (M)
 - [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
 - [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
-- [ ] **F134** Deposit liability and aging report. (S)
-- [ ] **F135** Tax summary report for filing. (S)
+- [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
+- [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
 - [ ] **F136** Booking funnel (search, quote, hold, confirm). (M)
 - [ ] **F137** Staff performance (bookings, handover time). (S)
 - [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
 - [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)
-- [ ] **F140** Benchmark against previous year with comparison toggles. (S)
+- [x] **F140** Benchmark against previous year with comparison toggles. (S) Revenue only, API and tests; toggle UI deferred.
 
 ### I. Integrations (141-156)
 
