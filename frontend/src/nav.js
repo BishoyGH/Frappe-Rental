@@ -32,6 +32,8 @@ export const sections = [
       { label: 'Notification log', route: 'NotificationLog', icon: 'file-text' },
       { label: 'Price changes', route: 'PriceHistory', icon: 'badge-dollar-sign' },
       { label: 'Price vs demand', route: 'PriceDemand', icon: 'layout-dashboard' },
+      { label: 'Activity feed', route: 'ActivityFeed', icon: 'layout-dashboard' },
+      { label: 'Unit expiry', route: 'UnitExpiry', icon: 'calendar-range' },
       { label: 'Audit trail', route: 'Audit', icon: 'file-text' },
       { label: 'Settings', route: 'Settings', icon: 'settings' },
     ],

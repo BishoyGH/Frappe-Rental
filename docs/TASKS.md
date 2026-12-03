@@ -173,7 +173,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
 - [ ] **F043** Credit balance on account applied to the next invoice. (M)
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
-- [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; the screen is deferred.
+- [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred. Screen: staff page Billing calendar (`/rental/billing-calendar`) with a Billing holiday panel for F045 pause and resume, screenshot `billing-calendar-f048.png`.
@@ -238,7 +238,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
 - [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred. Screen: `/rental/unit-360/<unit>`, opened by the 360 view button on a unit, screenshot `unit-360-f100.png`.
-- [x] **F101** Activity feed of everything happening, filterable. (M) `api.staff_views.activity_feed` data; the screen is deferred.
+- [x] **F101** Activity feed of everything happening, filterable. (M) `api.staff_views.activity_feed` data. Screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
 - [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
 - [ ] **F103** Undo toast for destructive actions. (S)
 - [x] **F104** Drag-and-drop attachments with preview. (S) Private files on bookings, handovers and damage reports (`api.attachments`); the upload widget is deferred.
@@ -257,11 +257,11 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F114** Template editor with live preview and test send. (M)
 - [x] **F115** Automated review request after return. (S) `review_requested` event one day after return; the review form itself is F072.
 - [x] **F116** Pre-arrival message with check-in instructions and door code. (S) `pre_arrival` event the day before; door codes are not stored yet, so the message carries the booking details only.
-- [x] **F117** Escalation rules: alert unread for N hours goes to manager. (S) Hourly job; "Escalate unread alerts after (hours)" in Rental Settings (0 = off). Settings UI field deferred.
+- [x] **F117** Escalation rules: alert unread for N hours goes to manager. (S) Hourly job; "Escalate unread alerts after (hours)" in Rental Settings (0 = off). Settings screen: "Message limits and escalation" section, screenshot `settings-limits-f121.png`.
 - [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
 - [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
 - [ ] **F120** Inbound email to booking thread. (M)
-- [x] **F121** Quiet hours and rate limits for outbound messages. (S) Quiet hours (may cross midnight) and a per-customer hourly cap in Rental Settings; WhatsApp messages that must wait are parked and released by an hourly job. Email follows Frappe's own queue; settings screen deferred.
+- [x] **F121** Quiet hours and rate limits for outbound messages. (S) Quiet hours (may cross midnight) and a per-customer hourly cap in Rental Settings; WhatsApp messages that must wait are parked and released by an hourly job. Email follows Frappe's own queue; Screen: Settings page, "Message limits and escalation" (`api.alerts.save_limits`), screenshot `settings-limits-f121.png`.
 - [x] **F122** Notification log with delivery status and resend. (S) `notification_log.list_messages` and `resend` (staff API) over the Email Queue rows of Rental Event Log. Screen: staff page Notification log (`/rental/notification-log`) with status filter and Resend, screenshot `notification-log-f122.png`.
 
 ### H. Reporting and analytics (123-140)
@@ -312,7 +312,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F160** Photo annotation for damage. (M)
 - [ ] **F161** Signature pad optimised for touch. (S)
 - [ ] **F162** Voice notes on handover and visits. (M)
-- [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; capture button in the handover screen deferred.
+- [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
 - [ ] **F164** Route planning for deliveries and pickups. (M)
 - [ ] **F165** Mobile today view with swipe actions. (M)
 - [ ] **F166** NFC tag support for units. (M)
@@ -390,8 +390,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F220** Maintenance work orders and cost tracking. (M)
 - [ ] **F221** Spare parts and consumables stock link to ERPNext stock. (M)
 - [ ] **F222** Unit lifecycle: purchase cost, depreciation, resale. (M)
-- [x] **F223** Warranty and service contract tracking. (S) Warranty and service contract dates on the unit with expiry alerts; staff screen deferred.
-- [x] **F224** Fuel and charge level on handover. (S) `fuel_level` on handover lines; handover screen field deferred.
+- [x] **F223** Warranty and service contract tracking. (S) Warranty and service contract dates on the unit with expiry alerts. Screen: staff page Unit expiry (`/rental/unit-expiry`), screenshot `unit-expiry-f223.png`.
+- [x] **F224** Fuel and charge level on handover. (S) `fuel_level` on handover lines; Handovers screen has a Fuel / charge % column (`booking.checkout/checkin` lines accept `fuel_level`), screenshot `handover-fuel-location-f224.png`.
 - [ ] **F225** Odometer and hours capture with billing link. (S)
 - [ ] **F226** Inspection templates per type with pass or fail. (M)
 - [ ] **F227** Recall and out-of-service flag cascading to future bookings. (M)
@@ -405,7 +405,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F232** Contract amendments approval workflow. (M)
 - [ ] **F233** Service level tracking and credit for missed SLA. (L)
 - [ ] **F234** Provider payouts and commission statements. (L)
-- [x] **F235** Contract milestones and reminders. (S) Milestones table on the contract and a daily `contract_milestone` reminder event; milestones screen deferred.
+- [x] **F235** Contract milestones and reminders. (S) Milestones table on the contract and a daily `contract_milestone` reminder event; Contract screen has a Milestones tab (also lists price overrides), screenshot `contract-milestones-f235.png`.
 - [ ] **F236** Multi-site contracts with per-site schedules. (M)
 - [ ] **F237** Clause library versions with change comparison. (M)
 - [ ] **F238** Bulk contract generation from templates. (M)
