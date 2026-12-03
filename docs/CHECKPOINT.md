@@ -1,11 +1,11 @@
 # Checkpoint: Phase 7 (F001 to F250)
 
-Last updated 2026-12-03. Read this first when picking the work up on a new thread.
+Last updated 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
 
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
 - Test locally first: `scripts/cloud-bench.sh test 16|15 --module ...`, `lint`; CI on v15 and v16 stays the authority.
-- Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. F112-F250 are on the later thread; F117 and the analytics reports (F127-F129, F134, F135, `services/analytics.py`) are done.
+- Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F121 (quiet hours, `services/outbound.py`), F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
 ## Working in several threads
@@ -27,6 +27,7 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 - `FrappeTestCase` rolls back per class, not per test: use unique dates and names, and clean up rules or records a test creates (a stray booking on 2026-08 broke a list-order test).
 - Test classes that reuse other fixtures need the helper methods copied the way `test_consolidated.py` does (`_tax_template`, `make_fixtures`, `monthly_booking`).
 - `test_security`: every whitelisted method names its HTTP methods; verb-prefixed names (cancel, change, sign, finish, start, save, mark_read, install_presets, request) are POST-only; guests need a rate limit and an entry in `GUEST_METHODS`.
+- `scripts/cloud-bench.sh test` takes one `--module` per call. In the cloud sandbox `apt` hangs on plain http: switch `/etc/apt/sources.list.d/ubuntu.sources` to `https://` before `setup`.
 - A new DocType needs: a row in the permissions MATRIX that matches its JSON, a link in the Rental workspace JSON.
 - Rental Event Log `event` is a Select: add new event names to its options.
 - v16 rejects SQL function strings in `get_list` fields.
@@ -37,4 +38,4 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 Statement PDF and portal screen (F039), late-fee escalation (F040), repeat controls in the booking form (F001), saved report definitions (F123), side-by-side renewal and e-sign (F231), usage-based maintenance (F219), OTA connector (F141), fee and set-field automation actions (F241), "who viewed" audit (F169), card hold check-in UI (F055), portal self check-in screen (F069), source filter UI (F010), book-again button (F004), bulk-price screen (F033), no-show fee (F018), SMS provider (F058), preferences and favourites screens (F106, F107), attachments widget (F104), portal documents screen (F085), billing calendar screen (F048), template buttons (F003).
 
 ## Good next picks (small, backend first)
-F031, F036 (both need a guest count on the booking), F038, F049, F050, F052, F068, F071, F073, F075, F076, F081, F084, F092, F093, F103, F112 to F122, F125 to F140 (reports), F179, F186, F187, F189, F218.
+F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook).

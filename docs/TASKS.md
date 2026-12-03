@@ -261,8 +261,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
 - [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
 - [ ] **F120** Inbound email to booking thread. (M)
-- [ ] **F121** Quiet hours and rate limits for outbound messages. (S)
-- [ ] **F122** Notification log with delivery status and resend. (S)
+- [x] **F121** Quiet hours and rate limits for outbound messages. (S) Quiet hours (may cross midnight) and a per-customer hourly cap in Rental Settings; WhatsApp messages that must wait are parked and released by an hourly job. Email follows Frappe's own queue; settings screen deferred.
+- [x] **F122** Notification log with delivery status and resend. (S) `notification_log.list_messages` and `resend` (staff API) over the Email Queue rows of Rental Event Log; screen deferred.
 
 ### H. Reporting and analytics (123-140)
 
@@ -342,7 +342,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F184** Search index with fast fuzzy match. (M)
 - [ ] **F185** Load tests in CI with budget thresholds. (M)
 - [x] **F186** Health-check endpoint and status page. (S) Public `health.check` (database, cache) for monitors; status page UI deferred.
-- [ ] **F187** Idempotency keys on all public POSTs. (S)
+- [x] **F187** Idempotency keys on all public POSTs. (S) `@idempotent` now on every record-creating POST (booking template, rebook, notes, waitlist, service requests, on top of create, checkout, payment request); guard test lists them.
 - [ ] **F188** Lock monitoring for availability contention. (M)
 - [x] **F189** Database maintenance command (reindex, vacuum). (S) `bench rental-db-maintenance` runs ANALYZE on rental tables; reindex and vacuum left to the DBA.
 - [ ] **F190** Bundle size budget and lazy loaded routes. (S)
@@ -405,7 +405,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F232** Contract amendments approval workflow. (M)
 - [ ] **F233** Service level tracking and credit for missed SLA. (L)
 - [ ] **F234** Provider payouts and commission statements. (L)
-- [ ] **F235** Contract milestones and reminders. (S)
+- [x] **F235** Contract milestones and reminders. (S) Milestones table on the contract and a daily `contract_milestone` reminder event; milestones screen deferred.
 - [ ] **F236** Multi-site contracts with per-site schedules. (M)
 - [ ] **F237** Clause library versions with change comparison. (M)
 - [ ] **F238** Bulk contract generation from templates. (M)
