@@ -368,7 +368,7 @@ def modify(name: str, from_datetime: str, to_datetime: str, rental_unit: str | N
 	return move(name, from_datetime, to_datetime, rental_unit)
 
 
-def _handover(name: str, handover_type: str, scans, lines) -> dict:
+def _handover(name: str, handover_type: str, scans, lines, geo: dict | None = None) -> dict:
 	booking = _get(name, "read")
 	if not frappe.has_permission("Rental Handover", "create") or not frappe.has_permission(
 		"Rental Handover", "submit"
@@ -388,6 +388,7 @@ def _handover(name: str, handover_type: str, scans, lines) -> dict:
 	)
 	from frappe_rental.services import handover
 
+	handover.stamp_location(doc, **(geo or {}))
 	for code in scans or []:
 		handover.add_scan(doc, str(code))
 	for row in lines or []:
@@ -410,13 +411,31 @@ def _handover(name: str, handover_type: str, scans, lines) -> dict:
 
 @frappe.whitelist(methods=["POST"])
 @idempotent
-def checkout(name: str, scans=None, lines=None, idempotency_key: str | None = None) -> dict:
+def checkout(
+	name: str,
+	scans=None,
+	lines=None,
+	latitude=None,
+	longitude=None,
+	accuracy=None,
+	idempotency_key: str | None = None,
+) -> dict:
 	"""Hand the booked units to the customer. Without scans or lines, every booked unit goes out."""
-	return _handover(name, "Check-out", scans, lines)
+	geo = {"latitude": latitude, "longitude": longitude, "accuracy": accuracy}
+	return _handover(name, "Check-out", scans, lines, geo)
 
 
 @frappe.whitelist(methods=["POST"])
 @idempotent
-def checkin(name: str, scans=None, lines=None, idempotency_key: str | None = None) -> dict:
+def checkin(
+	name: str,
+	scans=None,
+	lines=None,
+	latitude=None,
+	longitude=None,
+	accuracy=None,
+	idempotency_key: str | None = None,
+) -> dict:
 	"""Take the units back. Lines may carry ``condition`` (Good, Damaged, Missing) and meter readings."""
-	return _handover(name, "Return", scans, lines)
+	geo = {"latitude": latitude, "longitude": longitude, "accuracy": accuracy}
+	return _handover(name, "Return", scans, lines, geo)

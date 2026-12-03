@@ -97,6 +97,18 @@ class TestApiV1(FrappeTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			booking_api.checkout(self.booking_as_admin(11))
 
+	def test_handover_location_stamp(self):
+		name = self.booking(8)
+		with self.assertRaises(frappe.ValidationError):
+			booking_api.checkout(name, latitude=95, longitude=10)
+		with self.assertRaises(frappe.ValidationError):
+			booking_api.checkout(name, latitude=10)
+		out = booking_api.checkout(name, latitude="25.2048", longitude="55.2708", accuracy=12)
+		doc = frappe.get_doc("Rental Handover", out["name"])
+		self.assertEqual((doc.latitude, doc.longitude, doc.location_accuracy_m), (25.2048, 55.2708, 12))
+		back = frappe.get_doc("Rental Handover", booking_api.checkin(name)["name"])
+		self.assertFalse(back.latitude)
+
 	def booking_as_admin(self, day):
 		user = frappe.session.user
 		frappe.set_user("Administrator")
