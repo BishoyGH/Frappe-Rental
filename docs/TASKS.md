@@ -171,7 +171,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
 - [x] **F041** Proration for mid-cycle start, end and plan changes. (M) Proration helpers (`services/proration`); wiring into the billing schedule deferred.
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
-- [ ] **F043** Credit balance on account applied to the next invoice. (M)
+- [x] **F043** Credit balance on account applied to the next invoice. (M) Ledger `Rental Credit Entry` (`services/credit.py`, `api.credit`: balance, statement, add_credit); `apply` uses credit up to the balance and never below zero. Deferred: applying it automatically when an invoice is created, and a portal screen.
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
 - [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
