@@ -45,3 +45,8 @@ ruff check . && ruff format --check .
 cd frontend && yarn && yarn dev | yarn build
 ```
 Create one bench per supported major (see `docs/DEV.md`, task T00B) and run tests on both.
+
+## CI cost rules
+- CI skips docs-only changes (`*.md`, `docs/**`, `screens/**`, images, `LICENSE`) via `paths-ignore`, and cancels superseded runs on the same ref. No branch protection requires checks today, so no gate job is needed; add one (e.g. `dorny/paths-filter`) if required checks are ever enabled.
+- Do not wait on, poll, or re-run CI for docs-only commits.
+- Batch small commits and push once, not after every commit. Each push to a code path starts the full v15 and v16 matrix.
