@@ -68,12 +68,14 @@ const saving = ref(false)
 const saved = ref(false)
 const prefsError = ref('')
 
+const applyPrefs = (r) => Object.assign(prefs, { invoice_batch: r.invoice_batch, notify_language: r.notify_language })
+
 async function savePrefs() {
   saving.value = true
   saved.value = false
   prefsError.value = ''
   try {
-    Object.assign(prefs, await api('customer.save_settings', { customer: props.name, ...prefs }))
+    applyPrefs(await api('customer.save_settings', { customer: props.name, invoice_batch: prefs.invoice_batch, notify_language: prefs.notify_language }))
     saved.value = true
   } catch (e) {
     prefsError.value = e.messages?.[0] || e.message
@@ -85,7 +87,7 @@ async function savePrefs() {
 onMounted(async () => {
   try {
     data.value = await api('customer.overview', { customer: props.name })
-    Object.assign(prefs, await api('customer.get_settings', { customer: props.name }))
+    applyPrefs(await api('customer.get_settings', { customer: props.name }))
   } catch (e) {
     error.value = e.message
   }
