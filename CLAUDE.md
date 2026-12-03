@@ -37,6 +37,20 @@ App `frappe_rental` extending ERPNext, supporting **Frappe and ERPNext v15 and v
 - Frontend follows the mockups (Frappe UI look). No custom design system.
 - Commits: small, imperative. Never commit secrets.
 
+## Local test bench in the cloud sandbox (use this before pushing)
+Sandbox threads run as root on Ubuntu 24.04 with apt, uv and Node reachable, but no Docker. `scripts/cloud-bench.sh` builds a real bench (distro MariaDB 10.11, Redis, ERPNext, this app) as a `frappe` user, backend-only.
+```
+scripts/cloud-bench.sh setup 16      # once per sandbox: ~1m45s (v15 the same); safe to re-run
+scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_availability   # ~10s; syncs the working tree, migrates only if DocType/patch/hook files changed
+scripts/cloud-bench.sh test 15       # whole suite ~2 min; run before pushing code that touches shared logic
+scripts/cloud-bench.sh lint          # ruff check + format check, instant
+scripts/cloud-bench.sh frontend      # yarn install + build, ~40s
+```
+- Run the targeted module(s) you touched on v16 and v15, then the full suite once per batch. Push only when they are green; this replaces fix-by-CI loops.
+- Docs-only changes need no test run.
+- Known local-only difference: `TestConcurrentBooking.test_parallel_bookings_one_wins` can fail here (MariaDB 10.11 vs the 10.6/11.8 in CI); treat CI as the authority for it.
+- JS deps are skipped during bench creation (the proxy blocks codeload.github.com); backend tests do not need them.
+
 ## Commands
 ```
 bench get-app frappe_rental <path>; bench --site rental.localhost install-app frappe_rental

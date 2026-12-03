@@ -13,10 +13,13 @@ Last updated 2026-12-03. Read this first when picking the work up on a new threa
 - Branch from the PR branch head, push small commits to it, or push to your own `claude/...` branch and let the main thread merge. Always `git fetch && git merge` before pushing; never force-push.
 - Conflicts to expect: `docs/TASKS.md` (tick lines), `frappe_rental/services/permissions.py` MATRIX, `rental/workspace/rental/rental.json`, `translations/ar.csv`, `api/booking.py` imports. Resolve by keeping both sides.
 
+## Run tests locally first
+Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench.sh test <15|16> --module <module>` and `lint` before every push. Details in CLAUDE.md, section "Local test bench in the cloud sandbox".
+
 ## Loop for each feature
 1. Implement in `services/`, thin API in `api/`, DocType JSON for schema. User-facing strings in `_()`.
 2. Add a test. Add the new strings to `frappe_rental/translations/ar.csv`.
-3. `ruff check --fix . && ruff format .` (run both, check the output before committing), then `python scripts/extract_messages.py --check ar`.
+3. `scripts/cloud-bench.sh test 16 --module ...` (and 15), then `ruff check --fix . && ruff format .` (run both, check the output before committing), then `python scripts/extract_messages.py --check ar`.
 4. Tick the id in `docs/TASKS.md` with a short note on what is deferred.
 5. Commit with the two trailers (Co-Authored-By and Claude-Session), push, then read CI: `gh api repos/BishoyGH/Frappe-Rental/commits/<sha>/check-runs`; job logs via `gh api repos/BishoyGH/Frappe-Rental/actions/jobs/<id>/logs`; re-run with `POST .../actions/runs/<id>/rerun-failed-jobs`.
 
