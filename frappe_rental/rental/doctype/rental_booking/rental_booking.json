@@ -26,6 +26,7 @@
   "currency",
   "price_list",
   "coupon_code",
+  "guests",
   "promo_code",
   "series_id",
   "preferences",
@@ -182,6 +183,13 @@
    "fieldtype": "Link",
    "label": "Price List",
    "options": "Price List"
+  },
+  {
+   "fieldname": "guests",
+   "fieldtype": "Int",
+   "label": "Guests",
+   "default": "1",
+   "description": "Used by per-guest charges such as tourist tax and extra guest fees."
   },
   {
    "fieldname": "coupon_code",

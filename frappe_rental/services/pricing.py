@@ -55,7 +55,14 @@ def quote(request: dict, card: dict, hooks: list | None = None) -> dict:
 		base = max(base, flt(card.get("minimum_charge"), precision))
 	discount = _discount(base, request, precision)
 	after_discount = flt(base - discount, precision)
-	charges = _charges(card.get("charges") or [], after_discount, units, qty, precision)
+	charges = _charges(
+		card.get("charges") or [],
+		after_discount,
+		units,
+		qty,
+		precision,
+		max(1, int(request.get("guests") or 1)),
+	)
 	net = flt(after_discount + sum(c["amount"] for c in charges), precision)
 	tax = flt(net * flt(request.get("tax_rate")) / 100, precision)
 	result = {
@@ -186,7 +193,7 @@ def _discount(base, request, precision) -> float:
 	return flt(base - after_coupon, precision)
 
 
-def _charges(charges, after_discount, units, qty, precision) -> list[dict]:
+def _charges(charges, after_discount, units, qty, precision, guests=1) -> list[dict]:
 	out = []
 	for charge in charges:
 		if not charge.get("is_mandatory", 1):
@@ -195,6 +202,10 @@ def _charges(charges, after_discount, units, qty, precision) -> list[dict]:
 			amount = after_discount * flt(charge.get("percent")) / 100
 		elif charge.get("applies_per") == "Unit-Time":
 			amount = flt(charge.get("amount")) * units * qty
+		elif charge.get("applies_per") == "Guest":
+			amount = flt(charge.get("amount")) * guests
+		elif charge.get("applies_per") == "Guest-Time":
+			amount = flt(charge.get("amount")) * guests * units
 		else:
 			amount = flt(charge.get("amount"))
 		out.append(
