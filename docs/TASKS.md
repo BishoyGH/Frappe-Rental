@@ -176,11 +176,11 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; the screen is deferred.
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
-- [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
+- [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred. Screen: staff page Billing calendar (`/rental/billing-calendar`) with a Billing holiday panel for F045 pause and resume, screenshot `billing-calendar-f048.png`.
 - [x] **F049** Invoice batching by customer email schedule. (S) Customer `rental_invoice_batch` (Weekly Monday, Monthly 1st) holds due period rows and sends one invoice on the batch day; no email-time setting yet.
 - [x] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S) Booking `recurring_extras` table; each extra gets its own tagged schedule rows (`extra_label`) and one invoice line per period; extras are not part of `net_total`. Desk form only, no portal screen.
 - [ ] **F051** Rent escalation by index with automatic notice letter. (M)
-- [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices.
+- [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices. Screen: staff page Write off (`/rental/write-off`), pick invoices and write off, screenshot `write-off-f052.png`.
 - [ ] **F053** Revenue recognition schedule for prepaid long stays. (L)
 - [ ] **F054** Self-billing statements for owners or providers. (M)
 
@@ -231,13 +231,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F091** Saved filters and views per user. (M) `api.staff_views.list_filters/save_filter/delete_filter`; list screens do not use them yet.
 - [x] **F092** Keyboard shortcuts and command palette. (S) `api.staff_views.commands` lists the palette entries by permission; the Ctrl+K palette screen is deferred.
 - [ ] **F093** Dark mode. (S)
-- [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred.
+- [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
 - [ ] **F097** Inline edit on lists. (M)
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
-- [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred.
+- [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred. Screen: `/rental/unit-360/<unit>`, opened by the 360 view button on a unit, screenshot `unit-360-f100.png`.
 - [x] **F101** Activity feed of everything happening, filterable. (M) `api.staff_views.activity_feed` data; the screen is deferred.
 - [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
 - [ ] **F103** Undo toast for destructive actions. (S)
