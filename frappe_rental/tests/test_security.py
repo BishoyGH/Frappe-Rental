@@ -12,6 +12,8 @@ GUEST_METHODS = {
 	"checkout.start",
 	"public.items",
 	"public.quote",
+	"quote.view_by_token",
+	"quote.respond_by_token",
 	"public.calendar",
 	"payment.stripe_webhook",
 	"payment.tap_webhook",

@@ -60,14 +60,17 @@ def send(name: str) -> dict:
 			"booking": booking.name,
 			"total": flt(booking.grand_total),
 			"valid_until": valid_until,
+			"access_token": quote.access_token or frappe.generate_hash(length=32),
 		}
 	)
+	quote.reload()
 	_email(quote, flt(booking.grand_total), valid_until)
 	return {
 		"quote": name,
 		"booking": booking.name,
 		"total": flt(booking.grand_total),
 		"valid_until": valid_until,
+		"link": link(quote),
 	}
 
 
@@ -83,11 +86,63 @@ def _email(quote, total: float, valid_until) -> None:
 			subject=_("Your quote {0}").format(quote.name),
 			message=_("{0}: {1} to {2}. Total {3}. We hold it for you until {4}.").format(
 				item, quote.from_datetime, quote.to_datetime, total, valid_until
-			),
+			)
+			+ f"<p><a href='{link(quote)}'>{_('Review and accept this quote')}</a></p>",
 			now=False,
 		)
 	except frappe.OutgoingEmailError:  # no outgoing account yet: the quote itself is still valid
 		frappe.log_error(title="Rental quote email not sent")
+
+
+def link(quote) -> str:
+	"""The customer's accept link (the token is the only credential, so it is long and random)."""
+	return frappe.utils.get_url(f"/rental/quote/{quote.access_token}")
+
+
+def _by_token(token: str):
+	name = frappe.db.get_value(DOCTYPE, {"access_token": token}) if token and len(token) >= 32 else None
+	if not name:
+		frappe.throw(_("This quote link is not valid"), frappe.DoesNotExistError)
+	return frappe.get_doc(DOCTYPE, name)
+
+
+def view_by_token(token: str) -> dict:
+	"""What the customer sees at their link: the offer, never the staff note or the token."""
+	quote = _by_token(token)
+	if quote.status == "Sent" and getdate(quote.valid_until) < getdate(today()):
+		status = "Expired"
+	else:
+		status = quote.status
+	item = frappe.db.get_value("Rental Item", quote.rental_item, "item_name") or quote.rental_item
+	return {
+		"item": item,
+		"qty": quote.qty,
+		"from_datetime": quote.from_datetime,
+		"to_datetime": quote.to_datetime,
+		"total": flt(quote.total),
+		"currency": frappe.db.get_value("Rental Booking", quote.booking, "currency")
+		if quote.booking
+		else None,
+		"valid_until": quote.valid_until,
+		"status": status,
+		"can_respond": status == "Sent",
+	}
+
+
+def respond_by_token(token: str, accept_it: bool) -> dict:
+	"""The customer accepts or declines from the link. The token stands in for a login, so the booking is
+	confirmed with system rights; only this quote's own booking is ever touched."""
+	quote = _by_token(token)
+	if quote.status != "Sent":
+		return view_by_token(token)  # already answered: show the outcome, change nothing
+	if accept_it:
+		from frappe_rental.services import checkout
+
+		with checkout._as_system():  # ERPNext side effects of confirming; scoped to this quote's booking
+			accept(quote.name)
+	else:
+		decline(quote.name)
+	return view_by_token(token)
 
 
 def accept(name: str) -> dict:
