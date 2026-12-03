@@ -17,9 +17,9 @@ test('signed-in staff see the shell', async ({ page }) => {
   const sidebar = page.getByTestId('sidebar')
   await expect(sidebar).toBeVisible()
   for (const label of ['Dashboard', 'Bookings', 'Calendar', 'Availability', 'Items', 'Settings']) {
-    await expect(sidebar.getByRole('link', { name: label })).toBeVisible()
+    await expect(sidebar.getByRole('link', { name: label, exact: true })).toBeVisible()
   }
-  await sidebar.getByRole('link', { name: 'Calendar' }).click()
+  await sidebar.getByRole('link', { name: 'Calendar', exact: true }).click()
   await expect(page.getByTestId('page-title')).toHaveText('Calendar')
   await expect(page).toHaveURL(/\/rental\/calendar$/)
 })

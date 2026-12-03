@@ -15,6 +15,9 @@ const built = {
   NotificationLog: () => import('./pages/NotificationLogPage.vue'),
   PriceHistory: () => import('./pages/PriceHistoryPage.vue'),
   PriceDemand: () => import('./pages/PriceDemandPage.vue'),
+  TodayBoard: () => import('./pages/TodayBoardPage.vue'),
+  BillingCalendar: () => import('./pages/BillingCalendarPage.vue'),
+  WriteOff: () => import('./pages/WriteOffPage.vue'),
   Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),
@@ -57,6 +60,13 @@ const routes = [
     name: 'Book',
     component: () => import('./pages/BookFlow.vue'),
     meta: { title: 'Book', public: true },
+  },
+  {
+    path: '/unit-360/:name',
+    name: 'Unit360',
+    component: () => import('./pages/Unit360Page.vue'),
+    props: true,
+    meta: { title: 'Unit 360', section: 'Units' },
   },
   {
     path: '/customer/:name',
