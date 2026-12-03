@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import esign
+from frappe_rental.services import contract_insights, esign
 
 
 def _contract(name: str, staff: bool = False):
@@ -148,3 +148,18 @@ def my_contract(name: str) -> dict:
 
 	_signed_in()
 	return contract_views.my_detail(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def summary(name: str) -> dict:
+	"""Plain-language summary for the signed-in customer or staff (F249)."""
+	doc = _contract(name)
+	return {"name": doc.name, "summary": contract_insights.summary(doc.name)}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def renewal_pipeline(months: int = 12) -> dict:
+	"""Staff: contracts ending soon, by month (F240)."""
+	if not frappe.has_permission("Rental Contract", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return contract_insights.renewal_pipeline(months=int(months))
