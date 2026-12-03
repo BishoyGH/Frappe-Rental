@@ -23,7 +23,7 @@ from contextlib import contextmanager
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, get_datetime, getdate, validate_email_address
+from frappe.utils import add_days, cint, flt, get_datetime, getdate, validate_email_address
 
 from frappe_rental.services import booking as booking_service
 from frappe_rental.services import contracts, esign, lifecycle, pricing, public_site, setup_ui
@@ -100,8 +100,11 @@ def extras(item: str) -> list[dict]:
 				"amount": charge.amount,
 				"percent": charge.percent,
 				"applies_per": charge.applies_per,
+				"upsell": cint(charge.is_upsell),
+				"blurb": charge.upsell_blurb or "",
 			}
 		)
+	out.sort(key=lambda e: not e["upsell"])  # recommended add-ons first (F081), rate-card order kept
 	return out
 
 

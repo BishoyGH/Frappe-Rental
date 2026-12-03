@@ -4,6 +4,7 @@ Every function returns plain rows (list of dicts) so the report builder, the API
 """
 
 import frappe
+from frappe import _
 from frappe.utils import add_days, flt, getdate, now_datetime
 
 NOT_REVENUE = ("Draft", "Hold", "Cancelled", "No Show")
@@ -296,4 +297,63 @@ def booking_funnel(from_date, to_date) -> list[dict]:
 			"count": counts.get("booking_cancelled", 0),
 			"pct_of_held": flt(counts.get("booking_cancelled", 0) * 100 / held, 1) if held else 0.0,
 		},
+	]
+
+
+def price_vs_demand(from_date, to_date, rental_type=None) -> list[dict]:
+	"""F131: per day, units booked, occupancy % and the average nightly price paid, to show how price follows demand.
+
+	Counts live bookings (Confirmed, Checked Out, Returned, Closed) by the days each line covers. The daily
+	price of a line is its amount spread over the days it covers.
+	"""
+	from datetime import timedelta
+
+	from frappe.utils import get_datetime
+
+	first, last = getdate(from_date), getdate(to_date)
+	if last < first:
+		frappe.throw(_("The period must end after it starts"))
+	unit_filters = {"status": ["!=", "Retired"], "is_group": 0}
+	if rental_type:
+		unit_filters["rental_type"] = rental_type
+	units = frappe.db.count("Rental Unit", unit_filters)
+	type_sql = "and b.rental_type = %(rtype)s" if rental_type else ""
+	rows = frappe.db.sql(
+		f"""select l.qty, l.amount, coalesce(l.from_datetime, b.from_datetime) as f,
+			coalesce(l.to_datetime, b.to_datetime) as t
+		from `tabRental Booking Line` l join `tabRental Booking` b on b.name = l.parent
+		where b.docstatus = 1 and b.status in %(live)s {type_sql}
+		and date(coalesce(l.from_datetime, b.from_datetime)) <= %(last)s
+		and date(coalesce(l.to_datetime, b.to_datetime)) >= %(first)s""",
+		{
+			"live": ("Confirmed", "Checked Out", "Returned", "Closed"),
+			"rtype": rental_type,
+			"first": first,
+			"last": last,
+		},
+		as_dict=True,
+	)
+	days = {}
+	day = first
+	while day <= last:
+		days[day] = {"booked": 0.0, "revenue": 0.0}
+		day += timedelta(days=1)
+	for r in rows:
+		start, end = getdate(get_datetime(r.f)), getdate(get_datetime(r.t))
+		span = max((end - start).days, 1)
+		qty = flt(r.qty) or 1.0
+		for i in range(span):
+			d = start + timedelta(days=i)
+			if d in days:
+				days[d]["booked"] += qty
+				days[d]["revenue"] += flt(r.amount) / span
+	return [
+		{
+			"date": str(d),
+			"units": units,
+			"booked": flt(v["booked"], 2),
+			"occupancy_pct": flt(v["booked"] * 100 / units, 1) if units else 0.0,
+			"avg_price": flt(v["revenue"] / v["booked"], 2) if v["booked"] else 0.0,
+		}
+		for d, v in days.items()
 	]

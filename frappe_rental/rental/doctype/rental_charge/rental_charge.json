@@ -11,7 +11,10 @@
   "applies_per",
   "column_break_1",
   "item",
-  "item_tax_template"
+  "item_tax_template",
+  "upsell_section",
+  "is_upsell",
+  "upsell_blurb"
  ],
  "fields": [
   {
@@ -64,6 +67,24 @@
    "fieldtype": "Link",
    "label": "Item Tax Template",
    "options": "Item Tax Template"
+  },
+  {
+   "fieldname": "upsell_section",
+   "fieldtype": "Section Break",
+   "label": "Booking-flow upsell"
+  },
+  {
+   "fieldname": "is_upsell",
+   "fieldtype": "Check",
+   "label": "Recommend in booking flow",
+   "default": "0",
+   "description": "Shown first, as a recommended add-on (extras, insurance)."
+  },
+  {
+   "fieldname": "upsell_blurb",
+   "fieldtype": "Small Text",
+   "label": "Upsell text",
+   "depends_on": "is_upsell"
   }
  ],
  "links": [],

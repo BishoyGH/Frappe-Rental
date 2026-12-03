@@ -79,6 +79,21 @@ class TestCheckout(FrappeTestCase):
 			}
 		)
 
+	def test_upsell_extras_are_flagged_and_listed_first(self):
+		item = self.item()
+		plain = svc.extras(item)[0]
+		self.assertEqual((plain["upsell"], plain["blurb"]), (0, ""))
+		frappe.db.set_value(
+			"Rental Charge", self.helmet, {"is_upsell": 1, "upsell_blurb": "Stay safe on the road"}
+		)
+		frappe.clear_document_cache("Rental Charge", self.helmet)
+		try:
+			top = svc.extras(item)[0]
+			self.assertEqual((top["upsell"], top["blurb"]), (1, "Stay safe on the road"))
+		finally:
+			frappe.db.set_value("Rental Charge", self.helmet, {"is_upsell": 0, "upsell_blurb": ""})
+			frappe.clear_document_cache("Rental Charge", self.helmet)
+
 	def test_guest_checkout_creates_account_and_confirms(self):
 		item = self.item()
 		self.assertEqual([e["label"] for e in svc.extras(item)], ["T35 Helmet"])
