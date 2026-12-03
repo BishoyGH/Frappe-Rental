@@ -45,7 +45,7 @@
    "fieldname": "applies_per",
    "fieldtype": "Select",
    "label": "Applies Per",
-   "options": "Booking\nUnit-Time",
+   "options": "Booking\nUnit-Time\nGuest\nGuest-Time",
    "default": "Booking",
    "in_list_view": 1
   },

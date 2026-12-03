@@ -156,12 +156,12 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F028** Gift cards and vouchers sold on the website. (L)
 - [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
-- [ ] **F031** Tourist or city tax per person per night line. (S)
+- [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
 - [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; screen deferred.
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
-- [ ] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S)
+- [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
 - [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
 - [ ] **F038** Price change audit log and rollback. (S)
 

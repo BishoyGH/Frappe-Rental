@@ -341,3 +341,23 @@ class TestPricing(FrappeTestCase):
 				{},
 				"Pro-rata",
 			)
+
+
+class TestGuestCharges(FrappeTestCase):
+	def card(self, **charge):
+		base = {"charge_name": "Tax", "charge_type": "Fixed", "is_mandatory": 1}
+		return {**BASE_CARD, "charges": [{**base, **charge}]}
+
+	def test_per_guest_and_per_guest_night(self):
+		r = req("2026-03-02 10:00", "2026-03-05 10:00", guests=2)  # 3 days
+		fee = quote(r, self.card(amount=5, applies_per="Guest"))
+		self.assertEqual(fee["charges"][0]["amount"], 10)
+		tax = quote(r, self.card(amount=5, applies_per="Guest-Time"))
+		self.assertEqual(tax["charges"][0]["amount"], 30)  # 5 x 2 guests x 3 days
+		self.assertEqual(tax["net_total"], 330)
+
+	def test_guests_default_to_one(self):
+		out = quote(
+			req("2026-03-02 10:00", "2026-03-04 10:00"), self.card(amount=5, applies_per="Guest-Time")
+		)
+		self.assertEqual(out["charges"][0]["amount"], 10)

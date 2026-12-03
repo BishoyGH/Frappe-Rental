@@ -166,6 +166,7 @@ def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 			"to_datetime": end,
 			"timezone": timezone,
 			"qty": line.qty,
+			"guests": doc.get("guests") or 1,
 			"rental_unit": line.rental_unit,
 			"customer_group": customer_group,
 			"seasons": card["seasons"],

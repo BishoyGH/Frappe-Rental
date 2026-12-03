@@ -17,6 +17,7 @@ def quote(
 	customer: str | None = None,
 	location: str | None = None,
 	coupon: str | None = None,
+	guests: int | None = None,
 ) -> dict:
 	"""Price items for a period without saving anything. ``items`` is a list of
 	``{"rental_item", "rental_unit"?, "qty"?}``. Returns lines, charges and totals."""
@@ -33,6 +34,7 @@ def quote(
 		"from_datetime": from_datetime,
 		"to_datetime": to_datetime,
 		"coupon_code": coupon,
+		"guests": guests,
 		"lines": lines,
 	}
 	return booking_api.quote({k: v for k, v in booking.items() if v})
