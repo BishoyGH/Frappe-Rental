@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "in_create": 1,
+ "field_order": [
+  "rate_card",
+  "row_name",
+  "time_unit",
+  "field",
+  "old_value",
+  "new_value",
+  "reverted"
+ ],
+ "fields": [
+  {
+   "fieldname": "rate_card",
+   "fieldtype": "Link",
+   "label": "Rate card",
+   "read_only": 1,
+   "options": "Rental Rate Card",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "row_name",
+   "fieldtype": "Data",
+   "label": "Rate row",
+   "read_only": 1
+  },
+  {
+   "fieldname": "time_unit",
+   "fieldtype": "Data",
+   "label": "Time unit",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "field",
+   "fieldtype": "Data",
+   "label": "Field",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "old_value",
+   "fieldtype": "Data",
+   "label": "Old value",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "new_value",
+   "fieldtype": "Data",
+   "label": "New value",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reverted",
+   "fieldtype": "Check",
+   "label": "Rolled back",
+   "read_only": 1,
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-03 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental",
+ "name": "Rental Price Change",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "delete": 1
+  },
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "autoname": "PCH-.#####",
+ "naming_rule": "Expression (old style)",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "rate_card"
+}

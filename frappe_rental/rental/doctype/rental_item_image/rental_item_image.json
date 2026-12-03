@@ -5,7 +5,9 @@
  "engine": "InnoDB",
  "field_order": [
   "image",
-  "caption"
+  "caption",
+  "media_type",
+  "embed_url"
  ],
  "fields": [
   {
@@ -20,6 +22,22 @@
    "fieldtype": "Data",
    "label": "Caption",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "media_type",
+   "fieldtype": "Select",
+   "label": "Media type",
+   "options": "Image\n360 image\nVideo",
+   "default": "Image",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "embed_url",
+   "fieldtype": "Data",
+   "label": "Embed URL (video or 360 tour)",
+   "options": "URL",
+   "depends_on": "eval:doc.media_type!='Image'",
+   "description": "YouTube, Vimeo or a 360 tour link (https). The image above is the preview."
   }
  ],
  "links": [],

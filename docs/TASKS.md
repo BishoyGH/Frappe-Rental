@@ -163,7 +163,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
 - [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
-- [ ] **F038** Price change audit log and rollback. (S)
+- [x] **F038** Price change audit log and rollback. (S) Rental Price Change log written on every rate card save; history and rollback API (`bulk_price.price_history`, `rollback_price_change`). Deferred: rows added or removed are not logged or rolled back; no screen yet.
 
 ### C. Billing and subscriptions (39-54)
 
@@ -180,7 +180,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F049** Invoice batching by customer email schedule. (S)
 - [ ] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S)
 - [ ] **F051** Rent escalation by index with automatic notice letter. (M)
-- [ ] **F052** Write-off wizard for small balances. (S)
+- [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices.
 - [ ] **F053** Revenue recognition schedule for prepaid long stays. (L)
 - [ ] **F054** Self-billing statements for owners or providers. (M)
 
@@ -209,7 +209,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
-- [ ] **F075** Photo galleries with 360 or video embed. (S)
+- [x] **F075** Photo galleries with 360 or video embed. (S) Rental Item Image gains media type and embed URL (YouTube, Vimeo, Matterport, Kuula only); item page context returns `media`. Deferred: gallery rendering in the item page template.
 - [x] **F076** Item calendar widget showing free dates on the public page. (S) Already delivered with the public item page (T34): a month calendar fed by `api.public.calendar` (see screens/public-item-page-t34.png).
 - [ ] **F077** Multi-language public catalogue with per-language item text. (M)
 - [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.

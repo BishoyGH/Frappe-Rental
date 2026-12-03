@@ -24,7 +24,7 @@ class TestInstallDefaults(FrappeTestCase):
 		snap = self._snapshot()
 		self.assertEqual(snap["roles"], 6)
 		self.assertEqual(snap["item_group"], 1)
-		self.assertEqual(snap["accounts"], 5)
+		self.assertEqual(snap["accounts"], 6)
 		self.assertEqual(snap["warehouses"], 1)
 		settings = frappe.get_single("Rental Settings")
 		for field in (*setup.ACCOUNTS, "rented_out_warehouse", "default_company"):

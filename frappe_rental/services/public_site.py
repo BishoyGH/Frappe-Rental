@@ -10,6 +10,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, get_datetime
 
+from frappe_rental.services import media
 from frappe_rental.services import search as search_service
 
 PAGE = 24
@@ -137,6 +138,7 @@ def item_context(doc) -> dict:
 	return {
 		"structured_data": structured_data(doc, gallery, description, from_rate, card),
 		"gallery": gallery,
+		"media": media.gallery_media(doc),
 		"from_rate": {"rate": from_rate.rate, "time_unit": from_rate.time_unit, "currency": card.currency}
 		if from_rate
 		else None,
