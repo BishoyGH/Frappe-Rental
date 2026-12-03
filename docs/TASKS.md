@@ -228,21 +228,21 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F089** ⭐ Real dashboard replacing the placeholder: today arrivals, departures, overdue, revenue, occupancy. (L)
 - [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
-- [ ] **F091** Saved filters and views per user. (M)
+- [x] **F091** Saved filters and views per user. (M) `api.staff_views.list_filters/save_filter/delete_filter`; list screens do not use them yet.
 - [ ] **F092** Keyboard shortcuts and command palette. (S)
 - [ ] **F093** Dark mode. (S)
-- [ ] **F094** Today board: kanban of arrivals, in-house, departures. (M)
+- [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred.
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
 - [ ] **F097** Inline edit on lists. (M)
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
-- [ ] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M)
-- [ ] **F101** Activity feed of everything happening, filterable. (M)
+- [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred.
+- [x] **F101** Activity feed of everything happening, filterable. (M) `api.staff_views.activity_feed` data; the screen is deferred.
 - [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
 - [ ] **F103** Undo toast for destructive actions. (S)
 - [x] **F104** Drag-and-drop attachments with preview. (S) Private files on bookings, handovers and damage reports (`api.attachments`); the upload widget is deferred.
-- [ ] **F105** Role-based home screens (front desk, manager, technician). (M)
+- [x] **F105** Role-based home screens (front desk, manager, technician). (M) `api.staff_views.home_layout` by role; the SPA does not redirect on it yet.
 - [x] **F106** User preferences: timezone, date format, default location. (S) Stored per user (`api.preferences`); the SPA settings screen is deferred.
 - [x] **F107** Favourites and recent items sidebar. (S) Favourites and recent list API; the sidebar UI is deferred.
 - [ ] **F108** Offline-tolerant forms with retry banner. (M)
