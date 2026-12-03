@@ -89,3 +89,10 @@ def calendar_invite(name: str) -> dict:
 	"""The booking as an .ics file the customer can add to a calendar (F119)."""
 	_signed_in()
 	return portal.calendar_invite(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def extension_quote(name: str, to_datetime: str) -> dict:
+	"""Price of extending my booking to a later end, shown before asking (F087)."""
+	_signed_in()
+	return portal.extension_quote(name, to_datetime)

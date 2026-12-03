@@ -212,3 +212,57 @@ def calendar_invite(name: str) -> dict:
 		"filename": f"{doc.name}.ics",
 		"content": booking_ics.booking_ics(doc, _("Rental {0}").format(doc.name)),
 	}
+
+
+def extension_quote(name: str, to_datetime) -> dict:
+	"""What it would cost to keep a confirmed or running booking longer, and whether the units stay free (F087).
+
+	Nothing is saved. The price is the new total for the longer period minus the current total.
+	"""
+	from frappe.utils import get_datetime
+
+	from frappe_rental.services import availability
+
+	doc = checkout.own_booking(name)
+	if doc.docstatus != 1 or doc.status not in ("Confirmed", "Checked Out"):
+		frappe.throw(_("Only a confirmed or running booking can be extended"))
+	new_end = get_datetime(to_datetime)
+	if new_end <= get_datetime(doc.to_datetime):
+		frappe.throw(_("The new end must be after the current end"))
+	with checkout._as_system():  # the customer's own booking (own_booking above); nothing is saved
+		draft = frappe.get_doc(
+			{
+				"doctype": "Rental Booking",
+				"customer": doc.customer,
+				"rental_type": doc.rental_type,
+				"location": doc.get("location"),
+				"coupon_code": doc.get("coupon_code"),
+				"from_datetime": doc.from_datetime,
+				"to_datetime": new_end,
+				"lines": [
+					{"rental_item": ln.rental_item, "rental_unit": ln.rental_unit, "qty": ln.qty}
+					for ln in doc.lines
+				],
+			}
+		)
+		booking_service.validate_booking(draft)
+		booking_service.apply_pricing(draft)
+		free = all(
+			availability.is_available(
+				ln.rental_unit,
+				doc.to_datetime,
+				new_end,
+				flt(ln.qty) or 1,
+				doc.rental_type,
+				exclude=("Rental Booking", doc.name),
+			)
+			for ln in doc.lines
+			if ln.rental_unit
+		)
+	return {
+		"currency": doc.currency,
+		"current_total": flt(doc.grand_total),
+		"new_total": flt(draft.grand_total),
+		"extra": flt(draft.grand_total) - flt(doc.grand_total),
+		"available": bool(free),
+	}

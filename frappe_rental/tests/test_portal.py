@@ -119,6 +119,17 @@ class TestPortal(FrappeTestCase):
 		self.assertEqual(out["status"], "Cancelled")
 		self.assertEqual(out["cancellation"]["refund"], preview["refund"])
 
+	def test_extension_quote_shows_the_extra_price(self):
+		_user, name = self.customer_booking(self.item(), "2027-07-10", confirm=True)
+		out = api.extension_quote(name, "2027-07-10 14:00")
+		self.assertEqual(out["extra"], 20)  # two more hours at 10
+		self.assertTrue(out["available"])
+		with self.assertRaises(frappe.ValidationError):
+			api.extension_quote(name, "2027-07-10 11:00")  # not later than the current end
+		_user2, held = self.customer_booking(self.item(), "2027-07-11")
+		with self.assertRaises(frappe.ValidationError):
+			api.extension_quote(held, "2027-07-11 14:00")  # still on hold
+
 	def test_invoices_and_documents_are_the_bookings_own(self):
 		item = self.item()
 		_user, name = self.customer_booking(item, "2027-07-01", confirm=True)

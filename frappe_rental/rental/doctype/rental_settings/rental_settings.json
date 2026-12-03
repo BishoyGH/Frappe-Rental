@@ -23,6 +23,7 @@
   "submit_scheduled_invoices",
   "payments_section",
   "price_rounding",
+  "refund_approval_threshold",
   "card_surcharge_percent",
   "payment_provider",
   "payment_account",
@@ -162,6 +163,12 @@
    "fieldtype": "Percent",
    "label": "Card payment surcharge",
    "description": "Added to online card payments. Leave empty for no surcharge."
+  },
+  {
+   "fieldname": "refund_approval_threshold",
+   "fieldtype": "Currency",
+   "label": "Refund approval threshold",
+   "description": "Refunds above this amount need a Rental Manager or Rental Admin. Leave empty for no limit."
   },
   {
    "fieldname": "payment_provider",

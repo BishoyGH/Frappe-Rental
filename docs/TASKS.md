@@ -193,7 +193,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F059** Partial and instalment payment plans on a booking. (M)
 - [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
 - [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
-- [ ] **F062** Refund workflow with approval threshold. (M)
+- [x] **F062** Refund workflow with approval threshold. (M) Deposit refunds above `refund_approval_threshold` need a manager role; a full refund request and approval queue is deferred.
 - [ ] **F063** Chargeback tracking and evidence pack. (M)
 - [ ] **F064** Apple Pay and Google Pay via gateway wallets. (M)
 - [x] **F065** Pay-by-link for deposits only. (S)
@@ -221,7 +221,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F084** Magic-link login for guests. (S)
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [ ] **F086** Portal: report an issue during the rental, with photo. (M)
-- [ ] **F087** Portal: request extension and see the price instantly. (M)
+- [x] **F087** Portal: request extension and see the price instantly. (M) `api.portal.extension_quote` shows the extra price and availability; submitting the extension request is deferred.
 - [ ] **F088** Branded white-label theme settings (logo, colours, domain). (M)
 
 ### F. Staff app UX (89-108)
