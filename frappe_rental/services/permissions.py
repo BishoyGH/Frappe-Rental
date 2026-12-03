@@ -79,6 +79,12 @@ MATRIX = {
 		"Rental Accountant": "r",
 		"System Manager": "rd",
 	},
+	"Rental Price Change": {
+		"Rental Admin": "r",
+		"Rental Manager": "r",
+		"Rental Accountant": "r",
+		"System Manager": "rd",
+	},
 	"Rental Block": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwcd",

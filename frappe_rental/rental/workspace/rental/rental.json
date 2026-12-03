@@ -167,6 +167,17 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Price Change",
+   "link_count": 0,
+   "link_to": "Rental Price Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Waitlist Entry",
    "link_count": 0,
    "link_to": "Rental Waitlist Entry",
@@ -400,7 +411,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-27 00:00:00.000000",
+ "modified": "2026-12-03 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",
