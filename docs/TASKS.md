@@ -125,14 +125,14 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F001** ⭐ Recurring bookings: weekly or monthly repeat rule that creates a series of bookings with conflict report. (L) API and service; repeat controls in the booking form deferred.
 - [x] **F002** ⭐ Group and multi-unit bookings: one booking, many units, split by guest or department. (M)
-- [x] **F003** Booking templates: save a line set (unit, extras, duration) and reuse it. (S) New DocType Rental Booking Template; `api.booking.save_template` and `create_from_template`; the SPA buttons are deferred.
-- [x] **F004** Quick rebook: "book again" from a past booking with new dates. (S) API only; button on booking detail deferred.
+- [x] **F003** Booking templates: save a line set (unit, extras, duration) and reuse it. (S) New DocType Rental Booking Template; `api.booking.save_template` and `create_from_template`; booking page has a Save as template panel; a New from template screen is still deferred.
+- [x] **F004** Quick rebook: "book again" from a past booking with new dates. (S) API plus a Book again panel on the booking page.
 - [ ] **F005** Early check-in and late check-out requests with approve flow and fee. (M)
 - [ ] **F006** Booking amendment history with diff view and who changed what. (M)
 - [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
 - [ ] **F008** Minimum and maximum stay rules per season and per day of week. (M)
 - [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
-- [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Filter UI deferred.
+- [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Source filter, column and grouping on the bookings list.
 - [x] **F011** Internal notes and @mentions on bookings. (S) Notes are comments (shown in activity); `@email` mentions notify users who can read the booking.
 - [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
 - [ ] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M)
@@ -158,7 +158,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
 - [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
-- [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; screen deferred.
+- [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
