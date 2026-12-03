@@ -495,6 +495,18 @@
    "options": "Rental Contract Milestone"
   },
   {
+   "fieldname": "price_overrides_section",
+   "fieldtype": "Section Break",
+   "label": "Price overrides"
+  },
+  {
+   "fieldname": "price_overrides",
+   "fieldtype": "Table",
+   "label": "Price overrides",
+   "options": "Rental Contract Price Override",
+   "description": "Contract rates replace the rate card rate for these items on bookings linked to this contract."
+  },
+  {
    "fieldname": "visits_section",
    "fieldtype": "Section Break",
    "label": "Visits",

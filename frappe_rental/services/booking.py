@@ -170,6 +170,7 @@ def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 			"rental_unit": line.rental_unit,
 			"customer_group": customer_group,
 			"seasons": card["seasons"],
+			"rate_overrides": contract_overrides(doc.get("rental_contract"), line.rental_item),
 			"group_discount_pct": line.discount_pct,
 			"coupon_discount_pct": coupon_pct,
 			"precision": precision,
@@ -179,6 +180,19 @@ def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 		except pricing.PricingError as e:
 			frappe.throw(_("Row {0}: {1}").format(line.idx, _(str(e))))
 	return out
+
+
+def contract_overrides(contract: str | None, rental_item: str | None) -> list[dict]:
+	"""Contract rates (F239) for an item, only while the contract is running."""
+	if not contract or not rental_item:
+		return []
+	if frappe.db.get_value("Rental Contract", contract, "status") not in ("Active", "Ending"):
+		return []
+	return frappe.get_all(
+		"Rental Contract Price Override",
+		filters={"parent": contract, "parenttype": "Rental Contract", "rental_item": rental_item},
+		fields=["time_unit", "rate"],
+	)
 
 
 def load_rate_card(name: str) -> dict:

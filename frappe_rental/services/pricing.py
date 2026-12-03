@@ -10,6 +10,8 @@ Request keys:
   uses                        count for the "Use" time unit (default 1)
   rental_unit, customer_group optional, for unit-specific and group rates
   seasons                     {season_name: (from_date, to_date)} for rows that name a season
+  rate_overrides              [{"time_unit": optional, "rate"}] contract rates that replace the card rate
+                              of the chosen row (F239); a row naming the unit wins over one that does not
   group_discount_pct          customer group discount (step 5)
   coupon_discount_pct         coupon discount (step 6), applied after the group discount
   tax_rate                    percent applied to the net total (step 8)
@@ -49,6 +51,7 @@ def quote(request: dict, card: dict, hooks: list | None = None) -> dict:
 	if not choice:
 		raise PricingError("No rate on the card matches this booking")
 	row, units = choice
+	row = _override_rate(row, request.get("rate_overrides"))
 
 	base = flt(flt(row["rate"]) * units * qty, precision)
 	if card.get("rounding_mode") == "Minimum charge":
@@ -82,6 +85,15 @@ def quote(request: dict, card: dict, hooks: list | None = None) -> dict:
 	for hook in hooks or []:
 		result = hook(request, result) or result
 	return result
+
+
+def _override_rate(row: dict, overrides: list | None) -> dict:
+	"""Swap in the contract rate for the chosen row's billing unit, when there is one."""
+	matching = [o for o in overrides or [] if not o.get("time_unit") or o["time_unit"] == row["time_unit"]]
+	if not matching:
+		return row
+	best = max(matching, key=lambda o: bool(o.get("time_unit")))
+	return {**row, "rate": flt(best["rate"])}
 
 
 def quote_with_hooks(request: dict, card: dict) -> dict:

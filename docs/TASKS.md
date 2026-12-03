@@ -312,7 +312,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F160** Photo annotation for damage. (M)
 - [ ] **F161** Signature pad optimised for touch. (S)
 - [ ] **F162** Voice notes on handover and visits. (M)
-- [ ] **F163** Geolocation stamp on handover and return. (S)
+- [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; capture button in the handover screen deferred.
 - [ ] **F164** Route planning for deliveries and pickups. (M)
 - [ ] **F165** Mobile today view with swipe actions. (M)
 - [ ] **F166** NFC tag support for units. (M)
@@ -409,7 +409,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F236** Multi-site contracts with per-site schedules. (M)
 - [ ] **F237** Clause library versions with change comparison. (M)
 - [ ] **F238** Bulk contract generation from templates. (M)
-- [ ] **F239** Customer-specific price override on contracts. (S)
+- [x] **F239** Customer-specific price override on contracts. (S) `price_overrides` table (item, optional unit, rate) on the contract; `rate_overrides` key in `pricing.quote`; allocation rates still win; contract screen deferred.
 - [x] **F240** Contract expiry heatmap and renewal pipeline. (S) `contract.renewal_pipeline` API (ending per month, auto-renew count); heatmap screen deferred.
 
 ### R. Automation and AI assistance (241-250)
