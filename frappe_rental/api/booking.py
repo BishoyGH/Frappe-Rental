@@ -397,6 +397,8 @@ def _handover(name: str, handover_type: str, scans, lines, geo: dict | None = No
 		keep = {
 			k: row.get(k) for k in ("rental_unit", "qty", "condition", "meter_reading", "notes") if row.get(k)
 		}
+		if row.get("fuel_level") not in (None, ""):  # 0 % is a real reading
+			keep["fuel_level"] = row["fuel_level"]
 		existing = next((ln for ln in doc.lines if ln.rental_unit == keep.get("rental_unit")), None)
 		if existing:
 			existing.update(keep)

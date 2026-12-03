@@ -56,6 +56,33 @@
         <p v-else class="mb-4 text-ink-gray-5">{{ __('No billing plan on this contract.') }}</p>
       </div>
 
+      <div v-else-if="tab === 'Milestones'" data-testid="ct-milestones">
+        <table class="mb-6 w-full max-w-3xl border-collapse">
+          <thead><tr><th v-for="h in ['Due', 'Milestone', 'Remind days before', 'Status']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+          <tbody>
+            <tr v-for="m in c.milestones" :key="m.title + m.due_date" data-testid="ct-milestone">
+              <td :class="td">{{ fmtDate(m.due_date) }}</td>
+              <td :class="td">{{ m.title }}</td>
+              <td :class="td">{{ m.reminder_days }}</td>
+              <td :class="td"><Badge :label="m.done ? __('Done') : __('Open')" :theme="m.done ? 'green' : 'gray'" /></td>
+            </tr>
+            <tr v-if="!c.milestones.length"><td colspan="4" :class="td + ' text-ink-gray-5'">{{ __('No milestones.') }}</td></tr>
+          </tbody>
+        </table>
+        <h3 class="mb-1 font-semibold">{{ __('Price overrides') }}</h3>
+        <table class="w-full max-w-3xl border-collapse" data-testid="ct-overrides">
+          <thead><tr><th v-for="h in ['Item', 'Time unit', 'Contract rate']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+          <tbody>
+            <tr v-for="o in c.price_overrides" :key="o.rental_item + o.time_unit">
+              <td :class="td">{{ o.rental_item }}</td>
+              <td :class="td">{{ o.time_unit || __('Any') }}</td>
+              <td :class="td">{{ Number(o.rate).toFixed(2) }} {{ c.currency || '' }}</td>
+            </tr>
+            <tr v-if="!c.price_overrides.length"><td colspan="3" :class="td + ' text-ink-gray-5'">{{ __('The rate card applies.') }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <div v-else data-testid="ct-visits">
         <table class="w-full min-w-[640px] border-collapse">
           <thead><tr><th v-for="h in ['Planned', 'Type', 'Status', 'Technician', 'Response due', 'SLA']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
@@ -97,7 +124,7 @@ import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
-const TABS = ['Overview', 'Terms', 'Allocations', 'Billing', 'Bookings and visits']
+const TABS = ['Overview', 'Terms', 'Allocations', 'Billing', 'Milestones', 'Bookings and visits']
 const th = 'bg-surface-gray-1 px-2.5 py-1.5 text-start text-sm font-medium text-ink-gray-5'
 const td = 'border-b px-2.5 py-2 text-ink-gray-7'
 const tab = ref('Overview')

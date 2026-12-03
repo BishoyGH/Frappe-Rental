@@ -51,6 +51,17 @@ class TestContractViews(FrappeTestCase):
 			self.assertIn(tab, d)
 		self.assertEqual(d["billing"]["bookings"], [])
 
+	def test_detail_lists_milestones_and_price_overrides(self):
+		doc = make_contract()
+		doc.append(
+			"milestones", {"title": "Insurance certificate", "due_date": "2030-02-01", "reminder_days": 7}
+		)
+		doc.append("milestones", {"title": "First review", "due_date": "2030-01-01", "reminder_days": 3})
+		doc.save()
+		out = api.detail(doc.name)
+		self.assertEqual([m["title"] for m in out["milestones"]], ["First review", "Insurance certificate"])
+		self.assertEqual(out["price_overrides"], [])
+
 	def test_customers_see_only_their_own_offered_contracts(self):
 		mine, theirs = active(), active()
 		draft = make_contract(customer=mine.customer)

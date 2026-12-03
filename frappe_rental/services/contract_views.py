@@ -187,6 +187,14 @@ def detail(name: str) -> dict:
 		"allocations": _allocations(doc),
 		"billing": {"plan": _plan(doc), "bookings": _bookings(doc)},
 		"visits": _visits(doc),
+		"milestones": [
+			{"title": m.title, "due_date": m.due_date, "done": m.done, "reminder_days": m.reminder_days}
+			for m in sorted(doc.get("milestones") or [], key=lambda m: str(m.due_date))
+		],
+		"price_overrides": [
+			{"rental_item": o.rental_item, "time_unit": o.time_unit, "rate": o.rate}
+			for o in doc.get("price_overrides") or []
+		],
 		"amendments": [
 			{"effective_date": a.get("effective_date"), "reason": a.get("reason")}
 			for a in doc.get("amendments") or []
