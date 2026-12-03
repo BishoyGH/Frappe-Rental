@@ -360,3 +360,5 @@ Rental: daily digest,التأجير: الملخص اليومي
 Log in to save items,سجّل الدخول لحفظ العناصر
 The period must end on or after its start,يجب أن تنتهي الفترة في تاريخ بدايتها أو بعده
 "The change date must fall inside the period, after its first day",يجب أن يقع تاريخ التغيير داخل الفترة وبعد يومها الأول
+Only a confirmed or running booking can be extended,يمكن تمديد الحجز المؤكد أو الجاري فقط
+The new end must be after the current end,يجب أن تكون النهاية الجديدة بعد النهاية الحالية
