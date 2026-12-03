@@ -42,6 +42,7 @@
   "grand_total",
   "column_break_3",
   "deposit_required",
+  "deposit_waived",
   "deposit_paid",
   "balance",
   "links_section",
@@ -270,6 +271,14 @@
    "label": "Deposit Required",
    "options": "currency",
    "read_only": 1
+  },
+  {
+   "fieldname": "deposit_waived",
+   "fieldtype": "Check",
+   "label": "Deposit Waived",
+   "default": "0",
+   "no_copy": 1,
+   "description": "The customer pays a waiver fee (a charge on this booking) instead of a deposit"
   },
   {
    "fieldname": "deposit_paid",

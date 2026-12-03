@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import discount_rules, pricing, rounding, stay_rules
+from frappe_rental.services import deposit_waiver, discount_rules, pricing, rounding, stay_rules
 from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
@@ -143,12 +143,15 @@ def apply_pricing(doc) -> None:
 			"charges",
 			{"charge": row.charge, "description": row.description, "amount": row.amount, "is_manual": 1},
 		)
+	deposit_waiver.sync(doc, precision)
 	doc.net_total = flt(
 		sum(flt(line.amount) for line in doc.lines) + sum(flt(c.amount) for c in doc.charges), precision
 	)
 	doc.total_taxes = flt(doc.net_total * tax_rate(doc.taxes_and_charges) / 100, precision)
 	doc.grand_total = flt(doc.net_total + doc.total_taxes, precision)
-	doc.deposit_required = deposit_amount(doc.rental_type, doc.grand_total, precision)
+	doc.deposit_required = (
+		0 if doc.get("deposit_waived") else deposit_amount(doc.rental_type, doc.grand_total, precision)
+	)
 	doc.balance = flt(doc.grand_total - flt(doc.deposit_paid), precision)
 
 

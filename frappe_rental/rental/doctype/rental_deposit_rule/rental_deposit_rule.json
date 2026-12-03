@@ -9,6 +9,7 @@
   "percent",
   "amount",
   "refundable",
+  "waiver_percent",
   "liability_account"
  ],
  "fields": [
@@ -44,6 +45,12 @@
    "fieldtype": "Check",
    "label": "Refundable",
    "default": "1"
+  },
+  {
+   "fieldname": "waiver_percent",
+   "fieldtype": "Percent",
+   "label": "Waiver Fee Percent",
+   "description": "A customer may pay this percent of the booking instead of leaving a deposit. The fee is not refunded. 0 = not offered"
   },
   {
    "fieldname": "liability_account",
