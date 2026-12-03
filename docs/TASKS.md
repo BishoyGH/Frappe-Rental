@@ -210,7 +210,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
 - [ ] **F075** Photo galleries with 360 or video embed. (S)
-- [ ] **F076** Item calendar widget showing free dates on the public page. (S)
+- [x] **F076** Item calendar widget showing free dates on the public page. (S) Already delivered with the public item page (T34): a month calendar fed by `api.public.calendar` (see screens/public-item-page-t34.png).
 - [ ] **F077** Multi-language public catalogue with per-language item text. (M)
 - [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
 - [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
