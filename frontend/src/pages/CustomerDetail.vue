@@ -19,6 +19,7 @@
         </div>
         <p v-if="prefsError" class="px-3 pb-3 text-ink-red-4" data-testid="c360-prefs-error">{{ prefsError }}</p>
       </section>
+      <CustomerRewards :customer="name" />
       <div class="grid gap-3 md:grid-cols-2">
         <section v-for="s in sections" :key="s.key" class="rounded border">
           <h3 class="border-b px-3 py-2 font-medium">{{ s.label }} ({{ data[s.key].length }})</h3>
@@ -39,6 +40,7 @@
 <script setup>
 import { Button, FormControl } from 'frappe-ui'
 import { computed, onMounted, reactive, ref } from 'vue'
+import CustomerRewards from '../components/CustomerRewards.vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
 import { __ } from '../lib/translate'
