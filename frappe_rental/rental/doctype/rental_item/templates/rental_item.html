@@ -28,6 +28,19 @@
 			<dl>{% for row in doc.attributes %}<dt>{{ row.attribute }}</dt><dd>{{ row.value }}</dd>{% endfor %}</dl>
 			{% endif %}
 
+			{% if reviews and reviews.count %}
+			<h2 class="h4 mt-4">{{ _("Reviews") }}</h2>
+			<p data-testid="review-summary"><strong>{{ reviews.average }}</strong> / 5 · {{ _("{0} reviews").format(reviews.count) }}</p>
+			{% for r in reviews.reviews %}
+			<div class="mb-3" data-testid="review">
+				<div><span aria-label="{{ _('{0} out of 5').format(r.rating) }}">{{ "★" * r.rating }}{{ "☆" * (5 - r.rating) }}</span> <strong>{{ r.title or "" }}</strong></div>
+				<div class="small text-muted">{{ r.name }} · {{ frappe.format_date(r.date) }}</div>
+				{% if r.comment %}<div>{{ r.comment }}</div>{% endif %}
+				{% if r.reply %}<div class="small border-start ps-2 mt-1">{{ r.reply }}</div>{% endif %}
+			</div>
+			{% endfor %}
+			{% endif %}
+
 			<h2 class="h4 mt-4">{{ _("Availability") }}</h2>
 			<div class="d-flex align-items-center gap-2 mb-2">
 				<button type="button" class="btn btn-sm btn-default" data-cal="-1" aria-label="{{ _('Previous month') }}">‹</button>

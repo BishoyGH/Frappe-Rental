@@ -206,7 +206,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
 - [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
 - [x] **F071** Saved guest profiles and companions. (S) `api.wishlist.companions/save_companions`; the booking form does not use them yet.
-- [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
+- [x] **F072** Reviews and ratings after return, moderated, shown on item pages. (M) Reviews (`Rental Review`, `services/reviews.py`, `api.review`): one per returned booking, starts Pending, staff approve or reject with an optional public reply; approved reviews, the average and the count show on the public item page (first name and initial only). Deferred: staff moderation screen and portal review form.
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
 - [x] **F075** Photo galleries with 360 or video embed. (S) Rental Item Image gains media type and embed URL (YouTube, Vimeo, Matterport, Kuula only); item page context returns `media`. Deferred: gallery rendering in the item page template.
