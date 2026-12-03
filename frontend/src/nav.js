@@ -9,6 +9,7 @@ export const sections = [
       { label: 'Availability', route: 'Availability', icon: 'search' },
       { label: 'Contracts', route: 'Contracts', icon: 'file-text' },
       { label: 'Handovers', route: 'Handovers', icon: 'package' },
+      { label: 'Today board', route: 'TodayBoard', icon: 'layout-dashboard' },
     ],
   },
   {
