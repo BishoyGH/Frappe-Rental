@@ -112,20 +112,27 @@ def deliver(to: str, template: str, language: str, params: list) -> bool:
 		return False
 
 
-def dispatch(log) -> None:
+def dispatch(log) -> bool:
+	"""Send the mapped template for ``log``. True when handed on; False when skipped or parked (F121)."""
 	if not frappe.db.get_single_value("Rental Settings", "whatsapp_provider"):
-		return
+		return False
 	templates = parse_templates(frappe.db.get_single_value("Rental Settings", "whatsapp_templates"))
 	if log.event not in templates:
-		return
+		return False
 	number, name = recipient(log.customer)
 	if not number:
-		return
+		return False
 	template, language = templates[log.event]
 	preferred, muted = preferences(log.customer)
 	if log.event in muted:
-		return
+		return False
 	language = preferred or language
+	from frappe_rental.services import outbound
+
+	if outbound.reason_to_wait(log.customer):
+		outbound.park(log.name)
+		return False
+	outbound.record(log.customer)
 	params = [name, log.reference_name]
 	if frappe.flags.in_test:
 		deliver(number, template, language, params)
@@ -139,6 +146,7 @@ def dispatch(log) -> None:
 			enqueue_after_commit=True,
 			queue="short",
 		)
+	return True
 
 
 def send_payment_link(booking, purpose: str = "Balance") -> dict:

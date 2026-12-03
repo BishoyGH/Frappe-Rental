@@ -59,6 +59,7 @@ scheduler_events = {
 		"frappe_rental.services.housekeeping.check_overdue",
 		"frappe_rental.services.ical.sync_all",
 		"frappe_rental.services.staff_alerts.escalate_unread",
+		"frappe_rental.services.outbound.release_deferred",
 	],
 }
 

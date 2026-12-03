@@ -45,7 +45,11 @@
   "whatsapp_provider",
   "whatsapp_phone_number_id",
   "whatsapp_token",
-  "whatsapp_templates"
+  "whatsapp_templates",
+  "outbound_section",
+  "quiet_hours_start",
+  "quiet_hours_end",
+  "outbound_limit_per_hour"
  ],
  "fields": [
   {
@@ -295,6 +299,29 @@
    "label": "Templates",
    "depends_on": "eval:doc.whatsapp_provider",
    "description": "One per line: event=template_name or event=template_name:language (default en). Each template takes the customer name and the reference as its two variables."
+  },
+  {
+   "fieldname": "outbound_section",
+   "fieldtype": "Section Break",
+   "label": "Outbound message limits"
+  },
+  {
+   "fieldname": "quiet_hours_start",
+   "fieldtype": "Time",
+   "label": "Quiet hours start",
+   "description": "Customer messages (WhatsApp) wait until quiet hours end. Leave both empty to send any time."
+  },
+  {
+   "fieldname": "quiet_hours_end",
+   "fieldtype": "Time",
+   "label": "Quiet hours end"
+  },
+  {
+   "fieldname": "outbound_limit_per_hour",
+   "fieldtype": "Int",
+   "label": "Messages per customer per hour",
+   "default": "0",
+   "description": "Extra messages wait for the next hour. 0 means no limit."
   },
   {
    "fieldname": "escalate_after_hours",
