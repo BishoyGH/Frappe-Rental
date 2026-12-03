@@ -483,6 +483,18 @@
    "allow_on_submit": 1
   },
   {
+   "fieldname": "milestones_section",
+   "fieldtype": "Section Break",
+   "label": "Milestones",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Rental Contract Milestone"
+  },
+  {
    "fieldname": "visits_section",
    "fieldtype": "Section Break",
    "label": "Visits",

@@ -200,7 +200,8 @@ def bulk_action(names: str | list, action: str, tag: str | None = None) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-def add_note(name: str, text: str) -> dict:
+@idempotent
+def add_note(name: str, text: str, idempotency_key: str | None = None) -> dict:
 	"""Internal note on a booking; ``@email`` mentions notify the named users (F011)."""
 	return booking_notes.add_note(_get(name, "write"), text)
 
@@ -215,7 +216,10 @@ def save_template(name: str, template_name: str, description: str | None = None)
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=CREATE_LIMIT, seconds=60)
-def create_from_template(template: str, customer: str, from_datetime: str) -> dict:
+@idempotent
+def create_from_template(
+	template: str, customer: str, from_datetime: str, idempotency_key: str | None = None
+) -> dict:
 	"""A new draft booking from a template for a customer, starting at ``from_datetime`` (F003)."""
 	if not frappe.has_permission("Rental Booking", "create"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
@@ -226,7 +230,8 @@ def create_from_template(template: str, customer: str, from_datetime: str) -> di
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=CREATE_LIMIT, seconds=60)
-def rebook(booking: str, from_datetime: str, to_datetime: str) -> dict:
+@idempotent
+def rebook(booking: str, from_datetime: str, to_datetime: str, idempotency_key: str | None = None) -> dict:
 	"""Book again: a new draft with the same customer and items on new dates."""
 	if not frappe.has_permission("Rental Booking", "create"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)

@@ -51,6 +51,7 @@ scheduler_events = {
 		"frappe_rental.services.digest.send_daily",
 		"frappe_rental.services.digest.send_weekly",
 		"frappe_rental.services.unit_expiry.check",
+		"frappe_rental.services.milestones.run",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",
@@ -59,6 +60,7 @@ scheduler_events = {
 		"frappe_rental.services.housekeeping.check_overdue",
 		"frappe_rental.services.ical.sync_all",
 		"frappe_rental.services.staff_alerts.escalate_unread",
+		"frappe_rental.services.outbound.release_deferred",
 	],
 }
 
