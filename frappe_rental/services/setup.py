@@ -24,6 +24,7 @@ ACCOUNTS = {
 	"damage_recovery_account": ("Damage Recovery", "Income"),
 	"deposit_forfeiture_income_account": ("Deposit Forfeiture Income", "Income"),
 	"deposit_liability_account": ("Customer Deposits (Rental)", "Liability"),
+	"write_off_account": ("Rental Write-offs", "Expense"),
 }
 
 

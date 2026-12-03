@@ -19,6 +19,8 @@
   "late_fee_income_account",
   "damage_recovery_account",
   "deposit_forfeiture_income_account",
+  "write_off_account",
+  "write_off_limit",
   "rented_out_warehouse",
   "submit_scheduled_invoices",
   "payments_section",
@@ -133,6 +135,19 @@
    "fieldtype": "Link",
    "label": "Deposit Forfeiture Income",
    "options": "Account"
+  },
+  {
+   "fieldname": "write_off_account",
+   "fieldtype": "Link",
+   "label": "Small Balance Write-off",
+   "options": "Account",
+   "description": "Expense account debited when staff write off a small unpaid balance."
+  },
+  {
+   "fieldname": "write_off_limit",
+   "fieldtype": "Currency",
+   "label": "Write-off Limit",
+   "description": "Largest balance one invoice may be written off with the wizard. 0 turns the wizard off."
   },
   {
    "fieldname": "rented_out_warehouse",

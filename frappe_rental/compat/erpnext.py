@@ -332,3 +332,45 @@ def make_invoice_payment(sales_invoice: str, amount, paid_to: str, reference: st
 	pe.insert()
 	pe.submit()
 	return pe.name
+
+
+def make_write_off_entry(sales_invoice: str, amount, expense_account: str) -> str:
+	"""Submit a Journal Entry that clears ``amount`` of a Sales Invoice against an expense account.
+
+	Debits ``expense_account`` and credits the invoice's receivable account with the customer as party and the
+	invoice as reference, which is how ERPNext reduces the outstanding amount from a Journal Entry. Works the
+	same on v15 and v16. Remove only if ERPNext adds a public write-off API.
+	"""
+	si = frappe.get_doc("Sales Invoice", sales_invoice)
+	je = frappe.new_doc("Journal Entry")
+	je.update(
+		{
+			"voucher_type": "Write Off Entry",
+			"company": si.company,
+			"posting_date": frappe.utils.nowdate(),
+			"user_remark": f"Write-off of small balance on {si.name}",
+		}
+	)
+	je.append(
+		"accounts",
+		{
+			"account": expense_account,
+			"debit_in_account_currency": amount,
+			"cost_center": si.cost_center or frappe.get_cached_value("Company", si.company, "cost_center"),
+		},
+	)
+	je.append(
+		"accounts",
+		{
+			"account": si.debit_to,
+			"party_type": "Customer",
+			"party": si.customer,
+			"credit_in_account_currency": amount,
+			"reference_type": "Sales Invoice",
+			"reference_name": si.name,
+		},
+	)
+	je.flags.ignore_permissions = True  # the caller checks the write-off permission
+	je.insert()
+	je.submit()
+	return je.name
