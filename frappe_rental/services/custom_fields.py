@@ -79,6 +79,15 @@ CUSTOM_FIELDS = {
 			"module": "Rental",
 		},
 		{
+			"fieldname": "rental_invoice_batch",
+			"label": "Rental Invoice Batching",
+			"description": "Hold due rental invoices and send them together on this schedule",
+			"fieldtype": "Select",
+			"options": "\nWeekly\nMonthly",
+			"insert_after": "rental_consolidate_invoices",
+			"module": "Rental",
+		},
+		{
 			"fieldname": "rental_preferences",
 			"label": "Rental Preferences",
 			"description": "Copied to new bookings, e.g. accessible room, quiet floor",
