@@ -217,7 +217,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F080** Customer chat or message thread per booking. (M)
 - [x] **F081** Upsell step in the booking flow (extras, insurance). (S) Rental Charge `is_upsell` and `upsell_blurb`; the Extras step shows them first as recommended add-ons. Insurance as a bookable product is F067.
 - [ ] **F082** Add-on shop: buy extras after booking. (M)
-- [ ] **F083** Referral links with reward. (M)
+- [x] **F083** Referral links with reward. (M) One code per customer (`Rental Referral`, `services/referrals.py`, `api.referral`); a new customer applies it before their first rental; the referrer gets `referral_reward` as credit (F043) once, when that rental is returned. Self-referral and repeat referrers are refused. Deferred: shareable link landing page and sign-up form field.
 - [x] **F084** Magic-link login for guests. (S) `health.magic_link_enable` turns on Frappe's email sign-in link with a short expiry; login-page button copy deferred.
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [ ] **F086** Portal: report an issue during the rental, with photo. (M)

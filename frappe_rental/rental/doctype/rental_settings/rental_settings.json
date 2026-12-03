@@ -53,7 +53,9 @@
   "loyalty_section",
   "loyalty_enabled",
   "loyalty_points_per_unit",
-  "loyalty_point_value"
+  "loyalty_point_value",
+  "referral_section",
+  "referral_reward"
  ],
  "fields": [
   {
@@ -360,6 +362,17 @@
    "default": "0.01",
    "depends_on": "loyalty_enabled",
    "description": "Credit a customer gets per point redeemed"
+  },
+  {
+   "fieldname": "referral_section",
+   "fieldtype": "Section Break",
+   "label": "Referrals"
+  },
+  {
+   "fieldname": "referral_reward",
+   "fieldtype": "Currency",
+   "label": "Referral Reward",
+   "description": "Credit the referrer gets when the friend's first rental is returned. 0 = referrals off"
   }
  ],
  "issingle": 1,

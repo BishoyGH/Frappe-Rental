@@ -34,7 +34,10 @@ jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}
 rental_pricing_hooks = []
 
 # Handlers called with (event, log) each time a rental event fires (see docs/EVENTS.md).
-rental_event_handlers = ["frappe_rental.services.loyalty.on_event"]
+rental_event_handlers = [
+	"frappe_rental.services.loyalty.on_event",
+	"frappe_rental.services.referrals.on_event",
+]
 
 scheduler_events = {
 	"cron": {
