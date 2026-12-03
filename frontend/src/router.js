@@ -19,6 +19,7 @@ const built = {
   BillingCalendar: () => import('./pages/BillingCalendarPage.vue'),
   WriteOff: () => import('./pages/WriteOffPage.vue'),
   ActivityFeed: () => import('./pages/ActivityFeedPage.vue'),
+  UnitExpiry: () => import('./pages/UnitExpiryPage.vue'),
   Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),

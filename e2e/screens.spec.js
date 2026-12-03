@@ -12,6 +12,7 @@ const SCREENS = {
   'billing-calendar': '/rental/billing-calendar',
   'write-off': '/rental/write-off',
   'activity-feed': '/rental/activity-feed',
+  'unit-expiry': '/rental/unit-expiry',
   audit: '/rental/audit-trail',
   'notification-log': '/rental/notification-log',
   'price-changes': '/rental/price-changes',
