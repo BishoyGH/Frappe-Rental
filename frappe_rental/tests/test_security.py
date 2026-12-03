@@ -16,6 +16,7 @@ GUEST_METHODS = {
 	"payment.stripe_webhook",
 	"payment.tap_webhook",
 	"ical.feed",
+	"health.check",
 }
 
 

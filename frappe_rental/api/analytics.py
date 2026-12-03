@@ -54,3 +54,10 @@ def stay_kpis(
 def year_over_year(from_date: str, to_date: str, company: str | None = None) -> dict:
 	_need("Sales Invoice")
 	return analytics.year_over_year(from_date, to_date, company)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def staff_performance(from_date: str, to_date: str) -> list[dict]:
+	_need("Rental Booking")
+	_need("Rental Handover")
+	return analytics.staff_performance(from_date, to_date)

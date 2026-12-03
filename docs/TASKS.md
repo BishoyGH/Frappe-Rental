@@ -280,7 +280,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
 - [ ] **F136** Booking funnel (search, quote, hold, confirm). (M)
-- [ ] **F137** Staff performance (bookings, handover time). (S)
+- [x] **F137** Staff performance (bookings, handover time). (S) Bookings and handovers per user; handover time deferred.
 - [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
 - [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)
 - [x] **F140** Benchmark against previous year with comparison toggles. (S) Revenue only, API and tests; toggle UI deferred.
@@ -341,10 +341,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F183** Archive old bookings to cold tables. (L)
 - [ ] **F184** Search index with fast fuzzy match. (M)
 - [ ] **F185** Load tests in CI with budget thresholds. (M)
-- [ ] **F186** Health-check endpoint and status page. (S)
+- [x] **F186** Health-check endpoint and status page. (S) Public `health.check` (database, cache) for monitors; status page UI deferred.
 - [ ] **F187** Idempotency keys on all public POSTs. (S)
 - [ ] **F188** Lock monitoring for availability contention. (M)
-- [ ] **F189** Database maintenance command (reindex, vacuum). (S)
+- [x] **F189** Database maintenance command (reindex, vacuum). (S) `bench rental-db-maintenance` runs ANALYZE on rental tables; reindex and vacuum left to the DBA.
 - [ ] **F190** Bundle size budget and lazy loaded routes. (S)
 
 ### M. Accessibility and i18n (191-200)
@@ -382,7 +382,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F215** Template gallery (hotel, car, equipment, studio). (M)
 - [ ] **F216** Embedded help and docs search. (M)
 - [ ] **F217** Video walkthrough scripts and screenshots auto-generated. (S)
-- [ ] **F218** Setup health check page listing missing config. (S)
+- [x] **F218** Setup health check page listing missing config. (S) API `health.setup_issues`; page deferred.
 
 ### P. Assets, maintenance and fleet (219-230)
 
