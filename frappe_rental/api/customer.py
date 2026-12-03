@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import consent, customer360
+from frappe_rental.services import consent, customer360, customer_settings
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -18,3 +18,17 @@ def record_consent(customer: str, marketing: int | None = None, terms_version: s
 	if not frappe.has_permission("Customer", "write", customer):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return consent.record(customer, None if marketing is None else bool(int(marketing)), terms_version)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def get_settings(customer: str) -> dict:
+	"""Staff: the customer's invoice batching and message language (F049)."""
+	return customer_settings.get(customer)
+
+
+@frappe.whitelist(methods=["POST"])
+def save_settings(
+	customer: str, invoice_batch: str | None = None, notify_language: str | None = None
+) -> dict:
+	"""Staff: set invoice batching (Weekly, Monthly or empty) and the message language."""
+	return customer_settings.save(customer, invoice_batch, notify_language)

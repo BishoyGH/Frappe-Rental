@@ -15,6 +15,7 @@ const SCREENS = {
   'unit-expiry': '/rental/unit-expiry',
   audit: '/rental/audit-trail',
   'notification-log': '/rental/notification-log',
+  'bulk-price': '/rental/bulk-price',
   'price-changes': '/rental/price-changes',
   'price-vs-demand': '/rental/price-vs-demand',
   'report-builder': '/rental/report-builder',

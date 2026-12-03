@@ -2,6 +2,8 @@
   <PageHeader :title="name" :parent="{ label: __('Bookings'), to: { name: 'Bookings' } }">
     <template #title-extra><StatusBadge v-if="b" :status="b.status" /></template>
     <template v-if="b">
+      <Button :label="__('Book again')" data-testid="action-rebook" @click="panel = panel === 'again' ? '' : 'again'" />
+      <Button :label="__('Save as template')" data-testid="action-template" @click="panel = panel === 'template' ? '' : 'template'" />
       <Button v-if="can('cancel')" :label="b.status === 'Hold' ? __('Release hold') : __('Cancel')" :loading="busy === 'cancel'" data-testid="action-cancel" @click="act('cancel', 'booking.cancel')" />
       <Button v-if="can('hold')" :label="__('Hold')" :loading="busy === 'hold'" data-testid="action-hold" @click="act('hold', 'booking.create_hold')" />
       <Button v-if="can('invoice')" :label="__('Create invoice')" :loading="busy === 'invoice'" data-testid="action-invoice" @click="act('invoice', 'booking.make_invoice')" />
@@ -12,6 +14,18 @@
   <div v-if="error" class="m-4 rounded bg-surface-red-1 p-3 text-ink-red-4" data-testid="error">{{ error }}</div>
 
   <template v-if="b">
+    <div v-if="panel === 'again'" class="flex flex-wrap items-end gap-2 border-b bg-surface-gray-1 px-4 py-3" data-testid="rebook-panel">
+      <FormControl v-model="again.from" type="datetime-local" :label="__('New start')" data-testid="rebook-from" />
+      <FormControl v-model="again.to" type="datetime-local" :label="__('New end')" data-testid="rebook-to" />
+      <Button variant="solid" :label="__('Create draft')" :loading="busy === 'rebook'" :disabled="!again.from || !again.to" data-testid="rebook-go" @click="rebook" />
+      <span class="text-sm text-ink-gray-5">{{ __('Same customer and items. A unit that is busy on the new dates is left empty.') }}</span>
+    </div>
+    <div v-if="panel === 'template'" class="flex flex-wrap items-end gap-2 border-b bg-surface-gray-1 px-4 py-3" data-testid="template-panel">
+      <FormControl v-model="tpl.name" type="text" :label="__('Template name')" data-testid="template-name" />
+      <FormControl v-model="tpl.description" type="text" :label="__('Description')" />
+      <Button variant="solid" :label="__('Save template')" :loading="busy === 'template'" :disabled="!tpl.name" data-testid="template-go" @click="saveTemplate" />
+      <span v-if="tpl.saved" class="text-ink-green-3" data-testid="template-saved">{{ __('Saved as {0}', [tpl.saved]) }}</span>
+    </div>
     <nav class="flex gap-4 border-b px-4" data-testid="tabs">
       <button
         v-for="t in TABS"
@@ -80,8 +94,8 @@
 </template>
 
 <script setup>
-import { Badge, Button } from 'frappe-ui'
-import { defineComponent, h, onMounted, ref, watch } from 'vue'
+import { Badge, Button, FormControl } from 'frappe-ui'
+import { defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import BillingTab from '../components/BillingTab.vue'
 import DepositDamageTab from '../components/DepositDamageTab.vue'
@@ -124,7 +138,43 @@ async function act(key, method) {
   }
 }
 
-watch(() => props.name, load)
+const panel = ref('')
+const again = reactive({ from: '', to: '' })
+const tpl = reactive({ name: '', description: '', saved: '' })
+const toServer = (v) => (v ? v.replace('T', ' ') + (v.length === 16 ? ':00' : '') : '')
+
+async function rebook() {
+  busy.value = 'rebook'
+  error.value = ''
+  try {
+    const r = await api('booking.rebook', { booking: props.name, from_datetime: toServer(again.from), to_datetime: toServer(again.to) })
+    panel.value = ''
+    router.push({ name: 'BookingDetail', params: { name: r.name } })
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message || __('Could not book again')
+  } finally {
+    busy.value = ''
+  }
+}
+
+async function saveTemplate() {
+  busy.value = 'template'
+  error.value = ''
+  try {
+    const r = await api('booking.save_template', { name: props.name, template_name: tpl.name, description: tpl.description || undefined })
+    tpl.saved = r.template
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message || __('Could not save the template')
+  } finally {
+    busy.value = ''
+  }
+}
+
+watch(() => props.name, () => {
+  panel.value = ''
+  tpl.saved = ''
+  load()
+})
 onMounted(load)
 
 const Field = defineComponent({
