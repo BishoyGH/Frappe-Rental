@@ -52,3 +52,8 @@ class TestGiftCards(FrappeTestCase):
 				api.redeem_card(code)
 		finally:
 			frappe.set_user("Administrator")
+
+	def test_listing_filters_by_status(self):
+		code = gift_cards.issue(25)
+		self.assertIn(code, [r["code"] for r in api.listing("Active")])
+		self.assertNotIn(code, [r["code"] for r in api.listing("Redeemed")])

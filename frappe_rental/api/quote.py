@@ -54,3 +54,27 @@ def decline_quote(quote: str) -> dict:
 	_need("write")
 	quotes.decline(quote)
 	return {"status": "Declined"}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def listing(status: str | None = None, limit: int = 100) -> list[dict]:
+	"""Staff: quotes, newest first, optionally one status."""
+	_need("read")
+	filters = {"status": status} if status else {}
+	return frappe.get_list(
+		quotes.DOCTYPE,
+		filters=filters,
+		fields=[
+			"name",
+			"customer",
+			"rental_item",
+			"status",
+			"from_datetime",
+			"to_datetime",
+			"total",
+			"valid_until",
+			"booking",
+		],
+		order_by="creation desc",
+		limit_page_length=min(max(int(limit), 1), 200),
+	)

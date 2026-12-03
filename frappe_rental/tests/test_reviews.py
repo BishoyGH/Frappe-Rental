@@ -101,3 +101,18 @@ class TestReviews(FrappeTestCase):
 			}
 		).insert()
 		self.assertEqual(reviews.summary(item.name), {"average": 0, "count": 0, "reviews": []})
+
+	def test_portal_detail_offers_the_review_form_once(self):
+		from frappe_rental.services import portal
+
+		customer, booking = self.returned_booking("2029-11-20 10:00", "2029-11-22 10:00")
+		frappe.db.set_value("Rental Booking", booking, "docstatus", 1)
+		frappe.set_user(self.as_customer(customer))
+		try:
+			self.assertTrue(portal.detail(booking)["can_review"])
+			reviews.submit(booking, 5, "Great")
+			out = portal.detail(booking)
+			self.assertFalse(out["can_review"])
+			self.assertEqual((out["review"]["rating"], out["review"]["status"]), (5, "Pending"))
+		finally:
+			frappe.set_user("Administrator")

@@ -45,3 +45,27 @@ def cancel_card(code: str) -> dict:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	gift_cards.cancel(code)
 	return {"status": "Cancelled"}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def listing(status: str | None = None, limit: int = 100) -> list[dict]:
+	"""Staff: gift cards, newest first, optionally one status."""
+	if not frappe.has_permission(gift_cards.DOCTYPE, "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	filters = {"status": status} if status else {}
+	return frappe.get_list(
+		gift_cards.DOCTYPE,
+		filters=filters,
+		fields=[
+			"name",
+			"code",
+			"status",
+			"amount",
+			"expires_on",
+			"purchaser",
+			"recipient_email",
+			"redeemed_by",
+		],
+		order_by="creation desc",
+		limit_page_length=min(max(int(limit), 1), 200),
+	)
