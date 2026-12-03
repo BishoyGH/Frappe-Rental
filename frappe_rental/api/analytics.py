@@ -18,7 +18,7 @@ def source_performance(from_date: str, to_date: str) -> list[dict]:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
-def cancellations(from_date: str, to_date: str) -> list[dict]:
+def lost_bookings(from_date: str, to_date: str) -> list[dict]:
 	_need("Rental Booking")
 	return analytics.cancellations(from_date, to_date)
 

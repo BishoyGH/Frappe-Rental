@@ -38,7 +38,7 @@ class TestAnalytics(FrappeTestCase):
 		self.assertEqual(month.month, "2031-03")
 		self.assertEqual(month.no_show, 1)
 		self.assertEqual(month.no_show_rate, 100)
-		self.assertEqual(api.cancellations("2031-03-01", "2031-03-31")[0].bookings, 1)
+		self.assertEqual(api.lost_bookings("2031-03-01", "2031-03-31")[0].bookings, 1)
 
 	def test_damage_cost_and_deposit_aging_and_tax(self):
 		booking, unit = self.book("None", start="2031-04-01 10:00", end="2031-04-03 10:00")
