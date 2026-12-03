@@ -82,3 +82,10 @@ def submit_checkin(
 
 	_signed_in()
 	return self_checkin.submit(name, id_type, id_number, id_file, signed_by, frappe.parse_json(accept))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def calendar_invite(name: str) -> dict:
+	"""The booking as an .ics file the customer can add to a calendar (F119)."""
+	_signed_in()
+	return portal.calendar_invite(name)

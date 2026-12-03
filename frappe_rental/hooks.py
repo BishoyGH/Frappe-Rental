@@ -47,6 +47,8 @@ scheduler_events = {
 		"frappe_rental.services.esign.remind_unsigned",
 		"frappe_rental.services.renewal.run",
 		"frappe_rental.services.maintenance.run",
+		"frappe_rental.services.guest_notices.run",
+		"frappe_rental.services.digest.send_daily",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",

@@ -37,6 +37,8 @@ EVENTS = (
 	"damage_reported",
 	"sla_breached",
 	"housekeeping_overdue",
+	"pre_arrival",
+	"review_requested",
 )
 
 
@@ -166,6 +168,14 @@ TEMPLATES = {
 	"waitlist_available": (
 		"Rental: waitlist available",
 		"Good news: what you asked for is free again. Contact us to book it before someone else does.",
+	),
+	"pre_arrival": (
+		"Rental: arriving soon",
+		"Your booking {{ doc.reference_name }} starts tomorrow. Please bring your ID and booking reference.",
+	),
+	"review_requested": (
+		"Rental: how was it",
+		"Thanks for renting with us. Tell us how booking {{ doc.reference_name }} went.",
 	),
 	"deposit_requested": ("Rental: deposit due", "A deposit is due for booking {{ doc.reference_name }}."),
 }

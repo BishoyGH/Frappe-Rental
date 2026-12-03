@@ -31,6 +31,7 @@
   "tap_secret_key",
   "tap_webhook_secret",
   "alerts_section",
+  "daily_digest",
   "alert_rules",
   "webhooks_section",
   "chat_webhook_url",
@@ -203,6 +204,12 @@
    "fieldname": "alerts_section",
    "fieldtype": "Section Break",
    "label": "Staff alerts"
+  },
+  {
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Email a daily digest to managers",
+   "description": "Arrivals, departures and overdue returns, sent each morning to Rental Managers."
   },
   {
    "fieldname": "alert_rules",

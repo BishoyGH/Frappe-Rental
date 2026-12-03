@@ -17,6 +17,8 @@ Business events are recorded as **Rental Event Log** rows. The unique `event_key
 | `damage_reported` | a damage report is created (T38) | Rental Damage Report |
 | `sla_breached` | a service visit misses its response or resolution deadline, once per visit (T38) | Rental Contract |
 | `housekeeping_overdue` | a turnaround task passes its due time and the unit is blocked (T38) | Rental Housekeeping Task |
+| `pre_arrival` | daily: the day before a confirmed booking starts (F116) | Rental Booking |
+| `review_requested` | daily: one day after a booking is returned (F115) | Rental Booking |
 | `contract_notice`, `contract_renewed`, `contract_ended` | renewal job (T44): notice period starts, auto-renewal, end without renewal | Rental Contract |
 
 ## Staff alerts
