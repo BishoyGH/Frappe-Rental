@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from frappe_rental.services import health, two_factor
+from frappe_rental.services import health, magic_link, two_factor
 
 LIMIT = 60  # per IP per minute
 
@@ -34,3 +34,17 @@ def two_factor_enforce(enable: int = 1) -> dict:
 	if "System Manager" not in frappe.get_roles():
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return two_factor.enforce(bool(int(enable)))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def magic_link_status() -> dict:
+	if "System Manager" not in frappe.get_roles():
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return magic_link.status()
+
+
+@frappe.whitelist(methods=["POST"])
+def magic_link_enable(enable: int = 1, expiry_minutes: int = 10) -> dict:
+	if "System Manager" not in frappe.get_roles():
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return magic_link.enable(bool(int(enable)), int(expiry_minutes))

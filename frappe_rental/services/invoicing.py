@@ -15,6 +15,9 @@ Grouping: one invoice per booking, unless the customer has `rental_consolidate_i
 all of that customer's due period rows in a run go on one invoice per invoice month, company,
 currency and tax template, each item carrying its booking and billing row (Sales Invoice Item `rental_booking`,
 `rental_billing_row`). Whole-booking and credit rows stay per booking.
+F049: a customer with `rental_invoice_batch` (Weekly or Monthly) is billed in batches: due period rows wait
+until the batch day (Monday, or the 1st) and then go out on one invoice, so the invoice email arrives on that
+schedule. Rows keep their own dates; nothing is lost, only held.
 """
 
 import frappe
@@ -45,6 +48,13 @@ def run_due_invoices(today=None) -> list[str]:
 			as_dict=True,
 		)
 		if not b or b.docstatus != 1:
+			continue
+		schedule = batch_schedule(b.customer)
+		if schedule and _is_period_row(row.name):
+			if not is_batch_day(schedule, today):
+				continue  # F049: held until the customer's batch day
+			key = (b.customer, f"batch {today}", b.company, b.currency, b.taxes_and_charges or "")
+			groups.setdefault(key, []).append(row.name)
 			continue
 		if consolidates(b.customer) and _is_period_row(row.name):
 			month = str(row.invoice_date)[:7]
@@ -98,7 +108,14 @@ def preview(today=None) -> list[dict]:
 				"currency": b.currency,
 				"invoice_date": row.invoice_date,
 				"amount": flt(row.amount),
-				"consolidated": bool(consolidates(b.customer) and _is_period_row(row.name)),
+				"consolidated": bool(
+					(consolidates(b.customer) or batch_schedule(b.customer)) and _is_period_row(row.name)
+				),
+				"held": bool(
+					batch_schedule(b.customer)
+					and _is_period_row(row.name)
+					and not is_batch_day(batch_schedule(b.customer), today)
+				),
 			}
 		)
 	return out
@@ -311,6 +328,21 @@ def _period_invoice(booking, row) -> str:
 		si.submit()
 		events.emit("invoice_created", si, key=str(row.period_from), extra={"rental_booking": booking.name})
 	return si.name
+
+
+BATCH_SCHEDULES = ("Weekly", "Monthly")
+
+
+def batch_schedule(customer: str) -> str:
+	"""F049: the customer's invoice batch schedule (Weekly, Monthly) or an empty string for per-run billing."""
+	value = frappe.db.get_value("Customer", customer, "rental_invoice_batch") or ""
+	return value if value in BATCH_SCHEDULES else ""
+
+
+def is_batch_day(schedule: str, day) -> bool:
+	"""Weekly batches go out on Mondays, Monthly batches on the 1st."""
+	day = getdate(day)
+	return day.weekday() == 0 if schedule == "Weekly" else day.day == 1
 
 
 def consolidates(customer: str) -> bool:
