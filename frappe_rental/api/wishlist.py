@@ -27,3 +27,20 @@ def toggle(item: str) -> dict:
 def compare(items: str | list | None = None) -> list[dict]:
 	_signed_in()
 	return wishlist.compare(frappe.parse_json(items) if isinstance(items, str) else items)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def companions() -> list[dict]:
+	"""Saved guest profiles and companions (F071)."""
+	_signed_in()
+	from frappe_rental.services import guest_profiles
+
+	return guest_profiles.get()
+
+
+@frappe.whitelist(methods=["POST"])
+def save_companions(people: str | list) -> list[dict]:
+	_signed_in()
+	from frappe_rental.services import guest_profiles
+
+	return guest_profiles.save(frappe.parse_json(people) if isinstance(people, str) else people)

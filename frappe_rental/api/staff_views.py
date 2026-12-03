@@ -55,3 +55,12 @@ def home_layout() -> dict:
 def unit_360(unit: str, days: int = 30) -> dict:
 	_staff()
 	return staff_views.unit_360(unit, days)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def commands() -> list:
+	"""Command palette entries this user may open (F092)."""
+	_staff()
+	from frappe_rental.services import commands as palette
+
+	return palette.available()
