@@ -322,7 +322,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### K. Security and compliance (169-180)
 
 - [x] **F169** ⭐ Audit trail UI: who viewed or changed sensitive fields, exportable. (M) Change log API and CSV export; "who viewed" is not recorded by Frappe core, deferred.
-- [ ] **F170** Two-factor enforcement for staff roles. (S)
+- [x] **F170** Two-factor enforcement for staff roles. (S) `health.two_factor_enforce` flags staff roles and System Settings; wizard step deferred.
 - [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
 - [ ] **F172** GDPR tools: export and erase a customer's data. (M)
 - [ ] **F173** Data retention policies with scheduled purge of ID images. (M)
@@ -331,7 +331,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
 - [ ] **F177** Rate limit dashboard and blocklist. (S)
 - [ ] **F178** Secrets rotation helper for gateway keys. (S)
-- [ ] **F179** Consent records (marketing, terms version) per customer. (S)
+- [x] **F179** Consent records (marketing, terms version) per customer. (S) Customer custom fields and `customer.record_consent`; portal consent checkbox deferred.
 - [ ] **F180** Penetration-test checklist and automated ZAP run in CI. (M)
 
 ### L. Performance and reliability (181-190)
@@ -368,10 +368,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S)
 - [ ] **F205** Dev container and one-command setup. (M)
 - [ ] **F206** Storybook for shared Vue components. (M)
-- [ ] **F207** Compat shim inventory report in CI. (S)
+- [x] **F207** Compat shim inventory report in CI. (S) `scripts/compat_inventory.py` (`--check`); CI step deferred.
 - [ ] **F208** API contract tests from OpenAPI. (M)
 - [ ] **F209** Flaky-test tracker. (S)
-- [ ] **F210** Changelog automation from commit messages. (S)
+- [x] **F210** Changelog automation from commit messages. (S) `scripts/changelog.py`; release workflow hook deferred.
 
 ### O. Onboarding and documentation (211-218)
 
