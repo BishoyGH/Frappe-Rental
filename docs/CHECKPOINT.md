@@ -3,10 +3,10 @@
 Last updated 2026-12-03. Read this first when picking the work up on a new thread.
 
 ## Where things are
-- One draft PR for everything: BishoyGH/Frappe-Rental#25, branch `claude/project-thread-do1te4`, into `main`. One commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit.
-- Head at this checkpoint: `522e867` (F003). CI green on v15 and v16 (the Postgres job is skipped by design).
-- Progress: 48 of 250 ticked (all 25 star features, plus F001-F004, F009-F012, F017, F018, F020, F025, F033, F035, F048, F078, F085, F096, F098, F104, F106, F107, F111 and others). Run `grep -c "\[x\] \*\*F" docs/TASKS.md` for the live number.
-- Not yet done for the PR: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh, mark ready.
+- Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
+- Test locally first: `scripts/cloud-bench.sh test 16|15 --module ...`, `lint`; CI on v15 and v16 stays the authority.
+- Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. F112-F250 are on the later thread; F117 and the analytics reports (F127-F129, F134, F135, `services/analytics.py`) are done.
+- Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
 ## Working in several threads
 - Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
