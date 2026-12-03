@@ -11,6 +11,7 @@
     <FormControl v-model="filters.status" type="select" :options="opt(options.statuses, __('Status: any'))" class="w-36" data-testid="filter-status" />
     <FormControl v-model="filters.rental_type" type="select" :options="opt(options.rental_types, __('Type: any'))" class="w-36" />
     <FormControl v-model="filters.location" type="select" :options="opt(options.locations, __('Location: any'))" class="w-36" />
+    <FormControl v-model="filters.source" type="select" :options="opt(options.sources, __('Source: any'))" class="w-36" data-testid="filter-source" />
     <FormControl v-model="filters.from_date" type="date" class="w-36" :title="__('From')" />
     <FormControl v-model="filters.to_date" type="date" class="w-36" :title="__('To')" />
     <span class="flex-1" />
@@ -112,21 +113,23 @@ const COLUMNS = [
   { key: 'from_datetime', label: 'From' },
   { key: 'to_datetime', label: 'To' },
   { key: 'status', label: 'Status' },
+  { key: 'source', label: 'Source' },
   { key: 'grand_total', label: 'Total', num: true },
 ]
-const DEFAULT_COLUMNS = COLUMNS.filter((c) => c.key !== 'location').map((c) => c.key)
+const DEFAULT_COLUMNS = COLUMNS.filter((c) => c.key !== 'location' && c.key !== 'source').map((c) => c.key)
 const visible = ref(stored('rental.bookings.columns', DEFAULT_COLUMNS))
 const columns = computed(() => COLUMNS.filter((c) => visible.value.includes(c.key)))
 const showColumns = ref(false)
 watch(visible, (v) => store('rental.bookings.columns', v))
 
-const options = reactive({ statuses: [], rental_types: [], locations: [] })
+const options = reactive({ statuses: [], rental_types: [], locations: [], sources: [] })
 const opt = (values, placeholder) => [{ label: placeholder, value: '' }, ...values.map((v) => ({ label: __(v), value: v }))]
 const groupOptions = [
   { label: __('Group: none'), value: '' },
   { label: __('Group: status'), value: 'status' },
   { label: __('Group: type'), value: 'rental_type' },
   { label: __('Group: location'), value: 'location' },
+  { label: __('Group: source'), value: 'source' },
   { label: __('Group: customer'), value: 'customer' },
 ]
 const sortOptions = [
@@ -137,7 +140,7 @@ const sortOptions = [
   { label: __('Sort: ID'), value: 'name' },
 ]
 
-const filters = reactive({ search: '', status: '', rental_type: '', location: '', from_date: '', to_date: '' })
+const filters = reactive({ search: '', status: '', rental_type: '', location: '', source: '', from_date: '', to_date: '' })
 const groupBy = ref('')
 const sort = ref('creation')
 const order = ref('desc')
