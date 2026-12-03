@@ -199,13 +199,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F065** Pay-by-link for deposits only. (S)
 - [ ] **F066** Payment reconciliation report per gateway payout. (M)
 - [ ] **F067** Security deposit alternative: waiver insurance fee. (M)
-- [ ] **F068** Surcharge for card payments, configurable per method. (S)
+- [x] **F068** Surcharge for card payments, configurable per method. (S) `services/surcharge` calculates the fee from Rental Settings; charging it at the gateway is deferred.
 
 ### E. Customer portal and website (69-88)
 
 - [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
 - [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
-- [ ] **F071** Saved guest profiles and companions. (S)
+- [x] **F071** Saved guest profiles and companions. (S) `api.wishlist.companions/save_companions`; the booking form does not use them yet.
 - [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
@@ -229,7 +229,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F089** ⭐ Real dashboard replacing the placeholder: today arrivals, departures, overdue, revenue, occupancy. (L)
 - [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
 - [x] **F091** Saved filters and views per user. (M) `api.staff_views.list_filters/save_filter/delete_filter`; list screens do not use them yet.
-- [ ] **F092** Keyboard shortcuts and command palette. (S)
+- [x] **F092** Keyboard shortcuts and command palette. (S) `api.staff_views.commands` lists the palette entries by permission; the Ctrl+K palette screen is deferred.
 - [ ] **F093** Dark mode. (S)
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred.
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)

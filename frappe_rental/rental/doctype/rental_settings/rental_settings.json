@@ -23,6 +23,7 @@
   "submit_scheduled_invoices",
   "payments_section",
   "price_rounding",
+  "card_surcharge_percent",
   "payment_provider",
   "payment_account",
   "column_break_payments",
@@ -155,6 +156,12 @@
    "label": "Price rounding",
    "options": "\nNearest 1\nNearest 5\nNearest 10\nEnds in .99",
    "description": "Rounds each booking line's price after discounts."
+  },
+  {
+   "fieldname": "card_surcharge_percent",
+   "fieldtype": "Percent",
+   "label": "Card payment surcharge",
+   "description": "Added to online card payments. Leave empty for no surcharge."
   },
   {
    "fieldname": "payment_provider",
