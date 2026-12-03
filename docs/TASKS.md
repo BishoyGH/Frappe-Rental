@@ -177,7 +177,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
-- [ ] **F049** Invoice batching by customer email schedule. (S)
+- [x] **F049** Invoice batching by customer email schedule. (S) Customer `rental_invoice_batch` (Weekly Monday, Monthly 1st) holds due period rows and sends one invoice on the batch day; no email-time setting yet.
 - [ ] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S)
 - [ ] **F051** Rent escalation by index with automatic notice letter. (M)
 - [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices.
@@ -218,7 +218,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F081** Upsell step in the booking flow (extras, insurance). (S)
 - [ ] **F082** Add-on shop: buy extras after booking. (M)
 - [ ] **F083** Referral links with reward. (M)
-- [ ] **F084** Magic-link login for guests. (S)
+- [x] **F084** Magic-link login for guests. (S) `health.magic_link_enable` turns on Frappe's email sign-in link with a short expiry; login-page button copy deferred.
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [ ] **F086** Portal: report an issue during the rental, with photo. (M)
 - [x] **F087** Portal: request extension and see the price instantly. (M) `api.portal.extension_quote` shows the extra price and availability; submitting the extension request is deferred.
@@ -357,7 +357,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F196** High-contrast theme and reduced-motion mode. (S)
 - [ ] **F197** Keyboard-only booking flow audit. (S)
 - [ ] **F198** RTL check for PDFs and emails. (S)
-- [ ] **F199** Per-customer language on documents and notifications. (S)
+- [x] **F199** Per-customer language on documents and notifications. (S) Customer language applies while customer Notifications and WhatsApp render; PDF print language deferred.
 - [ ] **F200** Plain-language mode for the booking form. (S)
 
 ### N. Testing and developer experience (201-210)
