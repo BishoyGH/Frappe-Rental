@@ -38,7 +38,13 @@
   "meter_unit",
   "column_break_meter",
   "included_allowance",
-  "overage_rate"
+  "overage_rate",
+  "checklist_section",
+  "handover_checklist",
+  "industry_section",
+  "industry",
+  "category",
+  "terminology"
  ],
  "fields": [
   {
@@ -64,7 +70,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Billing Unit",
-   "options": "Hour\nDay\nNight\nWeek\nMonth",
+   "options": "Minute\nHour\nDay\nNight\nWeek\nMonth\nYear\nUse",
    "reqd": 1
   },
   {
@@ -231,7 +237,7 @@
    "fieldname": "meter_unit",
    "fieldtype": "Select",
    "label": "Meter Unit",
-   "options": "\nHours\nKm\nPages\nkWh"
+   "options": "\nHours\nKm\nMiles\nPages\nkWh\nLitres\nUnits\nGB\nCycles"
   },
   {
    "fieldname": "column_break_meter",
@@ -250,6 +256,43 @@
    "label": "Overage Rate",
    "depends_on": "meter_unit",
    "description": "Per meter unit above the allowance"
+  },
+  {
+   "fieldname": "checklist_section",
+   "fieldtype": "Section Break",
+   "label": "Handover Checklist"
+  },
+  {
+   "fieldname": "handover_checklist",
+   "fieldtype": "Table",
+   "label": "Handover Checklist",
+   "options": "Rental Type Checklist Item",
+   "description": "Copied onto each new handover of this type"
+  },
+  {
+   "fieldname": "industry_section",
+   "fieldtype": "Section Break",
+   "label": "Industry",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Data",
+   "label": "Industry",
+   "read_only": 1,
+   "description": "Set when installed from an industry preset"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "label": "Category",
+   "read_only": 1
+  },
+  {
+   "fieldname": "terminology",
+   "fieldtype": "Small Text",
+   "label": "Terminology (JSON)",
+   "description": "Words for this industry, e.g. {\"unit\": \"Room\", \"customer\": \"Guest\"}"
   }
  ],
  "links": [],

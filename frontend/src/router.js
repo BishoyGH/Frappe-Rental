@@ -14,6 +14,7 @@ const built = {
   ReportBuilder: () => import('./pages/ReportBuilderPage.vue'),
   Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
+  Industries: () => import('./pages/IndustriesPage.vue'),
 }
 const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']
 

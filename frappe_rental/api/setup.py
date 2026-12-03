@@ -16,6 +16,33 @@ def install_presets() -> list[str]:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
+def industry_catalogue(category: str | None = None, search: str | None = None) -> dict:
+	"""Industry presets for the picker, with which are already installed."""
+	if not frappe.has_permission("Rental Type", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import industry_presets
+
+	return {
+		"categories": industry_presets.categories(),
+		"industries": industry_presets.catalogue(category, search),
+	}
+
+
+@frappe.whitelist(methods=["POST"])
+def install_industries(keys: str | list | None = None, category: str | None = None) -> list[str]:
+	"""Install the chosen industry presets (JSON list of keys; omit for all, or limit by category)."""
+	if not frappe.has_permission("Rental Type", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	if isinstance(keys, str):
+		keys = json.loads(keys) if keys else None
+	if keys is not None and not (isinstance(keys, list) and all(isinstance(k, str) for k in keys)):
+		frappe.throw(_("keys must be a list of preset keys"))
+	from frappe_rental.services import industry_presets
+
+	return industry_presets.install(keys, category)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
 def wizard_options() -> list[dict]:
 	"""Business types the setup wizard offers."""
 	_wizard_permission()

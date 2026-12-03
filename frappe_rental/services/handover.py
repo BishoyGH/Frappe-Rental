@@ -35,6 +35,8 @@ def validate(doc) -> None:
 	if doc.scan_input:
 		add_scan(doc, doc.scan_input)
 		doc.scan_input = None
+	if doc.is_new() and not doc.checklist:
+		seed_checklist(doc, booking)
 	booked = {ln.rental_unit for ln in booking.lines}
 	for line in doc.lines:
 		if line.rental_unit not in booked:
@@ -45,6 +47,19 @@ def validate(doc) -> None:
 			line.qty = 1
 	if doc.handover_type == "Return":
 		_set_late(doc, booking)
+
+
+def seed_checklist(doc, booking) -> None:
+	"""Copy the Rental Type's handover checklist (for this direction) onto a new handover."""
+	rows = frappe.get_all(
+		"Rental Type Checklist Item",
+		filters={"parent": booking.rental_type, "parenttype": "Rental Type"},
+		fields=["check", "applies_to"],
+		order_by="idx asc",
+	)
+	for row in rows:
+		if row.applies_to in (None, "", "Both", doc.handover_type):
+			doc.append("checklist", {"check": row.check})
 
 
 def add_scan(doc, code: str) -> str:

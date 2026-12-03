@@ -24,3 +24,20 @@ test('contracts list opens', async ({ page }) => {
   await page.goto('/rental/contracts')
   await expect(page.getByTestId('page-title')).toHaveText('Contracts')
 })
+
+test('industries page lists presets and installs one', async ({ page }) => {
+  await page.goto('/rental/industries')
+  await expect(page.getByTestId('page-title')).toHaveText('Industries')
+  expect(await page.getByTestId('in-card').count()).toBeGreaterThan(50)
+  await page.getByTestId('in-search').fill('camera')
+  await expect(page.getByTestId('in-card').first()).toContainText('Camera Rental')
+  // Unit tests may already have installed it on this site; then it is shown as installed and disabled.
+  const box = page.getByRole('checkbox', { name: 'Camera Rental' })
+  if (await box.isEnabled()) {
+    await box.check()
+    await page.getByTestId('in-install').click()
+    await expect(page.getByTestId('in-message')).toBeVisible()
+  } else {
+    await expect(page.getByTestId('in-card').first()).toContainText('Installed')
+  }
+})
