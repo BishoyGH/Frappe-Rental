@@ -163,7 +163,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
 - [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
-- [x] **F038** Price change audit log and rollback. (S) Rental Price Change log written on every rate card save; history and rollback API (`bulk_price.price_history`, `rollback_price_change`). Deferred: rows added or removed are not logged or rolled back; no screen yet.
+- [x] **F038** Price change audit log and rollback. (S) Rental Price Change log written on every rate card save; history and rollback API (`bulk_price.price_history`, `rollback_price_change`). Deferred: rows added or removed are not logged or rolled back. Screen: staff page Price changes (`/rental/price-changes`) with roll back, screenshot `price-changes-f038.png`.
 
 ### C. Billing and subscriptions (39-54)
 
@@ -262,7 +262,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
 - [ ] **F120** Inbound email to booking thread. (M)
 - [x] **F121** Quiet hours and rate limits for outbound messages. (S) Quiet hours (may cross midnight) and a per-customer hourly cap in Rental Settings; WhatsApp messages that must wait are parked and released by an hourly job. Email follows Frappe's own queue; settings screen deferred.
-- [x] **F122** Notification log with delivery status and resend. (S) `notification_log.list_messages` and `resend` (staff API) over the Email Queue rows of Rental Event Log; screen deferred.
+- [x] **F122** Notification log with delivery status and resend. (S) `notification_log.list_messages` and `resend` (staff API) over the Email Queue rows of Rental Event Log. Screen: staff page Notification log (`/rental/notification-log`) with status filter and Resend, screenshot `notification-log-f122.png`.
 
 ### H. Reporting and analytics (123-140)
 
@@ -274,7 +274,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F128** Cancellation and no-show analytics. (S) API and tests; report screens deferred.
 - [x] **F129** Damage cost per unit and per customer. (S) API and tests; report screens deferred.
 - [x] **F130** Utilisation heatmap by unit and weekday. (M) Hours per unit and weekday; heatmap screen deferred.
-- [x] **F131** Price vs demand chart. (M) `analytics.price_vs_demand` and `api.analytics.price_vs_demand` give per-day occupancy and average price; the chart screen is deferred.
+- [x] **F131** Price vs demand chart. (M) `analytics.price_vs_demand` and `api.analytics.price_vs_demand` give per-day occupancy and average price. Screen: staff page Price vs demand (`/rental/price-vs-demand`), occupancy bars and average price line in plain SVG, screenshot `price-vs-demand-f131.png`.
 - [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
 - [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.

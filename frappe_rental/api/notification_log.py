@@ -11,7 +11,7 @@ def _staff() -> None:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 
 
-@frappe.whitelist(methods=["GET"])
+@frappe.whitelist(methods=["GET", "POST"])
 def list_messages(status: str | None = None, reference: str | None = None, limit: int = 50) -> list[dict]:
 	_staff()
 	return notification_log.list_messages(status, reference, limit)
