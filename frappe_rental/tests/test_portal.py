@@ -88,6 +88,21 @@ class TestPortal(FrappeTestCase):
 		self.assertEqual([r["name"] for r in api.listing()["rows"]], [a])
 		self.assertEqual(frappe.db.get_value("Rental Booking", a, "status"), "Hold")
 
+	def test_customer_sees_their_payment_plan_read_only(self):
+		from frappe_rental.services import payment_plans
+
+		item = self.item()
+		user, name = self.customer_booking(item, "2027-07-01")
+		self.assertIsNone(api.detail(name)["payment_plan"])
+		frappe.set_user("Administrator")
+		plan = payment_plans.create(name, 2, "2027-07-01", "Month", total=200)
+		payment_plans.mark_paid(plan, 1)
+		frappe.set_user(user)
+		seen = api.detail(name)["payment_plan"]
+		self.assertEqual((seen["total"], seen["paid"], seen["balance"]), (200, 100, 100))
+		self.assertEqual([r["status"] for r in seen["instalments"]], ["Paid", "Due"])
+		self.assertNotIn("name", seen)
+
 	def test_guest_is_refused(self):
 		frappe.set_user("Guest")
 		for call in (api.listing, lambda: api.detail("X"), lambda: api.cancel("X")):
