@@ -16,6 +16,7 @@ const built = {
   PriceHistory: () => import('./pages/PriceHistoryPage.vue'),
   PriceDemand: () => import('./pages/PriceDemandPage.vue'),
   TodayBoard: () => import('./pages/TodayBoardPage.vue'),
+  BillingCalendar: () => import('./pages/BillingCalendarPage.vue'),
   Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),
