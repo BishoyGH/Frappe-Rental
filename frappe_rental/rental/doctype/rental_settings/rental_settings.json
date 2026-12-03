@@ -49,7 +49,11 @@
   "outbound_section",
   "quiet_hours_start",
   "quiet_hours_end",
-  "outbound_limit_per_hour"
+  "outbound_limit_per_hour",
+  "loyalty_section",
+  "loyalty_enabled",
+  "loyalty_points_per_unit",
+  "loyalty_point_value"
  ],
  "fields": [
   {
@@ -328,6 +332,34 @@
    "fieldtype": "Int",
    "label": "Escalate unread alerts after (hours)",
    "description": "An alert still unread after this many hours is repeated to the Rental Managers. 0 turns it off."
+  },
+  {
+   "fieldname": "loyalty_section",
+   "fieldtype": "Section Break",
+   "label": "Loyalty points"
+  },
+  {
+   "fieldname": "loyalty_enabled",
+   "fieldtype": "Check",
+   "label": "Loyalty Enabled",
+   "default": "0",
+   "description": "Customers earn points when a rental is returned"
+  },
+  {
+   "fieldname": "loyalty_points_per_unit",
+   "fieldtype": "Float",
+   "label": "Loyalty Points Per Unit",
+   "default": "1",
+   "depends_on": "loyalty_enabled",
+   "description": "Points earned per 1 of currency spent (booking total)"
+  },
+  {
+   "fieldname": "loyalty_point_value",
+   "fieldtype": "Float",
+   "label": "Loyalty Point Value",
+   "default": "0.01",
+   "depends_on": "loyalty_enabled",
+   "description": "Credit a customer gets per point redeemed"
   }
  ],
  "issingle": 1,

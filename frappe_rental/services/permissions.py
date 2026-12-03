@@ -227,6 +227,12 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
+	"Rental Loyalty Entry": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 }
 
 
