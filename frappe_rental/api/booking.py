@@ -8,6 +8,7 @@ from frappe.utils import cint, now_datetime
 from frappe_rental.services import booking as booking_service
 from frappe_rental.services import (
 	booking_notes,
+	booking_templates,
 	booking_views,
 	cancellation,
 	erpnext_sync,
