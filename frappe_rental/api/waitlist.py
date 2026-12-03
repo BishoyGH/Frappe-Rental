@@ -4,9 +4,11 @@ import frappe
 from frappe import _
 
 from frappe_rental.services import waitlist as service
+from frappe_rental.services.idempotency import idempotent
 
 
 @frappe.whitelist(methods=["POST"])
+@idempotent
 def add(
 	customer: str,
 	rental_item: str,
@@ -15,6 +17,7 @@ def add(
 	qty: float = 1,
 	rental_unit: str | None = None,
 	notes: str | None = None,
+	idempotency_key: str | None = None,
 ) -> str:
 	"""Put a customer on the waitlist for an item (or one unit) and period."""
 	if not frappe.has_permission(service.DOCTYPE, "create"):

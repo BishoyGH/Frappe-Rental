@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.services import contract_insights, esign
+from frappe_rental.services.idempotency import idempotent
 
 
 def _contract(name: str, staff: bool = False):
@@ -63,7 +64,8 @@ def countersign(name: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
-def request_service(name: str, notes: str) -> dict:
+@idempotent
+def request_service(name: str, notes: str, idempotency_key: str | None = None) -> dict:
 	"""Customer (portal) or staff asks for an unplanned visit."""
 	doc = _contract(name)
 	if not frappe.has_permission("Rental Contract", "write", doc):
