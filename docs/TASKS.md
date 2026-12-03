@@ -267,19 +267,19 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### H. Reporting and analytics (123-140)
 
 - [x] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L) Fixed set of sources; saving report definitions deferred.
-- [ ] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M)
+- [x] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M) `analytics.forecast` and API; chart deferred.
 - [x] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S) API and tests; screen deferred.
-- [ ] **F126** Cohort and repeat-customer report. (M)
+- [x] **F126** Cohort and repeat-customer report. (M) New vs repeat split and top customers; cohort retention table deferred.
 - [x] **F127** Channel and source performance. (S) API and tests; report screens deferred.
 - [x] **F128** Cancellation and no-show analytics. (S) API and tests; report screens deferred.
 - [x] **F129** Damage cost per unit and per customer. (S) API and tests; report screens deferred.
-- [ ] **F130** Utilisation heatmap by unit and weekday. (M)
+- [x] **F130** Utilisation heatmap by unit and weekday. (M) Hours per unit and weekday; heatmap screen deferred.
 - [ ] **F131** Price vs demand chart. (M)
 - [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
 - [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
-- [ ] **F136** Booking funnel (search, quote, hold, confirm). (M)
+- [x] **F136** Booking funnel (search, quote, hold, confirm). (M) Held, confirmed and cancelled from the event log; search and quote steps need tracking first.
 - [x] **F137** Staff performance (bookings, handover time). (S) Bookings and handovers per user; handover time deferred.
 - [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
 - [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)

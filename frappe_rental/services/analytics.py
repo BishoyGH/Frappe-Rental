@@ -169,3 +169,131 @@ def staff_performance(from_date, to_date) -> list[dict]:
 			row = rows.setdefault(r["user"], {"user": r["user"], "bookings": 0, "handovers": 0})
 			row[key] = r["n"]
 	return sorted(rows.values(), key=lambda r: -(r["bookings"] + r["handovers"]))
+
+
+def _live_bookings(start, end) -> list:
+	"""Confirmed bookings overlapping [start, end] with their lines (unit, qty, own window if any)."""
+	rows = frappe.db.sql(
+		"""select b.name, b.customer, b.grand_total, l.rental_unit, l.qty,
+			coalesce(l.from_datetime, b.from_datetime) as f, coalesce(l.to_datetime, b.to_datetime) as t
+		from `tabRental Booking Line` l join `tabRental Booking` b on b.name = l.parent
+		where b.docstatus = 1 and b.status in ('Confirmed', 'Checked Out', 'Returned', 'Closed')
+			and coalesce(l.from_datetime, b.from_datetime) < %(end)s
+			and coalesce(l.to_datetime, b.to_datetime) > %(start)s""",
+		{"start": start, "end": end},
+		as_dict=True,
+	)
+	return rows
+
+
+def forecast(from_date=None, days: int = 90) -> list[dict]:
+	"""F124: per day, booked unit quantity and revenue spread evenly over each booking's days."""
+	from datetime import datetime, time, timedelta
+
+	days = max(1, min(int(days), 366))
+	start = getdate(from_date or now_datetime())
+	end = start + timedelta(days=days)
+	by_day = {
+		start + timedelta(days=i): {"date": start + timedelta(days=i), "units": 0.0, "revenue": 0.0}
+		for i in range(days)
+	}
+	rows = _live_bookings(datetime.combine(start, time.min), datetime.combine(end, time.min))
+	totals: dict[str, int] = {}
+	for r in rows:
+		totals[r.name] = totals.get(r.name, 0) + 1
+	for r in rows:
+		first, last = getdate(r.f), getdate(r.t - timedelta(seconds=1)) if r.t > r.f else getdate(r.f)
+		span = max((last - first).days + 1, 1)
+		share = flt(r.grand_total) / span / totals[r.name]
+		day = max(first, start)
+		while day <= min(last, end - timedelta(days=1)):
+			by_day[day]["units"] += flt(r.qty) or 1
+			by_day[day]["revenue"] += share
+			day += timedelta(days=1)
+	out = list(by_day.values())
+	for row in out:
+		row["revenue"] = flt(row["revenue"], 2)
+	return out
+
+
+def repeat_customers(from_date, to_date) -> dict:
+	"""F126: customers booking in the period, split into new (first ever booking in the period) and repeat."""
+	rows = frappe.db.sql(
+		"""select customer, count(*) as bookings, sum(grand_total) as value, min(from_datetime) as first_in_period
+		from `tabRental Booking`
+		where docstatus = 1 and status not in %(skip)s and date(from_datetime) between %(f)s and %(t)s
+		group by customer""",
+		{"skip": NOT_REVENUE, "f": getdate(from_date), "t": getdate(to_date)},
+		as_dict=True,
+	)
+	earlier = set(
+		frappe.db.sql_list(
+			"""select distinct customer from `tabRental Booking`
+			where docstatus = 1 and status not in %(skip)s and date(from_datetime) < %(f)s""",
+			{"skip": NOT_REVENUE, "f": getdate(from_date)},
+		)
+	)
+	repeat = [r for r in rows if r.customer in earlier or r.bookings > 1]
+	return {
+		"customers": len(rows),
+		"new": len(rows) - len(repeat),
+		"repeat": len(repeat),
+		"repeat_rate": flt(len(repeat) * 100 / len(rows), 1) if rows else 0.0,
+		"top": sorted(
+			({"customer": r.customer, "bookings": r.bookings, "value": flt(r.value, 2)} for r in rows),
+			key=lambda r: -r["value"],
+		)[:10],
+	}
+
+
+def utilisation_heatmap(from_date, to_date, rental_type=None) -> list[dict]:
+	"""F130: booked hours per unit and weekday (0 = Monday) inside the period."""
+	from datetime import datetime, time, timedelta
+
+	start = datetime.combine(getdate(from_date), time.min)
+	end = datetime.combine(getdate(to_date) + timedelta(days=1), time.min)
+	allowed = None
+	if rental_type:
+		allowed = set(frappe.get_all("Rental Unit", filters={"rental_type": rental_type}, pluck="name"))
+	cells: dict[tuple[str, int], float] = {}
+	for r in _live_bookings(start, end):
+		if not r.rental_unit or (allowed is not None and r.rental_unit not in allowed):
+			continue
+		cursor, stop = max(r.f, start), min(r.t, end)
+		while cursor < stop:
+			midnight = datetime.combine(cursor.date() + timedelta(days=1), time.min)
+			piece = min(midnight, stop)
+			key = (r.rental_unit, cursor.weekday())
+			cells[key] = cells.get(key, 0.0) + (piece - cursor).total_seconds() / 3600
+			cursor = piece
+	return [
+		{"rental_unit": unit, "weekday": day, "hours": flt(hours, 1)}
+		for (unit, day), hours in sorted(cells.items())
+	]
+
+
+def booking_funnel(from_date, to_date) -> list[dict]:
+	"""F136: holds, confirmations and cancellations from the event log. Search and quote steps are not recorded."""
+	counts = dict(
+		frappe.db.sql(
+			"""select event, count(*) from `tabRental Event Log`
+			where event in ('booking_held', 'booking_confirmed', 'booking_cancelled')
+				and date(creation) between %(f)s and %(t)s group by event""",
+			{"f": getdate(from_date), "t": getdate(to_date)},
+		)
+	)
+	held = counts.get("booking_held", 0)
+	confirmed = counts.get("booking_confirmed", 0)
+	return [
+		{"step": "held", "count": held, "pct_of_held": 100.0 if held else 0.0},
+		{
+			"step": "confirmed",
+			"count": confirmed,
+			"pct_of_held": flt(confirmed * 100 / held, 1) if held else 0.0,
+		},
+		{
+			"step": "cancelled",
+			"count": counts.get("booking_cancelled", 0),
+			"pct_of_held": flt(counts.get("booking_cancelled", 0) * 100 / held, 1) if held else 0.0,
+		},
+	]
