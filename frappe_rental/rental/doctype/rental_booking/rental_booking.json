@@ -50,6 +50,7 @@
   "billing_section",
   "billing_plan",
   "billing_schedule",
+  "recurring_extras",
   "amended_from"
  ],
  "fields": [
@@ -341,6 +342,13 @@
    "label": "Billing schedule",
    "options": "Rental Billing Schedule",
    "allow_on_submit": 1
+  },
+  {
+   "fieldname": "recurring_extras",
+   "fieldtype": "Table",
+   "label": "Recurring extras",
+   "options": "Rental Recurring Extra",
+   "description": "Billed as their own schedule lines, e.g. monthly cleaning"
   },
   {
    "fieldname": "rental_contract",

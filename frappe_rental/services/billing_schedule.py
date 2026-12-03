@@ -252,3 +252,19 @@ def regenerate(existing: list[dict], plan: dict, start, end, total, **kw) -> lis
 		remaining,
 		**kw,
 	)
+
+
+def generate_extra(extra: dict, start: date, end: date, precision: int = 2) -> list[dict]:
+	"""F050: schedule rows for one recurring extra (`description`, `frequency`, `amount` per period).
+
+	Billed in advance from the booking start, partial last period pro-rata, rows tagged `extra_label`.
+	"""
+	plan = {
+		"frequency": extra.get("frequency") or "Monthly",
+		"timing": "In advance",
+		"alignment": "Rental anniversary",
+		"proration": "Daily pro-rata",
+		"period_amount": extra.get("amount"),
+	}
+	rows = generate(plan, start, end, 0, precision=precision)
+	return [{**r, "extra_label": extra.get("description")} for r in rows if r["amount"]]
