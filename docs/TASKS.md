@@ -157,7 +157,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
-- [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
+- [x] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M) Price simulator screen under Setup (item, dates, qty, guests, coupon; shows the rule per line, charges, taxes, deposit); uses the pricing quote API, saves nothing.
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
