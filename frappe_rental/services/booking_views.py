@@ -6,11 +6,11 @@ only for parents the user may already read.
 
 import frappe
 from frappe import _
-from frappe.utils import cint, get_datetime, now_datetime
+from frappe.utils import cint, flt, get_datetime, now_datetime
 
 STATUSES = ("Draft", "Hold", "Confirmed", "Checked Out", "Returned", "Closed", "Cancelled", "No Show")
-FILTER_FIELDS = ("status", "rental_type", "location", "customer", "company")
-GROUP_FIELDS = ("status", "rental_type", "location", "customer")
+FILTER_FIELDS = ("status", "rental_type", "location", "customer", "company", "source")
+GROUP_FIELDS = ("status", "rental_type", "location", "customer", "source")
 SORT_FIELDS = ("creation", "modified", "from_datetime", "to_datetime", "grand_total", "name")
 LIST_FIELDS = (
 	"name",
@@ -18,12 +18,14 @@ LIST_FIELDS = (
 	"rental_type",
 	"location",
 	"status",
+	"source",
 	"from_datetime",
 	"to_datetime",
 	"currency",
 	"grand_total",
 	"docstatus",
 )
+SOURCES = ("Desk", "Portal", "API", "Phone", "Walk-in", "Partner")
 MAX_PAGE = 500
 
 
@@ -177,6 +179,7 @@ def get_detail(doc) -> dict:
 			"rental_unit": ln.rental_unit,
 			"unit_name": unit_titles.get(ln.rental_unit, ln.rental_unit),
 			"qty": ln.qty,
+			"group_label": ln.get("group_label"),
 			"time_unit": ln.time_unit,
 			"units": ln.units,
 			"rate": ln.rate,
@@ -185,6 +188,7 @@ def get_detail(doc) -> dict:
 		}
 		for ln in doc.lines
 	]
+	out["groups"] = group_totals(doc)
 	out["charges"] = [
 		{"charge": c.charge, "description": c.description, "amount": c.amount} for c in doc.charges
 	]
@@ -257,9 +261,21 @@ def options() -> dict:
 		"statuses": list(STATUSES),
 		"rental_types": frappe.get_list("Rental Type", pluck="name", order_by="name asc"),
 		"locations": frappe.get_list("Rental Location", pluck="name", order_by="name asc"),
+		"sources": SOURCES,
 		"group_fields": list(GROUP_FIELDS),
 		"sort_fields": list(SORT_FIELDS),
 	}
+
+
+def group_totals(doc) -> list[dict]:
+	"""Line count and amount per group label (F002); unlabelled lines are listed under an empty label."""
+	totals: dict[str, dict] = {}
+	for ln in doc.lines:
+		label = (ln.get("group_label") or "").strip()
+		row = totals.setdefault(label, {"group": label, "lines": 0, "amount": 0.0})
+		row["lines"] += 1
+		row["amount"] = flt(row["amount"] + flt(ln.amount), 2)
+	return sorted(totals.values(), key=lambda r: (r["group"] == "", r["group"]))
 
 
 def create_booking(data: dict) -> str:
@@ -273,9 +289,60 @@ def create_booking(data: dict) -> str:
 			"doctype": "Rental Booking",
 			**{k: data.get(k) for k in allowed if data.get(k)},
 			"lines": [
-				{k: ln.get(k) for k in ("rental_item", "rental_unit", "qty") if ln.get(k)} for ln in lines
+				{k: ln.get(k) for k in ("rental_item", "rental_unit", "qty", "group_label") if ln.get(k)}
+				for ln in lines
 			],
 		}
 	)
 	doc.insert()
 	return doc.name
+
+
+def rebook_data(name: str, from_datetime, to_datetime) -> dict:
+	"""Booking form values for "book again" (F004): same customer, type, location and items on new dates.
+
+	A line keeps its unit only when that unit is free on the new dates; otherwise the unit is left empty so a
+	free one can be chosen. The booking is read through normal permissions.
+	"""
+	from frappe_rental.services import availability
+
+	doc = frappe.get_doc("Rental Booking", name)
+	doc.check_permission("read")
+	if not from_datetime or not to_datetime or get_datetime(to_datetime) <= get_datetime(from_datetime):
+		frappe.throw(_("Choose a start and an end"))
+	lines = []
+	for ln in doc.lines:
+		line = {"rental_item": ln.rental_item, "qty": ln.qty, "group_label": ln.get("group_label")}
+		if ln.rental_unit and availability.is_available(
+			ln.rental_unit, from_datetime, to_datetime, ln.qty or 1, doc.rental_type
+		):
+			line["rental_unit"] = ln.rental_unit
+		lines.append(line)
+	return {
+		"customer": doc.customer,
+		"rental_type": doc.rental_type,
+		"location": doc.location,
+		"from_datetime": from_datetime,
+		"to_datetime": to_datetime,
+		"lines": lines,
+	}
+
+
+EXPORT_LIMIT = 5000
+
+
+def export_csv(filters: dict | None = None, order_by: str = "creation", order: str = "desc") -> str:
+	"""The bookings list as CSV text (F098): same filters and permissions as the list, up to EXPORT_LIMIT rows."""
+	import csv
+	import io
+
+	from frappe_rental.services.report_builder import _safe
+
+	rows = list_bookings(filters, order_by, order, 0, EXPORT_LIMIT)["rows"]
+	columns = [*LIST_FIELDS[:-1], "customer_name", "item"]
+	buffer = io.StringIO()
+	writer = csv.writer(buffer)
+	writer.writerow(columns)
+	for row in rows:
+		writer.writerow([_safe(row.get(c)) for c in columns])
+	return buffer.getvalue()

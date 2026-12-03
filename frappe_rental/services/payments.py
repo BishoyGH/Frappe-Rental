@@ -111,7 +111,71 @@ class StripeAdapter:
 		return {"event_id": event.get("id"), "session_id": obj.get("id"), "outcome": outcome}
 
 
-PROVIDERS = {"Stripe": StripeAdapter}
+class TapAdapter:
+	"""Regional gateway (Tap Payments style): a hosted charge page, and a webhook signed with HMAC-SHA256.
+
+	The signature scheme here is the generic one (HMAC of the raw body in the ``Hashstring`` header). Check it
+	against the provider's current documentation before going live; only this class changes.
+	"""
+
+	name = "Tap"
+	API = "https://api.tap.company/v2"
+
+	def _secret(self, field: str) -> str:
+		value = frappe.utils.password.get_decrypted_password(
+			"Rental Settings", "Rental Settings", field, raise_exception=False
+		)
+		if not value:
+			frappe.throw(_("Tap is not configured in Rental Settings"))
+		return value
+
+	def _post(self, path: str, data: dict) -> dict:
+		"""One Tap API call. Tests replace this method."""
+		res = requests.post(
+			f"{self.API}{path}",
+			json=data,
+			headers={"Authorization": f"Bearer {self._secret('tap_secret_key')}"},
+			timeout=20,
+		)
+		body = res.json()
+		if res.status_code >= 400:
+			frappe.throw(_("Payment provider error: {0}").format(body.get("message", res.status_code)))
+		return body
+
+	def create_session(self, payment, success_url: str, cancel_url: str) -> dict:
+		body = self._post(
+			"/charges",
+			{
+				"amount": flt(payment.amount, 3),
+				"currency": payment.currency,
+				"reference": {"transaction": payment.name, "order": payment.rental_booking},
+				"description": _("{0} for booking {1}").format(_(payment.purpose), payment.rental_booking),
+				"redirect": {"url": success_url},
+				"source": {"id": "src_all"},
+			},
+		)
+		return {"session_id": body["id"], "url": body["transaction"]["url"]}
+
+	def verify(self, payload: bytes, header: str | None) -> None:
+		if not header:
+			raise WebhookError(_("Missing webhook signature"))
+		secret = self._secret("tap_webhook_secret").encode()
+		expected = hmac.new(secret, payload, hashlib.sha256).hexdigest()
+		if not hmac.compare_digest(expected, header.strip()):
+			raise WebhookError(_("Invalid webhook signature"))
+
+	def parse_webhook(self, payload: bytes, headers) -> dict | None:
+		self.verify(payload, headers.get("Hashstring"))
+		event = json.loads(payload)
+		outcome = {"CAPTURED": "paid", "FAILED": "failed", "DECLINED": "failed", "CANCELLED": "expired"}.get(
+			str(event.get("status", "")).upper()
+		)
+		if not outcome:
+			return None
+		return {"event_id": event.get("id"), "session_id": event.get("id"), "outcome": outcome}
+
+
+PROVIDERS = {"Stripe": StripeAdapter, "Tap": TapAdapter}
 
 
 def adapter(name: str | None = None):

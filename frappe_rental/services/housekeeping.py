@@ -87,6 +87,10 @@ def on_task_update(task) -> None:
 	if not task.completed_on:
 		task.db_set("completed_on", now_datetime(), update_modified=False)
 	_end_block(task, get_datetime(task.completed_on))
+	if task.get("maintenance_plan"):
+		from frappe_rental.services import maintenance
+
+		maintenance.on_task_closed(task)
 	still_open = frappe.db.exists(
 		DOCTYPE, {"rental_unit": task.rental_unit, "status": ["not in", CLOSED], "name": ["!=", task.name]}
 	)
@@ -111,14 +115,14 @@ def check_overdue(now=None) -> int:
 	tasks = frappe.get_all(
 		DOCTYPE,
 		filters={"status": ["not in", CLOSED], "due_by": ["<", now], "rental_block": ["is", "not set"]},
-		fields=["name", "rental_unit", "due_by"],
+		fields=["name", "rental_unit", "due_by", "task_type"],
 	)
 	for t in tasks:
 		block = frappe.get_doc(
 			{
 				"doctype": "Rental Block",
 				"rental_unit": t.rental_unit,
-				"reason": "Cleaning",
+				"reason": "Maintenance" if t.task_type == "Maintenance" else "Cleaning",
 				"from_datetime": t.due_by,
 				"to_datetime": None,
 				"notes": _("Turnaround task {0} is overdue").format(t.name),

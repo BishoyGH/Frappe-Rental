@@ -26,6 +26,10 @@
   "currency",
   "price_list",
   "coupon_code",
+  "promo_code",
+  "series_id",
+  "preferences",
+  "colour",
   "lines_section",
   "lines",
   "charges_section",
@@ -90,7 +94,7 @@
    "fieldname": "source",
    "fieldtype": "Select",
    "label": "Source",
-   "options": "Desk\nPortal\nAPI\nPhone",
+   "options": "Desk\nPortal\nAPI\nPhone\nWalk-in\nPartner",
    "default": "Desk"
   },
   {
@@ -184,6 +188,12 @@
    "fieldtype": "Link",
    "label": "Coupon Code",
    "options": "Coupon Code"
+  },
+  {
+   "fieldname": "promo_code",
+   "fieldtype": "Link",
+   "label": "Promo Code",
+   "options": "Rental Promo Code"
   },
   {
    "fieldname": "lines_section",
@@ -337,6 +347,28 @@
    "label": "Contract allocation",
    "depends_on": "rental_contract",
    "description": "Allocation row this booking draws on"
+  },
+  {
+   "fieldname": "colour",
+   "fieldtype": "Select",
+   "label": "Colour Label",
+   "options": "\nRed\nOrange\nYellow\nGreen\nBlue\nPurple\nGrey",
+   "description": "Shown as a coloured edge on the calendar"
+  },
+  {
+   "fieldname": "preferences",
+   "fieldtype": "Small Text",
+   "label": "Customer Preferences",
+   "description": "Copied from the customer when the booking is created; edit freely"
+  },
+  {
+   "fieldname": "series_id",
+   "fieldtype": "Data",
+   "label": "Series",
+   "read_only": 1,
+   "search_index": 1,
+   "no_copy": 1,
+   "description": "Shared by bookings created together as a recurring series"
   }
  ],
  "links": [],

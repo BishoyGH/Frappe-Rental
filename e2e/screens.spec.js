@@ -1,0 +1,25 @@
+// F201: visits every main screen, fails on page errors, and saves a screenshot per screen.
+// Screenshots go to e2e/screens/<name>-<frappe major>.png and are uploaded by CI so v15 and v16 can be compared by eye.
+// Pixel baselines are not asserted: fonts and data differ per host, so a baseline would flake.
+import { expect, test } from './fixtures.js'
+
+const MAJOR = process.env.FRAPPE_MAJOR || 'dev'
+const SCREENS = {
+  bookings: '/rental/bookings',
+  calendar: '/rental/calendar',
+  handovers: '/rental/handovers',
+  audit: '/rental/audit-trail',
+  'report-builder': '/rental/report-builder',
+}
+
+for (const [name, path] of Object.entries(SCREENS)) {
+  test(`screen ${name} renders`, async ({ page }) => {
+    const errors = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto(path)
+    await page.waitForLoadState('networkidle')
+    await expect(page.locator('#app')).not.toBeEmpty()
+    await page.screenshot({ path: `screens/${name}-${MAJOR}.png`, fullPage: true })
+    expect(errors).toEqual([])
+  })
+}

@@ -10,10 +10,13 @@ const built = {
   Availability: () => import('./pages/AvailabilityPage.vue'),
   Handovers: () => import('./pages/HandoversPage.vue'),
   Contracts: () => import('./pages/ContractsList.vue'),
+  Dashboard: () => import('./pages/DashboardPage.vue'),
+  ReportBuilder: () => import('./pages/ReportBuilderPage.vue'),
+  Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),
 }
-const SETUP = ['ItemTypes', 'Items', 'Units', 'Customers']
+const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']
 
 const routes = [
   { path: '/', redirect: { name: 'Bookings' } },
@@ -51,6 +54,13 @@ const routes = [
     name: 'Book',
     component: () => import('./pages/BookFlow.vue'),
     meta: { title: 'Book', public: true },
+  },
+  {
+    path: '/customer/:name',
+    name: 'CustomerDetail',
+    component: () => import('./pages/CustomerDetail.vue'),
+    props: true,
+    meta: { title: 'Customer', section: 'Customers' },
   },
   {
     path: '/contracts/:name',

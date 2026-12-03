@@ -11,6 +11,7 @@
       autofocus
       data-testid="ho-scan"
     />
+    <ScanButton @scan="onScan" />
     <Button type="submit" variant="solid" :label="booking ? __('Add') : __('Find')" :loading="loading" data-testid="ho-find" />
     <Button v-if="booking" :label="__('Clear')" @click="reset" />
   </form>
@@ -92,6 +93,7 @@ import { Badge, Button, FormControl } from 'frappe-ui'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
+import ScanButton from '../components/ScanButton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
 import { fmtDate } from '../lib/format'
@@ -130,6 +132,11 @@ function load(state) {
 function matchLine(c) {
   const v = c.trim().toLowerCase()
   return eligible.value.find((l) => [l.rental_unit, l.serial_no, l.barcode, l.unit_name].some((x) => x && String(x).toLowerCase() === v))
+}
+
+function onScan(value) {
+  code.value = value
+  lookup()
 }
 
 async function lookup() {

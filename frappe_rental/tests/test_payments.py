@@ -149,3 +149,77 @@ class TestPayments(FrappeTestCase):
 			)
 		finally:
 			frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", "T36 Fixed")
+
+
+class FakeTap(payments.TapAdapter):
+	calls = []
+
+	def _post(self, path, data):
+		FakeTap.calls.append((path, data))
+		cid = f"chg_{random_string(10)}"
+		return {"id": cid, "transaction": {"url": f"https://checkout.tap.test/{cid}"}}
+
+
+class TestTapGateway(FrappeTestCase):
+	"""F056: the same flows through the second gateway adapter (fixtures shared with TestPayments)."""
+
+	_tax_template = TestPayments.__dict__["_tax_template"]
+	make_fixtures = TestPayments.__dict__["make_fixtures"]
+	booking = TestPayments.booking
+	held = TestPayments.held
+	pay = TestPayments.pay
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.make_fixtures()
+		if not frappe.db.exists("Rental Deposit Rule", "T36 Fixed"):
+			frappe.get_doc(
+				{
+					"doctype": "Rental Deposit Rule",
+					"rule_name": "T36 Fixed",
+					"deposit_type": "Fixed",
+					"amount": 200,
+					"refundable": 1,
+				}
+			).insert()
+		frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", "T36 Fixed")
+		frappe.db.set_single_value(
+			"Rental Settings",
+			"payment_account",
+			frappe.get_cached_value("Company", cls.company, "default_cash_account"),
+		)
+		cls.tap_patcher = patch.dict(payments.PROVIDERS, {"Tap": FakeTap})
+		cls.tap_patcher.start()
+
+	@classmethod
+	def tearDownClass(cls):
+		cls.tap_patcher.stop()
+		frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", None)
+		frappe.db.set_single_value("Rental Settings", "payment_provider", None)
+		super().tearDownClass()
+
+	def setUp(self):
+		settings = frappe.get_single("Rental Settings")
+		settings.payment_provider = "Tap"
+		settings.tap_secret_key = "sk_test_tap"
+		settings.tap_webhook_secret = "tap_secret"
+		settings.save()
+
+	def tap_event(self, session, status="CAPTURED", secret="tap_secret"):
+		payload = json.dumps({"id": session, "status": status}).encode()
+		return payload, {"Hashstring": hmac.new(secret.encode(), payload, hashlib.sha256).hexdigest()}
+
+	def test_tap_deposit_flow(self):
+		doc = self.held()
+		out = self.pay(doc)
+		self.assertIn("checkout.tap.test", out["payment_url"])
+		path, data = FakeTap.calls[-1]
+		self.assertEqual(path, "/charges")
+		self.assertEqual(data["amount"], 200)
+		session = frappe.db.get_value("Rental Payment", out["payment"], "session_id")
+		with self.assertRaises(payments.WebhookError):
+			payments.handle_webhook("Tap", *self.tap_event(session, secret="wrong"))
+		self.assertEqual(payments.handle_webhook("Tap", *self.tap_event(session))["status"], "Paid")
+		self.assertEqual(payments.handle_webhook("Tap", *self.tap_event(session))["status"], "Paid")
+		self.assertIsNone(payments.TapAdapter().parse_webhook(*self.tap_event(session, status="INITIATED")))

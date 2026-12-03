@@ -5,7 +5,7 @@ from frappe.utils import random_string
 from frappe_rental.api.booking import quote as api_quote
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services import booking as svc
-from frappe_rental.services import lifecycle
+from frappe_rental.services import discount_rules, lifecycle
 from frappe_rental.services.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
@@ -114,6 +114,37 @@ class TestRentalBooking(FrappeTestCase):
 		self.assertEqual((doc.net_total, doc.grand_total), (320, 320))
 		self.assertEqual(doc.deposit_required, 32)
 
+	def test_customer_preferences_carry_to_bookings(self):
+		frappe.db.set_value("Customer", self.customer, "rental_preferences", "Quiet floor")
+		self.addCleanup(frappe.db.set_value, "Customer", self.customer, "rental_preferences", None)
+		doc = self.booking().insert()
+		self.assertEqual(doc.preferences, "Quiet floor")
+		doc.preferences = "Quiet floor, late arrival"
+		frappe.db.set_value("Customer", self.customer, "rental_preferences", "Accessible room")
+		doc.save()
+		self.assertEqual(doc.preferences, "Quiet floor, late arrival")  # edits are kept
+		self.assertEqual(self.booking(preferences="Ground floor").insert().preferences, "Ground floor")
+
+	def test_turnover_days(self):
+		rtype = frappe.get_doc("Rental Type", "T12 Device")
+		self.addCleanup(self._set_turnover, "", "")
+		with self.assertRaises(frappe.ValidationError):
+			self._set_turnover("Funday", "")
+		self._set_turnover("Mon", "Thu")  # 2026-03-02 is a Monday, 03-05 a Thursday
+		self.assertEqual(self.booking().insert().status, "Draft")
+		self._set_turnover("Sat,Sun", "")
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self._set_turnover("Mon", "Fri")
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self.assertTrue(rtype.name)
+
+	def _set_turnover(self, arrival, departure):
+		rtype = frappe.get_doc("Rental Type", "T12 Device")
+		rtype.arrival_days, rtype.departure_days = arrival, departure
+		rtype.save()
+
 	def test_reprice_on_change_keeps_manual_charge(self):
 		doc = self.booking().insert()
 		doc.append("charges", {"description": "Delivery", "amount": 15, "is_manual": 1})
@@ -161,6 +192,73 @@ class TestRentalBooking(FrappeTestCase):
 		self.assertEqual(svc.coupon_discount_pct(None), 0)
 		doc = self.booking(coupon_code=coupon).insert()
 		self.assertEqual(doc.lines[0].amount, 240)
+
+	def _promo(self, **kw):
+		code = f"PROMO-{random_string(5)}"
+		values = {"doctype": "Rental Promo Code", "code": code, "discount_type": "Percent", "value": 10}
+		values.update(kw)
+		frappe.get_doc(values).insert()
+		return code
+
+	def test_promo_percent_and_fixed(self):
+		self.assertEqual(self.booking(promo_code=self._promo()).insert().lines[0].amount, 270)
+		fixed = self._promo(discount_type="Fixed", value=60)
+		self.assertEqual(self.booking(promo_code=fixed).insert().lines[0].amount, 240)
+		huge = self._promo(discount_type="Fixed", value=100000)
+		self.assertEqual(self.booking(promo_code=huge).insert().lines[0].amount, 0)
+
+	def test_discount_rules_by_lead_time(self):
+		def rule(**kw):
+			values = {
+				"doctype": "Rental Discount Rule",
+				"title": f"R-{random_string(5)}",
+				"days": 30,
+				"percent": 10,
+			}
+			values.update(kw)
+			return frappe.get_doc(values).insert()
+
+		rule(kind="Early Bird", days=30, percent=10)
+		rule(kind="Early Bird", days=60, percent=20)
+		rule(kind="Last Minute", days=3, percent=15)
+		rule(kind="Early Bird", days=1, percent=50, enabled=0)
+		rule(kind="Early Bird", days=1, percent=50, rental_type="T12 Tent")
+		best = discount_rules.best_percent
+		today = "2026-06-01"
+		self.assertEqual(best("T12 Device", "2026-06-02", today), 15)
+		self.assertEqual(best("T12 Device", "2026-06-03", today), 15)
+		self.assertEqual(best("T12 Device", "2026-06-05", today), 0)
+		self.assertEqual(best("T12 Device", "2026-07-10", today), 10)
+		self.assertEqual(best("T12 Device", "2026-09-01", today), 20)
+		self.assertEqual(best("T12 Device", "2026-05-30", today), 0)
+		with self.assertRaises(frappe.ValidationError):
+			rule(percent=0)
+
+		for long_stay in (
+			rule(kind="Long Stay", days=7, percent=12),
+			rule(kind="Long Stay", days=30, percent=25),
+		):
+			self.addCleanup(frappe.delete_doc, "Rental Discount Rule", long_stay.name, force=True)
+		stay = discount_rules.best_percent
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-16"), 0)
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-06-17"), 12)
+		self.assertEqual(stay("T12 Device", "2026-06-10", today, end="2026-07-10"), 25)
+
+	def test_promo_rules(self):
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(valid_to="2020-01-01")).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(min_amount=100000)).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=self._promo(enabled=0)).insert()
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc(
+				{"doctype": "Rental Promo Code", "code": "BAD", "discount_type": "Percent", "value": 150}
+			).insert()
+		once = self._promo(max_uses=1)
+		self.booking(promo_code=once).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(promo_code=once).insert()
 
 	def test_type_rules(self):
 		cases = {

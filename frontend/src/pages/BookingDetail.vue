@@ -29,6 +29,7 @@
         <template v-if="tab === 'Overview'">
           <div class="mb-5 grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-x-5 gap-y-3">
             <Field :label="__('Customer')" :value="b.customer_name" />
+            <router-link v-if="b.customer" :to="`/customer/${b.customer}`" class="text-ink-blue-3 hover:underline" data-testid="customer-360-link">{{ __('Customer 360') }}</router-link>
             <Field :label="__('Item type')" :value="b.rental_type" />
             <Field :label="__('Location')" :value="b.location" />
             <Field :label="__('From')" :value="fmtDate(b.from_datetime, true)" />

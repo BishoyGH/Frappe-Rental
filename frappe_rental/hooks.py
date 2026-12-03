@@ -42,15 +42,21 @@ scheduler_events = {
 	},
 	"daily": [
 		"frappe_rental.services.invoicing.run_due_invoices",
+		"frappe_rental.services.statement.send_reminders",
 		"frappe_rental.services.waitlist.expire",
 		"frappe_rental.services.esign.remind_unsigned",
 		"frappe_rental.services.renewal.run",
+		"frappe_rental.services.maintenance.run",
 	],
 	"hourly": [
+		"frappe_rental.services.lifecycle.mark_no_shows",
 		"frappe_rental.services.handover.check_overdue",
 		"frappe_rental.services.visits.check_sla",
 		"frappe_rental.services.housekeeping.check_overdue",
+		"frappe_rental.services.ical.sync_all",
 	],
 }
+
+page_renderer = ["frappe_rental.pwa.ServiceWorkerRenderer"]
 
 website_route_rules = [{"from_route": "/rental/<path:app_path>", "to_route": "rental"}]

@@ -6,6 +6,7 @@
  "field_order": [
   "rental_item",
   "rental_unit",
+  "group_label",
   "qty",
   "from_datetime",
   "to_datetime",
@@ -33,6 +34,12 @@
    "label": "Unit",
    "options": "Rental Unit",
    "in_list_view": 1
+  },
+  {
+   "fieldname": "group_label",
+   "fieldtype": "Data",
+   "label": "Group",
+   "description": "Guest, department or cost split for this line"
   },
   {
    "fieldname": "qty",

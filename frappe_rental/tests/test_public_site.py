@@ -1,3 +1,5 @@
+import json
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
@@ -89,3 +91,7 @@ class TestPublicSite(FrappeTestCase):
 		ctx = svc.item_context(pub)
 		self.assertEqual(ctx["from_rate"]["rate"], 10)
 		self.assertEqual(ctx["metatags"]["description"], "A fine thing")
+		data = json.loads(ctx["structured_data"])
+		self.assertEqual((data["@type"], data["name"]), ("Product", pub.item_name))
+		self.assertEqual(data["offers"]["price"], 10)
+		self.assertNotIn("<", ctx["structured_data"])

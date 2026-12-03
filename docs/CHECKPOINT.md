@@ -1,0 +1,37 @@
+# Checkpoint: Phase 7 (F001 to F250)
+
+Last updated 2026-12-03. Read this first when picking the work up on a new thread.
+
+## Where things are
+- One draft PR for everything: BishoyGH/Frappe-Rental#25, branch `claude/project-thread-do1te4`, into `main`. One commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit.
+- Head at this checkpoint: `522e867` (F003). CI green on v15 and v16 (the Postgres job is skipped by design).
+- Progress: 48 of 250 ticked (all 25 star features, plus F001-F004, F009-F012, F017, F018, F020, F025, F033, F035, F048, F078, F085, F096, F098, F104, F106, F107, F111 and others). Run `grep -c "\[x\] \*\*F" docs/TASKS.md` for the live number.
+- Not yet done for the PR: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh, mark ready.
+
+## Working in several threads
+- Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
+- Branch from the PR branch head, push small commits to it, or push to your own `claude/...` branch and let the main thread merge. Always `git fetch && git merge` before pushing; never force-push.
+- Conflicts to expect: `docs/TASKS.md` (tick lines), `frappe_rental/services/permissions.py` MATRIX, `rental/workspace/rental/rental.json`, `translations/ar.csv`, `api/booking.py` imports. Resolve by keeping both sides.
+
+## Loop for each feature
+1. Implement in `services/`, thin API in `api/`, DocType JSON for schema. User-facing strings in `_()`.
+2. Add a test. Add the new strings to `frappe_rental/translations/ar.csv`.
+3. `ruff check --fix . && ruff format .` (run both, check the output before committing), then `python scripts/extract_messages.py --check ar`.
+4. Tick the id in `docs/TASKS.md` with a short note on what is deferred.
+5. Commit with the two trailers (Co-Authored-By and Claude-Session), push, then read CI: `gh api repos/BishoyGH/Frappe-Rental/commits/<sha>/check-runs`; job logs via `gh api repos/BishoyGH/Frappe-Rental/actions/jobs/<id>/logs`; re-run with `POST .../actions/runs/<id>/rerun-failed-jobs`.
+
+## Gotchas learned
+- `FrappeTestCase` rolls back per class, not per test: use unique dates and names, and clean up rules or records a test creates (a stray booking on 2026-08 broke a list-order test).
+- Test classes that reuse other fixtures need the helper methods copied the way `test_consolidated.py` does (`_tax_template`, `make_fixtures`, `monthly_booking`).
+- `test_security`: every whitelisted method names its HTTP methods; verb-prefixed names (cancel, change, sign, finish, start, save, mark_read, install_presets, request) are POST-only; guests need a rate limit and an entry in `GUEST_METHODS`.
+- A new DocType needs: a row in the permissions MATRIX that matches its JSON, a link in the Rental workspace JSON.
+- Rental Event Log `event` is a Select: add new event names to its options.
+- v16 rejects SQL function strings in `get_list` fields.
+- Rental Type has a minimum duration; the T18 test type needs 1 day.
+- One e2e test (`settings alert rules show the defaults`) failed once on v15 and passed on re-run: treat as flaky, re-run before changing code.
+
+## Deferred follow-ups (UI or provider work noted in TASKS.md)
+Statement PDF and portal screen (F039), late-fee escalation (F040), repeat controls in the booking form (F001), saved report definitions (F123), side-by-side renewal and e-sign (F231), usage-based maintenance (F219), OTA connector (F141), fee and set-field automation actions (F241), "who viewed" audit (F169), card hold check-in UI (F055), portal self check-in screen (F069), source filter UI (F010), book-again button (F004), bulk-price screen (F033), no-show fee (F018), SMS provider (F058), preferences and favourites screens (F106, F107), attachments widget (F104), portal documents screen (F085), billing calendar screen (F048), template buttons (F003).
+
+## Good next picks (small, backend first)
+F031, F036 (both need a guest count on the booking), F038, F049, F050, F052, F068, F071, F073, F075, F076, F081, F084, F092, F093, F103, F112 to F122, F125 to F140 (reports), F179, F186, F187, F189, F218.
