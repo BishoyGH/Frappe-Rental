@@ -44,6 +44,15 @@
       <Button variant="solid" :label="__('Save')" :loading="saving" data-testid="st-save" @click="save" />
     </div>
 
+    <h2 class="mb-2 text-base font-semibold">{{ __('Message limits and escalation') }}</h2>
+    <form class="mb-6 grid max-w-3xl grid-cols-2 gap-3" data-testid="st-limits" @submit.prevent="saveLimits">
+      <FormControl v-model="limits.quiet_hours_start" type="time" :label="__('Quiet hours start')" :disabled="!data.can_edit" data-testid="st-quiet-start" />
+      <FormControl v-model="limits.quiet_hours_end" type="time" :label="__('Quiet hours end')" :disabled="!data.can_edit" data-testid="st-quiet-end" />
+      <FormControl v-model="limits.outbound_limit_per_hour" type="number" :label="__('Messages per customer per hour (0 = no limit)')" :disabled="!data.can_edit" data-testid="st-cap" />
+      <FormControl v-model="limits.escalate_after_hours" type="number" :label="__('Escalate unread alerts after (hours, 0 = off)')" :disabled="!data.can_edit" data-testid="st-escalate" />
+      <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save limits')" :loading="saving" data-testid="st-save-limits" /></div>
+    </form>
+
     <h2 class="mb-2 text-base font-semibold">{{ __('My alerts') }}</h2>
     <p v-if="!data.alerts.length" class="text-ink-gray-5" data-testid="st-no-alerts">{{ __('No alerts yet.') }}</p>
     <ul v-else class="max-w-3xl divide-y rounded border" data-testid="st-alerts">
@@ -57,7 +66,7 @@
 </template>
 
 <script setup>
-import { Button } from 'frappe-ui'
+import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
@@ -68,6 +77,7 @@ const th = 'border-b px-2 py-1.5 text-start font-medium text-ink-gray-6'
 const td = 'border-b px-2 py-1.5'
 const data = ref({ rules: [], events: [], roles: [], alerts: [], can_edit: false })
 const rules = ref([])
+const limits = ref({})
 const error = ref('')
 const message = ref('')
 const saving = ref(false)
@@ -86,6 +96,19 @@ const eventLabel = (e) => __(LABELS[e] || e)
 async function load() {
   data.value = await api('alerts.get')
   rules.value = data.value.rules.map((r) => ({ ...r }))
+  limits.value = { ...data.value.limits }
+}
+async function saveLimits() {
+  saving.value = true
+  error.value = message.value = ''
+  try {
+    await api('alerts.save_limits', { ...limits.value })
+    message.value = __('Saved')
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message
+  } finally {
+    saving.value = false
+  }
 }
 const add = () => rules.value.push({ event: data.value.events[0], role: data.value.roles[0], in_app: 1, email: 0 })
 async function save() {
