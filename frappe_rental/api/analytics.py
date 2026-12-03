@@ -61,3 +61,27 @@ def staff_performance(from_date: str, to_date: str) -> list[dict]:
 	_need("Rental Booking")
 	_need("Rental Handover")
 	return analytics.staff_performance(from_date, to_date)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def forecast(from_date: str | None = None, days: int = 90) -> list[dict]:
+	_need("Rental Booking")
+	return analytics.forecast(from_date, int(days))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def repeat_customers(from_date: str, to_date: str) -> dict:
+	_need("Rental Booking")
+	return analytics.repeat_customers(from_date, to_date)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def utilisation_heatmap(from_date: str, to_date: str, rental_type: str | None = None) -> list[dict]:
+	_need("Rental Booking")
+	return analytics.utilisation_heatmap(from_date, to_date, rental_type)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def booking_funnel(from_date: str, to_date: str) -> list[dict]:
+	_need("Rental Event Log")
+	return analytics.booking_funnel(from_date, to_date)

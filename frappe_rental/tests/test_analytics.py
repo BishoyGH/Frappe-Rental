@@ -105,3 +105,33 @@ class TestStaffPerformance(TestAnalytics):
 		row = next(r for r in analytics.staff_performance(today, today) if r["user"] == "Administrator")
 		self.assertGreaterEqual(row["bookings"], 1)
 		self.assertGreaterEqual(row["handovers"], 0)
+
+
+class TestForecastAndHeatmap(TestAnalytics):
+	def test_forecast_heatmap_and_repeat(self):
+		booking, unit = self.book("None", start="2031-07-01 10:00", end="2031-07-03 10:00")
+		days = {str(r["date"]): r for r in analytics.forecast("2031-06-30", 7)}
+		self.assertEqual(len(days), 7)
+		self.assertEqual(days["2031-07-01"]["units"], 1)
+		self.assertEqual(days["2031-07-04"]["units"], 0)
+		self.assertGreater(sum(r["revenue"] for r in days.values()), 0)
+		cells = [
+			r
+			for r in analytics.utilisation_heatmap("2031-07-01", "2031-07-03")
+			if r["rental_unit"] == unit.name
+		]
+		self.assertEqual(sum(c["hours"] for c in cells), 48)
+		self.assertEqual({c["weekday"] for c in cells}, {1, 2, 3})  # Tue, Wed, Thu
+		rep = analytics.repeat_customers("2031-07-01", "2031-07-31")
+		self.assertGreaterEqual(rep["customers"], 1)
+		self.assertEqual(rep["new"] + rep["repeat"], rep["customers"])
+		self.assertEqual(
+			api.forecast("2031-06-30", 3)[0]["date"], analytics.forecast("2031-06-30", 3)[0]["date"]
+		)
+
+
+class TestFunnel(FrappeTestCase):
+	def test_funnel_steps(self):
+		today = str(frappe.utils.now_datetime().date())
+		rows = analytics.booking_funnel(today, today)
+		self.assertEqual([r["step"] for r in rows], ["held", "confirmed", "cancelled"])
