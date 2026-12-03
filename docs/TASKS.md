@@ -157,7 +157,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
-- [ ] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M)
+- [x] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M) Price simulator screen under Setup (item, dates, qty, guests, coupon; shows the rule per line, charges, taxes, deposit); uses the pricing quote API, saves nothing.
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
 - [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
@@ -230,7 +230,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F090** ⭐ Global search (Ctrl+K) across bookings, customers, units. (M)
 - [x] **F091** Saved filters and views per user. (M) `api.staff_views.list_filters/save_filter/delete_filter`; list screens do not use them yet.
 - [x] **F092** Keyboard shortcuts and command palette. (S) `api.staff_views.commands` lists the palette entries by permission; the Ctrl+K palette screen is deferred.
-- [ ] **F093** Dark mode. (S)
+- [x] **F093** Dark mode. (S) Light, dark and auto theme (follows the system), toggle in the sidebar, kept per browser. Some alert boxes still use fixed light colours.
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
 - [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
@@ -276,7 +276,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F130** Utilisation heatmap by unit and weekday. (M) Hours per unit and weekday; heatmap screen deferred.
 - [x] **F131** Price vs demand chart. (M) `analytics.price_vs_demand` and `api.analytics.price_vs_demand` give per-day occupancy and average price. Screen: staff page Price vs demand (`/rental/price-vs-demand`), occupancy bars and average price line in plain SVG, screenshot `price-vs-demand-f131.png`.
 - [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
-- [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
+- [x] **F133** Margin report: revenue minus maintenance and cleaning cost. (M) Margin per unit: revenue minus cleaning, maintenance (finished housekeeping tasks, new `cost` field) and damage cost; API and screen. Deferred: a cost on blocks and maintenance plans, and a per-type view.
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
 - [x] **F136** Booking funnel (search, quote, hold, confirm). (M) Held, confirmed and cancelled from the event log; search and quote steps need tracking first.

@@ -17,6 +17,8 @@ const SCREENS = {
   'notification-log': '/rental/notification-log',
   'bulk-price': '/rental/bulk-price',
   'price-changes': '/rental/price-changes',
+  'price-simulator': '/rental/price-simulator',
+  'margin-per-unit': '/rental/margin-per-unit',
   'price-vs-demand': '/rental/price-vs-demand',
   'report-builder': '/rental/report-builder',
 }

@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-26 00:00:00.000000",
+ "modified": "2026-12-03 22:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "owner": "Administrator",
@@ -23,6 +23,7 @@
   "rental_booking",
   "rental_handover",
   "rental_block",
+  "cost",
   "notes",
   "maintenance_plan"
  ],
@@ -109,6 +110,13 @@
    "label": "Maintenance Plan",
    "options": "Rental Maintenance Plan",
    "read_only": 1
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "description": "What the job cost; feeds the margin report",
+   "non_negative": 1
   }
  ],
  "naming_rule": "Expression",
