@@ -84,3 +84,49 @@ def statement(customer: str, limit: int = 50) -> dict:
 		limit_page_length=min(max(int(limit or 50), 1), 200),
 	)
 	return {"customer": customer, "balance": balance(customer), "entries": rows}
+
+
+# --- Auto-apply to new invoices (F043 follow-up) ------------------------------------------------------------
+
+
+def _auto_apply_on() -> bool:
+	return bool(frappe.db.get_single_value("Rental Settings", "auto_apply_credit"))
+
+
+def invoice_before_insert(doc, method=None) -> None:
+	"""Take the customer's credit off a new rental invoice as a discount (setting-controlled, never below zero).
+
+	Only invoices of a rental booking are touched. The ledger entry is written in ``invoice_after_insert`` once
+	the invoice has a name.
+	"""
+	if not doc.get("rental_booking") or doc.get("is_return") or not _auto_apply_on():
+		return
+	if flt(doc.get("discount_amount")):
+		return  # someone set a discount on purpose: leave the invoice alone
+	available = balance(doc.customer)
+	if available <= 0:
+		return
+	doc.calculate_taxes_and_totals()
+	used = min(available, flt(doc.grand_total, 2))
+	if used <= 0:
+		return
+	doc.apply_discount_on = "Grand Total"
+	doc.discount_amount = used
+	doc.flags.rental_credit_used = used
+
+
+def invoice_after_insert(doc, method=None) -> None:
+	used = flt(doc.flags.get("rental_credit_used"))
+	if used > 0:
+		add_once(doc.customer, -used, "Applied", doc, _("Applied to invoice {0}").format(doc.name))
+
+
+def invoice_on_cancel(doc, method=None) -> None:
+	"""A cancelled invoice gives the credit it took back (once)."""
+	row = frappe.db.get_value(
+		DOCTYPE,
+		{"kind": "Applied", "reference_doctype": "Sales Invoice", "reference_name": doc.name},
+		"amount",
+	)
+	if row:
+		add_once(doc.customer, -flt(row), "Refund", doc, _("Invoice {0} cancelled").format(doc.name))

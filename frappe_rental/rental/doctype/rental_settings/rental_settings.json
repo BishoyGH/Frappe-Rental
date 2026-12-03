@@ -50,6 +50,8 @@
   "quiet_hours_start",
   "quiet_hours_end",
   "outbound_limit_per_hour",
+  "credit_section",
+  "auto_apply_credit",
   "loyalty_section",
   "loyalty_enabled",
   "loyalty_points_per_unit",
@@ -334,6 +336,18 @@
    "fieldtype": "Int",
    "label": "Escalate unread alerts after (hours)",
    "description": "An alert still unread after this many hours is repeated to the Rental Managers. 0 turns it off."
+  },
+  {
+   "fieldname": "credit_section",
+   "fieldtype": "Section Break",
+   "label": "Customer credit"
+  },
+  {
+   "fieldname": "auto_apply_credit",
+   "fieldtype": "Check",
+   "label": "Apply credit to new invoices",
+   "default": "0",
+   "description": "A new rental invoice takes the customer's credit balance off as a discount, up to the invoice total"
   },
   {
    "fieldname": "loyalty_section",
