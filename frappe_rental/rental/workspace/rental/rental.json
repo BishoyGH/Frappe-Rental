@@ -189,6 +189,83 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Credit Entry",
+   "link_count": 0,
+   "link_to": "Rental Credit Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Gift Card",
+   "link_count": 0,
+   "link_to": "Rental Gift Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Loyalty Entry",
+   "link_count": 0,
+   "link_to": "Rental Loyalty Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Referral",
+   "link_count": 0,
+   "link_to": "Rental Referral",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Payment Plan",
+   "link_count": 0,
+   "link_to": "Rental Payment Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Quote",
+   "link_count": 0,
+   "link_to": "Rental Quote",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Review",
+   "link_count": 0,
+   "link_to": "Rental Review",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Payment",
    "link_count": 0,
    "link_to": "Rental Payment",
@@ -411,7 +488,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-03 00:00:00.000000",
+ "modified": "2026-12-03 23:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

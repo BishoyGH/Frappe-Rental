@@ -33,6 +33,12 @@ jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}
 # Other apps may append dotted paths to fn(request, result) -> result to adjust quotes.
 rental_pricing_hooks = []
 
+# Handlers called with (event, log) each time a rental event fires (see docs/EVENTS.md).
+rental_event_handlers = [
+	"frappe_rental.services.loyalty.on_event",
+	"frappe_rental.services.referrals.on_event",
+]
+
 scheduler_events = {
 	"cron": {
 		"*/5 * * * *": [
@@ -52,6 +58,9 @@ scheduler_events = {
 		"frappe_rental.services.digest.send_weekly",
 		"frappe_rental.services.unit_expiry.check",
 		"frappe_rental.services.milestones.run",
+		"frappe_rental.services.gift_cards.expire",
+		"frappe_rental.services.payment_plans.mark_overdue",
+		"frappe_rental.services.quotes.expire",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",
