@@ -190,7 +190,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
 - [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
 - [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
-- [ ] **F059** Partial and instalment payment plans on a booking. (M)
+- [x] **F059** Partial and instalment payment plans on a booking. (M) Plans split a booking total (or a given amount) into weekly or monthly instalments (`Rental Payment Plan`, `services/payment_plans.py`, `api.payment_plan`); staff record each payment; a daily job marks late ones Overdue with one `payment_reminder` each. Deferred: linking instalments to invoices automatically and a portal screen.
 - [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
 - [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
 - [x] **F062** Refund workflow with approval threshold. (M) Deposit refunds above `refund_approval_threshold` need a manager role; a full refund request and approval queue is deferred.
