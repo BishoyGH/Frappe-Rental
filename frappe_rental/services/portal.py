@@ -201,3 +201,14 @@ def download(name: str, kind: str, ref: str) -> None:
 	frappe.local.response.filename = filename
 	frappe.local.response.filecontent = content
 	frappe.local.response.type = "pdf"
+
+
+def calendar_invite(name: str) -> dict:
+	"""An ICS file for one of my bookings (F119)."""
+	from frappe_rental.services import booking_ics
+
+	doc = checkout.own_booking(name)
+	return {
+		"filename": f"{doc.name}.ics",
+		"content": booking_ics.booking_ics(doc, _("Rental {0}").format(doc.name)),
+	}

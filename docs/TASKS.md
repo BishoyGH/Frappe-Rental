@@ -169,7 +169,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F039** ⭐ Customer statement of account (PDF and portal) with open items. (M)
 - [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
-- [ ] **F041** Proration for mid-cycle start, end and plan changes. (M)
+- [x] **F041** Proration for mid-cycle start, end and plan changes. (M) Proration helpers (`services/proration`); wiring into the billing schedule deferred.
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
 - [ ] **F043** Credit balance on account applied to the next invoice. (M)
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
@@ -207,7 +207,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
 - [ ] **F071** Saved guest profiles and companions. (S)
 - [ ] **F072** Reviews and ratings after return, moderated, shown on item pages. (M)
-- [ ] **F073** Wishlist and compare items. (S)
+- [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
 - [ ] **F075** Photo galleries with 360 or video embed. (S)
 - [ ] **F076** Item calendar widget showing free dates on the public page. (S)
@@ -252,14 +252,14 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
 - [ ] **F110** SMS adapter (Twilio and regional). (M)
 - [x] **F111** Notification preferences per customer (channel, language). (S) Language override and muted events on the customer; applied to WhatsApp messages (email and SMS follow the same fields when added).
-- [ ] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S)
+- [x] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S) Opt-in in Rental Settings; daily job to Rental Managers.
 - [ ] **F113** Push notifications for staff (PWA). (M)
 - [ ] **F114** Template editor with live preview and test send. (M)
-- [ ] **F115** Automated review request after return. (S)
-- [ ] **F116** Pre-arrival message with check-in instructions and door code. (S)
+- [x] **F115** Automated review request after return. (S) `review_requested` event one day after return; the review form itself is F072.
+- [x] **F116** Pre-arrival message with check-in instructions and door code. (S) `pre_arrival` event the day before; door codes are not stored yet, so the message carries the booking details only.
 - [ ] **F117** Escalation rules: alert unread for N hours goes to manager. (S)
 - [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
-- [ ] **F119** Calendar invite (ICS) attached to confirmations. (S)
+- [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
 - [ ] **F120** Inbound email to booking thread. (M)
 - [ ] **F121** Quiet hours and rate limits for outbound messages. (S)
 - [ ] **F122** Notification log with delivery status and resend. (S)

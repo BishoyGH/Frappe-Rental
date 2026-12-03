@@ -352,3 +352,11 @@ Create your first Booking,إنشاء أول حجز
 Set up a Staff Alert,إعداد تنبيه للموظفين
 Create a Contract,إنشاء عقد
 Tap is not configured in Rental Settings,لم يتم إعداد Tap في إعدادات التأجير
+Rental {0},تأجير {0}
+Arrivals today,وصول اليوم
+Departures today,مغادرة اليوم
+Overdue returns,مرتجعات متأخرة
+Rental: daily digest,التأجير: الملخص اليومي
+Log in to save items,سجّل الدخول لحفظ العناصر
+The period must end on or after its start,يجب أن تنتهي الفترة في تاريخ بدايتها أو بعده
+"The change date must fall inside the period, after its first day",يجب أن يقع تاريخ التغيير داخل الفترة وبعد يومها الأول
