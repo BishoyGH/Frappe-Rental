@@ -268,7 +268,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F123** ⭐ Report builder UI over the existing report services: pick columns, filters, group. (L) Fixed set of sources; saving report definitions deferred.
 - [ ] **F124** Forecast report: expected occupancy and revenue for the next 90 days. (M)
-- [ ] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S)
+- [x] **F125** RevPAR, ADR and occupancy KPIs for stay-based types. (S) API and tests; screen deferred.
 - [ ] **F126** Cohort and repeat-customer report. (M)
 - [x] **F127** Channel and source performance. (S) API and tests; report screens deferred.
 - [x] **F128** Cancellation and no-show analytics. (S) API and tests; report screens deferred.
@@ -283,7 +283,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F137** Staff performance (bookings, handover time). (S)
 - [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
 - [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)
-- [ ] **F140** Benchmark against previous year with comparison toggles. (S)
+- [x] **F140** Benchmark against previous year with comparison toggles. (S) Revenue only, API and tests; toggle UI deferred.
 
 ### I. Integrations (141-156)
 

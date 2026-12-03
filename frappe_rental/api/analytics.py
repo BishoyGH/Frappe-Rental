@@ -39,3 +39,18 @@ def deposit_aging() -> list[dict]:
 def tax_summary(from_date: str, to_date: str, company: str | None = None) -> list[dict]:
 	_need("Sales Invoice")
 	return analytics.tax_summary(from_date, to_date, company)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def stay_kpis(
+	from_date: str, to_date: str, rental_type: str | None = None, company: str | None = None
+) -> dict:
+	_need("Rental Booking")
+	_need("Sales Invoice")
+	return analytics.stay_kpis(from_date, to_date, rental_type, company)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def year_over_year(from_date: str, to_date: str, company: str | None = None) -> dict:
+	_need("Sales Invoice")
+	return analytics.year_over_year(from_date, to_date, company)

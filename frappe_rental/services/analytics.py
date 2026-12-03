@@ -4,7 +4,7 @@ Every function returns plain rows (list of dicts) so the report builder, the API
 """
 
 import frappe
-from frappe.utils import flt, getdate, now_datetime
+from frappe.utils import add_days, flt, getdate, now_datetime
 
 NOT_REVENUE = ("Draft", "Hold", "Cancelled", "No Show")
 
@@ -106,3 +106,43 @@ def tax_summary(from_date, to_date, company=None) -> list[dict]:
 		r["tax"] = flt(r["tax"], 2)
 		r["taxable"] = flt(r["taxable"], 2)
 	return rows
+
+
+def stay_kpis(from_date, to_date, rental_type=None, company=None) -> dict:
+	"""F125: occupancy, ADR (revenue per occupied unit-day) and RevPAR (revenue per available unit-day)."""
+	from frappe.utils import date_diff
+
+	from frappe_rental.services import reports
+
+	days = date_diff(to_date, from_date) + 1
+	if days <= 0:
+		frappe.throw("The period must end after it starts")
+	units = reports.occupancy(
+		f"{getdate(from_date)} 00:00:00", f"{add_days(to_date, 1)} 00:00:00", rental_type=rental_type
+	)
+	available = len(units) * days
+	occupied = flt(sum(flt(u["booked_hours"]) for u in units) / 24, 2)
+	revenue = flt(sum(flt(r.revenue) for r in reports.revenue(from_date, to_date, company)), 2)
+	return {
+		"unit_days_available": available,
+		"unit_days_occupied": occupied,
+		"occupancy_pct": flt(occupied * 100 / available, 1) if available else 0.0,
+		"revenue": revenue,
+		"adr": flt(revenue / occupied, 2) if occupied else 0.0,
+		"revpar": flt(revenue / available, 2) if available else 0.0,
+	}
+
+
+def year_over_year(from_date, to_date, company=None) -> dict:
+	"""F140: revenue for a period against the same period one year earlier."""
+	from frappe.utils import add_years
+
+	from frappe_rental.services import reports
+
+	def total(a, b):
+		return flt(sum(flt(r.revenue) for r in reports.revenue(a, b, company)), 2)
+
+	current = total(from_date, to_date)
+	previous = total(add_years(from_date, -1), add_years(to_date, -1))
+	change = flt((current - previous) * 100 / previous, 1) if previous else None
+	return {"current": current, "previous": previous, "change_pct": change}

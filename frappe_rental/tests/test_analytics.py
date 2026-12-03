@@ -82,3 +82,16 @@ class TestAnalytics(FrappeTestCase):
 		self.assertEqual(unread(agent, "ESC-1"), ["Return overdue: booking X"])
 		self.assertEqual(staff_alerts.escalate_unread(later), 0)
 		frappe.db.set_single_value("Rental Settings", "escalate_after_hours", 0)
+
+
+class TestStayKpis(FrappeTestCase):
+	def test_kpis_and_year_over_year(self):
+		k = analytics.stay_kpis("2031-05-01", "2031-05-10")
+		self.assertEqual(
+			set(k), {"unit_days_available", "unit_days_occupied", "occupancy_pct", "revenue", "adr", "revpar"}
+		)
+		with self.assertRaises(frappe.ValidationError):
+			analytics.stay_kpis("2031-05-10", "2031-05-01")
+		y = analytics.year_over_year("2031-05-01", "2031-05-10")
+		self.assertEqual(y["current"], 0)
+		self.assertIsNone(y["change_pct"])
