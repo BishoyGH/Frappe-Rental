@@ -141,7 +141,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M)
 - [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
 - [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
-- [ ] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M)
+- [x] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M) Quote (`Rental Quote`, `services/quotes.py`, `api.quote`): sending creates a held booking priced by the normal engine and keeps the hold to the end of the last valid day; accept confirms it, decline or a daily expiry releases it. Deferred: emailing the quote with an accept link and the staff screen.
 - [x] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S) API only; list checkboxes and export deferred.
 
 ### B. Pricing and promotions (21-38)
