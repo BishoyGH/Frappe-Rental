@@ -9,6 +9,9 @@ const SCREENS = {
   calendar: '/rental/calendar',
   handovers: '/rental/handovers',
   audit: '/rental/audit-trail',
+  'notification-log': '/rental/notification-log',
+  'price-changes': '/rental/price-changes',
+  'price-vs-demand': '/rental/price-vs-demand',
   'report-builder': '/rental/report-builder',
 }
 
