@@ -57,6 +57,21 @@ class TestAnalytics(FrappeTestCase):
 		self.assertEqual([r["bucket"] for r in analytics.deposit_aging()], ["0-30", "31-60", "61-90", "90+"])
 		self.assertIsInstance(analytics.tax_summary(today, today), list)
 
+	def test_price_vs_demand_per_day(self):
+		booking, _unit = self.book("None", start="2031-06-10 10:00", end="2031-06-12 10:00")
+		rows = {r["date"]: r for r in analytics.price_vs_demand("2031-06-09", "2031-06-13")}
+		self.assertEqual(len(rows), 5)
+		self.assertEqual(rows["2031-06-09"]["booked"], 0)
+		self.assertEqual(rows["2031-06-09"]["avg_price"], 0)
+		for day in ("2031-06-10", "2031-06-11"):
+			self.assertEqual(rows[day]["booked"], 1)
+			self.assertGreater(rows[day]["occupancy_pct"], 0)
+		self.assertAlmostEqual(rows["2031-06-10"]["avg_price"] * 2, booking.lines[0].amount, 1)
+		self.assertEqual(rows["2031-06-12"]["booked"], 0)
+		self.assertEqual(len(api.price_vs_demand("2031-06-10", "2031-06-10")), 1)
+		with self.assertRaises(frappe.ValidationError):
+			analytics.price_vs_demand("2031-06-10", "2031-06-01")
+
 	def test_escalation_goes_to_managers_once(self):
 		agent = staff_user("Rental Agent")
 		manager = staff_user("Rental Manager")

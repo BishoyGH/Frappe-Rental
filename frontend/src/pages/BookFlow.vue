@@ -25,7 +25,19 @@
     <!-- 2. extras -->
     <section v-if="step === 'Extras'" class="space-y-2">
       <p v-if="!extraOptions.length" class="text-ink-gray-5">{{ __('No extras for this item.') }}</p>
-      <label v-for="e in extraOptions" :key="e.charge" class="flex items-center gap-2" :data-testid="`book-extra-${e.label}`">
+      <template v-if="upsells.length">
+        <h2 class="pt-1 text-sm font-medium" data-testid="book-upsell-title">{{ __('Recommended for your booking') }}</h2>
+        <label v-for="e in upsells" :key="e.charge" class="flex items-start gap-2 rounded border border-outline-blue-1 bg-surface-blue-1 p-2.5" :data-testid="`book-upsell-${e.label}`">
+          <input v-model="form.extras" type="checkbox" :value="e.charge" class="mt-1" />
+          <span class="flex-1">
+            <span class="font-medium">{{ e.label }}</span>
+            <span v-if="e.blurb" class="block text-sm text-ink-gray-6">{{ e.blurb }}</span>
+          </span>
+          <span class="text-ink-gray-6">{{ e.charge_type === 'Percent' ? `${e.percent}%` : fmtMoney(e.amount) }}</span>
+        </label>
+        <h2 v-if="plainExtras.length" class="pt-2 text-sm font-medium">{{ __('More extras') }}</h2>
+      </template>
+      <label v-for="e in plainExtras" :key="e.charge" class="flex items-center gap-2" :data-testid="`book-extra-${e.label}`">
         <input v-model="form.extras" type="checkbox" :value="e.charge" />
         <span>{{ e.label }}</span>
         <span class="text-ink-gray-5">{{ e.charge_type === 'Percent' ? `${e.percent}%` : fmtMoney(e.amount) }}</span>
@@ -112,6 +124,8 @@ const state = ref({})
 const busy = ref(false)
 const error = ref('')
 
+const upsells = computed(() => extraOptions.value.filter((e) => e.upsell))
+const plainExtras = computed(() => extraOptions.value.filter((e) => !e.upsell))
 const isGuest = computed(() => !boot.user || boot.user === 'Guest')
 const steps = computed(() => ['Dates', 'Extras', 'Details', ...(state.value.contract ? ['Sign'] : []), 'Pay', 'Done'])
 const stepIndex = computed(() => steps.value.indexOf(step.value))

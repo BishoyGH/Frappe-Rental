@@ -85,3 +85,9 @@ def utilisation_heatmap(from_date: str, to_date: str, rental_type: str | None = 
 def booking_funnel(from_date: str, to_date: str) -> list[dict]:
 	_need("Rental Event Log")
 	return analytics.booking_funnel(from_date, to_date)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def price_vs_demand(from_date: str, to_date: str, rental_type: str | None = None) -> list[dict]:
+	_need("Rental Booking")
+	return analytics.price_vs_demand(from_date, to_date, rental_type)
