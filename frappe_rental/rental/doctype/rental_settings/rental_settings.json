@@ -32,6 +32,7 @@
   "tap_webhook_secret",
   "alerts_section",
   "daily_digest",
+  "escalate_after_hours",
   "alert_rules",
   "webhooks_section",
   "chat_webhook_url",
@@ -82,14 +83,14 @@
    "fieldname": "grace_period_minutes",
    "fieldtype": "Int",
    "label": "Grace Period (minutes)"
-  },  {
+  },
+  {
    "fieldname": "no_show_after_hours",
    "fieldtype": "Int",
    "label": "Mark No Show After (hours)",
    "default": "0",
    "description": "Confirmed bookings not collected this many hours after their start become No Show and free their units. 0 turns it off."
   },
-
   {
    "default": "0",
    "fieldname": "late_fee_rate",
@@ -265,6 +266,12 @@
    "label": "Templates",
    "depends_on": "eval:doc.whatsapp_provider",
    "description": "One per line: event=template_name or event=template_name:language (default en). Each template takes the customer name and the reference as its two variables."
+  },
+  {
+   "fieldname": "escalate_after_hours",
+   "fieldtype": "Int",
+   "label": "Escalate unread alerts after (hours)",
+   "description": "An alert still unread after this many hours is repeated to the Rental Managers. 0 turns it off."
   }
  ],
  "issingle": 1,
