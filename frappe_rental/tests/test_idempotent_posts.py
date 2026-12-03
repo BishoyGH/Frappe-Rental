@@ -15,6 +15,7 @@ CREATING = {
 	"payment.create_request",
 	"waitlist.add",
 	"contract.request_service",
+	"portal.buy_addon",
 }
 
 

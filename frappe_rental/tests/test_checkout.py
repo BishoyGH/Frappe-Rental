@@ -154,3 +154,38 @@ class TestCheckout(FrappeTestCase):
 		signed = svc.sign(out["name"], "Pat Guest", "Pat Guest")
 		self.assertFalse(signed["needs_signature"])
 		self.assertEqual(svc.finish(out["name"])["status"], "Confirmed")
+
+	def test_add_on_shop_after_booking(self):
+		from frappe_rental.api import portal as portal_api
+		from frappe_rental.services import billable_events
+
+		item = self.item()
+		out = self.guest_start(item)
+		name = out["name"]
+		self.assertFalse(portal_api.addons_offered(name)["can_buy"])  # still a hold
+		with self.assertRaises(frappe.ValidationError):
+			portal_api.buy_addon(name, self.helmet)
+		svc.finish(name)
+		shop = portal_api.addons_offered(name)
+		self.assertTrue(shop["can_buy"])
+		self.assertEqual([e["label"] for e in shop["extras"]], ["T35 Helmet"])
+		done = portal_api.buy_addon(name, self.helmet, 2)
+		self.assertEqual([(b["amount"], b["status"]) for b in done["bought"]], [(14, "Pending")])
+		self.assertIn("× 2", done["bought"][0]["description"])
+		self.assertEqual(len(billable_events.pending(name)), 1)
+		with self.assertRaises(frappe.ValidationError):
+			portal_api.buy_addon(name, self.helmet, 0)
+		with self.assertRaises(frappe.ValidationError):
+			portal_api.buy_addon(name, "Nope")
+
+	def test_add_on_shop_is_private_to_the_customer(self):
+		from frappe_rental.api import portal as portal_api
+
+		item = self.item()
+		name = self.guest_start(item)["name"]
+		svc.finish(name)
+		self.guest_start(
+			item, from_datetime="2027-04-02 10:00", to_datetime="2027-04-02 12:00"
+		)  # someone else
+		with self.assertRaises(frappe.DoesNotExistError):
+			portal_api.buy_addon(name, self.helmet)
