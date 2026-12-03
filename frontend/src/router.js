@@ -13,6 +13,7 @@ const built = {
   Dashboard: () => import('./pages/DashboardPage.vue'),
   ReportBuilder: () => import('./pages/ReportBuilderPage.vue'),
   NotificationLog: () => import('./pages/NotificationLogPage.vue'),
+  BulkPrice: () => import('./pages/BulkPricePage.vue'),
   PriceHistory: () => import('./pages/PriceHistoryPage.vue'),
   PriceDemand: () => import('./pages/PriceDemandPage.vue'),
   TodayBoard: () => import('./pages/TodayBoardPage.vue'),
