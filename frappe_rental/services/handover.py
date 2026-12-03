@@ -49,6 +49,22 @@ def validate(doc) -> None:
 		_set_late(doc, booking)
 
 
+def stamp_location(doc, latitude=None, longitude=None, accuracy=None) -> None:
+	"""Record where the device was at hand-over or return (F163). Both coordinates or neither."""
+	if latitude in (None, "") and longitude in (None, ""):
+		return
+	if latitude in (None, "") or longitude in (None, ""):
+		frappe.throw(_("Send both latitude and longitude"))
+	try:
+		lat, lng = flt(latitude), flt(longitude)
+	except (TypeError, ValueError):
+		frappe.throw(_("Latitude and longitude must be numbers"))
+	if not -90 <= lat <= 90 or not -180 <= lng <= 180:
+		frappe.throw(_("Latitude or longitude is out of range"))
+	doc.latitude, doc.longitude = lat, lng
+	doc.location_accuracy_m = max(0.0, flt(accuracy))
+
+
 def seed_checklist(doc, booking) -> None:
 	"""Copy the Rental Type's handover checklist (for this direction) onto a new handover."""
 	rows = frappe.get_all(

@@ -103,6 +103,32 @@
    "depends_on": "is_late"
   },
   {
+   "fieldname": "geo_section",
+   "fieldtype": "Section Break",
+   "label": "Location stamp",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Float",
+   "label": "Latitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Float",
+   "label": "Longitude",
+   "precision": "7",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location_accuracy_m",
+   "fieldtype": "Float",
+   "label": "Accuracy (m)",
+   "read_only": 1
+  },
+  {
    "fieldname": "lines_section",
    "fieldtype": "Section Break",
    "label": "Units"
