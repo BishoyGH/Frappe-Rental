@@ -6,6 +6,7 @@ Last updated 2026-12-03 (after F121, F122, F187, F235). Read this first when pic
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
 - Test locally first: `scripts/cloud-bench.sh test 16|15 --module ...`, `lint`; CI on v15 and v16 stays the authority.
 - Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F121 (quiet hours, `services/outbound.py`), F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
+- Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs; no staff or portal screens yet.
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
 ## Working in several threads
@@ -39,3 +40,5 @@ Statement PDF and portal screen (F039), late-fee escalation (F040), repeat contr
 
 ## Good next picks (small, backend first)
 F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook).
+
+- Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.
