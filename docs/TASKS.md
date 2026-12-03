@@ -141,7 +141,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M)
 - [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
 - [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
-- [x] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M) Quote (`Rental Quote`, `services/quotes.py`, `api.quote`): sending creates a held booking priced by the normal engine and keeps the hold to the end of the last valid day; accept confirms it, decline or a daily expiry releases it. Deferred: emailing the quote with an accept link and the staff screen.
+- [x] **F019** Quote mode: send a priced quote that holds availability for N days and converts to a booking. (M) Quote (`Rental Quote`, `services/quotes.py`, `api.quote`): sending creates a held booking priced by the normal engine and keeps the hold to the end of the last valid day; accept confirms it, decline or a daily expiry releases it. Staff screen `/rental/quotes` (list, create, send, accept, decline) and an email to the customer when sent. Deferred: an accept link for the customer.
 - [x] **F020** Bulk actions on bookings list (confirm, cancel, export, assign tag). (S) API only; list checkboxes and export deferred.
 
 ### B. Pricing and promotions (21-38)
@@ -152,8 +152,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F024** ⭐ Last-minute and early-bird discount rules. (M)
 - [x] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
 - [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
-- [x] **F027** Loyalty points: earn on spend, redeem as discount. (L) Points ledger `Rental Loyalty Entry` (`services/loyalty.py`, `api.loyalty`); settings in Rental Settings (off by default); a returned rental earns points once via the `rental_event_handlers` hook; points redeem into credit (F043). Deferred: tiers and point expiry, a portal screen.
-- [x] **F028** Gift cards and vouchers sold on the website. (L) Staff issue cards (`api.gift_card.issue_card`), the holder redeems a code once into credit (F043); expiry job; codes are 12 characters without look-alikes. Deferred: selling cards on the website (needs a payment provider) and the emailed card design.
+- [x] **F027** Loyalty points: earn on spend, redeem as discount. (L) Points ledger `Rental Loyalty Entry` (`services/loyalty.py`, `api.loyalty`); settings in Rental Settings (off by default); a returned rental earns points once via the `rental_event_handlers` hook; points redeem into credit (F043). Points show and convert to credit on `/rental/my-account`; staff adjust them on the customer page. Deferred: tiers and point expiry.
+- [x] **F028** Gift cards and vouchers sold on the website. (L) Staff issue cards (`api.gift_card.issue_card`), the holder redeems a code once into credit (F043); expiry job; codes are 12 characters without look-alikes. Staff screen `/rental/gift-cards` (issue, list, cancel); customers redeem on `/rental/my-account`. Deferred: selling cards on the website (needs a payment provider) and the emailed card design.
 - [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
 - [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
@@ -171,7 +171,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
 - [x] **F041** Proration for mid-cycle start, end and plan changes. (M) Proration helpers (`services/proration`); wiring into the billing schedule deferred.
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
-- [x] **F043** Credit balance on account applied to the next invoice. (M) Ledger `Rental Credit Entry` (`services/credit.py`, `api.credit`: balance, statement, add_credit); `apply` uses credit up to the balance and never below zero. Deferred: applying it automatically when an invoice is created, and a portal screen.
+- [x] **F043** Credit balance on account applied to the next invoice. (M) Ledger `Rental Credit Entry` (`services/credit.py`, `api.credit`: balance, statement, add_credit); `apply` uses credit up to the balance and never below zero. Balance and statement on the customer page (staff can add credit) and on `/rental/my-account`. Deferred: applying it automatically when an invoice is created.
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
 - [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
@@ -190,7 +190,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
 - [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
 - [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
-- [x] **F059** Partial and instalment payment plans on a booking. (M) Plans split a booking total (or a given amount) into weekly or monthly instalments (`Rental Payment Plan`, `services/payment_plans.py`, `api.payment_plan`); staff record each payment; a daily job marks late ones Overdue with one `payment_reminder` each. Deferred: linking instalments to invoices automatically and a portal screen.
+- [x] **F059** Partial and instalment payment plans on a booking. (M) Plans split a booking total (or a given amount) into weekly or monthly instalments (`Rental Payment Plan`, `services/payment_plans.py`, `api.payment_plan`); staff record each payment; a daily job marks late ones Overdue with one `payment_reminder` each. Staff manage the plan in the booking's Payment plan tab. Deferred: linking instalments to invoices automatically and a portal screen.
 - [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
 - [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
 - [x] **F062** Refund workflow with approval threshold. (M) Deposit refunds above `refund_approval_threshold` need a manager role; a full refund request and approval queue is deferred.
@@ -206,7 +206,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
 - [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
 - [x] **F071** Saved guest profiles and companions. (S) `api.wishlist.companions/save_companions`; the booking form does not use them yet.
-- [x] **F072** Reviews and ratings after return, moderated, shown on item pages. (M) Reviews (`Rental Review`, `services/reviews.py`, `api.review`): one per returned booking, starts Pending, staff approve or reject with an optional public reply; approved reviews, the average and the count show on the public item page (first name and initial only). Deferred: staff moderation screen and portal review form.
+- [x] **F072** Reviews and ratings after return, moderated, shown on item pages. (M) Reviews (`Rental Review`, `services/reviews.py`, `api.review`): one per returned booking, starts Pending, staff approve or reject with an optional public reply; approved reviews, the average and the count show on the public item page (first name and initial only). Staff moderate on `/rental/reviews`; customers review a returned booking on its My bookings page.
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [ ] **F074** Map view of rentals with location filters. (M)
 - [x] **F075** Photo galleries with 360 or video embed. (S) Rental Item Image gains media type and embed URL (YouTube, Vimeo, Matterport, Kuula only); item page context returns `media`. Deferred: gallery rendering in the item page template.
@@ -217,7 +217,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F080** Customer chat or message thread per booking. (M)
 - [x] **F081** Upsell step in the booking flow (extras, insurance). (S) Rental Charge `is_upsell` and `upsell_blurb`; the Extras step shows them first as recommended add-ons. Insurance as a bookable product is F067.
 - [ ] **F082** Add-on shop: buy extras after booking. (M)
-- [x] **F083** Referral links with reward. (M) One code per customer (`Rental Referral`, `services/referrals.py`, `api.referral`); a new customer applies it before their first rental; the referrer gets `referral_reward` as credit (F043) once, when that rental is returned. Self-referral and repeat referrers are refused. Deferred: shareable link landing page and sign-up form field.
+- [x] **F083** Referral links with reward. (M) One code per customer (`Rental Referral`, `services/referrals.py`, `api.referral`); a new customer applies it before their first rental; the referrer gets `referral_reward` as credit (F043) once, when that rental is returned. Self-referral and repeat referrers are refused. Code, referrals and applying a friend's code show on `/rental/my-account` (when the reward is above zero). Deferred: shareable link landing page and sign-up form field.
 - [x] **F084** Magic-link login for guests. (S) `health.magic_link_enable` turns on Frappe's email sign-in link with a short expiry; login-page button copy deferred.
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [ ] **F086** Portal: report an issue during the rental, with photo. (M)

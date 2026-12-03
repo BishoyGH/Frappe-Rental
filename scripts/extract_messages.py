@@ -19,6 +19,7 @@ JINJA = re.compile(r"""\{\{\s*_\(\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")"
 CUSTOMER = (
 	"frontend/src/pages/BookFlow.vue",
 	"frontend/src/pages/MyBookings.vue",
+	"frontend/src/pages/MyAccount.vue",
 	"frontend/src/pages/MyBookingDetail.vue",
 	"frontend/src/pages/MyContracts.vue",
 	"frontend/src/pages/MyContractDetail.vue",

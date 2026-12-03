@@ -40,6 +40,25 @@
         <a v-for="d in b.documents" :key="d.ref" :href="downloadUrl(d)" class="me-4 text-ink-blue-3 hover:underline" data-testid="mb-doc">{{ d.label }}</a>
       </section>
 
+      <section v-if="b.can_review || b.review" class="mt-4" data-testid="mb-review">
+        <h2 class="mb-2 font-semibold">{{ __('Your review') }}</h2>
+        <div v-if="b.review" data-testid="mb-review-done">
+          <span class="text-lg text-amber-500">{{ '★'.repeat(b.review.rating) }}{{ '☆'.repeat(5 - b.review.rating) }}</span>
+          <b class="ms-2">{{ b.review.title }}</b>
+          <p v-if="b.review.comment" class="whitespace-pre-line">{{ b.review.comment }}</p>
+          <p class="text-sm text-ink-gray-5">{{ b.review.status === 'Pending' ? __('Thanks. Your review will show once we have checked it.') : __(b.review.status) }}</p>
+          <p v-if="b.review.reply" class="mt-1 rounded bg-surface-gray-1 p-2 text-sm">{{ b.review.reply }}</p>
+        </div>
+        <div v-else>
+          <div class="mb-2 flex gap-1" role="radiogroup" :aria-label="__('Rating')">
+            <button v-for="n in 5" :key="n" type="button" class="text-2xl" :class="n <= rating ? 'text-amber-500' : 'text-ink-gray-4'" :aria-label="__('{0} out of 5', [n])" :data-testid="`mb-star-${n}`" @click="rating = n">★</button>
+          </div>
+          <FormControl v-model="reviewTitle" type="text" :label="__('Title')" class="mb-2" data-testid="mb-review-title" />
+          <FormControl v-model="reviewText" type="textarea" :label="__('Comment')" data-testid="mb-review-comment" />
+          <Button class="mt-2" variant="solid" :label="__('Send review')" :disabled="!rating" :loading="busy" data-testid="mb-review-send" @click="sendReview" />
+        </div>
+      </section>
+
       <section v-if="b.can_change" class="mt-4" data-testid="mb-change">
         <h2 class="mb-2 font-semibold">{{ __('Change dates') }}</h2>
         <div class="flex flex-wrap items-end gap-2">
@@ -85,6 +104,9 @@ const message = ref('')
 const preview = ref(null)
 const from = ref('')
 const to = ref('')
+const rating = ref(0)
+const reviewTitle = ref('')
+const reviewText = ref('')
 
 const money = (v) => `${Number(v || 0).toFixed(2)} ${b.value?.currency || ''}`
 const toServer = (v) => (v ? String(v).replace('T', ' ') + (String(v).length === 16 ? ':00' : '') : '')
@@ -120,6 +142,11 @@ const cancel = () =>
     show(await api('portal.cancel', { name: props.name }))
     preview.value = null
   }, __('Booking cancelled'))
+const sendReview = () =>
+  run(async () => {
+    await api('review.submit_review', { booking: props.name, rating: rating.value, title: reviewTitle.value || undefined, comment: reviewText.value || undefined })
+    await load()
+  }, __('Thank you for your review'))
 const pay = (purpose, invoice) =>
   run(async () => {
     const out = await api('checkout.pay', { name: props.name, purpose, ...(invoice ? { invoice } : {}) })
