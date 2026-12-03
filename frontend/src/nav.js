@@ -32,6 +32,8 @@ export const sections = [
       { label: 'Notification log', route: 'NotificationLog', icon: 'file-text' },
       { label: 'Bulk price', route: 'BulkPrice', icon: 'badge-dollar-sign' },
       { label: 'Price changes', route: 'PriceHistory', icon: 'badge-dollar-sign' },
+      { label: 'Price simulator', route: 'PriceSimulator', icon: 'badge-dollar-sign' },
+      { label: 'Margin per unit', route: 'Margin', icon: 'layout-dashboard' },
       { label: 'Price vs demand', route: 'PriceDemand', icon: 'layout-dashboard' },
       { label: 'Activity feed', route: 'ActivityFeed', icon: 'layout-dashboard' },
       { label: 'Unit expiry', route: 'UnitExpiry', icon: 'calendar-range' },

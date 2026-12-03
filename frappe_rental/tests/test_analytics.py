@@ -150,3 +150,26 @@ class TestFunnel(FrappeTestCase):
 		today = str(frappe.utils.now_datetime().date())
 		rows = analytics.booking_funnel(today, today)
 		self.assertEqual([r["step"] for r in rows], ["held", "confirmed", "cancelled"])
+
+
+class TestMargin(TestAnalytics):
+	def test_margin_subtracts_cleaning_maintenance_and_damage(self):
+		unit = frappe.get_all("Rental Unit", pluck="name", limit=1)[0]
+		for kind, cost in (("Cleaning", 20), ("Maintenance", 50), ("Cleaning", 10)):
+			frappe.get_doc(
+				{
+					"doctype": "Rental Housekeeping Task",
+					"rental_unit": unit,
+					"task_type": kind,
+					"status": "Done",
+					"completed_on": "2031-09-10 10:00:00",
+					"cost": cost,
+				}
+			).insert(ignore_permissions=True)  # fixture setup: tasks are normally made by the return flow
+		row = next(r for r in analytics.margin("2031-09-01", "2031-09-30") if r["rental_unit"] == unit)
+		self.assertEqual((row["cleaning"], row["maintenance"], row["cost"]), (30, 50, 80))
+		self.assertEqual(row["margin"], row["revenue"] - 80)
+		self.assertEqual(api.margin("2031-09-01", "2031-09-30")[0]["cost"], row["cost"])
+		self.assertEqual(analytics.margin("2031-10-01", "2031-10-31"), [])
+		with self.assertRaises(frappe.ValidationError):
+			analytics.margin("2031-10-01", "2031-09-01")

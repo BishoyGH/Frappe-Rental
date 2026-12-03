@@ -91,3 +91,11 @@ def booking_funnel(from_date: str, to_date: str) -> list[dict]:
 def price_vs_demand(from_date: str, to_date: str, rental_type: str | None = None) -> list[dict]:
 	_need("Rental Booking")
 	return analytics.price_vs_demand(from_date, to_date, rental_type)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def margin(from_date: str, to_date: str, company: str | None = None) -> list[dict]:
+	"""Margin per unit: revenue minus cleaning, maintenance and damage cost (F133)."""
+	_need("Rental Unit")
+	_need("Sales Invoice")
+	return analytics.margin(from_date, to_date, company)

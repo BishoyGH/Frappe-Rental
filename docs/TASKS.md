@@ -276,7 +276,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F130** Utilisation heatmap by unit and weekday. (M) Hours per unit and weekday; heatmap screen deferred.
 - [x] **F131** Price vs demand chart. (M) `analytics.price_vs_demand` and `api.analytics.price_vs_demand` give per-day occupancy and average price. Screen: staff page Price vs demand (`/rental/price-vs-demand`), occupancy bars and average price line in plain SVG, screenshot `price-vs-demand-f131.png`.
 - [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
-- [ ] **F133** Margin report: revenue minus maintenance and cleaning cost. (M)
+- [x] **F133** Margin report: revenue minus maintenance and cleaning cost. (M) Margin per unit: revenue minus cleaning, maintenance (finished housekeeping tasks, new `cost` field) and damage cost; API and screen. Deferred: a cost on blocks and maintenance plans, and a per-type view.
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
 - [x] **F136** Booking funnel (search, quote, hold, confirm). (M) Held, confirmed and cancelled from the event log; search and quote steps need tracking first.

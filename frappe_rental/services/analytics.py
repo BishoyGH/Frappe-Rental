@@ -357,3 +357,57 @@ def price_vs_demand(from_date, to_date, rental_type=None) -> list[dict]:
 		}
 		for d, v in days.items()
 	]
+
+
+def margin(from_date, to_date, company=None) -> list[dict]:
+	"""F133: per unit, invoiced revenue minus cleaning, maintenance and damage cost in the period.
+
+	Revenue is the base net amount of submitted invoice lines for the unit (posting date in the period). Cleaning
+	and maintenance cost come from finished housekeeping tasks (``cost`` field, by completion date); the task type
+	Maintenance counts as maintenance, every other type as cleaning. Damage is the approved amount, else the estimate.
+	"""
+	first, last = getdate(from_date), getdate(to_date)
+	if last < first:
+		frappe.throw(_("The period must end after it starts"))
+	rows: dict[str, dict] = {}
+
+	def row(unit):
+		return rows.setdefault(
+			unit, {"rental_unit": unit, "revenue": 0.0, "cleaning": 0.0, "maintenance": 0.0, "damage": 0.0}
+		)
+
+	company_sql = "and si.company = %(company)s" if company else ""
+	for r in frappe.db.sql(
+		f"""select i.rental_unit as unit, sum(i.base_net_amount) as amount
+		from `tabSales Invoice Item` i join `tabSales Invoice` si on si.name = i.parent
+		where si.docstatus = 1 and i.rental_unit is not null and i.rental_unit != ''
+		and si.posting_date between %(f)s and %(t)s {company_sql} group by i.rental_unit""",
+		{"f": first, "t": last, "company": company},
+		as_dict=True,
+	):
+		row(r.unit)["revenue"] = flt(r.amount, 2)
+	for r in frappe.db.sql(
+		"""select rental_unit as unit, task_type, sum(cost) as cost from `tabRental Housekeeping Task`
+		where status = 'Done' and cost > 0 and date(completed_on) between %(f)s and %(t)s
+		group by rental_unit, task_type""",
+		{"f": first, "t": last},
+		as_dict=True,
+	):
+		row(r.unit)["maintenance" if r.task_type == "Maintenance" else "cleaning"] += flt(r.cost, 2)
+	for r in frappe.db.sql(
+		"""select rental_unit as unit,
+			sum(case when approved_amount > 0 then approved_amount else estimate_amount end) as cost
+		from `tabRental Damage Report`
+		where docstatus < 2 and status != 'Written Off' and rental_unit is not null and rental_unit != ''
+		and reported_on between %(f)s and %(t)s group by rental_unit""",
+		{"f": first, "t": last},
+		as_dict=True,
+	):
+		row(r.unit)["damage"] = flt(r.cost, 2)
+	out = []
+	for r in rows.values():
+		r["cost"] = flt(r["cleaning"] + r["maintenance"] + r["damage"], 2)
+		r["margin"] = flt(r["revenue"] - r["cost"], 2)
+		r["margin_pct"] = flt(r["margin"] / r["revenue"] * 100, 1) if r["revenue"] else None
+		out.append(r)
+	return sorted(out, key=lambda r: r["margin"])
