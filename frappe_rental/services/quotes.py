@@ -62,12 +62,32 @@ def send(name: str) -> dict:
 			"valid_until": valid_until,
 		}
 	)
+	_email(quote, flt(booking.grand_total), valid_until)
 	return {
 		"quote": name,
 		"booking": booking.name,
 		"total": flt(booking.grand_total),
 		"valid_until": valid_until,
 	}
+
+
+def _email(quote, total: float, valid_until) -> None:
+	"""Tell the customer about the quote when they have an email address (queued, never blocks the send)."""
+	email = frappe.db.get_value("Customer", quote.customer, "email_id")
+	if not email:
+		return
+	item = frappe.db.get_value("Rental Item", quote.rental_item, "item_name") or quote.rental_item
+	try:
+		frappe.sendmail(
+			recipients=[email],
+			subject=_("Your quote {0}").format(quote.name),
+			message=_("{0}: {1} to {2}. Total {3}. We hold it for you until {4}.").format(
+				item, quote.from_datetime, quote.to_datetime, total, valid_until
+			),
+			now=False,
+		)
+	except frappe.OutgoingEmailError:  # no outgoing account yet: the quote itself is still valid
+		frappe.log_error(title="Rental quote email not sent")
 
 
 def accept(name: str) -> dict:

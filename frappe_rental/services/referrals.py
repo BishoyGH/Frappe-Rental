@@ -39,7 +39,9 @@ def code_for(customer: str) -> str:
 		code = "".join(secrets.choice(ALPHABET) for _ in range(8))
 		if not frappe.db.exists(DOCTYPE, {"code": code, "status": "Code"}):
 			break
-	frappe.get_doc({"doctype": DOCTYPE, "referrer": customer, "code": code, "status": "Code"}).insert()
+	doc = frappe.get_doc({"doctype": DOCTYPE, "referrer": customer, "code": code, "status": "Code"})
+	doc.flags.ignore_permissions = True  # the API layer checked whose code this is; customers cannot write it
+	doc.insert()
 	return code
 
 
@@ -65,6 +67,9 @@ def apply(code: str, customer: str) -> str:
 			"status": "Pending",
 			"referred_customer": customer,
 		}
+	)
+	doc.flags.ignore_permissions = (
+		True  # the API layer resolved the customer; customers cannot write referrals
 	)
 	doc.insert()
 	return doc.name

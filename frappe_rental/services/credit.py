@@ -42,6 +42,9 @@ def add(customer: str, amount: float, kind: str = "Manual", reference=None, note
 			"note": note,
 		}
 	)
+	doc.flags.ignore_permissions = (
+		True  # callers (the API layer) check who may do this; customers cannot write ledgers
+	)
 	doc.insert()
 	return doc.name
 

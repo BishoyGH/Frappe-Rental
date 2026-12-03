@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, today
@@ -64,3 +66,13 @@ class TestQuotes(FrappeTestCase):
 			self.quote("2029-10-05 10:00", "2029-10-03 10:00")
 		with self.assertRaises(frappe.ValidationError):
 			self.quote(valid_days=400)
+
+	@patch("frappe.sendmail")
+	def test_listing_and_email_to_the_customer(self, sent_mail):
+		customer = make_customer()
+		frappe.db.set_value("Customer", customer, "email_id", "quote-mail@example.com")
+		name = api.create_quote(customer, self.item, "2029-12-03 10:00", "2029-12-05 10:00")["quote"]
+		self.assertIn(name, [r["name"] for r in api.listing("Draft")])
+		quotes.send(name)
+		self.assertNotIn(name, [r["name"] for r in api.listing("Draft")])
+		self.assertEqual(sent_mail.call_args.kwargs["recipients"], ["quote-mail@example.com"])

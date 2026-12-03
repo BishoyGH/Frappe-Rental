@@ -17,6 +17,7 @@ from frappe.utils import cint, flt
 
 from frappe_rental.services import booking as booking_service
 from frappe_rental.services import cancellation, checkout, lifecycle, timeline
+from frappe_rental.services.reviews import REVIEWABLE
 
 
 def listing(start: int = 0, page_length: int = 20) -> dict:
@@ -120,6 +121,16 @@ def _can(doc) -> dict:
 	return {"change": held, "cancel": held or confirmed}
 
 
+def _review(doc) -> dict | None:
+	"""The customer's own review of this booking (F072), if they left one."""
+	return frappe.db.get_value(
+		"Rental Review",
+		{"booking": doc.name},
+		["name", "rating", "title", "comment", "status", "reply"],
+		as_dict=True,
+	)
+
+
 def detail(name: str) -> dict:
 	doc = checkout.own_booking(name)
 	with checkout._as_system():
@@ -133,8 +144,11 @@ def detail(name: str) -> dict:
 		)
 		documents = _documents(doc, invoices)
 	can = _can(doc)
+	review = _review(doc)
 	return {
 		**summary,
+		"review": review,
+		"can_review": doc.docstatus == 1 and doc.status in REVIEWABLE and not review,
 		"invoices": invoices,
 		"payments": payments,
 		"documents": documents,

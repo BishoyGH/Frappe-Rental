@@ -50,6 +50,9 @@ def add(customer: str, points: int, kind: str = "Adjusted", booking=None, note=N
 			"note": note,
 		}
 	)
+	doc.flags.ignore_permissions = (
+		True  # callers (the API layer) check who may do this; customers cannot write ledgers
+	)
 	doc.insert()
 	return doc.name
 

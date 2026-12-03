@@ -25,6 +25,9 @@ const built = {
   UnitExpiry: () => import('./pages/UnitExpiryPage.vue'),
   Audit: () => import('./pages/AuditPage.vue'),
   Settings: () => import('./pages/SettingsPage.vue'),
+  Quotes: () => import('./pages/QuotesPage.vue'),
+  GiftCards: () => import('./pages/GiftCardsPage.vue'),
+  Reviews: () => import('./pages/ReviewsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),
 }
 const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']
@@ -112,6 +115,12 @@ const routes = [
     component: () => import('./pages/MyBookingDetail.vue'),
     props: true,
     meta: { title: 'My booking', public: true },
+  },
+  {
+    path: '/my-account',
+    name: 'MyAccount',
+    component: () => import('./pages/MyAccount.vue'),
+    meta: { title: 'My account', public: true },
   },
   { path: '/:pathMatch(.*)*', redirect: { name: 'Bookings' } },
 ]

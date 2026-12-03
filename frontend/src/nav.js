@@ -8,6 +8,7 @@ export const sections = [
       { label: 'Calendar', route: 'Calendar', icon: 'calendar-range' },
       { label: 'Availability', route: 'Availability', icon: 'search' },
       { label: 'Contracts', route: 'Contracts', icon: 'file-text' },
+      { label: 'Quotes', route: 'Quotes', icon: 'file-text' },
       { label: 'Handovers', route: 'Handovers', icon: 'package' },
       { label: 'Today board', route: 'TodayBoard', icon: 'layout-dashboard' },
       { label: 'Billing calendar', route: 'BillingCalendar', icon: 'calendar-range' },
@@ -17,6 +18,8 @@ export const sections = [
   {
     title: 'Catalog',
     items: [
+      { label: 'Gift cards', route: 'GiftCards', icon: 'tag' },
+      { label: 'Reviews', route: 'Reviews', icon: 'users' },
       { label: 'Items', route: 'Items', icon: 'tag' },
       { label: 'Units', route: 'Units', icon: 'box' },
       { label: 'Customers', route: 'Customers', icon: 'users' },
