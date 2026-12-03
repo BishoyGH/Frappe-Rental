@@ -62,6 +62,13 @@ const routes = [
     meta: { title: 'Book', public: true },
   },
   {
+    path: '/unit-360/:name',
+    name: 'Unit360',
+    component: () => import('./pages/Unit360Page.vue'),
+    props: true,
+    meta: { title: 'Unit 360', section: 'Units' },
+  },
+  {
     path: '/customer/:name',
     name: 'CustomerDetail',
     component: () => import('./pages/CustomerDetail.vue'),

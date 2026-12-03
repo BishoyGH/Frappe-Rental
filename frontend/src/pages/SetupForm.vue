@@ -1,5 +1,6 @@
 <template>
   <PageHeader :title="isNew ? __('New {0}', [__(screen.single)]) : rec.title || name" :parent="{ label: __(screen.title), to: { name: screenKey } }">
+    <Button v-if="screenKey === 'Units' && !isNew" :label="__('360 view')" data-testid="unit-360-link" @click="router.push({ name: 'Unit360', params: { name } })" />
     <Button variant="solid" :label="__('Save')" :loading="saving" :disabled="!canSave" data-testid="save-record" @click="save" />
   </PageHeader>
 
