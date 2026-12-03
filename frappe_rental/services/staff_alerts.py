@@ -17,9 +17,16 @@ ALERT_EVENTS = (
 	"overdue",
 	"contract_signed",
 	"contract_notice",
+	"unit_document_expiring",
 )
 
-REFERENCES = ("Rental Damage Report", "Rental Contract", "Rental Housekeeping Task", "Rental Booking")
+REFERENCES = (
+	"Rental Damage Report",
+	"Rental Contract",
+	"Rental Housekeeping Task",
+	"Rental Booking",
+	"Rental Unit",
+)
 
 DEFAULT_RULES = (
 	("damage_reported", "Rental Manager"),
@@ -32,6 +39,8 @@ DEFAULT_RULES = (
 	("overdue", "Rental Agent"),
 	("contract_signed", "Rental Manager"),
 	("contract_notice", "Rental Manager"),
+	("unit_document_expiring", "Rental Manager"),
+	("unit_document_expiring", "Rental Agent"),
 )
 
 
@@ -44,6 +53,7 @@ def subject(event: str, log) -> str:
 		"overdue": _("Return overdue: booking {0}"),
 		"contract_signed": _("Contract signed: {0}"),
 		"contract_notice": _("Contract notice period started: {0}"),
+		"unit_document_expiring": _("Unit document expiring: {0}"),
 	}[event].format(ref)
 
 

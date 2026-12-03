@@ -37,6 +37,7 @@ EVENTS = (
 	"damage_reported",
 	"sla_breached",
 	"housekeeping_overdue",
+	"unit_document_expiring",
 	"pre_arrival",
 	"review_requested",
 )

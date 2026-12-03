@@ -25,6 +25,12 @@
   "employee",
   "supplier",
   "working_hours",
+  "documents_section",
+  "warranty_expiry",
+  "service_contract_expiry",
+  "column_break_docs",
+  "insurance_expiry",
+  "registration_expiry",
   "calendar_sync_section",
   "ical_import_url",
   "ical_token",
@@ -225,6 +231,35 @@
    "read_only": 1,
    "hidden": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Warranty and documents"
+  },
+  {
+   "fieldname": "warranty_expiry",
+   "fieldtype": "Date",
+   "label": "Warranty Expires"
+  },
+  {
+   "fieldname": "service_contract_expiry",
+   "fieldtype": "Date",
+   "label": "Service Contract Expires"
+  },
+  {
+   "fieldname": "column_break_docs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "insurance_expiry",
+   "fieldtype": "Date",
+   "label": "Insurance Expires"
+  },
+  {
+   "fieldname": "registration_expiry",
+   "fieldtype": "Date",
+   "label": "Registration Expires"
   }
  ],
  "links": [],
