@@ -284,11 +284,17 @@ def _submit() -> bool:
 
 
 def _is_whole_booking(booking, row) -> bool:
-	return len(booking.billing_schedule) == 1 and flt(row.amount) == flt(booking.net_total)
+	return (
+		not row.get("extra_label")
+		and len(booking.billing_schedule) == 1
+		and flt(row.amount) == flt(booking.net_total)
+	)
 
 
 def _append_row(si, booking, row, tag_lines: bool = False) -> list[str]:
 	"""Add one schedule row's items (split by line amount) and its due events. Returns event names."""
+	if row.get("extra_label"):
+		return _append_extra_row(si, booking, row, tag_lines)
 	account = erpnext_sync._income_account(booking)
 	lines = erpnext_sync._item_rows(booking)
 	precision = billing._precision(booking)
@@ -313,6 +319,26 @@ def _append_row(si, booking, row, tag_lines: bool = False) -> list[str]:
 	for item in si.items[before:]:
 		item.update(tags)
 	return extras
+
+
+def _append_extra_row(si, booking, row, tag_lines: bool) -> list[str]:
+	"""F050: a recurring extra bills as one line with its own description and amount."""
+	extra = next((e for e in booking.recurring_extras if e.description == row.extra_label), None)
+	prefix = f"{booking.name}: " if tag_lines else ""
+	item = {
+		"item_code": erpnext_sync._charge_item(extra.charge if extra else None),
+		"description": f"{prefix}{row.extra_label}, "
+		+ _("{0} to {1}").format(row.period_from, row.period_to),
+		"qty": 1,
+		"rate": flt(row.amount),
+	}
+	if tag_lines:
+		item.update({"rental_booking": booking.name, "rental_billing_row": row.name})
+	if booking.cost_center:
+		item["cost_center"] = booking.cost_center
+	item.update(_deferred(booking, row))
+	si.append("items", item)
+	return []
 
 
 def _period_invoice(booking, row) -> str:

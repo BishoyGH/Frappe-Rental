@@ -178,7 +178,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
 - [x] **F049** Invoice batching by customer email schedule. (S) Customer `rental_invoice_batch` (Weekly Monday, Monthly 1st) holds due period rows and sends one invoice on the batch day; no email-time setting yet.
-- [ ] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S)
+- [x] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S) Booking `recurring_extras` table; each extra gets its own tagged schedule rows (`extra_label`) and one invoice line per period; extras are not part of `net_total`. Desk form only, no portal screen.
 - [ ] **F051** Rent escalation by index with automatic notice letter. (M)
 - [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices.
 - [ ] **F053** Revenue recognition schedule for prepaid long stays. (L)
