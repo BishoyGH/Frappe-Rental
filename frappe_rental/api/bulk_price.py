@@ -29,7 +29,7 @@ def apply_change(
 	return bulk_price.apply(percent, effective_from, cards)
 
 
-@frappe.whitelist(methods=["GET"])
+@frappe.whitelist(methods=["GET", "POST"])
 def price_history(rate_card: str, limit: int = 100) -> list:
 	"""Rate changes of one rate card (F038)."""
 	return price_audit.history(rate_card, limit)
