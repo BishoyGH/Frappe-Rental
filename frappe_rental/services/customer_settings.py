@@ -10,7 +10,9 @@ FIELDS = {"invoice_batch": "rental_invoice_batch", "notify_language": "rental_no
 def get(customer: str) -> dict:
 	doc = frappe.get_doc("Customer", customer)
 	doc.check_permission("read")
-	return {k: doc.get(f) or "" for k, f in FIELDS.items()} | {"batch_choices": [c for c in BATCH_CHOICES if c]}
+	return {k: doc.get(f) or "" for k, f in FIELDS.items()} | {
+		"batch_choices": [c for c in BATCH_CHOICES if c]
+	}
 
 
 def save(customer: str, invoice_batch: str | None = None, notify_language: str | None = None) -> dict:
