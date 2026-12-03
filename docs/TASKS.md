@@ -173,7 +173,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
 - [ ] **F043** Credit balance on account applied to the next invoice. (M)
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
-- [ ] **F045** Pause and resume a subscription with billing holiday. (M)
+- [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; the screen is deferred.
 - [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
 - [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred.
