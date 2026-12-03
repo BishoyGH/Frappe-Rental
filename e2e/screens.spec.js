@@ -11,6 +11,7 @@ const SCREENS = {
   'today-board': '/rental/today-board',
   'billing-calendar': '/rental/billing-calendar',
   'write-off': '/rental/write-off',
+  'activity-feed': '/rental/activity-feed',
   audit: '/rental/audit-trail',
   'notification-log': '/rental/notification-log',
   'price-changes': '/rental/price-changes',
