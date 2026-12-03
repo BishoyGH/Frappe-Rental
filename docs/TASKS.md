@@ -390,13 +390,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F220** Maintenance work orders and cost tracking. (M)
 - [ ] **F221** Spare parts and consumables stock link to ERPNext stock. (M)
 - [ ] **F222** Unit lifecycle: purchase cost, depreciation, resale. (M)
-- [ ] **F223** Warranty and service contract tracking. (S)
-- [ ] **F224** Fuel and charge level on handover. (S)
+- [x] **F223** Warranty and service contract tracking. (S) Warranty and service contract dates on the unit with expiry alerts; staff screen deferred.
+- [x] **F224** Fuel and charge level on handover. (S) `fuel_level` on handover lines; handover screen field deferred.
 - [ ] **F225** Odometer and hours capture with billing link. (S)
 - [ ] **F226** Inspection templates per type with pass or fail. (M)
 - [ ] **F227** Recall and out-of-service flag cascading to future bookings. (M)
 - [ ] **F228** Cleaning checklist with photo proof. (M)
-- [ ] **F229** Unit documents (insurance, registration) with expiry alerts. (S)
+- [x] **F229** Unit documents (insurance, registration) with expiry alerts. (S) Insurance and registration dates with the same alert (`unit_document_expiring`); file attachments use F104.
 - [ ] **F230** Total cost of ownership per unit. (M)
 
 ### Q. Contracts and services (231-240)

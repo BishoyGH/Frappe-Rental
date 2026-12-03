@@ -12,6 +12,7 @@
   "asset",
   "condition",
   "meter_reading",
+  "fuel_level",
   "photo",
   "notes"
  ],
@@ -85,6 +86,11 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "fuel_level",
+   "fieldtype": "Percent",
+   "label": "Fuel or Charge Level"
   }
  ],
  "links": [],

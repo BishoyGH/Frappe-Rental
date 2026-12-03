@@ -76,6 +76,7 @@ const LABELS = {
   damage_reported: 'Damage reported',
   sla_breached: 'SLA breached',
   housekeeping_overdue: 'Housekeeping overdue',
+  unit_document_expiring: 'Unit document expiring',
   overdue: 'Return overdue',
   contract_signed: 'Contract signed',
   contract_notice: 'Contract notice period',
