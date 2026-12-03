@@ -205,6 +205,25 @@ def add_note(name: str, text: str) -> dict:
 
 
 @frappe.whitelist(methods=["POST"])
+def save_template(name: str, template_name: str, description: str | None = None) -> dict:
+	"""Keep this booking's items, units and duration as a reusable template (F003)."""
+	if not frappe.has_permission("Rental Booking Template", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return {"template": booking_templates.save_from_booking(_get(name, "read"), template_name, description)}
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=CREATE_LIMIT, seconds=60)
+def create_from_template(template: str, customer: str, from_datetime: str) -> dict:
+	"""A new draft booking from a template for a customer, starting at ``from_datetime`` (F003)."""
+	if not frappe.has_permission("Rental Booking", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	data = booking_templates.booking_data(template, customer, from_datetime)
+	data["source"] = "Desk"
+	return _state(frappe.get_doc("Rental Booking", booking_views.create_booking(data)))
+
+
+@frappe.whitelist(methods=["POST"])
 @rate_limit(limit=CREATE_LIMIT, seconds=60)
 def rebook(booking: str, from_datetime: str, to_datetime: str) -> dict:
 	"""Book again: a new draft with the same customer and items on new dates."""

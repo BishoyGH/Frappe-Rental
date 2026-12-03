@@ -130,6 +130,22 @@ class TestBookingViews(FrappeTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			attachments_api.list_files("Rental Booking", name)
 
+	def test_booking_templates(self):
+		name = self.create(start="2026-08-01 10:00", end="2026-08-03 10:00")
+		label = f"Weekend {random_string(4)}"
+		template = api.save_template(name, label)["template"]
+		self.assertEqual(frappe.db.get_value("Rental Booking Template", template, "duration_hours"), 48)
+		made = api.create_from_template(template, self.customer, "2026-09-05 10:00")
+		fresh = frappe.get_doc("Rental Booking", made["name"])
+		self.assertEqual(str(fresh.to_datetime), "2026-09-07 10:00:00")
+		self.assertEqual([ln.rental_item for ln in fresh.lines], [self.item])
+		with self.assertRaises(frappe.ValidationError):
+			api.save_template(name, "  ")
+		bad = frappe.get_doc("Rental Booking Template", template)
+		bad.lines_json = "[]"
+		with self.assertRaises(frappe.ValidationError):
+			bad.validate()
+
 	def test_group_labels_split_the_total(self):
 		name = api.create(
 			{
