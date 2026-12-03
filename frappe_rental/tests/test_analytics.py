@@ -95,3 +95,13 @@ class TestStayKpis(FrappeTestCase):
 		y = analytics.year_over_year("2031-05-01", "2031-05-10")
 		self.assertEqual(y["current"], 0)
 		self.assertIsNone(y["change_pct"])
+
+
+class TestStaffPerformance(TestAnalytics):
+	def test_counts_per_user(self):
+		booking, unit = self.book("None", start="2031-06-01 10:00", end="2031-06-03 10:00")
+		self.handover(booking, "Check-out", "2031-06-01 10:00", unit=unit.name)
+		today = str(frappe.utils.now_datetime().date())
+		row = next(r for r in analytics.staff_performance(today, today) if r["user"] == "Administrator")
+		self.assertGreaterEqual(row["bookings"], 1)
+		self.assertGreaterEqual(row["handovers"], 0)

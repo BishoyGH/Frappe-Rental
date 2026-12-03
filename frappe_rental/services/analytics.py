@@ -146,3 +146,26 @@ def year_over_year(from_date, to_date, company=None) -> dict:
 	previous = total(add_years(from_date, -1), add_years(to_date, -1))
 	change = flt((current - previous) * 100 / previous, 1) if previous else None
 	return {"current": current, "previous": previous, "change_pct": change}
+
+
+def staff_performance(from_date, to_date) -> list[dict]:
+	"""F137: confirmed bookings created and handovers posted per staff user in a period."""
+	args = {"f": getdate(from_date), "t": getdate(to_date)}
+	bookings = frappe.db.sql(
+		"""select owner as user, count(*) as n from `tabRental Booking`
+		where docstatus = 1 and date(creation) between %(f)s and %(t)s group by owner""",
+		args,
+		as_dict=True,
+	)
+	handovers = frappe.db.sql(
+		"""select owner as user, count(*) as n from `tabRental Handover`
+		where docstatus = 1 and date(posted_on) between %(f)s and %(t)s group by owner""",
+		args,
+		as_dict=True,
+	)
+	rows: dict[str, dict] = {}
+	for key, source in (("bookings", bookings), ("handovers", handovers)):
+		for r in source:
+			row = rows.setdefault(r["user"], {"user": r["user"], "bookings": 0, "handovers": 0})
+			row[key] = r["n"]
+	return sorted(rows.values(), key=lambda r: -(r["bookings"] + r["handovers"]))
