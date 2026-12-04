@@ -1,8 +1,8 @@
 import frappe
 from frappe import _
 
+from frappe_rental.services import out_of_service, unit_expiry
 from frappe_rental.services import unit as unit_service
-from frappe_rental.services import unit_expiry
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -26,3 +26,27 @@ def expiring_documents(days: int = 30) -> list[dict]:
 	if not frappe.has_permission("Rental Unit", "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return unit_expiry.due(days=max(0, min(int(days), 365)))
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def bookings_needing_unit(unit: str) -> list[dict]:
+	"""Staff: future held or confirmed bookings that use this unit (F227)."""
+	if not frappe.has_permission("Rental Unit", "read", doc=unit):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return out_of_service.affected_bookings(unit)
+
+
+@frappe.whitelist(methods=["POST"])
+def flag_out_of_service(unit: str, reason: str, from_datetime: str | None = None) -> dict:
+	"""Staff: take a unit out of service (recall, breakdown) and list the bookings it affects (F227)."""
+	if not frappe.has_permission("Rental Unit", "write", doc=unit):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return out_of_service.flag(unit, reason, from_datetime)
+
+
+@frappe.whitelist(methods=["POST"])
+def clear_out_of_service(unit: str) -> bool:
+	"""Staff: put a flagged unit back in service (F227)."""
+	if not frappe.has_permission("Rental Unit", "write", doc=unit):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return out_of_service.clear(unit)
