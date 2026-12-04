@@ -42,6 +42,7 @@ EVENTS = (
 	"review_requested",
 	"contract_milestone",
 	"anomaly_detected",
+	"issue_reported",
 )
 
 

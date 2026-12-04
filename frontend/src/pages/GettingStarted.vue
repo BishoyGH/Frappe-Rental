@@ -27,6 +27,10 @@
           <Button v-for="o in kinds" :key="o.key" :label="o.label" :loading="busy === o.key" :data-testid="`wizard-${o.key}`" @click="run(o.key)" />
         </div>
         <p v-if="result" class="mt-2 text-green-800" data-testid="wizard-result">{{ result }}</p>
+        <div v-if="sample && sample.items" class="mt-3 border-t pt-2" data-testid="sample-data">
+          <p class="mb-1 text-ink-gray-6">{{ __('{0} sample items and {1} sample units exist.', [sample.items, sample.units]) }}</p>
+          <Button :label="__('Clear sample data')" data-testid="sample-clear" @click="clearSample" />
+        </div>
       </section>
     </template>
   </div>
@@ -44,6 +48,17 @@ const error = ref('')
 const kinds = ref([])
 const busy = ref('')
 const result = ref('')
+const sample = ref(null)
+async function clearSample() {
+  try {
+    const out = await api('setup.clear_sample_data')
+    result.value = __('Removed {0} sample items; {1} kept because they are in use', [out.items.length, out.kept.length])
+    sample.value = await api('setup.sample_data_preview')
+    data.value = await api('alerts.onboarding')
+  } catch (e) {
+    error.value = e.message
+  }
+}
 async function run(key) {
   busy.value = key
   result.value = ''
@@ -51,6 +66,7 @@ async function run(key) {
     const out = await api('setup.wizard_apply', { kind: key })
     result.value = __('Created {0} items and {1} units', [out.items.length, out.units.length])
     data.value = await api('alerts.onboarding')
+    sample.value = await api('setup.sample_data_preview')
   } catch (e) {
     error.value = e.message
   } finally {
@@ -62,6 +78,7 @@ onMounted(async () => {
   try {
     data.value = await api('alerts.onboarding')
     kinds.value = await api('setup.wizard_options')
+    sample.value = await api('setup.sample_data_preview')
   } catch (e) {
     error.value = e.message
   }

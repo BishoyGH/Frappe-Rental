@@ -36,7 +36,7 @@
    "fieldname": "event",
    "fieldtype": "Select",
    "label": "When this happens",
-   "options": "booking_held\nbooking_confirmed\nbooking_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\nwaitlist_available\ncontract_signature_requested\ncontract_signature_reminder\ncontract_signed\ncontract_notice\ncontract_renewed\ncontract_ended\ndamage_reported\nsla_breached\nhousekeeping_overdue\nunit_document_expiring\ncontract_milestone\nanomaly_detected",
+   "options": "booking_held\nbooking_confirmed\nbooking_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\nwaitlist_available\ncontract_signature_requested\ncontract_signature_reminder\ncontract_signed\ncontract_notice\ncontract_renewed\ncontract_ended\ndamage_reported\nsla_breached\nhousekeeping_overdue\nunit_document_expiring\ncontract_milestone\nanomaly_detected\nissue_reported",
    "reqd": 1,
    "in_list_view": 1
   },

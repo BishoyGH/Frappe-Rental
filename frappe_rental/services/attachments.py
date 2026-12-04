@@ -15,7 +15,7 @@ TYPES = {
 	"application/pdf": "pdf",
 	"text/plain": "txt",
 }
-DOCTYPES = ("Rental Booking", "Rental Handover", "Rental Damage Report")
+DOCTYPES = ("Rental Booking", "Rental Handover", "Rental Damage Report", "Rental Housekeeping Task")
 
 
 def _safe_name(name: str, ext: str) -> str:

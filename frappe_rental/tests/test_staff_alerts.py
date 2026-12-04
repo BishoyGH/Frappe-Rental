@@ -92,6 +92,8 @@ class TestStaffAlerts(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			api.save([{"event": "overdue", "role": "No Such Role"}])
 		self.assertEqual({r["event"] for r in staff_alerts.rules()}, set(staff_alerts.ALERT_EVENTS))
+		options = frappe.get_meta("Rental Alert Rule").get_field("event").options.split("\n")
+		self.assertEqual(set(options), set(staff_alerts.ALERT_EVENTS))  # the settings table must accept each
 
 	def test_save_limits(self):
 		old = api.get()["limits"]

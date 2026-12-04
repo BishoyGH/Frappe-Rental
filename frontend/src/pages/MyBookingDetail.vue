@@ -63,6 +63,21 @@
         <a v-for="d in b.documents" :key="d.ref" :href="downloadUrl(d)" class="me-4 text-ink-blue-3 hover:underline" data-testid="mb-doc">{{ d.label }}</a>
       </section>
 
+      <section v-if="['Confirmed', 'Checked Out'].includes(b.status) || issues.length" class="mt-4" data-testid="mb-issues">
+        <h2 class="mb-2 font-semibold">{{ __('Report a problem') }}</h2>
+        <div v-for="i in issues" :key="i.name" class="mb-1 flex justify-between border-b py-1" data-testid="mb-issue">
+          <span>{{ i.description }}<span v-if="i.resolution" class="text-sm text-ink-gray-5"> · {{ i.resolution }}</span></span>
+          <Badge :label="__(i.status)" :theme="i.status === 'Resolved' ? 'green' : 'orange'" />
+        </div>
+        <template v-if="['Confirmed', 'Checked Out'].includes(b.status)">
+          <FormControl v-model="issueText" type="textarea" :label="__('What is wrong?')" data-testid="mb-issue-text" />
+          <div class="mt-2 flex flex-wrap items-center gap-2">
+            <input type="file" accept="image/*" capture="environment" data-testid="mb-issue-photo" @change="pickIssuePhoto" />
+            <Button variant="solid" :label="__('Send report')" :disabled="issueText.length < 5" :loading="busy" data-testid="mb-issue-send" @click="sendIssue" />
+          </div>
+        </template>
+      </section>
+
       <section v-if="b.can_review || b.review" class="mt-4" data-testid="mb-review">
         <h2 class="mb-2 font-semibold">{{ __('Your review') }}</h2>
         <div v-if="b.review" data-testid="mb-review-done">
@@ -126,6 +141,9 @@ const error = ref('')
 const message = ref('')
 const preview = ref(null)
 const shop = ref(null)
+const issues = ref([])
+const issueText = ref('')
+const issuePhoto = ref('')
 const from = ref('')
 const to = ref('')
 const rating = ref(0)
@@ -162,7 +180,22 @@ const load = () =>
   run(async () => {
     show(await api('portal.detail', { name: props.name }))
     shop.value = await api('portal.addons_offered', { name: props.name })
+    issues.value = await api('issues.my_issues', { name: props.name })
   })
+const pickIssuePhoto = (e) => {
+  const file = e.target.files?.[0]
+  if (!file) return (issuePhoto.value = '')
+  const reader = new FileReader()
+  reader.onload = () => (issuePhoto.value = reader.result)
+  reader.readAsDataURL(file)
+}
+const sendIssue = () =>
+  run(async () => {
+    await api('issues.report_issue', { name: props.name, description: issueText.value, photo: issuePhoto.value || undefined })
+    issueText.value = ''
+    issuePhoto.value = ''
+    issues.value = await api('issues.my_issues', { name: props.name })
+  }, __('Thank you. We have been told and will get back to you.'))
 const buyAddon = (e) => run(async () => (shop.value = await api('portal.buy_addon', { name: props.name, charge: e.charge, qty: 1 })), __('Added. It will be on your next invoice.'))
 const change = () => run(async () => show(await api('portal.change', { name: props.name, from_datetime: toServer(from.value), to_datetime: toServer(to.value) })), __('Dates changed'))
 const showPreview = () => run(async () => (preview.value = await api('portal.cancel_preview', { name: props.name })))

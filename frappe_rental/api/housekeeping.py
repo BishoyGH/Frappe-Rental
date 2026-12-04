@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import housekeeping
+from frappe_rental.services import housekeeping, inspections
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -28,3 +28,20 @@ def complete(name: str, notes: str | None = None) -> dict:
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	housekeeping.complete(name, notes)
 	return {"status": "Done"}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def checklist(name: str) -> dict:
+	if not frappe.has_permission(housekeeping.DOCTYPE, "read", name):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return inspections.summary(frappe.get_doc(housekeeping.DOCTYPE, name))
+
+
+@frappe.whitelist(methods=["POST"])
+def record_check(
+	name: str, check: str, result: str, note: str | None = None, photo: str | None = None
+) -> dict:
+	"""Answer one checklist row: result Pass or Fail, optional note, optional photo as a data URL."""
+	if not frappe.has_permission(housekeeping.DOCTYPE, "write", name):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return inspections.record(name, check, result, note, photo)

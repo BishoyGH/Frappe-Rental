@@ -43,6 +43,11 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Provider": "rw",
 	},
+	"Rental Inspection Template": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+	},
 	"Rental Meter Reading": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
@@ -138,6 +143,18 @@ MATRIX = {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",
 		"Rental Agent": "rw",
+		"Rental Accountant": "r",
+	},
+	"Rental Customer Document": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rw",
+		"Rental Accountant": "r",
+	},
+	"Rental Issue": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 	"Rental Card Hold": {

@@ -112,6 +112,17 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Inspection Template",
+   "link_count": 0,
+   "link_to": "Rental Inspection Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Clause",
    "link_count": 0,
    "link_to": "Rental Clause",
@@ -447,6 +458,28 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Issue",
+   "link_count": 0,
+   "link_to": "Rental Issue",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Customer Document",
+   "link_count": 0,
+   "link_to": "Rental Customer Document",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Card Hold",
    "link_count": 0,
    "link_to": "Rental Card Hold",
@@ -488,7 +521,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-03 23:00:00.000000",
+ "modified": "2026-12-04 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

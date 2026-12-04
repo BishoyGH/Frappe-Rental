@@ -24,6 +24,10 @@ const SCREENS = {
   'margin-per-unit': '/rental/margin-per-unit',
   'price-vs-demand': '/rental/price-vs-demand',
   'report-builder': '/rental/report-builder',
+  housekeeping: '/rental/housekeeping',
+  'document-verification': '/rental/document-verification',
+  'customer-issues': '/rental/customer-issues',
+  'system-status': '/rental/system-status',
 }
 
 for (const [name, path] of Object.entries(SCREENS)) {
