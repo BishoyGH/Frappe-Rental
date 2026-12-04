@@ -83,6 +83,38 @@
         </table>
       </div>
 
+      <div v-else-if="tab === 'Service levels'" class="max-w-3xl" data-testid="ct-sla">
+        <p v-if="!c.sla_response_hours" class="text-ink-gray-5" data-testid="sla-none">{{ __('This contract has no service levels.') }}</p>
+        <div v-if="sla" class="grid grid-cols-2 gap-x-8 gap-y-1">
+          <template v-for="[label, value] in slaRows" :key="label"><span class="text-ink-gray-5">{{ __(label) }}</span><span data-testid="sla-row">{{ value }}</span></template>
+        </div>
+        <Button v-if="sla && sla.breached > sla.credited" class="mt-3" variant="solid" :label="__('Credit missed visits')" :loading="busy" data-testid="sla-credit" @click="creditSla" />
+        <div v-if="slaMsg" class="mt-3 rounded bg-green-50 p-2.5 text-green-700" data-testid="sla-msg">{{ slaMsg }}</div>
+      </div>
+
+      <div v-else-if="tab === 'Sites'" class="max-w-3xl" data-testid="ct-sites">
+        <p v-if="!sites.length" class="text-ink-gray-5" data-testid="sites-empty">{{ __('No sites: allocations have no site set.') }}</p>
+        <div v-for="s in sites" :key="s.site" class="mb-4" data-testid="site-block">
+          <h3 class="mb-1 font-semibold">{{ s.site }}</h3>
+          <div class="text-sm text-ink-gray-5">{{ __('Allocations') }}: {{ (s.allocations || []).length }} · {{ __('Visits') }}: {{ (s.visits || []).length }}</div>
+          <div v-for="v in s.visits || []" :key="v.name" class="border-b py-1 text-ink-gray-7">{{ fmtDate(v.planned_date) }} · {{ v.visit_type }} · {{ v.status }}</div>
+        </div>
+      </div>
+
+      <div v-else-if="tab === 'Escalation'" class="max-w-3xl" data-testid="ct-escalation">
+        <div class="mb-3 flex flex-wrap items-end gap-2">
+          <FormControl v-model="esc.percent" type="number" :label="__('Increase (%)')" data-testid="esc-percent" />
+          <FormControl v-model="esc.date" type="date" :label="__('Effective date')" data-testid="esc-date" />
+          <Button :label="__('Preview')" data-testid="esc-preview" @click="previewEsc" />
+        </div>
+        <div v-if="escPreview" class="mb-3 rounded border p-3" data-testid="esc-result">
+          <div v-for="r in escPreview.changes" :key="r.label" class="flex justify-between border-b py-1" data-testid="esc-change"><span>{{ r.label }}</span><span>{{ r.current }} → {{ r.proposed }}</span></div>
+          <div v-if="escPreview.letter" class="prose mt-2 max-w-none" data-testid="esc-letter" v-html="escPreview.letter" />
+          <Button class="mt-3" variant="solid" :label="__('Apply increase')" :loading="busy" data-testid="esc-apply" @click="applyEsc" />
+        </div>
+        <div v-if="escMsg" class="rounded bg-green-50 p-2.5 text-green-700" data-testid="esc-msg">{{ escMsg }}</div>
+      </div>
+
       <div v-else data-testid="ct-visits">
         <table class="w-full min-w-[640px] border-collapse">
           <thead><tr><th v-for="h in ['Planned', 'Type', 'Status', 'Technician', 'Response due', 'SLA']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
@@ -115,7 +147,7 @@
 </template>
 
 <script setup>
-import { Badge, Button } from 'frappe-ui'
+import { Badge, Button, FormControl } from 'frappe-ui'
 import { computed, onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import StatusBadge from '../components/StatusBadge.vue'
@@ -124,7 +156,7 @@ import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
-const TABS = ['Overview', 'Terms', 'Allocations', 'Billing', 'Milestones', 'Bookings and visits']
+const TABS = ['Overview', 'Terms', 'Allocations', 'Billing', 'Milestones', 'Service levels', 'Sites', 'Escalation', 'Bookings and visits']
 const th = 'bg-surface-gray-1 px-2.5 py-1.5 text-start text-sm font-medium text-ink-gray-5'
 const td = 'border-b px-2.5 py-2 text-ink-gray-7'
 const tab = ref('Overview')
@@ -152,6 +184,58 @@ const overview = computed(() => {
   ]
 })
 
+const sla = ref(null)
+const sites = ref([])
+const slaMsg = ref('')
+const esc = ref({ percent: 3, date: '' })
+const escPreview = ref(null)
+const escMsg = ref('')
+const slaRows = computed(() => (sla.value ? [
+  ['Requests', sla.value.requests], ['Completed', sla.value.completed], ['Breached', sla.value.breached],
+  ['Met', `${sla.value.met_percent}%`], ['Credit per breach', sla.value.credit_per_breach], ['Already credited', sla.value.credited],
+] : []))
+async function loadExtras() {
+  try {
+    sla.value = await api('contract_ops.sla_report', { name: props.name })
+    sites.value = await api('contract_ops.site_schedule', { name: props.name })
+  } catch (e) {
+    error.value = errText(e)
+  }
+}
+async function creditSla() {
+  busy.value = true
+  try {
+    const r = await api('contract_ops.apply_sla_credits', { name: props.name })
+    slaMsg.value = __('{0} visits credited, {1} in total', [r.credited, r.amount])
+    await loadExtras()
+  } catch (e) {
+    error.value = errText(e)
+  } finally {
+    busy.value = false
+  }
+}
+async function previewEsc() {
+  error.value = ''
+  escMsg.value = ''
+  try {
+    escPreview.value = await api('contract_ops.escalation_preview', { name: props.name, percent: esc.value.percent, effective_date: esc.value.date })
+  } catch (e) {
+    error.value = errText(e)
+  }
+}
+async function applyEsc() {
+  busy.value = true
+  try {
+    const r = await api('contract_ops.escalate_rent', { name: props.name, percent: esc.value.percent, effective_date: esc.value.date })
+    escMsg.value = r.applied === false ? __('This increase was already applied.') : __('Increase applied.')
+    escPreview.value = null
+    await load()
+  } catch (e) {
+    error.value = errText(e)
+  } finally {
+    busy.value = false
+  }
+}
 const errText = (e) => e.messages?.[0] || e.message || __('Something went wrong')
 async function load() {
   try {
@@ -172,5 +256,5 @@ async function act(method) {
     busy.value = false
   }
 }
-onMounted(load)
+onMounted(() => { load(); loadExtras() })
 </script>

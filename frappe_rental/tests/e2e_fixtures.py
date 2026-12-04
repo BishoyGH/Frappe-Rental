@@ -65,6 +65,7 @@ def setup() -> None:
 			).insert()
 	make_customer(CUSTOMER)
 	_shop(currency)
+	_contract()
 	frappe.db.commit()
 
 
@@ -118,3 +119,35 @@ def _shop(currency) -> None:
 			}
 		).insert()
 		checkout._new_customer("Robin Returning", user.name, RETURNING_EMAIL, None)
+
+
+def _contract() -> None:
+	"""An active contract with service levels and one missed visit (contract tabs, batch R)."""
+	if frappe.db.exists("Rental Contract", {"customer": CUSTOMER, "sla_credit_percent": 10}):
+		return
+	from frappe.utils import add_days, nowdate
+
+	from frappe_rental.services import contracts
+	from frappe_rental.tests.test_contracts import make_contract
+
+	doc = make_contract(
+		customer=CUSTOMER,
+		billing_plan=[{"frequency": "Monthly", "period_amount": 1000}],
+		sla_response_hours=4,
+		sla_resolution_hours=24,
+		sla_credit_percent=10,
+	)
+	contracts.send_for_signature(doc)
+	contracts.activate(doc, "Jane")
+	doc.reload()
+	doc.append(
+		"visits",
+		{
+			"visit_type": "Service request",
+			"status": "Done",
+			"planned_date": add_days(nowdate(), -5),
+			"sla_breached": 1,
+		},
+	)
+	doc.flags.ignore_validate_update_after_submit = True
+	doc.save()

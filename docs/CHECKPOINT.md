@@ -1,6 +1,6 @@
 # Checkpoint: Phase 7 (F001 to F250)
 
-Last updated 2026-12-04 (batch P: F070, F086, F182, F188, F192, F213, F226, F228; batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
+Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F234, F236, F238, F051; batch P: F070, F086, F182, F188, F192, F213, F226, F228; batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
 
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
@@ -8,6 +8,9 @@ Last updated 2026-12-04 (batch P: F070, F086, F182, F188, F192, F213, F226, F228
 - Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F121 (quiet hours, `services/outbound.py`), F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
+
+## Batch R (2026-12-04, with screens)
+Screens for earlier API-only features: contract tabs Service levels (F233), Sites (F236) and Escalation (F051); pages Provider payouts with self-billing statements and CSV (F234, F054) and Bulk contracts (F238). New: Blocks page (F013), Deferred revenue (F053), high-contrast and reduced-motion toggles (F196). API in `api/blocks.py` and `api/contract_ops.py`; spec `e2e/batch-r.spec.js`. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
 
 ## Batch Q (2026-12-04, with screens)
 F232, F233, F234, F236, F237, F238, F051, F248. New DocTypes: Rental Amendment Request, Rental Clause Version, Rental Provider Payout. API in `api/contract_ops.py`; screens Clause library, Amendment approvals, Overdue risk. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.

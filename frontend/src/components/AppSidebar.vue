@@ -37,6 +37,28 @@
       >
         {{ __(modeLabel[mode]) }}
       </button>
+      <button
+        type="button"
+        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
+        :class="highContrast ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
+        :aria-pressed="highContrast"
+        :title="__('High contrast')"
+        data-testid="contrast-toggle"
+        @click="toggleContrast"
+      >
+        {{ __('Contrast') }}
+      </button>
+      <button
+        type="button"
+        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
+        :class="reduceMotion ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
+        :aria-pressed="reduceMotion"
+        :title="__('Reduce motion')"
+        data-testid="motion-toggle"
+        @click="toggleMotion"
+      >
+        {{ __('Motion') }}
+      </button>
       <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
   </aside>
@@ -60,6 +82,7 @@ import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
+import { highContrast, reduceMotion, toggleContrast, toggleMotion } from '../lib/access'
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 

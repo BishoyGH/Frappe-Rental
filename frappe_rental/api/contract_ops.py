@@ -178,3 +178,46 @@ def overdue_risk_for(customer: str) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def overdue_risk_ranking(limit: int = 20) -> list[dict]:
 	return overdue_risk.ranking(int(limit or 20))
+
+
+# Self-billing statements (F054)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def payout_list(rental_unit: str | None = None, status: str | None = None) -> list[dict]:
+	if not frappe.has_permission("Rental Provider Payout", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return provider_payouts.payouts(rental_unit, status)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def payout_document(name: str) -> dict:
+	return provider_payouts.self_billing_statement(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def my_payout_statements() -> list[dict]:
+	"""The signed-in provider's own statements."""
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return provider_payouts.my_statements(frappe.session.user)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def terms_template_list() -> list[dict]:
+	if not frappe.has_permission("Rental Terms Template", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return frappe.get_list("Rental Terms Template", fields=["name"], order_by="name", limit_page_length=200)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def provider_unit_list() -> list[dict]:
+	if not frappe.has_permission("Rental Unit", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return frappe.get_list(
+		"Rental Unit",
+		filters={"unit_type": "Provider"},
+		fields=["name", "unit_name", "commission_percent"],
+		order_by="unit_name",
+		limit_page_length=200,
+	)

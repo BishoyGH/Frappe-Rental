@@ -101,3 +101,97 @@ def mark_paid(name: str, paid_on=None) -> dict:
 	doc.status, doc.paid_on = "Paid", getdate(paid_on or nowdate())
 	doc.save()
 	return {"name": name, "status": "Paid"}
+
+
+def self_billing_statement(name: str) -> dict:
+	"""F054: the self-billing statement of a payout, ready to print or save as CSV.
+
+	The business issues it on the provider's behalf: the provider's own lines, the commission kept and the net
+	owed. ``csv`` is the same data as comma separated text.
+	"""
+	import csv
+	import io
+	import json
+
+	doc = frappe.get_doc(DOCTYPE, name)
+	if not frappe.has_permission(DOCTYPE, "read", doc):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	lines = json.loads(doc.lines or "[]")
+	out = io.StringIO()
+	writer = csv.writer(out)
+	writer.writerow(["Booking", "Customer", "Date", "Amount"])
+	for r in lines:
+		writer.writerow([r["booking"], r["customer"], r["date"], f"{flt(r['amount'], 2):.2f}"])
+	writer.writerow([])
+	writer.writerow(["Gross", "", "", f"{flt(doc.gross, 2):.2f}"])
+	writer.writerow([f"Commission {flt(doc.commission_percent)}%", "", "", f"{flt(doc.commission, 2):.2f}"])
+	writer.writerow(["Net payable", "", "", f"{flt(doc.net, 2):.2f}"])
+	return {
+		"name": doc.name,
+		"rental_unit": doc.rental_unit,
+		"unit_name": frappe.db.get_value("Rental Unit", doc.rental_unit, "unit_name"),
+		"from_date": str(doc.from_date),
+		"to_date": str(doc.to_date),
+		"status": doc.status,
+		"paid_on": str(doc.paid_on) if doc.paid_on else None,
+		"commission_percent": flt(doc.commission_percent),
+		"gross": flt(doc.gross, 2),
+		"commission": flt(doc.commission, 2),
+		"net": flt(doc.net, 2),
+		"lines": lines,
+		"csv": out.getvalue(),
+	}
+
+
+def payouts(unit: str | None = None, status: str | None = None) -> list[dict]:
+	filters = {}
+	if unit:
+		filters["rental_unit"] = unit
+	if status:
+		filters["status"] = status
+	return frappe.get_list(
+		DOCTYPE,
+		filters=filters,
+		fields=[
+			"name",
+			"rental_unit",
+			"from_date",
+			"to_date",
+			"gross",
+			"commission",
+			"net",
+			"status",
+			"paid_on",
+		],
+		order_by="to_date desc, creation desc",
+		limit_page_length=200,
+	)
+
+
+def my_statements(user: str) -> list[dict]:
+	"""Payouts of the provider units that belong to ``user`` (Employee.user_id)."""
+	employees = frappe.get_all("Employee", {"user_id": user}, pluck="name")
+	if not employees:
+		return []
+	units = frappe.get_all(
+		"Rental Unit", filters={"unit_type": "Provider", "employee": ["in", employees]}, pluck="name"
+	)
+	if not units:
+		return []
+	return frappe.get_all(
+		DOCTYPE,
+		filters={"rental_unit": ["in", units]},
+		fields=[
+			"name",
+			"rental_unit",
+			"from_date",
+			"to_date",
+			"gross",
+			"commission",
+			"net",
+			"status",
+			"paid_on",
+		],
+		order_by="to_date desc",
+		limit_page_length=100,
+	)

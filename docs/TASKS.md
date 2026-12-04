@@ -134,7 +134,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Source filter, column and grouping on the bookings list.
 - [x] **F011** Internal notes and @mentions on bookings. (S) Notes are comments (shown in activity); `@email` mentions notify users who can read the booking.
 - [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
-- [ ] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M)
+- [x] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M) `services/blocks.py` and `api/blocks.py` (list, create with the bookings it clashes with, remove); staff page "Blocks". Deferred: drag-to-block on the calendar grid.
 - [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
 - [ ] **F015** Booking merge and split tools for staff. (M)
 - [x] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M) `services/unit_assign.py` ranks free units by `least_waste`, `preferred_location` or `least_used`; `api.unit.best_unit`. Deferred: auto-fill in the booking form and a rule setting per type.
@@ -177,10 +177,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred. Screen: staff page Billing calendar (`/rental/billing-calendar`) with a Billing holiday panel for F045 pause and resume, screenshot `billing-calendar-f048.png`.
 - [x] **F049** Invoice batching by customer email schedule. (S) Customer `rental_invoice_batch` (Weekly Monday, Monthly 1st) holds due period rows and sends one invoice on the batch day; no email-time setting yet.  Setting editable on the Customer 360 screen (with message language).
 - [x] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S) Booking `recurring_extras` table; each extra gets its own tagged schedule rows (`extra_label`) and one invoice line per period; extras are not part of `net_total`. Desk form only, no portal screen.
-- [x] **F051** Rent escalation by index with automatic notice letter. (M) `services/escalation.py`: preview with notice letter, apply once per effective date (amendment plus `rent_escalation_notice` event). Screen deferred.
+- [x] **F051** Rent escalation by index with automatic notice letter. (M) `services/escalation.py`: preview with notice letter, apply once per effective date (amendment plus `rent_escalation_notice` event). Screen: Escalation tab.
 - [x] **F052** Write-off wizard for small balances. (S) `services/write_off.py`: candidates and write-off by Journal Entry against Rental Settings write-off account, capped by the write-off limit (0 = off). Deferred: wizard screen, consolidated invoices. Screen: staff page Write off (`/rental/write-off`), pick invoices and write off, screenshot `write-off-f052.png`.
-- [ ] **F053** Revenue recognition schedule for prepaid long stays. (L)
-- [ ] **F054** Self-billing statements for owners or providers. (M)
+- [x] **F053** Revenue recognition schedule for prepaid long stays. (L) `services/revenue_recognition.py`: night-by-night schedule per booking split into months (parts add up to the net total) and a deferred-revenue report; staff page "Deferred revenue". Reports only, posts no journal entries.
+- [x] **F054** Self-billing statements for owners or providers. (M) Self-billing statement per provider payout (`provider_payouts.self_billing_statement`, lines, totals and CSV), payout list and the provider's own statements (`my_payout_statements`); shown on the Provider payouts page with CSV download.
 
 ### D. Payments (55-68)
 
@@ -334,7 +334,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F193** Hijri and Gregorian dual calendar display. (M)
 - [ ] **F194** Locale-aware number, date and currency formats everywhere. (S)
 - [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
-- [ ] **F196** High-contrast theme and reduced-motion mode. (S)
+- [x] **F196** High-contrast theme and reduced-motion mode. (S) High-contrast and reduced-motion toggles in the staff sidebar (`lib/access.js`, classes on `<html>`, kept per browser; reduced motion starts from the system setting).
 - [ ] **F197** Keyboard-only booking flow audit. (S)
 - [ ] **F198** RTL check for PDFs and emails. (S)
 - [x] **F199** Per-customer language on documents and notifications. (S) Customer language applies while customer Notifications and WhatsApp render; PDF print language deferred.
@@ -383,12 +383,12 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F231** ⭐ Contract renewal proposals with side-by-side changes and e-sign. (M) Preview and accept API with term and indexation overrides; side-by-side screen and customer e-sign of proposals deferred.
 - [x] **F232** Contract amendments approval workflow. (M) Rental Amendment Request DocType; request, approve (a second manager or admin applies it through `contracts.amend`) or reject with note; `api.contract_ops`; screen Amendment approvals (`amendment-approvals-f232.png`).
-- [x] **F233** Service level tracking and credit for missed SLA. (L) `services/sla.py`: report per contract and `sla_credit_percent` of one billing period credited per breached visit (once each). Screen deferred.
-- [x] **F234** Provider payouts and commission statements. (L) Rental Provider Payout DocType, `commission_percent` on Provider units, statement, create (idempotent) and mark paid. Screen deferred.
+- [x] **F233** Service level tracking and credit for missed SLA. (L) `services/sla.py`: report per contract and `sla_credit_percent` of one billing period credited per breached visit (once each). Screen: Service levels tab.
+- [x] **F234** Provider payouts and commission statements. (L) Rental Provider Payout DocType, `commission_percent` on Provider units, statement, create (idempotent) and mark paid. Screen: Provider payouts page.
 - [x] **F235** Contract milestones and reminders. (S) Milestones table on the contract and a daily `contract_milestone` reminder event; Contract screen has a Milestones tab (also lists price overrides), screenshot `contract-milestones-f235.png`.
-- [x] **F236** Multi-site contracts with per-site schedules. (M) Visits are planned per allocation `site` and `site_schedule` groups allocations and visits by site. Screen deferred.
+- [x] **F236** Multi-site contracts with per-site schedules. (M) Visits are planned per allocation `site` and `site_schedule` groups allocations and visits by site. Screen: Sites tab.
 - [x] **F237** Clause library versions with change comparison. (M) Rental Clause Version rows and `version` on clauses; compare API; screen Clause library (`clause-library-f237.png`).
-- [x] **F238** Bulk contract generation from templates. (M) `services/contract_bulk.py` creates draft contracts for many customers from a terms template, safe to rerun. Screen deferred.
+- [x] **F238** Bulk contract generation from templates. (M) `services/contract_bulk.py` creates draft contracts for many customers from a terms template, safe to rerun. Screen: Bulk contracts page.
 - [x] **F239** Customer-specific price override on contracts. (S) `price_overrides` table (item, optional unit, rate) on the contract; `rate_overrides` key in `pricing.quote`; allocation rates still win; contract screen deferred.
 - [x] **F240** Contract expiry heatmap and renewal pipeline. (S) `contract.renewal_pipeline` API (ending per month, auto-renew count); heatmap screen deferred.
 
