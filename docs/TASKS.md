@@ -325,7 +325,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F170** Two-factor enforcement for staff roles. (S) `health.two_factor_enforce` flags staff roles and System Settings; wizard step deferred.
 - [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
 - [ ] **F172** GDPR tools: export and erase a customer's data. (M)
-- [ ] **F173** Data retention policies with scheduled purge of ID images. (M)
+- [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
 - [ ] **F174** IP allow-list for the staff app. (S)
 - [ ] **F175** Approval workflows (discount, refund, write-off over limits). (M)
 - [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)

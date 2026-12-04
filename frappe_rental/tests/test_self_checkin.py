@@ -81,3 +81,24 @@ class TestSelfCheckIn(FrappeTestCase):
 		frappe.set_user("Guest")
 		with self.assertRaises(frappe.PermissionError):
 			self.submit(a)
+
+	def test_retention_purges_id_after_booking_ends(self):
+		from frappe.utils import add_days
+
+		from frappe_rental.services import retention
+
+		_user, name = self.customer_booking(self.item(), "2027-07-09")
+		out = self.submit(name)
+		frappe.set_user("Administrator")
+		self.assertEqual(retention.purge_expired(), 0)  # retention off
+		frappe.db.set_single_value("Rental Settings", "id_retention_days", 30)
+		try:
+			self.assertEqual(retention.purge_expired(add_days("2027-07-09", 5)), 0)  # too soon
+			self.assertEqual(retention.purge_expired(add_days("2027-07-09", 60)) >= 1, True)
+			row = frappe.get_doc("Rental Check In", out["check_in"])
+			self.assertFalse(row.id_number or row.id_document)
+			self.assertEqual((row.status, row.signed_by), ("Submitted", "Pat Portal"))
+			self.assertFalse(frappe.db.exists("File", {"attached_to_name": row.name}))
+			self.assertEqual(retention.purge_expired(add_days("2027-07-09", 60)), 0)  # idempotent
+		finally:
+			frappe.db.set_single_value("Rental Settings", "id_retention_days", 0)

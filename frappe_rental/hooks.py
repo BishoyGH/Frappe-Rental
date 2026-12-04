@@ -62,6 +62,7 @@ scheduler_events = {
 		"frappe_rental.services.digest.send_daily",
 		"frappe_rental.services.digest.send_weekly",
 		"frappe_rental.services.unit_expiry.check",
+		"frappe_rental.services.retention.purge_expired",
 		"frappe_rental.services.milestones.run",
 		"frappe_rental.services.gift_cards.expire",
 		"frappe_rental.services.payment_plans.mark_overdue",

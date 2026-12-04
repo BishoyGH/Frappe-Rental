@@ -57,9 +57,23 @@
   "loyalty_points_per_unit",
   "loyalty_point_value",
   "referral_section",
-  "referral_reward"
+  "referral_reward",
+  "privacy_section",
+  "id_retention_days"
  ],
  "fields": [
+  {
+   "fieldname": "privacy_section",
+   "fieldtype": "Section Break",
+   "label": "Privacy"
+  },
+  {
+   "fieldname": "id_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep ID documents (days after the booking ends)",
+   "default": "0",
+   "description": "A daily job deletes check-in ID images and numbers this many days after the booking ends. 0 keeps them."
+  },
   {
    "fieldname": "general_section",
    "fieldtype": "Section Break",
