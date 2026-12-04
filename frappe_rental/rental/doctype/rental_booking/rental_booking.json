@@ -28,6 +28,7 @@
   "coupon_code",
   "guests",
   "promo_code",
+  "rental_package",
   "series_id",
   "preferences",
   "colour",
@@ -204,6 +205,13 @@
    "fieldtype": "Link",
    "label": "Promo Code",
    "options": "Rental Promo Code"
+  },
+  {
+   "fieldname": "rental_package",
+   "fieldtype": "Link",
+   "label": "Package",
+   "options": "Rental Package",
+   "description": "A package price replaces the rate card price of the rented items"
   },
   {
    "fieldname": "lines_section",
