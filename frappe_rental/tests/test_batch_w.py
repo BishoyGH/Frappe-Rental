@@ -71,3 +71,32 @@ class TestCashDrawer(FrappeTestCase):
 			drawer_api.take_cash("Bribe", 10, doc.name)
 		with self.assertRaises(frappe.ValidationError):
 			drawer_api.take_cash("Pay in", 0, note="x")
+
+
+class TestVoiceNotes(FrappeTestCase):
+	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
+	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
+	booking = t16.TestErpnextSync.booking
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.make_fixtures()
+
+	def test_audio_note_with_codec_parameter_is_stored_privately(self):
+		import base64
+
+		from frappe_rental.api import attachments as api
+
+		doc = self.booking(taxes=False)
+		audio = "data:audio/webm;codecs=opus;base64," + base64.b64encode(b"OggS-fake-voice").decode()
+		out = api.add_file("Rental Booking", doc.name, "Voice note 1", audio)
+		self.assertTrue(out["file_name"].endswith(".webm"))
+		self.assertEqual(frappe.db.get_value("File", out["name"], "is_private"), 1)
+		with self.assertRaises(frappe.ValidationError):
+			api.add_file("Rental Booking", doc.name, "x", "data:audio/x-evil;base64,AAAA")
+		# an annotated photo is a plain PNG
+		png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\nmarked").decode()
+		self.assertTrue(
+			api.add_file("Rental Booking", doc.name, "annotated", png)["file_name"].endswith(".png")
+		)

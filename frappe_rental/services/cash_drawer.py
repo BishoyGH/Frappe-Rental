@@ -38,8 +38,15 @@ def open_session(opening_float=0, company: str | None = None, cash_account: str 
 		company
 		or frappe.defaults.get_user_default("Company")
 		or frappe.db.get_single_value("Global Defaults", "default_company")
+		or next(iter(frappe.get_all("Company", pluck="name", order_by="creation", limit=1)), None)
 	)
-	account = cash_account or frappe.get_cached_value("Company", company, "default_cash_account")
+	account = (
+		cash_account
+		or frappe.get_cached_value("Company", company, "default_cash_account")
+		or frappe.db.get_value(
+			"Account", {"company": company, "account_type": "Cash", "is_group": 0}, "name", order_by="name"
+		)
+	)
 	if not account:
 		frappe.throw(_("Set a default cash account for {0}").format(company))
 	doc = frappe.get_doc(
