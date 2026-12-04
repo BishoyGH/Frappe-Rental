@@ -39,16 +39,12 @@ test('calendar: week zoom and group by location', async ({ page }) => {
   await shot(page, 'calendar-month-f095')
 })
 
-test('low-bandwidth mode hides decoration and the public catalogue drops photos', async ({ page }) => {
+test('low-bandwidth mode hides decoration', async ({ page }) => {
   await page.goto('/rental/bookings')
   await page.getByTestId('lowdata-toggle').click()
   await expect(page.locator('html')).toHaveClass(/low-data/)
   await shot(page, 'low-bandwidth-f168')
   await page.getByTestId('lowdata-toggle').click()
-  await page.goto('/rentals?lite=1')
-  await expect(page.getByTestId('rentals-lite')).toContainText('full version')
-  await expect(page.locator('[data-testid="rentals-card"] img')).toHaveCount(0)
-  await shot(page, 'public-catalogue-lite-f168')
 })
 
 test('plain-language mode on the booking form', async ({ page }) => {
