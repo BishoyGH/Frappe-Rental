@@ -29,6 +29,9 @@
   "guests",
   "promo_code",
   "rental_package",
+  "quote_currency",
+  "exchange_rate",
+  "quoted_total",
   "series_id",
   "preferences",
   "colour",
@@ -402,6 +405,27 @@
    "search_index": 1,
    "no_copy": 1,
    "description": "Shared by bookings created together as a recurring series"
+  },
+  {
+   "fieldname": "quote_currency",
+   "fieldtype": "Link",
+   "label": "Quote Currency",
+   "options": "Currency",
+   "description": "Show the total in this currency at a rate locked on the first save"
+  },
+  {
+   "fieldname": "exchange_rate",
+   "fieldtype": "Float",
+   "label": "Locked Exchange Rate",
+   "precision": "9",
+   "read_only": 0
+  },
+  {
+   "fieldname": "quoted_total",
+   "fieldtype": "Float",
+   "label": "Total in Quote Currency",
+   "precision": "2",
+   "read_only": 1
   }
  ],
  "links": [],

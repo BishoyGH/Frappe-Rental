@@ -14,6 +14,7 @@
         </div>
         <FormControl v-model="form.rental_type" type="select" :label="__('Item type')" :options="typeOptions" data-testid="rental-type" />
         <FormControl v-model="form.location" type="select" :label="__('Location')" :options="locationOptions" />
+        <FormControl v-if="packageOptions.length > 1" v-model="form.rental_package" type="select" :label="__('Package')" :options="packageOptions" data-testid="package" />
         <FormControl v-model="form.from_datetime" type="datetime-local" :label="__('From')" data-testid="from" />
         <FormControl v-model="form.to_datetime" type="datetime-local" :label="__('To')" data-testid="to" />
       </div>
@@ -68,11 +69,22 @@ import { __ } from '../lib/translate'
 const router = useRouter()
 let seq = 0
 const newLine = () => ({ key: ++seq, rental_item: '', rental_unit: '', qty: 1, group_label: '' })
-const form = reactive({ customer: '', rental_type: '', location: '', from_datetime: '', to_datetime: '', lines: [newLine()] })
+const form = reactive({ customer: '', rental_type: '', location: '', rental_package: '', from_datetime: '', to_datetime: '', lines: [newLine()] })
 const addLine = () => form.lines.push(newLine())
 const options = reactive({ rental_types: [], locations: [] })
 const typeOptions = computed(() => [{ label: __('Select'), value: '' }, ...options.rental_types.map((v) => ({ label: v, value: v }))])
 const locationOptions = computed(() => [{ label: __('Any'), value: '' }, ...options.locations.map((v) => ({ label: v, value: v }))])
+const packages = ref([])
+const packageOptions = computed(() => [
+  { label: __('No package'), value: '' },
+  ...packages.value.filter((p) => p.enabled && p.rental_type === form.rental_type).map((p) => ({ label: `${p.package_name} (${fmtMoney(p.price)})`, value: p.name })),
+])
+watch(
+  () => form.rental_type,
+  () => {
+    if (!packageOptions.value.some((o) => o.value === form.rental_package)) form.rental_package = ''
+  },
+)
 const saving = ref('')
 const error = ref('')
 const quote = ref(null)
@@ -83,6 +95,7 @@ const payload = () => ({
   customer: form.customer,
   rental_type: form.rental_type,
   location: form.location,
+  rental_package: form.rental_package || undefined,
   from_datetime: toServer(form.from_datetime),
   to_datetime: toServer(form.to_datetime),
   lines: form.lines
@@ -131,6 +144,11 @@ onMounted(async () => {
     Object.assign(options, await api('booking.list_options'))
   } catch {
     /* leave empty */
+  }
+  try {
+    packages.value = (await api('pricing_rules.package_list')).rows
+  } catch {
+    /* no package picker without read access */
   }
 })
 </script>

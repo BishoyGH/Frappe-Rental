@@ -5,7 +5,7 @@ from frappe.utils import random_string
 from frappe_rental.api.booking import quote as api_quote
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services import booking as svc
-from frappe_rental.services import discount_rules, lifecycle
+from frappe_rental.services import demand_pricing, discount_rules, lifecycle
 from frappe_rental.services.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
@@ -365,6 +365,87 @@ class TestRentalBooking(FrappeTestCase):
 			api.save_tax_rule("T30 bad", "Maybe")
 		with self.assertRaises(frappe.ValidationError):
 			api.save_tax_rule(" ", "Exempt")
+
+	def test_occupancy_markup_and_rate_agreement(self):
+		from frappe_rental.api import demand_pricing as api
+
+		self.addCleanup(frappe.db.delete, "Rental Occupancy Rule")
+		self.addCleanup(frappe.db.delete, "Rental Rate Agreement")
+		dates = {"from_datetime": "2026-09-07 10:00:00", "to_datetime": "2026-09-10 10:00:00"}
+		self.assertEqual(self.booking(**dates).insert().net_total, 320)  # no rules: the card price
+		api.save_occupancy_rule("U23 busy", 50, 10, rental_type="T12 Device")
+		self.assertEqual(self.booking(**dates).insert().net_total, 320)  # the only unit is still free
+		held = self.booking(**dates).insert()
+		lifecycle.place_hold(held)
+		self.assertEqual(
+			demand_pricing.occupancy_pct(
+				"T12 Device", **{"start": held.from_datetime, "end": held.to_datetime}
+			),
+			100,
+		)
+		other = self.booking(**{"from_datetime": "2026-09-08 10:00:00", "to_datetime": "2026-09-09 10:00:00"})
+		other.lines[0].rental_unit = None
+		priced = other.insert()
+		self.assertEqual(priced.lines[0].amount, 110)  # 100 + 10% demand mark-up
+		self.assertIn("demand +10%", priced.lines[0].applied_rule)
+		self.assertEqual(demand_pricing.markup_pct("T12 Tent", held.from_datetime, held.to_datetime), 0)
+		lifecycle.cancel(held)
+		# agreements: by customer group or customer, dated, best one wins, never stacked
+		group = frappe.db.get_value("Customer", self.customer, "customer_group")
+		api.save_agreement(
+			"U26 group", 10, customer_group=group, valid_from="2026-10-01", valid_to="2026-10-31"
+		)
+		api.save_agreement("U26 own", 20, customer=self.customer, rental_type="T12 Device")
+		oct_dates = {"from_datetime": "2026-10-05 10:00:00", "to_datetime": "2026-10-08 10:00:00"}
+		self.assertEqual(demand_pricing.agreement_pct(self.customer, "T12 Device", "2026-10-05"), 20)
+		self.assertEqual(demand_pricing.agreement_pct(self.customer, "T12 Tent", "2026-10-05"), 10)
+		self.assertEqual(demand_pricing.agreement_pct(self.customer, "T12 Tent", "2026-11-05"), 0)
+		self.assertEqual(self.booking(**oct_dates).insert().lines[0].amount, 240)  # 300 less 20%
+		api.toggle_demand_rule("agreement", "U26 own", 0)
+		self.assertEqual(self.booking(**oct_dates).insert().lines[0].amount, 270)
+		self.assertAlmostEqual(demand_pricing.combine(10, 5), 14.5)
+		for bad in (
+			lambda: api.save_occupancy_rule("U23 bad", 120, 5),
+			lambda: api.save_occupancy_rule("U23 zero", 50, 0),
+			lambda: api.save_agreement("U26 nobody", 5),
+			lambda: api.save_agreement("U26 big", 150, customer=self.customer),
+			lambda: api.toggle_demand_rule("other", "x", 1),
+		):
+			with self.assertRaises(frappe.ValidationError):
+				bad()
+
+	def test_quote_currency_locks_the_rate(self):
+		other = "EUR" if self.booking().insert().currency != "EUR" else "USD"
+		frappe.get_doc(
+			{
+				"doctype": "Currency Exchange",
+				"date": "2026-01-01",
+				"from_currency": frappe.db.get_value("Company", self.company, "default_currency"),
+				"to_currency": other,
+				"exchange_rate": 0.5,
+				"for_selling": 1,
+				"for_buying": 1,
+			}
+		).insert(ignore_if_duplicate=True)
+		doc = self.booking(quote_currency=other).insert()
+		self.assertEqual(doc.exchange_rate, 0.5)
+		self.assertEqual(doc.quoted_total, doc.grand_total * 0.5)
+		frappe.db.set_value(
+			"Currency Exchange", {"to_currency": other, "date": "2026-01-01"}, "exchange_rate", 0.9
+		)
+		doc.to_datetime = "2026-03-06 10:00:00"
+		doc.save()
+		self.assertEqual(doc.exchange_rate, 0.5)  # locked: the new rate is ignored
+		self.assertEqual(doc.quoted_total, doc.grand_total * 0.5)
+		quote = api_quote({**self.booking().as_dict(), "quote_currency": other})
+		self.assertEqual(quote["quote_currency"], other)
+		doc.quote_currency = None
+		doc.save()
+		self.assertEqual((doc.exchange_rate, doc.quoted_total), (0, 0))
+		doc.quote_currency = other
+		doc.save()
+		self.assertEqual(doc.exchange_rate, 0.9)  # picking the currency again looks the rate up again
+		self.assertEqual(self.booking(quote_currency=doc.currency).insert().quote_currency, None)
 
 	def test_package_sets_price_and_lists_extras(self):
 		from frappe_rental.api import pricing_rules as api

@@ -3,7 +3,7 @@
 // data-saver setting; the page works without storage.
 import { ref } from 'vue'
 
-const KEYS = { contrast: 'rental-contrast', motion: 'rental-reduce-motion', lowData: 'rental-low-data', plain: 'rental-plain-language' }
+const KEYS = { contrast: 'rental-contrast', motion: 'rental-reduce-motion', lowData: 'rental-low-data', plain: 'rental-plain-language', hijri: 'rental-hijri' }
 
 function read(key, fallback) {
   try {
@@ -20,6 +20,7 @@ const saveData = () => typeof navigator !== 'undefined' && navigator.connection?
 
 export const lowData = ref(read(KEYS.lowData, saveData()))
 export const plainLanguage = ref(read(KEYS.plain, false))
+export const hijri = ref(read(KEYS.hijri, false))
 export const highContrast = ref(read(KEYS.contrast, false))
 export const reduceMotion = ref(read(KEYS.motion, systemMotion()))
 
@@ -61,4 +62,9 @@ export function togglePlain() {
   plainLanguage.value = !plainLanguage.value
   save(KEYS.plain, plainLanguage.value)
   applyAccess()
+}
+
+export function toggleHijri() {
+  hijri.value = !hijri.value
+  save(KEYS.hijri, hijri.value)
 }

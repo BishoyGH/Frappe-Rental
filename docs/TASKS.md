@@ -147,21 +147,21 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F021** ⭐ Rate card editor UI replacing the placeholder, with season and weekday grid. (L)
 - [x] **F022** ⭐ Promo codes: percent, fixed, free night, usage limits, validity dates. (M)
-- [ ] **F023** Dynamic pricing by occupancy: price rises as availability falls. (L)
+- [x] **F023** Dynamic pricing by occupancy: price rises as availability falls. (L) Rental Occupancy Rule (type, from occupancy %, price increase %); `services/demand_pricing.py` measures the share of the type's units booked in the period (the booking itself excluded) and the highest threshold reached adds a mark-up to the base amount (`markup_pct` in `pricing.quote`, shown in the applied rule). Does nothing until a rule exists. Screen: Demand pricing. Deferred: per-day (not whole-period) occupancy.
 - [x] **F024** ⭐ Last-minute and early-bird discount rules. (M)
 - [x] **F025** Length-of-stay discounts (7+ nights, monthly). (S)
-- [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
+- [x] **F026** Corporate rate agreements per customer group with negotiated price lists. (M) Rental Rate Agreement (customer or customer group, optional type and dates, negotiated discount %); best match wins and combines with the automatic discounts. Screen: Demand pricing. Deferred: per-item negotiated price lists (use contract prices, F239).
 - [x] **F027** Loyalty points: earn on spend, redeem as discount. (L) Points ledger `Rental Loyalty Entry` (`services/loyalty.py`, `api.loyalty`); settings in Rental Settings (off by default); a returned rental earns points once via the `rental_event_handlers` hook; points redeem into credit (F043). Points show and convert to credit on `/rental/my-account`; staff adjust them on the customer page. Deferred: tiers and point expiry.
 - [x] **F028** Gift cards and vouchers sold on the website. (L) Staff issue cards (`api.gift_card.issue_card`), the holder redeems a code once into credit (F043); expiry job; codes are 12 characters without look-alikes. Staff screen `/rental/gift-cards` (issue, list, cancel); customers redeem on `/rental/my-account`. Deferred: selling cards on the website (needs a payment provider) and the emailed card design.
-- [x] **F029** Package deals: unit plus extras bundle at one price. (M) Rental Package DocType (type, fixed price, included extras) and `services/packages.py`; a booking with `rental_package` has its lines scaled to the package price (the difference shows as discount) and the extras listed at zero price. Screen: Pricing rules. Deferred: picking a package in the booking form and the public flow (set it on the booking in the desk form for now).
+- [x] **F029** Package deals: unit plus extras bundle at one price. (M) Rental Package DocType (type, fixed price, included extras) and `services/packages.py`; a booking with `rental_package` has its lines scaled to the package price (the difference shows as discount) and the extras listed at zero price. Screen: Pricing rules. Picking a package is in the staff booking form (batch U). Deferred: the public flow.
 - [x] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M) Rental Tax Rule DocType and `services/tax_rules.py`: exempt, or use another tax template (for example a tourist tax), by location, customer group or customer; highest priority then most specific wins; a template the user chose on a saved booking is kept. Screen: Pricing rules.
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
 - [x] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M) Price simulator screen under Setup (item, dates, qty, guests, coupon; shows the rule per line, charges, taxes, deposit); uses the pricing quote API, saves nothing.
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
-- [ ] **F034** Multi-currency quoting with locked exchange rate at booking. (M)
+- [x] **F034** Multi-currency quoting with locked exchange rate at booking. (M) Booking fields `quote_currency`, `exchange_rate` (locked at the first save from ERPNext Currency Exchange, or typed by hand) and `quoted_total`; `services/currency_quote.py`; the quote API returns them. Changing the currency drops the old rate. Deferred: a currency picker in the booking form and public flow, invoicing in the quote currency.
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
-- [ ] **F037** Seasonal calendar visual editor with holiday import. (M)
+- [x] **F037** Seasonal calendar visual editor with holiday import. (M) Seasons screen (`/rental/seasons`): list, add, and import an ERPNext Holiday List as one-day seasons (`services/seasons.py`, idempotent). Deferred: drag-on-calendar editing.
 - [x] **F038** Price change audit log and rollback. (S) Rental Price Change log written on every rate card save; history and rollback API (`bulk_price.price_history`, `rollback_price_change`). Deferred: rows added or removed are not logged or rolled back. Screen: staff page Price changes (`/rental/price-changes`) with roll back, screenshot `price-changes-f038.png`.
 
 ### C. Billing and subscriptions (39-54)
@@ -329,8 +329,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [ ] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M)
 - [x] **F192** Translation management screen with missing-string report. (M) System status page, tab Translations: missing strings per language and saving a translation as a Translation record (`services/translations.py`).
-- [ ] **F193** Hijri and Gregorian dual calendar display. (M)
-- [ ] **F194** Locale-aware number, date and currency formats everywhere. (S)
+- [x] **F193** Hijri and Gregorian dual calendar display. (M) Switch `Hijri` in the staff sidebar adds the Umm al-Qura date after every date from `fmtDate` (`lib/format.js`, `fmtHijri`); kept per browser. Deferred: Hijri date inputs and the portal and public pages.
+- [x] **F194** Locale-aware number, date and currency formats everywhere. (S) Money and numbers go through `fmtMoney(value, currency)` and `fmtNumber` (browser Intl, page language), and the calendar weekday names follow the page language. Deferred: PDFs and emails (server side formats).
 - [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
 - [x] **F196** High-contrast theme and reduced-motion mode. (S) High-contrast and reduced-motion toggles in the staff sidebar (`lib/access.js`, classes on `<html>`, kept per browser; reduced motion starts from the system setting).
 - [ ] **F197** Keyboard-only booking flow audit. (S)
@@ -393,7 +393,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### R. Automation and AI assistance (241-250)
 
 - [x] **F241** ⭐ Rule engine: "when X then Y" automations with UI (tags, fees, alerts). (L) Rules with condition on the document: notify role, add tag, post to chat; fee and field-set actions deferred.
-- [ ] **F245** Demand forecasting suggestions for pricing. (L)
+- [x] **F245** Demand forecasting suggestions for pricing. (L) `demand_pricing.suggestions`: per type and week, utilisation from the availability cache and a raise or lower hint (80 percent and above, 30 percent and below); shown on Demand pricing. Suggestions only, nothing changes a price.
 - [x] **F246** Anomaly alerts (unusual refunds, discount abuse). (M) `services/anomalies.py` daily run emits `anomaly_detected` for discounts over a Rental Settings percentage and refunds far above average. Deferred: dashboard tile.
 - [x] **F248** Smart overdue prediction for customers. (M) `services/overdue_risk.py` score and ranking; screen Overdue risk (`overdue-risk-f248.png`).
 - [x] **F249** Auto-generated contract summaries for customers. (S) `contract.summary` builds the text from contract fields; customer portal block deferred.

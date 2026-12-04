@@ -280,7 +280,17 @@ def group_totals(doc) -> list[dict]:
 
 def create_booking(data: dict) -> str:
 	"""Insert a draft booking from the create form. Only booking fields the form offers are accepted."""
-	allowed = ("customer", "rental_type", "location", "from_datetime", "to_datetime", "coupon_code", "source")
+	allowed = (
+		"customer",
+		"rental_type",
+		"location",
+		"from_datetime",
+		"to_datetime",
+		"coupon_code",
+		"source",
+		"rental_package",
+		"quote_currency",
+	)
 	lines = data.get("lines") or []
 	if not lines:
 		frappe.throw(_("Add at least one item"))
