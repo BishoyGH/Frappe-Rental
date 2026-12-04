@@ -1,6 +1,6 @@
 # Checkpoint: Phase 7 (F001 to F250)
 
-Last updated 2026-12-04 (batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
+Last updated 2026-12-04 (batch P: F070, F086, F182, F188, F192, F213, F226, F228; batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
 
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
@@ -8,6 +8,9 @@ Last updated 2026-12-04 (batch O: F006, F016, F171, F220, F222, F246). Earlier: 
 - Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F121 (quiet hours, `services/outbound.py`), F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
+
+## Batch P (2026-12-04, with screens)
+New DocTypes: Rental Inspection Template (+ checklist rows on Rental Housekeeping Task), Rental Customer Document, Rental Issue. New staff pages: Housekeeping (checklists, photo proof), System status (jobs, lock contention, translations), Document verification, Customer issues; portal: documents on My account, report a problem on a booking. `lock_unit` in `services/availability.py` now feeds `services/lock_monitor.py` (cache counters, best effort). Screenshots are in `/mnt/project-files/screens/` (names end in the feature id). Unticked features left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
 
 ## Follow-up batch (2026-12-03, no-provider features)
 F043 credit auto-apply (setting `auto_apply_credit`), F019 quote link `/rental/quote/<token>`, F059 portal payment plan, F067 deposit waiver fee, F082 add-on shop (portal), F103 undo toast (`lib/undo.js`). New e2e spec `e2e/followups.spec.js`. Waiver checkbox in the public booking flow done (`checkout.waiver_offer`). Still open here: instalment-to-invoice link.

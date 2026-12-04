@@ -197,7 +197,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### E. Customer portal and website (69-88)
 
 - [x] **F069** ⭐ Customer self check-in with ID upload and e-signature before arrival. (L) Typed signature and private ID file; portal screen deferred.
-- [ ] **F070** Online document upload (ID, licence) with staff verification queue. (M)
+- [x] **F070** Online document upload (ID, licence) with staff verification queue. (M) Rental Customer Document; portal upload on My account, staff queue page "Document verification" (verify or reject with reason). Deferred: expiry reminders for customer documents (`services/customer_documents.expiring` exists).
 - [x] **F071** Saved guest profiles and companions. (S) `api.wishlist.companions/save_companions`; the booking form does not use them yet.
 - [x] **F072** Reviews and ratings after return, moderated, shown on item pages. (M) Reviews (`Rental Review`, `services/reviews.py`, `api.review`): one per returned booking, starts Pending, staff approve or reject with an optional public reply; approved reviews, the average and the count show on the public item page (first name and initial only). Staff moderate on `/rental/reviews`; customers review a returned booking on its My bookings page.
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
@@ -212,7 +212,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F083** Referral links with reward. (M) One code per customer (`Rental Referral`, `services/referrals.py`, `api.referral`); a new customer applies it before their first rental; the referrer gets `referral_reward` as credit (F043) once, when that rental is returned. Self-referral and repeat referrers are refused. Code, referrals and applying a friend's code show on `/rental/my-account` (when the reward is above zero). Deferred: shareable link landing page and sign-up form field.
 - [x] **F084** Magic-link login for guests. (S) `health.magic_link_enable` turns on Frappe's email sign-in link with a short expiry; login-page button copy deferred.
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
-- [ ] **F086** Portal: report an issue during the rental, with photo. (M)
+- [x] **F086** Portal: report an issue during the rental, with photo. (M) Rental Issue DocType; customers report on a confirmed or active booking with an optional photo (`api.issues`), staff alert `issue_reported`, staff page "Customer issues" to resolve.
 - [x] **F087** Portal: request extension and see the price instantly. (M) `api.portal.extension_quote` shows the extra price and availability; submitting the extension request is deferred.
 - [ ] **F088** Branded white-label theme settings (logo, colours, domain). (M)
 
@@ -317,20 +317,20 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### L. Performance and reliability (181-190)
 
 - [ ] **F181** Redis cache for availability search hot paths. (M)
-- [ ] **F182** Background job dashboard (queued, failed, retry). (M)
+- [x] **F182** Background job dashboard (queued, failed, retry). (M) System status page, tab Background jobs: queued, running and failed RQ jobs, failed scheduled jobs with retry for this app's own jobs (`services/job_monitor.py`).
 - [ ] **F183** Archive old bookings to cold tables. (L)
 - [ ] **F184** Search index with fast fuzzy match. (M)
 - [ ] **F185** Load tests in CI with budget thresholds. (M)
 - [x] **F186** Health-check endpoint and status page. (S) Public `health.check` (database, cache) for monitors; status page UI deferred.
 - [x] **F187** Idempotency keys on all public POSTs. (S) `@idempotent` now on every record-creating POST (booking template, rebook, notes, waitlist, service requests, on top of create, checkout, payment request); guard test lists them.
-- [ ] **F188** Lock monitoring for availability contention. (M)
+- [x] **F188** Lock monitoring for availability contention. (M) `services/lock_monitor.py` times the unit lock in availability; slow waits, deadlocks and timeouts per day and per unit on the System status page.
 - [x] **F189** Database maintenance command (reindex, vacuum). (S) `bench rental-db-maintenance` runs ANALYZE on rental tables; reindex and vacuum left to the DBA.
 - [ ] **F190** Bundle size budget and lazy loaded routes. (S)
 
 ### M. Accessibility and i18n (191-200)
 
 - [ ] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M)
-- [ ] **F192** Translation management screen with missing-string report. (M)
+- [x] **F192** Translation management screen with missing-string report. (M) System status page, tab Translations: missing strings per language and saving a translation as a Translation record (`services/translations.py`).
 - [ ] **F193** Hijri and Gregorian dual calendar display. (M)
 - [ ] **F194** Locale-aware number, date and currency formats everywhere. (S)
 - [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
@@ -357,7 +357,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F211** ⭐ Guided setup wizard by business type with sample data. (M) Wizard buttons on Getting started.
 - [ ] **F212** In-app product tour and tooltips. (M)
-- [ ] **F213** Sample data reset and clear buttons. (S)
+- [x] **F213** Sample data reset and clear buttons. (S) `services/sample_data.py`: clear unused sample items, units and rate cards (kept if in use) and reset by business type; buttons on Getting started.
 - [ ] **F214** Import wizard with column mapping and dry run. (M)
 - [ ] **F215** Template gallery (hotel, car, equipment, studio). (M)
 - [ ] **F216** Embedded help and docs search. (M)
@@ -373,9 +373,9 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F223** Warranty and service contract tracking. (S) Warranty and service contract dates on the unit with expiry alerts. Screen: staff page Unit expiry (`/rental/unit-expiry`), screenshot `unit-expiry-f223.png`.
 - [x] **F224** Fuel and charge level on handover. (S) `fuel_level` on handover lines; Handovers screen has a Fuel / charge % column (`booking.checkout/checkin` lines accept `fuel_level`), screenshot `handover-fuel-location-f224.png`.
 - [x] **F225** Odometer and hours capture with billing link. (S) Already delivered by T49: handover lines record `meter_reading` (odometer or hours), billed as overage.  No new code.
-- [ ] **F226** Inspection templates per type with pass or fail. (M)
+- [x] **F226** Inspection templates per type with pass or fail. (M) Rental Inspection Template per rental type and task type; new housekeeping tasks copy it as a checklist with Pass or Fail per check.
 - [x] **F227** Recall and out-of-service flag cascading to future bookings. (M) `services/out_of_service.py`: `api.unit.flag_out_of_service` adds an open Maintenance block, sets the unit to Maintenance and comments on every held or confirmed future booking; `clear_out_of_service` and `bookings_needing_unit`. Deferred: auto-reassign and a staff screen.
-- [ ] **F228** Cleaning checklist with photo proof. (M)
+- [x] **F228** Cleaning checklist with photo proof. (M) Checklist rows can require a photo (private file); a task cannot be Done until every check is answered; Housekeeping page in the staff app.
 - [x] **F229** Unit documents (insurance, registration) with expiry alerts. (S) Insurance and registration dates with the same alert (`unit_document_expiring`); file attachments use F104.
 - [x] **F230** Total cost of ownership per unit. (M) Rental Unit `purchase_cost`; `api.analytics.unit_cost_of_ownership` adds it to lifetime cleaning, maintenance and damage cost against lifetime revenue (net, paid back). Deferred: screen and depreciation (F222).
 
