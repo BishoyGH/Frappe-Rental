@@ -54,7 +54,17 @@ def quote(booking: str | dict) -> dict:
 		],
 		"charges": [{"charge": c.charge, "amount": c.amount} for c in doc.charges],
 		**{
-			f: doc.get(f) for f in ("currency", "net_total", "total_taxes", "grand_total", "deposit_required")
+			f: doc.get(f)
+			for f in (
+				"currency",
+				"net_total",
+				"total_taxes",
+				"grand_total",
+				"deposit_required",
+				"quote_currency",
+				"exchange_rate",
+				"quoted_total",
+			)
 		},
 	}
 

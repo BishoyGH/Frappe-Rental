@@ -27,7 +27,7 @@
     <div class="grid min-w-[760px]" :style="{ gridTemplateColumns: `160px repeat(${DAYS}, minmax(40px, 1fr))` }" data-testid="timeline">
       <div />
       <div v-for="(d, i) in days" :key="i" class="py-1.5 text-center text-xs tabular-nums" :class="isToday(d) ? 'font-semibold text-ink-blue-3' : 'text-ink-gray-5'">
-        {{ d.getDate() }}<br />{{ d.toLocaleDateString(undefined, { weekday: 'short' }) }}
+        {{ d.getDate() }}<br />{{ fmtWeekday(d) }}
       </div>
 
       <template v-for="(u, ri) in rows" :key="u.header ? `h-${ri}` : u.name">
@@ -97,7 +97,7 @@ import LucidePlus from '~icons/lucide/plus'
 import PageHeader from '../components/PageHeader.vue'
 import QuickBook from '../components/QuickBook.vue'
 import { api } from '../lib/api'
-import { addDays, parseDt, startOfDay, toDt } from '../lib/format'
+import { addDays, fmtWeekday, parseDt, startOfDay, toDt } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const ZOOMS = [

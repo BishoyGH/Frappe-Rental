@@ -20,6 +20,8 @@ const STATUS_THEME = {
   Planned: 'blue',
   Done: 'green',
 }
+import { hijri } from './access'
+
 // The page language (set by the server from the user's language), so dates and numbers follow it
 const lang = () => document.documentElement.lang || undefined
 
@@ -31,13 +33,33 @@ export function fmtDate(value, withTime = false) {
   if (Number.isNaN(d.getTime())) return value
   const opts = { day: 'numeric', month: 'short' }
   if (withTime) Object.assign(opts, { year: 'numeric', hour: '2-digit', minute: '2-digit' })
-  return d.toLocaleString(lang(), opts)
+  const text = d.toLocaleString(lang(), opts)
+  return hijri.value ? `${text} (${fmtHijri(d)})` : text
 }
 
-export function fmtMoney(value) {
+// Islamic (Umm al-Qura) calendar date of a Date (F193); empty when the browser has no such calendar
+export function fmtHijri(d) {
+  try {
+    return new Intl.DateTimeFormat(lang(), { calendar: 'islamic-umalqura', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+  } catch {
+    return ''
+  }
+}
+
+// Number in the viewer's locale (F194); with a currency code it is shown as money, otherwise as a plain amount
+export function fmtMoney(value, currency) {
   const n = Number(value || 0)
+  if (currency) {
+    try {
+      return n.toLocaleString(lang(), { style: 'currency', currency })
+    } catch {
+      /* unknown code: fall through to the plain amount */
+    }
+  }
   return n.toLocaleString(lang(), { minimumFractionDigits: 0, maximumFractionDigits: 2 })
 }
+
+export const fmtNumber = (value, digits = 0) => Number(value || 0).toLocaleString(lang(), { maximumFractionDigits: digits })
 
 export function fromNow(value, now) {
   if (!value) return ''
@@ -84,3 +106,6 @@ export const startOfDay = (d) => {
   x.setHours(0, 0, 0, 0)
   return x
 }
+
+// Short weekday name in the page language
+export const fmtWeekday = (d) => d.toLocaleDateString(lang(), { weekday: 'short' })

@@ -10,6 +10,8 @@ from frappe.utils import flt, get_datetime
 
 from frappe_rental.services import (
 	approvals,
+	currency_quote,
+	demand_pricing,
 	deposit_waiver,
 	discount_rules,
 	packages,
@@ -113,6 +115,9 @@ def apply_pricing(doc) -> None:
 	auto_pct = discount_rules.best_percent(doc.rental_type, doc.from_datetime, end=doc.to_datetime)
 	if auto_pct:
 		coupon_pct = 100 * (1 - (1 - coupon_pct / 100) * (1 - auto_pct / 100))
+	agreed = demand_pricing.agreement_pct(doc.customer, doc.rental_type, doc.from_datetime)
+	if agreed:
+		coupon_pct = demand_pricing.combine(coupon_pct, agreed)
 	manual = [c for c in doc.charges or [] if c.is_manual]
 	if doc.get("promo_code"):
 		# first pass without the promo gives the base a fixed amount is turned into a percent of
@@ -162,12 +167,16 @@ def apply_pricing(doc) -> None:
 		0 if doc.get("deposit_waived") else deposit_amount(doc.rental_type, doc.grand_total, precision)
 	)
 	doc.balance = flt(doc.grand_total - flt(doc.deposit_paid), precision)
+	currency_quote.sync(doc, precision)
 	approvals.enforce_discount(doc)
 
 
 def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 	"""Quote every line of the booking; returns ``(line, result)`` pairs."""
 	precision = _precision(doc)
+	markup = demand_pricing.markup_pct(
+		doc.rental_type, doc.from_datetime, doc.to_datetime, None if doc.is_new() else doc.name
+	)
 	customer_group = frappe.db.get_value("Customer", doc.customer, "customer_group")
 	timezone = doc.location and frappe.db.get_value("Rental Location", doc.location, "timezone")
 	out = []
@@ -186,6 +195,7 @@ def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 			"rate_overrides": contract_overrides(doc.get("rental_contract"), line.rental_item),
 			"group_discount_pct": line.discount_pct,
 			"coupon_discount_pct": coupon_pct,
+			"markup_pct": markup,
 			"precision": precision,
 		}
 		try:

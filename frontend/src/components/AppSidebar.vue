@@ -71,6 +71,17 @@
       >
         {{ __('Lite') }}
       </button>
+      <button
+        type="button"
+        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
+        :class="hijri ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
+        :aria-pressed="hijri"
+        :title="__('Also show Hijri dates')"
+        data-testid="hijri-toggle"
+        @click="toggleHijri"
+      >
+        {{ __('Hijri') }}
+      </button>
       <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
   </aside>
@@ -95,7 +106,7 @@ import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
-import { highContrast, lowData, reduceMotion, toggleContrast, toggleLowData, toggleMotion } from '../lib/access'
+import { highContrast, hijri, lowData, reduceMotion, toggleContrast, toggleHijri, toggleLowData, toggleMotion } from '../lib/access'
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 

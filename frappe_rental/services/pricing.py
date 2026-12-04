@@ -14,6 +14,7 @@ Request keys:
                               of the chosen row (F239); a row naming the unit wins over one that does not
   group_discount_pct          customer group discount (step 5)
   coupon_discount_pct         coupon discount (step 6), applied after the group discount
+  markup_pct                  demand mark-up (F023) added to the base amount before discounts
   tax_rate                    percent applied to the net total (step 8)
   precision                   currency precision (default 2)
 
@@ -53,7 +54,10 @@ def quote(request: dict, card: dict, hooks: list | None = None) -> dict:
 	row, units = choice
 	row = _override_rate(row, request.get("rate_overrides"))
 
-	base = flt(flt(row["rate"]) * units * qty, precision)
+	markup = flt(request.get("markup_pct"))
+	if markup < 0:
+		raise PricingError("markup percent cannot be negative")
+	base = flt(flt(row["rate"]) * units * qty * (1 + markup / 100), precision)
 	if card.get("rounding_mode") == "Minimum charge":
 		base = max(base, flt(card.get("minimum_charge"), precision))
 	discount = _discount(base, request, precision)
@@ -80,7 +84,7 @@ def quote(request: dict, card: dict, hooks: list | None = None) -> dict:
 		"net_total": net,
 		"tax_amount": tax,
 		"grand_total": flt(net + tax, precision),
-		"applied_rule": _describe(row),
+		"applied_rule": _describe(row) + (f", demand +{markup:g}%" if markup else ""),
 	}
 	for hook in hooks or []:
 		result = hook(request, result) or result
