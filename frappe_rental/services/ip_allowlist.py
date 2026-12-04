@@ -47,16 +47,37 @@ def blocked(user: str, roles: set[str], path: str, ip: str | None, value: str | 
 	return not allowed(ip, value)
 
 
+def listed(ip: str | None, value: str | None) -> bool:
+	"""True when the address is on the blocklist (a malformed address is never listed)."""
+	try:
+		addr = ipaddress.ip_address((ip or "").strip())
+	except ValueError:
+		return False
+	return any(addr in n for n in networks(value))
+
+
+def is_banned(user: str, roles: set[str], path: str, ip: str | None, value: str | None) -> bool:
+	"""Blocklist (F177): applies to the rental API and public pages, never to Administrator or System Managers."""
+	if user == "Administrator" or "System Manager" in roles:
+		return False
+	if not path.startswith(("/api/method/frappe_rental.", "/rental")):
+		return False
+	return listed(ip, value)
+
+
 def check() -> None:
-	"""``before_request`` hook."""
+	"""``before_request`` hook: the blocklist (F177), then the staff allow-list (F174)."""
 	request = getattr(frappe.local, "request", None)
+	if not request or not request.path.startswith((*GUARDED, "/rental")):
+		return
 	user = frappe.session.user
-	if not request or user == "Guest" or not request.path.startswith(GUARDED):
+	roles = set(frappe.get_roles(user))
+	ip = getattr(frappe.local, "request_ip", None)
+	banned = frappe.db.get_single_value("Rental Settings", "ip_blocklist")
+	if banned and is_banned(user, roles, request.path, ip, banned):
+		frappe.throw(_("Access from this address is blocked"), frappe.PermissionError)
+	if user == "Guest":
 		return
 	value = frappe.db.get_single_value("Rental Settings", "staff_ip_allowlist")
-	if not value:
-		return
-	if blocked(
-		user, set(frappe.get_roles(user)), request.path, getattr(frappe.local, "request_ip", None), value
-	):
+	if value and blocked(user, roles, request.path, ip, value):
 		frappe.throw(_("Staff access is not allowed from this address"), frappe.PermissionError)
