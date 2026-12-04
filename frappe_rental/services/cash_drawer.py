@@ -34,8 +34,10 @@ def open_session(opening_float=0, company: str | None = None, cash_account: str 
 	opening_float = flt(opening_float)
 	if opening_float < 0:
 		frappe.throw(_("The opening float cannot be negative"))
-	company = company or frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(
-		"Global Defaults", "default_company"
+	company = (
+		company
+		or frappe.defaults.get_user_default("Company")
+		or frappe.db.get_single_value("Global Defaults", "default_company")
 	)
 	account = cash_account or frappe.get_cached_value("Company", company, "default_cash_account")
 	if not account:
@@ -151,7 +153,16 @@ def close(counted, note: str | None = None) -> dict:
 def history(limit: int = 20) -> list[dict]:
 	return frappe.get_list(
 		DOCTYPE,
-		fields=["name", "cashier", "status", "opened_on", "closed_on", "expected_cash", "counted_cash", "variance"],
+		fields=[
+			"name",
+			"cashier",
+			"status",
+			"opened_on",
+			"closed_on",
+			"expected_cash",
+			"counted_cash",
+			"variance",
+		],
 		order_by="opened_on desc",
 		limit=min(int(limit), 100),
 	)

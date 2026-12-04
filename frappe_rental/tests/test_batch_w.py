@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
 from frappe_rental.api import cash_drawer as drawer_api
-from frappe_rental.services import cash_drawer, deposits
+from frappe_rental.services import deposits
 from frappe_rental.tests import test_erpnext_sync as t16
 
 
@@ -20,7 +20,12 @@ class TestCashDrawer(FrappeTestCase):
 		cls.make_fixtures()
 		if not frappe.db.exists("Rental Deposit Rule", "T25 Fixed"):
 			frappe.get_doc(
-				{"doctype": "Rental Deposit Rule", "rule_name": "T25 Fixed", "deposit_type": "Fixed", "amount": 500}
+				{
+					"doctype": "Rental Deposit Rule",
+					"rule_name": "T25 Fixed",
+					"deposit_type": "Fixed",
+					"amount": 500,
+				}
 			).insert()
 		frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", "T25 Fixed")
 
