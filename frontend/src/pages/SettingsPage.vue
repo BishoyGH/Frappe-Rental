@@ -53,6 +53,14 @@
       <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save limits')" :loading="saving" data-testid="st-save-limits" /></div>
     </form>
 
+    <h2 class="mb-2 text-base font-semibold">{{ __('Branding') }}</h2>
+    <form class="mb-6 grid max-w-3xl grid-cols-2 gap-3" data-testid="st-brand" @submit.prevent="saveBrand">
+      <FormControl v-model="brandForm.name" type="text" :label="__('Brand name')" :disabled="!data.can_edit" data-testid="st-brand-name" />
+      <FormControl v-model="brandForm.color" type="text" :label="__('Accent colour (like #2563eb)')" :disabled="!data.can_edit" data-testid="st-brand-color" />
+      <FormControl v-model="brandForm.logo" class="col-span-2" type="text" :label="__('Logo link (an uploaded file or https address)')" :disabled="!data.can_edit" data-testid="st-brand-logo" />
+      <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save branding')" :loading="saving" data-testid="st-save-brand" /></div>
+    </form>
+
     <h2 class="mb-2 text-base font-semibold">{{ __('My alerts') }}</h2>
     <p v-if="!data.alerts.length" class="text-ink-gray-5" data-testid="st-no-alerts">{{ __('No alerts yet.') }}</p>
     <ul v-else class="max-w-3xl divide-y rounded border" data-testid="st-alerts">
@@ -93,10 +101,14 @@ const LABELS = {
 }
 const eventLabel = (e) => __(LABELS[e] || e)
 
+const brandForm = ref({ name: '', logo: '', color: '' })
+
 async function load() {
   data.value = await api('alerts.get')
   rules.value = data.value.rules.map((r) => ({ ...r }))
   limits.value = { ...data.value.limits }
+  const b = await api('branding.get_brand')
+  brandForm.value = { name: b.name === 'Rental' ? '' : b.name, logo: b.logo || '', color: b.color || '' }
 }
 async function saveLimits() {
   saving.value = true
@@ -104,6 +116,18 @@ async function saveLimits() {
   try {
     await api('alerts.save_limits', { ...limits.value })
     message.value = __('Saved')
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message
+  } finally {
+    saving.value = false
+  }
+}
+async function saveBrand() {
+  saving.value = true
+  error.value = message.value = ''
+  try {
+    await api('branding.save_brand', { ...brandForm.value })
+    message.value = __('Saved. Reload the page to see the new look.')
   } catch (e) {
     error.value = e.messages?.[0] || e.message
   } finally {

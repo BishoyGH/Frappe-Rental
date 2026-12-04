@@ -19,7 +19,7 @@
    "fieldname": "event",
    "fieldtype": "Select",
    "label": "Event",
-   "options": "booking_held\nbooking_confirmed\nbooking_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\nwaitlist_available\ncontract_signature_requested\ncontract_signature_reminder\ncontract_signed\ncontract_notice\ncontract_renewed\ncontract_ended\ndamage_reported\nsla_breached\nhousekeeping_overdue\npre_arrival\nreview_requested\nunit_document_expiring\ncontract_milestone\nanomaly_detected\nissue_reported\namendment_requested\namendment_decided\nrent_escalation_notice",
+   "options": "booking_held\nbooking_confirmed\nbooking_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\nwaitlist_available\ncontract_signature_requested\ncontract_signature_reminder\ncontract_signed\ncontract_notice\ncontract_renewed\ncontract_ended\ndamage_reported\nsla_breached\nhousekeeping_overdue\npre_arrival\nreview_requested\nunit_document_expiring\ncontract_milestone\nanomaly_detected\nissue_reported\namendment_requested\namendment_decided\nrent_escalation_notice\napproval_requested\napproval_decided\ntime_request_made\ntime_request_decided\nbooking_message_received",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,

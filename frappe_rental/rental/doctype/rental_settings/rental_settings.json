@@ -63,7 +63,11 @@
   "staff_ip_allowlist",
   "anomaly_section",
   "anomaly_discount_pct",
-  "anomaly_refund_factor"
+  "anomaly_refund_factor",
+  "branding_section",
+  "brand_name",
+  "brand_logo",
+  "brand_color"
  ],
  "fields": [
   {
@@ -436,11 +440,33 @@
    "label": "Flag refunds above (times the average)",
    "default": "3",
    "description": "A deposit refund this many times the average refund raises an anomaly alert. 0 turns it off."
+  },
+  {
+   "fieldname": "branding_section",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "description": "Shown in the staff app and on the booking pages instead of the app name."
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Brand Logo"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Colour",
+   "description": "Main button and link colour of the booking pages, for example #2563eb."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-04 08:30:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Settings",

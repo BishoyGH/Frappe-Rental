@@ -66,6 +66,7 @@ def setup() -> None:
 	make_customer(CUSTOMER)
 	_shop(currency)
 	_contract()
+	_batch_s()
 	frappe.db.commit()
 
 
@@ -151,3 +152,63 @@ def _contract() -> None:
 	)
 	doc.flags.ignore_validate_update_after_submit = True
 	doc.save()
+
+
+def _batch_s() -> None:
+	"""A confirmed booking with a time request and a message, an approval request and a failed webhook (batch S)."""
+	if frappe.db.exists("Rental Webhook", {"title": "E2E Zapier"}):
+		return
+	from frappe_rental.services import approvals, booking_messages
+
+	unit = frappe.db.get_value(
+		"Rental Unit", {"unit_name": "E2E KIT-10"}, ["name", "rental_item"], as_dict=True
+	)
+	doc = frappe.get_doc(
+		{
+			"doctype": "Rental Booking",
+			"customer": CUSTOMER,
+			"rental_type": KIT_TYPE,
+			"company": frappe.db.get_single_value("Rental Settings", "default_company")
+			or frappe.db.get_value("Company", {}, "name"),
+			"from_datetime": "2028-03-01 10:00:00",
+			"to_datetime": "2028-03-03 10:00:00",
+			"lines": [{"rental_item": unit.rental_item, "rental_unit": unit.name, "qty": 1}],
+		}
+	).insert()
+	from frappe_rental.services import lifecycle
+
+	lifecycle.place_hold(doc)
+	doc.submit()
+	frappe.get_doc(
+		{
+			"doctype": "Rental Time Request",
+			"rental_booking": doc.name,
+			"customer": CUSTOMER,
+			"kind": "Early check-in",
+			"requested_time": "2028-03-01 08:00:00",
+			"note": "Our flight lands at 6am",
+		}
+	).insert()
+	booking_messages._add(doc, "Customer", "Can we park in front of the building?")
+	approvals.request("Refund", 450, "Guest left early because of a plumbing fault")
+	hook = frappe.get_doc(
+		{
+			"doctype": "Rental Webhook",
+			"title": "E2E Zapier",
+			"url": "https://hooks.zapier.com/hooks/catch/1/e2e/",
+			"secret": "e2e",
+		}
+	).insert()
+	row = frappe.get_doc(
+		{
+			"doctype": "Rental Webhook Delivery",
+			"rental_webhook": hook.name,
+			"event": "booking_confirmed",
+			"status": "Failed",
+			"attempts": 1,
+			"error": "HTTP 500",
+			"payload": "{}",
+		}
+	)
+	row.flags.ignore_permissions = True  # fixture: a failed delivery to show in the log
+	row.insert()

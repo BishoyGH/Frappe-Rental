@@ -1,5 +1,12 @@
 @import 'frappe-ui/style.css';
 
+/* F088: accent colour from Rental Settings -> Branding, on solid buttons and the sidebar mark */
+[data-brand] button[class*='bg-surface-gray-7'],
+[data-brand] .brand-mark {
+  background-color: var(--rental-brand);
+  color: #fff;
+}
+
 /* F196: high-contrast theme and reduced motion */
 .high-contrast {
   --outline-gray-1: #000;

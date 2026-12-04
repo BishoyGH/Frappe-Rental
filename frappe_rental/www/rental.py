@@ -7,6 +7,7 @@ import re
 import frappe
 from frappe import _
 
+from frappe_rental.services import branding
 from frappe_rental.services.permissions import MATRIX
 
 no_cache = 1
@@ -98,6 +99,7 @@ def boot_data() -> dict:
 		"company": company or "",
 		"roles": sorted(STAFF_ROLES.intersection(frappe.get_roles(user))),
 		"messages": messages(),
+		"brand": branding.get(),
 	}
 
 
@@ -109,4 +111,5 @@ def portal_boot() -> dict:
 		"portal": True,
 		"is_staff": has_app_access(user),
 		"messages": messages(),
+		"brand": branding.get(),
 	}

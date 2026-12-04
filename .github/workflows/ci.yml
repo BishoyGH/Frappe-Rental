@@ -31,6 +31,8 @@ jobs:
           args: format --check
       - name: Frontend build
         run: cd frontend && yarn install --frozen-lockfile && yarn build
+      - name: Bundle size budget (F190)
+        run: python3 scripts/bundle_budget.py
       - name: Dependency audit (fails on high findings)
         # yarn 1 exit code is a bitmask (4 moderate, 8 high, 16 critical): fail on high or critical only
         run: cd frontend && { yarn audit --groups dependencies || code=$?; }; exit $(( ${code:-0} & 24 ))
