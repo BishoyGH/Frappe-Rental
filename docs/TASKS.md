@@ -326,10 +326,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
 - [x] **F172** GDPR tools: export and erase a customer's data. (M) `services/gdpr.py`, `api.customer.export_data` and `erase_data` (System Manager or Rental Manager): export lists customer, consent, contacts, bookings, check-ins, credit, reviews; erase anonymises, removes contacts and ID files, refused while a booking is open, repeatable. Invoices and bookings stay. Deferred: staff screen.
 - [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
-- [ ] **F174** IP allow-list for the staff app. (S)
+- [x] **F174** IP allow-list for the staff app. (S) Rental Settings `staff_ip_allowlist` (addresses or CIDR); a `before_request` hook refuses staff-role users (not System Managers) on the rental API and desk from other addresses. A typo-only list is ignored so nobody is locked out.
 - [ ] **F175** Approval workflows (discount, refund, write-off over limits). (M)
 - [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
-- [ ] **F177** Rate limit dashboard and blocklist. (S)
+- [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
 - [ ] **F178** Secrets rotation helper for gateway keys. (S)
 - [x] **F179** Consent records (marketing, terms version) per customer. (S) Customer custom fields and `customer.record_consent`; portal consent checkbox deferred.
 - [ ] **F180** Penetration-test checklist and automated ZAP run in CI. (M)

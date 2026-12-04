@@ -79,6 +79,8 @@ scheduler_events = {
 	],
 }
 
+before_request = ["frappe_rental.services.ip_allowlist.check"]
+
 page_renderer = ["frappe_rental.pwa.ServiceWorkerRenderer"]
 
 website_route_rules = [{"from_route": "/rental/<path:app_path>", "to_route": "rental"}]
