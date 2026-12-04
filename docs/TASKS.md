@@ -287,13 +287,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### J. Mobile and field (157-168)
 
 - [x] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
-- [ ] **F158** Technician mobile view for visits and checklists. (M)
+- [x] **F158** Technician mobile view for visits and checklists. (M) `services/technician.py`, page My jobs (visits due within 7 days, open tasks, files panel).
 - [ ] **F159** Offline handover with sync on reconnect. (L)
 - [x] **F160** Photo annotation for damage. (M) Pen markup on a picked photo in the Files panel, saved as a flattened PNG.
 - [x] **F161** Signature pad optimised for touch. (S) `SignaturePad.vue`: pointer events, `touch-action: none`, finger-sized strokes, high-DPI canvas; the portal contract page can sign by drawing (`signature_type` Drawn). Deferred: using it in the handover form.
 - [x] **F162** Voice notes on handover and visits. (M) Audio files accepted by `api.attachments`; recorder in the Files panel (booking Files tab). Visit rows have no attachment target yet: notes attach to the booking or task.
 - [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
-- [ ] **F165** Mobile today view with swipe actions. (M)
+- [x] **F165** Mobile today view with swipe actions. (M) Page Mobile today with `SwipeRow` (right: handover, left: open booking).
 - [ ] **F166** NFC tag support for units. (M)
 - [ ] **F167** Biometric unlock for the PWA. (S)
 - [x] **F168** Low-bandwidth mode. (S) Lite switch in the staff sidebar (no logo, no animation, kept per browser, starts from the browser's data-saver setting) and `/rentals?lite=1` (or the Save-Data header) drops item photos from the public catalogue. Deferred: lighter payloads from the API.

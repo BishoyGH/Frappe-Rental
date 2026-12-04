@@ -100,3 +100,66 @@ class TestVoiceNotes(FrappeTestCase):
 		self.assertTrue(
 			api.add_file("Rental Booking", doc.name, "annotated", png)["file_name"].endswith(".png")
 		)
+
+
+class TestTechnicianJobs(FrappeTestCase):
+	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
+	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.make_fixtures()
+
+	def test_jobs_list_tasks_and_visits(self):
+		from frappe_rental.api import technician as api
+		from frappe_rental.services import contracts, technician
+		from frappe_rental.tests.test_contracts import make_contract
+
+		frappe.set_user("Administrator")
+		item = frappe.get_doc(
+			{
+				"doctype": "Rental Item",
+				"item_name": "W Tech Item",
+				"rental_type": "T16 Device",
+				"rate_card": "T16 Card",
+			}
+		).insert()
+		unit = frappe.get_doc(
+			{"doctype": "Rental Unit", "unit_name": "W Tech Unit", "rental_item": item.name}
+		).insert()
+		mine = frappe.get_doc(
+			{
+				"doctype": "Rental Housekeeping Task",
+				"rental_unit": unit.name,
+				"task_type": "Cleaning",
+				"assigned_to": "Administrator",
+			}
+		).insert()
+		other = frappe.get_doc(
+			{
+				"doctype": "Rental Housekeeping Task",
+				"rental_unit": unit.name,
+				"task_type": "Cleaning",
+				"assigned_to": "Guest",
+			}
+		).insert()
+		jobs = api.my_jobs()
+		names = {t["name"]: t for t in jobs["tasks"]}
+		self.assertTrue(names[mine.name]["mine"])
+		self.assertNotIn(other.name, names)  # someone else's task stays off this list
+
+		doc = make_contract(visit_frequency="Quarterly")
+		contracts.send_for_signature(doc)
+		contracts.activate(doc, "Jane")
+		doc.reload()
+		visits = technician.due_visits(today=doc.visits[0].planned_date)
+		self.assertIn(doc.visits[0].name, [v["name"] for v in visits])
+		self.assertTrue(all(v["status"] in ("Planned", "Booked") for v in visits))
+		later = technician.due_visits(today="2000-01-01")
+		self.assertNotIn(doc.visits[0].name, [v["name"] for v in later])
+
+		frappe.set_user("Guest")
+		with self.assertRaises(frappe.PermissionError):
+			api.my_jobs()
+		frappe.set_user("Administrator")
