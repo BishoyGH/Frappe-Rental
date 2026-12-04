@@ -43,6 +43,11 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Provider": "rw",
 	},
+	"Rental Inspection Template": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+	},
 	"Rental Meter Reading": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
