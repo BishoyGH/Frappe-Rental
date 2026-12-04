@@ -14,6 +14,7 @@ export const sections = [
       { label: 'Billing calendar', route: 'BillingCalendar', icon: 'calendar-range' },
       { label: 'Mobile today', route: 'MobileToday', icon: 'layout-dashboard' },
       { label: 'My jobs', route: 'MyJobs', icon: 'settings-2' },
+      { label: 'Overbooked', route: 'Overbooked', icon: 'calendar-range' },
       { label: 'Cash drawer', route: 'CashDrawer', icon: 'badge-dollar-sign' },
       { label: 'Write off', route: 'WriteOff', icon: 'badge-dollar-sign' },
     ],

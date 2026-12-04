@@ -163,3 +163,46 @@ class TestTechnicianJobs(FrappeTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			api.my_jobs()
 		frappe.set_user("Administrator")
+
+
+class TestOverbooking(FrappeTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		from frappe_rental.compat.erpnext import ensure_setup_complete
+		from frappe_rental.tests import test_availability as t13
+
+		ensure_setup_complete()
+		t13.make_type("W Pool", identification_mode="Pooled", overbook_percent=20)
+		t13.make_type("W Pool Strict", identification_mode="Pooled")
+		cls.t13 = t13
+
+	def test_pooled_capacity_grows_by_the_percentage_and_report_suggests_alternatives(self):
+		from frappe_rental.services import availability as av
+		from frappe_rental.services import overbooking
+
+		item, unit = self.t13.make_unit("W Pool", quantity_available=10)
+		spare = frappe.get_doc(
+			{
+				"doctype": "Rental Unit",
+				"unit_name": "W Pool spare",
+				"rental_item": item,
+				"quantity_available": 10,
+			}
+		).insert()
+		start, end = "2031-03-02 08:00", "2031-03-02 12:00"
+		av.reserve_booking(self.t13.fake_booking(unit, start, end, qty=6, rental_type="W Pool", item=item))
+		self.assertTrue(av.is_available(unit, start, end, qty=6, rental_type="W Pool"))  # 12 of 10 + 20%
+		self.assertFalse(av.is_available(unit, start, end, qty=7, rental_type="W Pool"))
+		self.assertFalse(av.is_available(unit, start, end, qty=6, rental_type="W Pool", overbook=False))
+		av.reserve_booking(self.t13.fake_booking(unit, start, end, qty=6, rental_type="W Pool", item=item))
+
+		rows = [r for r in overbooking.report(days=3650, start="2031-03-01") if r["unit"] == unit]
+		self.assertEqual((rows[0]["peak"], rows[0]["excess"]), (12, 2))
+		self.assertIn(spare.name, rows[0]["bookings"][0]["alternatives"])
+		self.assertNotIn(unit, rows[0]["bookings"][0]["alternatives"])
+
+		# a type without a percentage keeps the strict rule
+		_, strict = self.t13.make_unit("W Pool Strict", quantity_available=10)
+		av.reserve_booking(self.t13.fake_booking(strict, start, end, qty=10, rental_type="W Pool Strict"))
+		self.assertFalse(av.is_available(strict, start, end, qty=1, rental_type="W Pool Strict"))

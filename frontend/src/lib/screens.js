@@ -75,6 +75,7 @@ export const screens = {
           { key: 'requires_checkin', label: 'Handover', type: 'check' },
           { key: 'requires_return_inspection', label: 'Return inspection', type: 'check' },
           { key: 'allow_quantity', label: 'Book a quantity', type: 'check' },
+          { key: 'overbook_percent', label: 'Overbook up to (%)', type: 'number' },
         ],
       },
     ],

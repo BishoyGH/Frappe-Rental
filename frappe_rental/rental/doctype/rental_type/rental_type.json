@@ -18,6 +18,7 @@
   "buffer_before",
   "buffer_after",
   "allow_quantity",
+  "overbook_percent",
   "steps_section",
   "requires_deposit",
   "requires_contract",
@@ -137,6 +138,13 @@
    "fieldname": "allow_quantity",
    "fieldtype": "Check",
    "label": "Allow Quantity"
+  },
+  {
+   "fieldname": "overbook_percent",
+   "fieldtype": "Percent",
+   "label": "Overbook up to (%)",
+   "default": "0",
+   "description": "Pooled units only: accept bookings up to this percentage above the available quantity. Overbooked periods are listed with alternatives."
   },
   {
    "fieldname": "steps_section",
@@ -331,7 +339,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-04 00:00:00.000000",
+ "modified": "2026-12-04 18:30:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Type",

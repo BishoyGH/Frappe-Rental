@@ -34,6 +34,7 @@ const built = {
   Issues: () => import('./pages/IssuesPage.vue'),
   MobileToday: () => import('./pages/MobileTodayPage.vue'),
   MyJobs: () => import('./pages/TechnicianPage.vue'),
+  Overbooked: () => import('./pages/OverbookedPage.vue'),
   CashDrawer: () => import('./pages/CashDrawerPage.vue'),
   TimeRequests: () => import('./pages/TimeRequestsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
