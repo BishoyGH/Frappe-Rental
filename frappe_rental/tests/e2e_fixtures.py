@@ -237,7 +237,9 @@ def _batch_w() -> None:
 	from frappe_rental.tests.test_contracts import make_contract
 
 	unit = frappe.db.get_value("Rental Unit", {"unit_name": "E2E KIT-10"})
-	if unit and not frappe.db.exists("Rental Housekeeping Task", {"rental_unit": unit, "assigned_to": "Administrator"}):
+	if unit and not frappe.db.exists(
+		"Rental Housekeeping Task", {"rental_unit": unit, "assigned_to": "Administrator"}
+	):
 		frappe.get_doc(
 			{
 				"doctype": "Rental Housekeeping Task",
