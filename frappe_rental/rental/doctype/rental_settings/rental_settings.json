@@ -60,7 +60,10 @@
   "referral_reward",
   "privacy_section",
   "id_retention_days",
-  "staff_ip_allowlist"
+  "staff_ip_allowlist",
+  "anomaly_section",
+  "anomaly_discount_pct",
+  "anomaly_refund_factor"
  ],
  "fields": [
   {
@@ -414,11 +417,30 @@
    "fieldtype": "Currency",
    "label": "Referral Reward",
    "description": "Credit the referrer gets when the friend's first rental is returned. 0 = referrals off"
+  },
+  {
+   "fieldname": "anomaly_section",
+   "fieldtype": "Section Break",
+   "label": "Anomaly alerts"
+  },
+  {
+   "fieldname": "anomaly_discount_pct",
+   "fieldtype": "Percent",
+   "label": "Flag discounts from",
+   "default": "30",
+   "description": "A booking line discounted this much or more raises an anomaly alert. 0 turns it off."
+  },
+  {
+   "fieldname": "anomaly_refund_factor",
+   "fieldtype": "Float",
+   "label": "Flag refunds above (times the average)",
+   "default": "3",
+   "description": "A deposit refund this many times the average refund raises an anomaly alert. 0 turns it off."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-11-26 00:00:01.000000",
+ "modified": "2026-12-04 08:30:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Settings",
