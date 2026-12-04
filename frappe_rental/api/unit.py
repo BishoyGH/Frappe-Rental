@@ -1,7 +1,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import out_of_service, unit_expiry
+from frappe_rental.services import out_of_service, unit_assign, unit_expiry, unit_lifecycle
 from frappe_rental.services import unit as unit_service
 
 
@@ -50,3 +50,31 @@ def clear_out_of_service(unit: str) -> bool:
 	if not frappe.has_permission("Rental Unit", "write", doc=unit):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return out_of_service.clear(unit)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def best_unit(
+	rental_item: str,
+	from_datetime: str,
+	to_datetime: str,
+	strategy: str = "least_waste",
+	location: str | None = None,
+) -> dict:
+	"""Staff: the free units of an item ranked by a strategy, best first (F016)."""
+	if not frappe.has_permission("Rental Unit", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	ranked = unit_assign.rank(rental_item, from_datetime, to_datetime, strategy, location)
+	return {"best": ranked[0] if ranked else None, "ranked": ranked}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def depreciation(unit: str, on: str | None = None) -> dict:
+	"""Staff: cost, depreciation and book value of a unit, with the year-end schedule (F222)."""
+	unit_lifecycle.check_permission()
+	return {**unit_lifecycle.book_value(unit, on), "schedule": unit_lifecycle.schedule(unit)}
+
+
+@frappe.whitelist(methods=["POST"])
+def sell_unit(unit: str, price: float, on: str | None = None) -> dict:
+	"""Staff: record the sale of a unit and retire it; returns the gain or loss (F222)."""
+	return unit_lifecycle.sell(unit, float(price), on)
