@@ -1,0 +1,23 @@
+"""Help articles and search (F216) for signed-in staff."""
+
+import frappe
+from frappe import _
+
+from frappe_rental.services import help_center
+
+
+def _signed_in():
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def search(q: str = "") -> list[dict]:
+	_signed_in()
+	return help_center.search(q)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def article(slug: str) -> dict:
+	_signed_in()
+	return help_center.article(slug)

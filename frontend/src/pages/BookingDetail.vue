@@ -2,6 +2,7 @@
   <PageHeader :title="name" :parent="{ label: __('Bookings'), to: { name: 'Bookings' } }">
     <template #title-extra><StatusBadge v-if="b" :status="b.status" /></template>
     <template v-if="b">
+      <Button :label="__('Print')" data-testid="action-print" @click="printPdf" />
       <Button :label="__('Book again')" data-testid="action-rebook" @click="panel = panel === 'again' ? '' : 'again'" />
       <Button :label="__('Save as template')" data-testid="action-template" @click="panel = panel === 'template' ? '' : 'template'" />
       <Button v-if="can('cancel')" :label="b.status === 'Hold' ? __('Release hold') : __('Cancel')" :loading="busy === 'cancel'" data-testid="action-cancel" @click="act('cancel', 'booking.cancel')" />
@@ -260,4 +261,13 @@ const LinesTable = defineComponent({
       ])
   },
 })
+
+async function printPdf() {
+  try {
+    const out = await api('print_layouts.preview', { doctype: 'Rental Booking', name: props.name })
+    window.open(out.pdf_url, '_blank', 'noopener')
+  } catch (e) {
+    error.value = e.messages?.[0] || __('Could not print')
+  }
+}
 </script>

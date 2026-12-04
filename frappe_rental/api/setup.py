@@ -132,6 +132,39 @@ def import_csv(doctype: str, content: str, dry_run: int | bool = 0) -> dict:
 	return importer.import_csv(doctype, content, dry_run=bool(int(dry_run or 0)))
 
 
+def _mapping(mapping) -> dict | None:
+	data = frappe.parse_json(mapping) if isinstance(mapping, str) and mapping else mapping
+	if data in (None, ""):
+		return None
+	if not isinstance(data, dict) or not all(
+		isinstance(k, str) and isinstance(v, str) for k, v in data.items()
+	):
+		frappe.throw(_("The column mapping is not valid"))
+	return data
+
+
+def _importable(doctype: str):
+	from frappe_rental.services import importer
+
+	if doctype not in importer.DOCTYPES:
+		frappe.throw(_("{0} cannot be imported").format(doctype))
+	if not frappe.has_permission(doctype, "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return importer
+
+
+@frappe.whitelist(methods=["POST"])
+def import_preview(doctype: str, content: str, mapping: str | dict | None = None) -> dict:
+	"""Import wizard step: suggested column mapping, sample rows and a dry run (nothing is saved)."""
+	return _importable(doctype).preview(doctype, content, _mapping(mapping))
+
+
+@frappe.whitelist(methods=["POST"])
+def import_mapped(doctype: str, content: str, mapping: str | dict) -> dict:
+	"""Import the file with its columns renamed per ``mapping`` (file header to field name)."""
+	return _importable(doctype).import_mapped(doctype, content, _mapping(mapping) or {})
+
+
 @frappe.whitelist(methods=["GET", "POST"])
 def import_template(doctype: str) -> str:
 	from frappe_rental.services import importer

@@ -19,14 +19,15 @@ def items(
 	to_datetime: str | None = None,
 	guests: int | None = None,
 	start: int = 0,
+	lang: str | None = None,
 ) -> dict:
-	return public_site.list_items(rental_type, location, qty, from_datetime, to_datetime, start, guests)
+	return public_site.list_items(rental_type, location, qty, from_datetime, to_datetime, start, guests, lang)
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET", "POST"])
 @rate_limit(limit=LIMIT, seconds=60)
-def quote(item: str, from_datetime: str, to_datetime: str, qty: float = 1) -> dict:
-	return public_site.quote(item, from_datetime, to_datetime, qty)
+def quote(item: str, from_datetime: str, to_datetime: str, qty: float = 1, lang: str | None = None) -> dict:
+	return public_site.quote(item, from_datetime, to_datetime, qty, lang)
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])

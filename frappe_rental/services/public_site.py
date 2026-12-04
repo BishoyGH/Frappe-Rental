@@ -5,6 +5,7 @@ counts. Callers in ``api.public`` add rate limits.
 """
 
 import json
+import re
 
 import frappe
 from frappe import _
@@ -14,6 +15,44 @@ from frappe_rental.services import media, reviews
 from frappe_rental.services import search as search_service
 
 PAGE = 24
+
+
+def page_language(lang=None) -> str:
+	"""The language to show item text in: the request's ``lang`` if it looks like a language code, else the session's."""
+	lang = (lang or frappe.local.lang or "en").replace("_", "-")
+	return lang if re.fullmatch(r"[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?", lang) else "en"
+
+
+def translations(items: list[str], lang=None) -> dict[str, dict]:
+	"""Per item, the translated ``item_name`` and ``description`` for ``lang`` (F077). The exact code wins over the
+	base language (``pt-BR`` then ``pt``); items without a translation are left out, so callers keep the original."""
+	lang = page_language(lang)
+	codes = list(dict.fromkeys((lang, lang.split("-")[0])))
+	if not items or codes == ["en"]:
+		return {}
+	rows = frappe.get_all(
+		"Rental Item Translation",
+		filters={"parent": ["in", items], "parenttype": "Rental Item", "language": ["in", codes]},
+		fields=["parent", "language", "item_name", "description"],
+	)
+	out: dict[str, dict] = {}
+	for code in reversed(codes):  # base first, so the exact code overwrites it
+		for r in rows:
+			if r.language == code:
+				cur = out.setdefault(r.parent, {})
+				for key in ("item_name", "description"):
+					if r.get(key):
+						cur[key] = r[key]
+	return out
+
+
+def localise(items: list, lang=None) -> list:
+	"""Overlay translated names on catalogue rows (dicts with ``name`` and ``item_name``)."""
+	tr = translations([i["name"] for i in items], lang)
+	for i in items:
+		if tr.get(i["name"], {}).get("item_name"):
+			i["item_name"] = tr[i["name"]]["item_name"]
+	return items
 
 
 def _published(name: str) -> frappe._dict:
@@ -31,7 +70,14 @@ def _published(name: str) -> frappe._dict:
 
 
 def list_items(
-	rental_type=None, location=None, qty=1, from_datetime=None, to_datetime=None, start=0, guests=None
+	rental_type=None,
+	location=None,
+	qty=1,
+	from_datetime=None,
+	to_datetime=None,
+	start=0,
+	guests=None,
+	lang=None,
 ) -> dict:
 	"""Published items, filtered. With dates, only items with a free unit, and their price for the period."""
 	filters = {"is_published": 1}
@@ -67,6 +113,7 @@ def list_items(
 	page = items[start : start + PAGE]
 	for i in page:
 		i.update(prices.get(i.name, {}))
+	localise(page, lang)
 	return {"items": page, "total": len(items), "start": start, "page_length": PAGE}
 
 
@@ -79,7 +126,7 @@ def filter_options() -> dict:
 	}
 
 
-def quote(item: str, from_datetime, to_datetime, qty=1) -> dict:
+def quote(item: str, from_datetime, to_datetime, qty=1, lang=None) -> dict:
 	from frappe_rental.services import booking as booking_service
 
 	row = _published(item)
@@ -104,7 +151,7 @@ def quote(item: str, from_datetime, to_datetime, qty=1) -> dict:
 	)
 	return {
 		"item": row.name,
-		"item_name": row.item_name,
+		"item_name": translations([row.name], lang).get(row.name, {}).get("item_name") or row.item_name,
 		"available": bool(free),
 		"currency": doc.currency,
 		"net_total": doc.net_total,
@@ -129,7 +176,13 @@ def calendar(item: str, year: int, month: int) -> dict:
 
 
 def item_context(doc) -> dict:
-	"""Extra context for the item page: gallery, SEO tags and the 'from' price."""
+	"""Extra context for the item page: gallery, SEO tags and the 'from' price. The item's name and description
+	are shown in the page language when the item has a translation (F077)."""
+	tr = translations([doc.name], frappe.form_dict.get("lang")).get(doc.name, {})
+	if tr.get("item_name"):
+		doc.item_name = tr["item_name"]
+	if tr.get("description"):
+		doc.description = tr["description"]
 	gallery = [i.image for i in doc.images or [] if i.image] or ([doc.image] if doc.image else [])
 	card = frappe.get_cached_doc("Rental Rate Card", doc.rate_card) if doc.rate_card else None
 	rates = sorted((r for r in (card.rates if card else []) if not r.rental_unit), key=lambda r: flt(r.rate))

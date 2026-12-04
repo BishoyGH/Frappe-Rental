@@ -2,11 +2,12 @@ from frappe_rental.services.setup import create_defaults
 
 
 def after_install():
-	from frappe_rental.services import custom_fields, events, onboarding
+	from frappe_rental.services import custom_fields, events, onboarding, print_layouts
 
 	custom_fields.install()
 	create_defaults()
 	events.install_notifications()
+	print_layouts.install()
 	onboarding.sync()
 
 

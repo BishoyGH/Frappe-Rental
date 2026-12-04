@@ -13,7 +13,9 @@ Normal doctype permissions and validation apply. Importing the same file twice c
 """
 
 import csv
+import difflib
 import io
+import re
 
 import frappe
 from frappe import _
@@ -176,3 +178,99 @@ def template(doctype: str) -> str:
 	buf = io.StringIO()
 	csv.writer(buf).writerow(cols)
 	return buf.getvalue()
+
+
+# --- Import wizard (F214): map the file's own headers to our columns, preview, then import ---------------------
+
+
+def _norm(text: str) -> str:
+	return re.sub(r"[^a-z0-9]+", "_", (text or "").lower()).strip("_")
+
+
+def target_columns(doctype: str) -> list[dict]:
+	"""Columns a file can be mapped to: ``{"fieldname", "label"}``."""
+	if doctype not in DOCTYPES:
+		frappe.throw(_("{0} cannot be imported").format(doctype))
+	meta = frappe.get_meta(doctype)
+	names = [*setup_ui.SCREENS[doctype]["fields"], *sorted(_all_custom_fields(doctype))]
+	if doctype == "Rental Unit":
+		names.append(ID_PREFIX + "rfid")
+	return [
+		{"fieldname": n, "label": (meta.get_label(n) if meta.has_field(n) else n)}
+		for n in dict.fromkeys(names)
+	]
+
+
+def suggest_mapping(doctype: str, headers) -> dict:
+	"""Best target column per file header: exact name, then label, then a close spelling. Each target is used once;
+	headers with no good match map to ``""`` (skipped)."""
+	targets = target_columns(doctype)
+	by_name = {_norm(t["fieldname"]): t["fieldname"] for t in targets}
+	by_label = {_norm(t["label"]): t["fieldname"] for t in targets}
+	taken: set[str] = set()
+	out: dict[str, str] = {}
+	for header in headers:
+		key = _norm(header)
+		hit = by_name.get(key) or by_label.get(key)
+		if not hit:  # a single word of a field name: "type" for rental_type, "rate" for rate_card (only if unambiguous)
+			core = set(
+				setup_ui.SCREENS[doctype]["fields"]
+			)  # the app's own columns win over a type's custom ones
+			for pool in (core, set(by_name.values())):
+				words = [f for f in pool if key and key in f.split("_") and f not in taken]
+				if len(words) == 1:
+					hit = words[0]
+					break
+		if not hit:
+			close = difflib.get_close_matches(key, [*by_name, *by_label], n=1, cutoff=0.75)
+			hit = (by_name.get(close[0]) or by_label.get(close[0])) if close else None
+		if hit and hit not in taken:
+			taken.add(hit)
+			out[header] = hit
+		else:
+			out[header] = ""
+	return out
+
+
+def apply_mapping(content: str, mapping: dict) -> str:
+	"""Rewrite the file with its headers renamed per ``mapping``; headers mapped to ``""`` are dropped."""
+	rows = parse(content)
+	headers = list(rows[0].keys()) if rows else []
+	used = [v for h, v in mapping.items() if h in headers and v]
+	if len(used) != len(set(used)):
+		frappe.throw(_("Two columns of the file map to the same field"))
+	keep = [h for h in headers if mapping.get(h)]
+	if not keep:
+		frappe.throw(_("Map at least one column"))
+	buf = io.StringIO()
+	writer = csv.writer(buf)
+	writer.writerow([mapping[h] for h in keep])
+	for row in rows:
+		writer.writerow([row.get(h, "") for h in keep])
+	return buf.getvalue()
+
+
+def preview(doctype: str, content: str, mapping: dict | None = None) -> dict:
+	"""Headers, suggested (or given) mapping, a few sample rows and a dry run of the mapped file."""
+	rows = parse(content)
+	headers = list(rows[0].keys()) if rows else []
+	mapping = mapping if mapping is not None else suggest_mapping(doctype, headers)
+	out = {
+		"headers": headers,
+		"mapping": {h: mapping.get(h, "") for h in headers},
+		"targets": target_columns(doctype),
+		"sample": rows[:5],
+		"row_count": len(rows),
+		"result": None,
+		"error": None,
+	}
+	try:
+		out["result"] = import_csv(doctype, apply_mapping(content, out["mapping"]), dry_run=True)
+	except frappe.ValidationError as e:
+		frappe.clear_messages()
+		out["error"] = frappe.utils.strip_html(str(e))
+	return out
+
+
+def import_mapped(doctype: str, content: str, mapping: dict) -> dict:
+	return import_csv(doctype, apply_mapping(content, mapping))

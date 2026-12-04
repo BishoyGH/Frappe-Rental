@@ -1,0 +1,2 @@
+# Reports by email and print layouts
+Scheduled reports email a report-builder report to a list of people every day, week or month as CSV or PDF. The report runs with the permissions of the person who created the schedule. Print layouts control how the booking confirmation, handover form and contract print; a rental type can choose its own layout. The email template editor changes the wording of automatic emails and shows a preview before you save.

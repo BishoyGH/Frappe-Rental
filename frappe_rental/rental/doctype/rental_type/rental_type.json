@@ -45,7 +45,11 @@
   "industry_section",
   "industry",
   "category",
-  "terminology"
+  "terminology",
+  "print_section",
+  "booking_print_format",
+  "handover_print_format",
+  "contract_print_format"
  ],
  "fields": [
   {
@@ -301,10 +305,33 @@
    "fieldtype": "Small Text",
    "label": "Terminology (JSON)",
    "description": "Words for this industry, e.g. {\"unit\": \"Room\", \"customer\": \"Guest\"}"
+  },
+  {
+   "fieldname": "print_section",
+   "fieldtype": "Section Break",
+   "label": "Print layouts"
+  },
+  {
+   "fieldname": "booking_print_format",
+   "fieldtype": "Link",
+   "label": "Booking confirmation print format",
+   "options": "Print Format"
+  },
+  {
+   "fieldname": "handover_print_format",
+   "fieldtype": "Link",
+   "label": "Handover print format",
+   "options": "Print Format"
+  },
+  {
+   "fieldname": "contract_print_format",
+   "fieldtype": "Link",
+   "label": "Contract print format",
+   "options": "Print Format"
   }
  ],
  "links": [],
- "modified": "2026-11-26 00:00:00.000000",
+ "modified": "2026-12-04 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Type",
