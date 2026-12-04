@@ -7,7 +7,9 @@ const shot = (page, name) => page.screenshot({ path: `screens/${name}-${MAJOR}.p
 const field = (page, id) => page.locator(`[data-testid="${id}"] input, input[data-testid="${id}"]`)
 
 test('cash drawer: open, move cash, close with a variance', async ({ page, api }) => {
-  await page.request.post('/api/method/frappe_rental.api.cash_drawer.close_drawer', { data: { counted: 0 }, headers: { 'X-Frappe-CSRF-Token': 'test' } })
+  // leave no drawer open from an earlier run (an error response would leak a transaction on `bench serve`)
+  const state = await api('cash_drawer.drawer')
+  if (state.session) await api('cash_drawer.close_drawer', { counted: state.session.expected_cash })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/rental/cash-drawer')
