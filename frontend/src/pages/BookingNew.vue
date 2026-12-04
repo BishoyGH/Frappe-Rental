@@ -15,6 +15,7 @@
         <FormControl v-model="form.rental_type" type="select" :label="__('Item type')" :options="typeOptions" data-testid="rental-type" />
         <FormControl v-model="form.location" type="select" :label="__('Location')" :options="locationOptions" />
         <FormControl v-if="packageOptions.length > 1" v-model="form.rental_package" type="select" :label="__('Package')" :options="packageOptions" data-testid="package" />
+        <FormControl v-model="form.quote_currency" type="select" :label="__('Quote in another currency')" :options="currencyOptions" data-testid="quote-currency" />
         <FormControl v-model="form.from_datetime" type="datetime-local" :label="__('From')" data-testid="from" />
         <FormControl v-model="form.to_datetime" type="datetime-local" :label="__('To')" data-testid="to" />
       </div>
@@ -46,6 +47,9 @@
         <div class="mt-1 flex justify-between border-t pt-2 font-semibold" data-testid="quote-total">
           <span>{{ __('Total {0}', [quote.currency || '']) }}</span><span class="tabular-nums">{{ fmtMoney(quote.grand_total) }}</span>
         </div>
+        <div v-if="quote.quote_currency && quote.quoted_total" class="flex justify-between py-1" data-testid="quote-converted">
+          <span class="text-ink-gray-5">{{ __('In {0} (rate {1})', [quote.quote_currency, quote.exchange_rate]) }}</span><span class="tabular-nums">{{ Number(quote.quoted_total).toLocaleString(undefined, { maximumFractionDigits: 2 }) }}</span>
+        </div>
         <div v-if="quote.deposit_required" class="flex justify-between py-1">
           <span class="text-ink-gray-5">{{ __('Deposit') }}</span><span class="tabular-nums">{{ fmtMoney(quote.deposit_required) }}</span>
         </div>
@@ -69,9 +73,10 @@ import { __ } from '../lib/translate'
 const router = useRouter()
 let seq = 0
 const newLine = () => ({ key: ++seq, rental_item: '', rental_unit: '', qty: 1, group_label: '' })
-const form = reactive({ customer: '', rental_type: '', location: '', rental_package: '', from_datetime: '', to_datetime: '', lines: [newLine()] })
+const form = reactive({ customer: '', rental_type: '', location: '', rental_package: '', quote_currency: '', from_datetime: '', to_datetime: '', lines: [newLine()] })
 const addLine = () => form.lines.push(newLine())
-const options = reactive({ rental_types: [], locations: [] })
+const options = reactive({ rental_types: [], locations: [], currencies: [] })
+const currencyOptions = computed(() => [{ label: __('Same as the booking'), value: '' }, ...options.currencies.map((v) => ({ label: v, value: v }))])
 const typeOptions = computed(() => [{ label: __('Select'), value: '' }, ...options.rental_types.map((v) => ({ label: v, value: v }))])
 const locationOptions = computed(() => [{ label: __('Any'), value: '' }, ...options.locations.map((v) => ({ label: v, value: v }))])
 const packages = ref([])
@@ -96,6 +101,7 @@ const payload = () => ({
   rental_type: form.rental_type,
   location: form.location,
   rental_package: form.rental_package || undefined,
+  quote_currency: form.quote_currency || undefined,
   from_datetime: toServer(form.from_datetime),
   to_datetime: toServer(form.to_datetime),
   lines: form.lines

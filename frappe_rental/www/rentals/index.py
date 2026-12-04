@@ -36,6 +36,7 @@ def get_context(context):
 			to_datetime=args.get("to") or None,
 			guests=args.get("guests") or None,
 			start=args.get("start") or 0,
+			lang=args.get("lang") or None,
 		)
 	except frappe.ValidationError as e:
 		result = {"items": [], "total": 0, "start": 0, "page_length": public_site.PAGE}

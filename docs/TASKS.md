@@ -158,7 +158,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
 - [x] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M) Price simulator screen under Setup (item, dates, qty, guests, coupon; shows the rule per line, charges, taxes, deposit); uses the pricing quote API, saves nothing.
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
-- [x] **F034** Multi-currency quoting with locked exchange rate at booking. (M) Booking fields `quote_currency`, `exchange_rate` (locked at the first save from ERPNext Currency Exchange, or typed by hand) and `quoted_total`; `services/currency_quote.py`; the quote API returns them. Changing the currency drops the old rate. Deferred: a currency picker in the booking form and public flow, invoicing in the quote currency.
+- [x] **F034** Multi-currency quoting with locked exchange rate at booking. (M) Booking fields `quote_currency`, `exchange_rate` (locked at the first save from ERPNext Currency Exchange, or typed by hand) and `quoted_total`; `services/currency_quote.py`; the quote API returns them. Changing the currency drops the old rate. The staff booking form has a currency picker and shows the converted total (batch V). Deferred: the public flow, invoicing in the quote currency.
 - [x] **F035** Price rounding rules (nearest 5, 0.99 endings). (S)
 - [x] **F036** Surcharges: extra guest, pet, cleaning, with per-type config. (S) Charge basis `Guest` (per guest) covers extra guest fees; pets and cleaning are ordinary optional charges on the rate card; a pet count is deferred.
 - [x] **F037** Seasonal calendar visual editor with holiday import. (M) Seasons screen (`/rental/seasons`): list, add, and import an ERPNext Holiday List as one-day seasons (`services/seasons.py`, idempotent). Deferred: drag-on-calendar editing.
@@ -203,7 +203,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
 - [x] **F075** Photo galleries with 360 or video embed. (S) Rental Item Image gains media type and embed URL (YouTube, Vimeo, Matterport, Kuula only); item page context returns `media`. Deferred: gallery rendering in the item page template.
 - [x] **F076** Item calendar widget showing free dates on the public page. (S) Already delivered with the public item page (T34): a month calendar fed by `api.public.calendar` (see screens/public-item-page-t34.png).
-- [ ] **F077** Multi-language public catalogue with per-language item text. (M)
+- [x] **F077** Multi-language public catalogue with per-language item text. (M) _Done: Rental Item Translation rows (language, name, description); `lang` on public items/quote and the `/rentals` page; item page shows the page language._
 - [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
 - [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
 - [x] **F080** Customer chat or message thread per booking. (M) Rental Booking Message DocType; thread per booking for the customer (portal booking page) and staff (new Messages tab on the booking), unread marks, event `booking_message_received` alerts. Not done: email notification of staff replies.
@@ -230,7 +230,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
 - [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred. Screen: `/rental/unit-360/<unit>`, opened by the 360 view button on a unit, screenshot `unit-360-f100.png`.
 - [x] **F101** Activity feed of everything happening, filterable. (M) `api.staff_views.activity_feed` data. Screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
-- [ ] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M)
+- [x] **F102** Print layouts: handover form, contract, booking confirmation (custom per type). (M) _Done: Three Jinja Print Formats installed on migrate; Rental Type fields pick a layout per document; `print_layouts.preview` API; Print button on the booking page (handover and contract buttons not added)._
 - [x] **F103** Undo toast for destructive actions. (S) `lib/undo.js` and `UndoToast.vue`: the action waits 6 seconds, Undo cancels it, leaving the page runs it. Used for cancelling a gift card and declining a quote; other destructive buttons can adopt `undoable()`.
 - [x] **F104** Drag-and-drop attachments with preview. (S) Private files on bookings, handovers and damage reports (`api.attachments`); the upload widget is deferred.
 - [x] **F105** Role-based home screens (front desk, manager, technician). (M) `api.staff_views.home_layout` by role; the SPA does not redirect on it yet.
@@ -243,7 +243,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
 - [x] **F111** Notification preferences per customer (channel, language). (S) Language override and muted events on the customer; applied to WhatsApp messages (email and SMS follow the same fields when added).
 - [x] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S) Opt-in in Rental Settings; daily job to Rental Managers.
-- [ ] **F114** Template editor with live preview and test send. (M)
+- [x] **F114** Template editor with live preview and test send. (M) _Done: Email templates page: edit subject and body, live preview with sample event, test send to yourself._
 - [x] **F115** Automated review request after return. (S) `review_requested` event one day after return; the review form itself is F072.
 - [x] **F116** Pre-arrival message with check-in instructions and door code. (S) `pre_arrival` event the day before; door codes are not stored yet, so the message carries the booking details only.
 - [x] **F117** Escalation rules: alert unread for N hours goes to manager. (S) Hourly job; "Escalate unread alerts after (hours)" in Rental Settings (0 = off). Settings screen: "Message limits and escalation" section, screenshot `settings-limits-f121.png`.
@@ -264,7 +264,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F129** Damage cost per unit and per customer. (S) API and tests; report screens deferred.
 - [x] **F130** Utilisation heatmap by unit and weekday. (M) Hours per unit and weekday; heatmap screen deferred.
 - [x] **F131** Price vs demand chart. (M) `analytics.price_vs_demand` and `api.analytics.price_vs_demand` give per-day occupancy and average price. Screen: staff page Price vs demand (`/rental/price-vs-demand`), occupancy bars and average price line in plain SVG, screenshot `price-vs-demand-f131.png`.
-- [ ] **F132** Scheduled reports by email as PDF or CSV. (M)
+- [x] **F132** Scheduled reports by email as PDF or CSV. (M) _Done: Rental Scheduled Report (daily job, CSV or PDF, runs as its owner) and Scheduled reports page._
 - [x] **F133** Margin report: revenue minus maintenance and cleaning cost. (M) Margin per unit: revenue minus cleaning, maintenance (finished housekeeping tasks, new `cost` field) and damage cost; API and screen. Deferred: a cost on blocks and maintenance plans, and a per-type view.
 - [x] **F134** Deposit liability and aging report. (S) API and tests; report screens deferred.
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
@@ -276,7 +276,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### I. Integrations (141-156)
 
 - [x] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L) iCal in and out; OTA connector interface deferred.
-- [ ] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M)
+- [x] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M) _Done: Accounting export page: journal CSV in generic, Xero and QuickBooks layouts from posted rental invoices._
 - [x] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M) Event catalogue (`webhooks.catalogue`) and signed payloads: body `{id, event, created, data}`, headers X-Rental-Event, -Delivery, -Timestamp, -Signature (HMAC-SHA256 of `timestamp.body`); `webhooks.verify` shows the receiver side. Zapier and n8n take it as a plain catch hook.
 - [x] **F147** Outgoing webhook UI with delivery log and retry. (M) Rental Webhook and Rental Webhook Delivery DocTypes; endpoints with event filter and secret, delivery log, retry (manual and hourly, 5 tries), send test; staff page "Webhooks". URLs follow the chat webhook rules (https, public host, no redirects).
 - [ ] **F148** Public REST API keys with scopes and usage metering. (M)
@@ -356,9 +356,9 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F211** ⭐ Guided setup wizard by business type with sample data. (M) Wizard buttons on Getting started.
 - [ ] **F212** In-app product tour and tooltips. (M)
 - [x] **F213** Sample data reset and clear buttons. (S) `services/sample_data.py`: clear unused sample items, units and rate cards (kept if in use) and reset by business type; buttons on Getting started.
-- [ ] **F214** Import wizard with column mapping and dry run. (M)
+- [x] **F214** Import wizard with column mapping and dry run. (M) _Done: Import wizard: suggested column mapping, editable, dry-run preview, then import._
 - [ ] **F215** Template gallery (hotel, car, equipment, studio). (M)
-- [ ] **F216** Embedded help and docs search. (M)
+- [x] **F216** Embedded help and docs search. (M) _Done: Help page with article search (Markdown in `frappe_rental/help`)._
 - [ ] **F217** Video walkthrough scripts and screenshots auto-generated. (S)
 - [x] **F218** Setup health check page listing missing config. (S) API `health.setup_issues`; page deferred.
 

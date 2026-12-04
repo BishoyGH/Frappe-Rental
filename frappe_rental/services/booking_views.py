@@ -264,6 +264,7 @@ def options() -> dict:
 		"sources": SOURCES,
 		"group_fields": list(GROUP_FIELDS),
 		"sort_fields": list(SORT_FIELDS),
+		"currencies": frappe.get_all("Currency", filters={"enabled": 1}, pluck="name", order_by="name asc"),
 	}
 
 

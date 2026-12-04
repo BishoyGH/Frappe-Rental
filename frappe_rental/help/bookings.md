@@ -1,0 +1,2 @@
+# Bookings: hold, confirm, cancel
+A booking starts as a draft. Hold it to reserve the dates for a short time, confirm it to keep them. Cancelling follows the cancellation policy of the rental type and shows the refund before you confirm. Use New booking to pick the customer, item type, dates and items; the price appears on the right as you type. To quote the guest in another currency, choose it in Quote in another currency: the rate is locked when you save.

@@ -47,6 +47,11 @@ const built = {
   GiftCards: () => import('./pages/GiftCardsPage.vue'),
   Reviews: () => import('./pages/ReviewsPage.vue'),
   Industries: () => import('./pages/IndustriesPage.vue'),
+  ImportWizard: () => import('./pages/ImportWizardPage.vue'),
+  AccountingExport: () => import('./pages/AccountingExportPage.vue'),
+  ScheduledReports: () => import('./pages/ScheduledReportsPage.vue'),
+  TemplateEditor: () => import('./pages/TemplateEditorPage.vue'),
+  Help: () => import('./pages/HelpPage.vue'),
 }
 const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']
 

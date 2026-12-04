@@ -20,7 +20,9 @@
   "images",
   "details_section",
   "amenities",
-  "attributes"
+  "attributes",
+  "translations_section",
+  "translations"
  ],
  "fields": [
   {
@@ -127,10 +129,21 @@
    "fieldtype": "Table",
    "label": "Attributes",
    "options": "Rental Attribute Value"
+  },
+  {
+   "fieldname": "translations_section",
+   "fieldtype": "Section Break",
+   "label": "Translations"
+  },
+  {
+   "fieldname": "translations",
+   "fieldtype": "Table",
+   "label": "Translations",
+   "options": "Rental Item Translation"
   }
  ],
  "links": [],
- "modified": "2026-11-25 00:00:00.000000",
+ "modified": "2026-12-04 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Item",
