@@ -10,11 +10,14 @@ UPDATE) before checking, so two parallel requests for the same unit serialise an
 the first one's rows.
 """
 
+import time
 from datetime import datetime, timedelta
 
 import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
+
+from frappe_rental.services import lock_monitor
 
 CACHE = "Rental Availability Cache"
 FAR_FUTURE = datetime(9999, 12, 31)
@@ -100,7 +103,16 @@ def is_available(
 
 
 def lock_unit(unit: str) -> None:
-	frappe.db.sql("select name from `tabRental Unit` where name = %s for update", unit)
+	started = time.monotonic()
+	try:
+		frappe.db.sql("select name from `tabRental Unit` where name = %s for update", unit)
+	except frappe.QueryDeadlockError:
+		lock_monitor.record_conflict(unit, "deadlock")
+		raise
+	except frappe.QueryTimeoutError:
+		lock_monitor.record_conflict(unit, "timeout")
+		raise
+	lock_monitor.record_wait(unit, (time.monotonic() - started) * 1000)
 
 
 def free_units(
