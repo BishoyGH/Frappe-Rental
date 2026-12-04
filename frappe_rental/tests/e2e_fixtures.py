@@ -161,13 +161,13 @@ def _batch_s() -> None:
 	from frappe_rental.services import approvals, booking_messages
 
 	unit = frappe.db.get_value(
-		"Rental Unit", {"unit_name": "E2E CAM-03"}, ["name", "rental_item"], as_dict=True
+		"Rental Unit", {"unit_name": "E2E KIT-10"}, ["name", "rental_item"], as_dict=True
 	)
 	doc = frappe.get_doc(
 		{
 			"doctype": "Rental Booking",
 			"customer": CUSTOMER,
-			"rental_type": TYPE,
+			"rental_type": KIT_TYPE,
 			"company": frappe.db.get_single_value("Rental Settings", "default_company")
 			or frappe.db.get_value("Company", {}, "name"),
 			"from_datetime": "2028-03-01 10:00:00",
@@ -175,6 +175,9 @@ def _batch_s() -> None:
 			"lines": [{"rental_item": unit.rental_item, "rental_unit": unit.name, "qty": 1}],
 		}
 	).insert()
+	from frappe_rental.services import lifecycle
+
+	lifecycle.place_hold(doc)
 	doc.submit()
 	frappe.get_doc(
 		{
