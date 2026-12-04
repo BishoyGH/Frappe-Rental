@@ -8,7 +8,7 @@ export const screens = {
       { key: 'card_name', label: 'Name' },
       { key: 'currency', label: 'Currency' },
       { key: 'rounding_mode', label: 'Rounding' },
-      { key: 'enabled', label: 'Enabled', check: true },
+      { key: 'enabled', label: 'Enabled', check: true, edit: 'check' },
     ],
     sections: [
       {
@@ -87,11 +87,11 @@ export const screens = {
     title: 'Items',
     single: 'Item',
     columns: [
-      { key: 'item_name', label: 'Name' },
+      { key: 'item_name', label: 'Name', edit: 'text' },
       { key: 'rental_type', label: 'Type' },
       { key: 'location', label: 'Location' },
       { key: 'rate_card', label: 'Rate card' },
-      { key: 'is_published', label: 'Published', check: true },
+      { key: 'is_published', label: 'Published', check: true, edit: 'check' },
     ],
     filters: [{ key: 'rental_type', options: 'rental_types', label: 'Type: any' }],
     sections: [
@@ -118,7 +118,7 @@ export const screens = {
       { key: 'rental_item', label: 'Item' },
       { key: 'status', label: 'Status' },
       { key: 'location', label: 'Location' },
-      { key: 'barcode', label: 'Barcode' },
+      { key: 'barcode', label: 'Barcode', edit: 'text' },
     ],
     filters: [{ key: 'status', options: 'unit_statuses', label: 'Status: any' }],
     sections: [
@@ -142,7 +142,7 @@ export const screens = {
     title: 'Customers',
     single: 'Customer',
     columns: [
-      { key: 'customer_name', label: 'Name' },
+      { key: 'customer_name', label: 'Name', edit: 'text' },
       { key: 'customer_type', label: 'Type' },
       { key: 'customer_group', label: 'Group' },
       { key: 'territory', label: 'Territory' },

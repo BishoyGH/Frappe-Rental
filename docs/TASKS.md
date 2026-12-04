@@ -225,7 +225,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
 - [x] **F095** Calendar: zoom levels, week, month, grouping by location. (M) Calendar zoom buttons (week, 2 weeks, month) and a group-by-location switch with location header rows. Deferred: day-by-hour zoom.
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
-- [ ] **F097** Inline edit on lists. (M)
+- [x] **F097** Inline edit on lists. (M) Setup lists: double-click a text cell or tick a box to save one field (`columns[].edit` in `lib/screens.js`, existing `setup.save_record`). Other lists are read-only.
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
 - [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred. Screen: `/rental/unit-360/<unit>`, opened by the 360 view button on a unit, screenshot `unit-360-f100.png`.

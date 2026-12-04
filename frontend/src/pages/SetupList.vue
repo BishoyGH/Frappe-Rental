@@ -18,6 +18,7 @@
   </div>
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3">
     <div v-if="message" class="mb-3 rounded bg-green-50 p-2.5 text-green-800">{{ message }}</div>
+    <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="inline-error">{{ error }}</div>
     <table class="w-full min-w-[600px] border-collapse" data-testid="setup-table">
       <thead>
         <tr><th v-for="c in screen.columns" :key="c.key" :class="th">{{ __(c.label) }}</th></tr>
@@ -30,8 +31,10 @@
           data-testid="setup-row"
           @click="router.push({ name: `${screenKey}Form`, params: { name: r.name } })"
         >
-          <td v-for="(c, i) in screen.columns" :key="c.key" :class="[td, i === 0 && 'font-medium text-ink-gray-9']">
-            <template v-if="c.check">{{ r[c.key] ? __('Yes') : __('No') }}</template>
+          <td v-for="(c, i) in screen.columns" :key="c.key" :class="[td, i === 0 && 'font-medium text-ink-gray-9']" :data-testid="c.edit ? 'inline-cell' : undefined" @click="c.edit && $event.stopPropagation()" @dblclick="c.edit === 'text' && startEdit(r, c)">
+            <input v-if="c.edit === 'check'" type="checkbox" :checked="!!r[c.key]" :aria-label="__(c.label)" data-testid="inline-check" @change="saveCell(r, c, $event.target.checked ? 1 : 0)" />
+            <input v-else-if="editing && editing.name === r.name && editing.key === c.key" v-model="editing.value" class="w-full rounded border px-1" data-testid="inline-input" autofocus @keydown.enter.prevent="commit(r, c)" @keydown.esc="editing = null" @blur="commit(r, c)" />
+            <template v-else-if="c.check">{{ r[c.key] ? __('Yes') : __('No') }}</template>
             <template v-else>{{ r[c.key] || '-' }}</template>
           </td>
         </tr>
@@ -66,7 +69,32 @@ const search = ref('')
 const filters = reactive({})
 const options = reactive({})
 const message = ref('')
+const error = ref('')
 const installing = ref(false)
+const editing = ref(null)
+
+// Inline edit (F097): double-click a text cell, or tick a box, and the one field is saved on its own.
+function startEdit(r, c) {
+  editing.value = { name: r.name, key: c.key, value: r[c.key] || '' }
+}
+async function saveCell(r, c, value) {
+  const before = r[c.key]
+  r[c.key] = value
+  try {
+    await api('setup.save_record', { doctype: screen.value.doctype, name: r.name, data: JSON.stringify({ [c.key]: value }) })
+    message.value = ''
+  } catch (e) {
+    r[c.key] = before
+    message.value = ''
+    error.value = e.messages?.[0] || e.message
+  }
+}
+async function commit(r, c) {
+  const e = editing.value
+  if (!e || e.name !== r.name || e.key !== c.key) return
+  editing.value = null
+  if (e.value !== (r[c.key] || '')) await saveCell(r, c, e.value)
+}
 
 async function load() {
   loading.value = true
