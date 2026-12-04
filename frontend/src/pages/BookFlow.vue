@@ -6,7 +6,12 @@
       <a v-else :href="loginUrl" class="text-ink-blue-3 hover:underline" data-testid="book-login">{{ __('Sign in') }}</a>
     </div>
 
-    <ol class="mb-5 flex flex-wrap gap-2 text-sm">
+    <label class="mb-3 flex items-center gap-2 text-sm" data-testid="book-plain-toggle">
+      <input type="checkbox" :checked="plainLanguage" @change="togglePlain" />
+      {{ __('Plain language: bigger text and simple explanations') }}
+    </label>
+
+    <ol class="plain-hide mb-5 flex flex-wrap gap-2 text-sm">
       <li v-for="(s, i) in steps" :key="s" :aria-current="i === stepIndex ? 'step' : undefined" :class="['rounded px-2 py-0.5', i === stepIndex ? 'bg-surface-gray-3 font-medium' : 'text-ink-gray-5']">
         {{ i + 1 }}. {{ __(s) }}
       </li>
@@ -16,6 +21,7 @@
 
     <!-- 1. dates -->
     <section v-if="step === 'Dates'" class="space-y-3">
+      <p class="plain-hint" data-testid="plain-dates">{{ __('Step 1. Choose the day and time you want to start, and the day and time you want to give it back.') }}</p>
       <FormControl v-model="form.from" type="datetime-local" :label="__('From')" data-testid="book-from" />
       <FormControl v-model="form.to" type="datetime-local" :label="__('To')" data-testid="book-to" />
       <FormControl v-model="form.qty" type="number" :label="__('Quantity')" data-testid="book-qty" />
@@ -24,6 +30,7 @@
 
     <!-- 2. extras -->
     <section v-if="step === 'Extras'" class="space-y-2">
+      <p class="plain-hint">{{ __('Step 2. Tick anything extra you would like. You can skip this step.') }}</p>
       <p v-if="!extraOptions.length" class="text-ink-gray-5">{{ __('No extras for this item.') }}</p>
       <template v-if="upsells.length">
         <h2 class="pt-1 text-sm font-medium" data-testid="book-upsell-title">{{ __('Recommended for your booking') }}</h2>
@@ -57,6 +64,7 @@
 
     <!-- 3. details -->
     <section v-if="step === 'Details'" class="space-y-3">
+      <p class="plain-hint">{{ __('Step 3. Tell us who you are. We keep your booking for a short time until you confirm it.') }}</p>
       <template v-if="isGuest">
         <FormControl v-model="form.full_name" type="text" :label="__('Full name')" data-testid="book-name" />
         <FormControl v-model="form.email" type="email" :label="__('Email')" data-testid="book-email" />
@@ -78,6 +86,7 @@
 
     <!-- 4. sign -->
     <section v-if="step === 'Sign'" class="space-y-3">
+      <p class="plain-hint">{{ __('Step 4. Read the rules below. Type your full name to agree to them.') }}</p>
       <div class="prose max-h-80 overflow-auto rounded border p-3" data-testid="book-terms" v-html="state.contract?.html" />
       <FormControl v-model="form.signer" type="text" :label="__('Type your full name to sign')" data-testid="book-signer" />
       <Button variant="solid" :label="__('Sign')" :loading="busy" data-testid="book-sign" @click="signContract" />
@@ -85,6 +94,7 @@
 
     <!-- 5. pay / confirm -->
     <section v-if="step === 'Pay'" class="space-y-3">
+      <p class="plain-hint">{{ __('Step 5. Check the price and dates, then confirm.') }}</p>
       <Summary :state="state" />
       <p v-if="state.hold_expires_on" class="text-sm text-ink-gray-5">{{ __('We hold this booking until {0}.', [fmtDate(state.hold_expires_on, true)]) }}</p>
       <template v-if="state.needs_deposit">
@@ -109,6 +119,7 @@ import { computed, defineComponent, h, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { api } from '../lib/api'
+import { plainLanguage, togglePlain } from '../lib/access'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 

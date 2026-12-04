@@ -335,13 +335,95 @@ class TestRentalBooking(FrappeTestCase):
 		doc.submit()
 		self.assertEqual(doc.docstatus, 1)
 
+	def test_tax_rules_exempt_replace_and_priority(self):
+		from frappe_rental.api import pricing_rules as api
+
+		template = self._tax_template(10)
+		tourist = self._tax_template(15)
+		group = frappe.db.get_value("Customer", self.customer, "customer_group")
+		frappe.db.delete("Rental Tax Rule")
+		self.addCleanup(frappe.db.delete, "Rental Tax Rule")
+		self.assertEqual(self.booking(taxes_and_charges=template).insert().total_taxes, 32)
+		# A customer group that is VAT exempt gets no template, whatever the type default is.
+		api.save_tax_rule("T30 exempt group", "Exempt", customer_group=group)
+		doc = self.booking(taxes_and_charges=template).insert()
+		self.assertEqual((doc.taxes_and_charges, doc.total_taxes), (None, 0))
+		doc.save()
+		self.assertEqual(doc.total_taxes, 0)  # stays exempt on later saves
+		# A customer rule beats the group rule; a higher priority beats a more specific one.
+		api.save_tax_rule("T30 tourist", "Use template", tax_template=tourist, customer=self.customer)
+		self.assertEqual(self.booking().insert().taxes_and_charges, tourist)
+		api.save_tax_rule("T30 override", "Exempt", customer_group=group, priority=5)
+		self.assertIsNone(self.booking().insert().taxes_and_charges)
+		# A template the user picked on an existing booking is left alone, and a disabled rule is ignored.
+		frappe.db.set_value("Rental Tax Rule", "T30 override", "enabled", 0)
+		doc = self.booking().insert()
+		doc.taxes_and_charges = template
+		doc.save()
+		self.assertEqual(doc.taxes_and_charges, template)
+		with self.assertRaises(frappe.ValidationError):
+			api.save_tax_rule("T30 bad", "Maybe")
+		with self.assertRaises(frappe.ValidationError):
+			api.save_tax_rule(" ", "Exempt")
+
+	def test_package_sets_price_and_lists_extras(self):
+		from frappe_rental.api import pricing_rules as api
+
+		frappe.db.delete("Rental Package")
+		self.addCleanup(frappe.db.delete, "Rental Package")
+		api.save_package(
+			"T29 Weekend", "T12 Device", 250, "Camera and cleaning", [{"charge": "T12 Cleaning", "qty": 2}]
+		)
+		self.assertEqual(
+			api.package_list("T12 Device")["rows"][0]["extras"], [{"charge": "T12 Cleaning", "qty": 2}]
+		)
+		two = [{"rental_item": self.item, "rental_unit": self.unit}, {"rental_item": self.other_item}]
+		doc = self.booking(two, rental_package="T29 Weekend").insert()
+		self.assertEqual(sum(line.amount for line in doc.lines), 250)  # 600 at rate card prices
+		self.assertEqual(round(sum(line.discount_amount for line in doc.lines)), 350)
+		self.assertEqual(
+			sorted((c.charge, c.amount) for c in doc.charges),
+			[("T12 Cleaning", 0), ("T12 Cleaning", 20), ("T12 Cleaning", 20)],
+		)
+		self.assertEqual(doc.net_total, 290)
+		doc.to_datetime = "2026-03-06 10:00:00"
+		doc.save()
+		self.assertEqual(doc.net_total, 290)  # the package price holds when the dates change
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(rental_package="T29 Weekend", rental_type="T12 Tent").insert()
+		api.toggle_package("T29 Weekend", 0)
+		with self.assertRaises(frappe.ValidationError):
+			self.booking(rental_package="T29 Weekend").insert()
+		with self.assertRaises(frappe.ValidationError):
+			api.save_package("T29 Free", "T12 Device", 0)
+
 	def _tax_template(self, rate):
 		title = f"T12 VAT {random_string(4)}"
 		account = frappe.db.get_value(
 			"Account", {"company": self.company, "account_type": "Tax", "is_group": 0}, "name"
 		)
 		if not account:
-			self.skipTest("no tax account")
+			# current v16 charts of accounts ship no Tax-type account: create one under Duties and Taxes
+			parent = frappe.db.get_value(
+				"Account",
+				{"company": self.company, "account_name": "Duties and Taxes", "is_group": 1},
+				"name",
+			)
+			if not parent:
+				self.skipTest("no tax account")
+			account = (
+				frappe.get_doc(
+					{
+						"doctype": "Account",
+						"account_name": f"T12 VAT {random_string(4)}",
+						"parent_account": parent,
+						"company": self.company,
+						"account_type": "Tax",
+					}
+				)
+				.insert()
+				.name
+			)
 		return (
 			frappe.get_doc(
 				{

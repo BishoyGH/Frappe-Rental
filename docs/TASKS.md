@@ -153,8 +153,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F026** Corporate rate agreements per customer group with negotiated price lists. (M)
 - [x] **F027** Loyalty points: earn on spend, redeem as discount. (L) Points ledger `Rental Loyalty Entry` (`services/loyalty.py`, `api.loyalty`); settings in Rental Settings (off by default); a returned rental earns points once via the `rental_event_handlers` hook; points redeem into credit (F043). Points show and convert to credit on `/rental/my-account`; staff adjust them on the customer page. Deferred: tiers and point expiry.
 - [x] **F028** Gift cards and vouchers sold on the website. (L) Staff issue cards (`api.gift_card.issue_card`), the holder redeems a code once into credit (F043); expiry job; codes are 12 characters without look-alikes. Staff screen `/rental/gift-cards` (issue, list, cancel); customers redeem on `/rental/my-account`. Deferred: selling cards on the website (needs a payment provider) and the emailed card design.
-- [ ] **F029** Package deals: unit plus extras bundle at one price. (M)
-- [ ] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M)
+- [x] **F029** Package deals: unit plus extras bundle at one price. (M) Rental Package DocType (type, fixed price, included extras) and `services/packages.py`; a booking with `rental_package` has its lines scaled to the package price (the difference shows as discount) and the extras listed at zero price. Screen: Pricing rules. Deferred: picking a package in the booking form and the public flow (set it on the booking in the desk form for now).
+- [x] **F030** Tax rules per location and per customer (VAT exempt, tourist tax). (M) Rental Tax Rule DocType and `services/tax_rules.py`: exempt, or use another tax template (for example a tourist tax), by location, customer group or customer; highest priority then most specific wins; a template the user chose on a saved booking is kept. Screen: Pricing rules.
 - [x] **F031** Tourist or city tax per person per night line. (S) Charge basis `Guest-Time` (per guest per unit of time) and a `guests` field on the booking; the booking form and public quote do not ask for guests yet.
 - [x] **F032** Price simulator screen: pick a unit and dates, see the full breakdown and which rules fired. (M) Price simulator screen under Setup (item, dates, qty, guests, coupon; shows the rule per line, charges, taxes, deposit); uses the pricing quote API, saves nothing.
 - [x] **F033** Bulk price update with preview (raise all rates 5% from a date). (M) API; Bulk price screen under Setup (preview, then apply).
@@ -223,7 +223,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F092** Keyboard shortcuts and command palette. (S) `api.staff_views.commands` lists the palette entries by permission; the Ctrl+K palette screen is deferred.
 - [x] **F093** Dark mode. (S) Light, dark and auto theme (follows the system), toggle in the sidebar, kept per browser. Some alert boxes still use fixed light colours.
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
-- [ ] **F095** Calendar: zoom levels, week, month, grouping by location. (M)
+- [x] **F095** Calendar: zoom levels, week, month, grouping by location. (M) Calendar zoom buttons (week, 2 weeks, month) and a group-by-location switch with location header rows. Deferred: day-by-hour zoom.
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
 - [ ] **F097** Inline edit on lists. (M)
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
@@ -290,13 +290,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F158** Technician mobile view for visits and checklists. (M)
 - [ ] **F159** Offline handover with sync on reconnect. (L)
 - [ ] **F160** Photo annotation for damage. (M)
-- [ ] **F161** Signature pad optimised for touch. (S)
+- [x] **F161** Signature pad optimised for touch. (S) `SignaturePad.vue`: pointer events, `touch-action: none`, finger-sized strokes, high-DPI canvas; the portal contract page can sign by drawing (`signature_type` Drawn). Deferred: using it in the handover form.
 - [ ] **F162** Voice notes on handover and visits. (M)
 - [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
 - [ ] **F165** Mobile today view with swipe actions. (M)
 - [ ] **F166** NFC tag support for units. (M)
 - [ ] **F167** Biometric unlock for the PWA. (S)
-- [ ] **F168** Low-bandwidth mode. (S)
+- [x] **F168** Low-bandwidth mode. (S) Lite switch in the staff sidebar (no logo, no animation, kept per browser, starts from the browser's data-saver setting) and `/rentals?lite=1` (or the Save-Data header) drops item photos from the public catalogue. Deferred: lighter payloads from the API.
 
 ### K. Security and compliance (169-180)
 
@@ -306,7 +306,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F172** GDPR tools: export and erase a customer's data. (M) `services/gdpr.py`, `api.customer.export_data` and `erase_data` (System Manager or Rental Manager): export lists customer, consent, contacts, bookings, check-ins, credit, reviews; erase anonymises, removes contacts and ID files, refused while a booking is open, repeatable. Invoices and bookings stay. Deferred: staff screen.
 - [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
 - [x] **F174** IP allow-list for the staff app. (S) Rental Settings `staff_ip_allowlist` (addresses or CIDR); a `before_request` hook refuses staff-role users (not System Managers) on the rental API and desk from other addresses. A typo-only list is ignored so nobody is locked out.
-- [x] **F175** Approval workflows (discount, refund, write-off over limits). (M) Rental Approval Request DocType and `services/approvals.py`: a Refund, Discount or Write-off over the limit is asked for and a manager decides; `deposits.refund` accepts a covering approval (used once). Page "Approvals". Deferred: checking discount and write-off limits inside the booking discount and write-off wizard.
+- [x] **F175** Approval workflows (discount, refund, write-off over limits). (M) Rental Approval Request DocType and `services/approvals.py`: a Refund, Discount or Write-off over the limit is asked for and a manager decides; `deposits.refund` accepts a covering approval (used once). Page "Approvals". Discount limit (setting `discount_approval_limit`, percent) is enforced on booking save and a write-off above the limit needs a covering approval (used once).
 - [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
 - [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
 - [ ] **F178** Secrets rotation helper for gateway keys. (S)
@@ -336,14 +336,14 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F197** Keyboard-only booking flow audit. (S)
 - [ ] **F198** RTL check for PDFs and emails. (S)
 - [x] **F199** Per-customer language on documents and notifications. (S) Customer language applies while customer Notifications and WhatsApp render; PDF print language deferred.
-- [ ] **F200** Plain-language mode for the booking form. (S)
+- [x] **F200** Plain-language mode for the booking form. (S) Checkbox on the booking form: larger text and a short plain sentence for each step, kept per browser. Deferred: simpler field labels on the other portal pages.
 
 ### N. Testing and developer experience (201-210)
 
 - [x] **F201** ⭐ Visual regression tests with Playwright screenshots across both versions. (M) Screens saved per version as CI artifacts; no pixel baselines (they flake across hosts).
 - [ ] **F202** Property-based tests for pricing and availability. (M)
 - [ ] **F203** Mutation testing on services. (M)
-- [ ] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S)
+- [x] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S) `bench --site <site> rental-seed <small|hotel|equipment|load> [--count N]` (`services/seed_profiles.py`); repeatable, bookings go through normal validation. The 100k load run takes hours: use `--count` for smaller runs.
 - [ ] **F205** Dev container and one-command setup. (M)
 - [ ] **F206** Storybook for shared Vue components. (M)
 - [x] **F207** Compat shim inventory report in CI. (S) `scripts/compat_inventory.py` (`--check`); CI step deferred.

@@ -47,3 +47,30 @@
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* F168: low-bandwidth mode drops animation and decorative images (the logo is not requested at all) */
+.low-data *,
+.low-data *::before,
+.low-data *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.low-data img:not([data-keep]) {
+  display: none;
+}
+
+/* F200: plain-language mode makes the booking form larger and shows the short explanations */
+.plain-hint {
+  display: none;
+}
+.plain-language .plain-hint {
+  display: block;
+  font-size: 1.05rem;
+}
+.plain-language .plain-hide {
+  display: none;
+}
+.plain-language [data-testid='book-flow'] {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}

@@ -46,6 +46,27 @@ def rental_install_industries(context, keys, category=None):
 		frappe.destroy()
 
 
+@click.command("rental-seed")
+@click.argument("profile", type=click.Choice(["small", "hotel", "equipment", "load"]))
+@click.option("--count", type=int, help="Bookings to create (hotel and equipment 30, load 100000)")
+@pass_context
+def rental_seed(context, profile, count=None):
+	"""Load a seed data profile: small, hotel, equipment or load. Safe to run twice."""
+	import frappe
+
+	site = get_site(context)
+	frappe.init(site=site)
+	frappe.connect()
+	try:
+		from frappe_rental.services.seed_profiles import seed
+
+		out = seed(profile, count)
+		frappe.db.commit()
+		click.echo(f"Seed profile {profile} ready: {out}")
+	finally:
+		frappe.destroy()
+
+
 @click.command("rental-db-maintenance")
 @pass_context
 def rental_db_maintenance(context):
@@ -63,4 +84,4 @@ def rental_db_maintenance(context):
 		frappe.destroy()
 
 
-commands = [rental_demo, rental_install_industries, rental_db_maintenance]
+commands = [rental_demo, rental_install_industries, rental_seed, rental_db_maintenance]

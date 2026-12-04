@@ -50,6 +50,7 @@ export const sections = [
       { label: 'Customer issues', route: 'Issues', icon: 'file-text' },
       { label: 'Time requests', route: 'TimeRequests', icon: 'calendar-range' },
       { label: 'Approvals', route: 'Approvals', icon: 'badge-dollar-sign' },
+      { label: 'Pricing rules', route: 'PricingRules', icon: 'tag' },
       { label: 'Webhooks', route: 'Webhooks', icon: 'settings-2' },
       { label: 'Document verification', route: 'DocumentQueue', icon: 'file-text' },
       { label: 'Housekeeping', route: 'Housekeeping', icon: 'file-text' },

@@ -8,7 +8,16 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import deposit_waiver, discount_rules, pricing, rounding, stay_rules
+from frappe_rental.services import (
+	approvals,
+	deposit_waiver,
+	discount_rules,
+	packages,
+	pricing,
+	rounding,
+	stay_rules,
+	tax_rules,
+)
 from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
@@ -48,8 +57,7 @@ def _set_defaults(doc, rtype) -> None:
 	if not doc.currency and doc.company:
 		doc.currency = frappe.get_cached_value("Company", doc.company, "default_currency")
 	doc.price_list = doc.price_list or settings.default_price_list
-	if not doc.taxes_and_charges and rtype.tax_template:
-		doc.taxes_and_charges = rtype.tax_template
+	tax_rules.apply(doc, rtype.tax_template)
 
 
 def _validate_line(doc, line, rtype) -> None:
@@ -135,6 +143,7 @@ def apply_pricing(doc) -> None:
 			{"charge": c["charge"], "description": c["charge"], "amount": c["amount"]}
 			for c in result["charges"]
 		]
+	auto += packages.apply(doc, precision)
 	doc.set("charges", [])
 	for row in auto:
 		doc.append("charges", {**row, "is_manual": 0})
@@ -153,6 +162,7 @@ def apply_pricing(doc) -> None:
 		0 if doc.get("deposit_waived") else deposit_amount(doc.rental_type, doc.grand_total, precision)
 	)
 	doc.balance = flt(doc.grand_total - flt(doc.deposit_paid), precision)
+	approvals.enforce_discount(doc)
 
 
 def _quote_lines(doc, coupon_pct: float) -> list[tuple]:

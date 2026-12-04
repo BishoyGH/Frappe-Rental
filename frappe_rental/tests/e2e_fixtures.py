@@ -67,6 +67,7 @@ def setup() -> None:
 	_shop(currency)
 	_contract()
 	_batch_s()
+	_batch_t()
 	frappe.db.commit()
 
 
@@ -212,3 +213,18 @@ def _batch_s() -> None:
 	)
 	row.flags.ignore_permissions = True  # fixture: a failed delivery to show in the log
 	row.insert()
+
+
+def _batch_t() -> None:
+	"""A contract waiting for the returning customer's signature (signature pad, batch T)."""
+	from frappe_rental.services import checkout, contracts
+	from frappe_rental.tests.test_contracts import make_contract
+
+	frappe.set_user(RETURNING_EMAIL)
+	try:
+		customer = checkout.my_customers()[0]
+	finally:
+		frappe.set_user("Administrator")
+	if frappe.db.exists("Rental Contract", {"customer": customer, "status": "Awaiting Signature"}):
+		return
+	contracts.send_for_signature(make_contract(customer=customer))

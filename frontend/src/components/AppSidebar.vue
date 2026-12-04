@@ -4,7 +4,7 @@
     data-testid="sidebar"
   >
     <div class="mb-1.5 flex items-center gap-2 rounded p-1.5">
-      <img v-if="brand.logo" :src="brand.logo" :alt="brand.name" class="h-7 w-7 rounded-md object-contain" data-testid="brand-logo" />
+      <img v-if="brand.logo && !lowData" :src="brand.logo" :alt="brand.name" class="h-7 w-7 rounded-md object-contain" data-testid="brand-logo" />
       <div v-else class="brand-mark grid h-7 w-7 place-items-center rounded-md bg-gray-900 text-sm font-semibold text-white">{{ brand.name.slice(0, 1).toUpperCase() }}</div>
       <div class="leading-tight">
         <div class="text-base font-semibold" data-testid="brand-name">{{ brand.name }}</div>
@@ -60,6 +60,17 @@
       >
         {{ __('Motion') }}
       </button>
+      <button
+        type="button"
+        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
+        :class="lowData ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
+        :aria-pressed="lowData"
+        :title="__('Low-bandwidth mode: no images, no animation')"
+        data-testid="lowdata-toggle"
+        @click="toggleLowData"
+      >
+        {{ __('Lite') }}
+      </button>
       <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
   </aside>
@@ -84,7 +95,7 @@ import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
-import { highContrast, reduceMotion, toggleContrast, toggleMotion } from '../lib/access'
+import { highContrast, lowData, reduceMotion, toggleContrast, toggleLowData, toggleMotion } from '../lib/access'
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 
