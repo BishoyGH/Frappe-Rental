@@ -31,6 +31,7 @@
   "column_break_docs",
   "insurance_expiry",
   "registration_expiry",
+  "purchase_cost",
   "calendar_sync_section",
   "ical_import_url",
   "ical_token",
@@ -255,6 +256,12 @@
    "fieldname": "insurance_expiry",
    "fieldtype": "Date",
    "label": "Insurance Expires"
+  },
+  {
+   "fieldname": "purchase_cost",
+   "fieldtype": "Currency",
+   "label": "Purchase Cost",
+   "description": "What the unit cost to buy; used by the total cost of ownership view"
   },
   {
    "fieldname": "registration_expiry",

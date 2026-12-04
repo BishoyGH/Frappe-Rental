@@ -397,7 +397,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F227** Recall and out-of-service flag cascading to future bookings. (M) `services/out_of_service.py`: `api.unit.flag_out_of_service` adds an open Maintenance block, sets the unit to Maintenance and comments on every held or confirmed future booking; `clear_out_of_service` and `bookings_needing_unit`. Deferred: auto-reassign and a staff screen.
 - [ ] **F228** Cleaning checklist with photo proof. (M)
 - [x] **F229** Unit documents (insurance, registration) with expiry alerts. (S) Insurance and registration dates with the same alert (`unit_document_expiring`); file attachments use F104.
-- [ ] **F230** Total cost of ownership per unit. (M)
+- [x] **F230** Total cost of ownership per unit. (M) Rental Unit `purchase_cost`; `api.analytics.unit_cost_of_ownership` adds it to lifetime cleaning, maintenance and damage cost against lifetime revenue (net, paid back). Deferred: screen and depreciation (F222).
 
 ### Q. Contracts and services (231-240)
 

@@ -173,3 +173,25 @@ class TestMargin(TestAnalytics):
 		self.assertEqual(analytics.margin("2031-10-01", "2031-10-31"), [])
 		with self.assertRaises(frappe.ValidationError):
 			analytics.margin("2031-10-01", "2031-09-01")
+
+
+class TestOwnershipCost(TestAnalytics):
+	def test_total_cost_of_ownership_adds_purchase_and_running_costs(self):
+		unit = frappe.get_all("Rental Unit", pluck="name", limit=1)[0]
+		frappe.db.set_value("Rental Unit", unit, "purchase_cost", 1000)
+		frappe.get_doc(
+			{
+				"doctype": "Rental Housekeeping Task",
+				"rental_unit": unit,
+				"task_type": "Maintenance",
+				"status": "Done",
+				"completed_on": "2031-11-10 10:00:00",
+				"cost": 75,
+			}
+		).insert(ignore_permissions=True)  # fixture setup: tasks are normally made by the return flow
+		out = api.unit_cost_of_ownership(unit)
+		self.assertEqual((out["purchase_cost"], out["maintenance"]), (1000, 75))
+		self.assertEqual(out["total_cost"], 1075 + out["cleaning"] + out["damage"])
+		self.assertEqual(out["net"], out["revenue"] - out["total_cost"])
+		with self.assertRaises(frappe.ValidationError):
+			api.unit_cost_of_ownership("no-such-unit")

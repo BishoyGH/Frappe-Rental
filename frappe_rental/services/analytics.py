@@ -411,3 +411,28 @@ def margin(from_date, to_date, company=None) -> list[dict]:
 		r["margin_pct"] = flt(r["margin"] / r["revenue"] * 100, 1) if r["revenue"] else None
 		out.append(r)
 	return sorted(out, key=lambda r: r["margin"])
+
+
+def total_cost_of_ownership(unit: str, company=None) -> dict:
+	"""F230: purchase cost plus every cleaning, maintenance and damage cost, against lifetime revenue."""
+	if not frappe.db.exists("Rental Unit", unit):
+		frappe.throw(_("Unknown unit {0}").format(unit))
+	row = next(
+		(r for r in margin("2000-01-01", "2099-12-31", company) if r["rental_unit"] == unit),
+		{"revenue": 0.0, "cleaning": 0.0, "maintenance": 0.0, "damage": 0.0},
+	)
+	purchase = flt(frappe.db.get_value("Rental Unit", unit, "purchase_cost"), 2)
+	running = flt(row["cleaning"] + row["maintenance"] + row["damage"], 2)
+	total = flt(purchase + running, 2)
+	revenue = flt(row["revenue"], 2)
+	return {
+		"rental_unit": unit,
+		"purchase_cost": purchase,
+		"cleaning": row["cleaning"],
+		"maintenance": row["maintenance"],
+		"damage": row["damage"],
+		"total_cost": total,
+		"revenue": revenue,
+		"net": flt(revenue - total, 2),
+		"paid_back": bool(purchase) and revenue >= total,
+	}
