@@ -95,3 +95,13 @@ class TestPublicSite(FrappeTestCase):
 		self.assertEqual((data["@type"], data["name"]), ("Product", pub.item_name))
 		self.assertEqual(data["offers"]["price"], 10)
 		self.assertNotIn("<", ctx["structured_data"])
+
+
+class TestSpaPortalPaths(FrappeTestCase):
+	def test_customer_pages_open_to_guests_including_the_quote_link(self):
+		from frappe_rental.www.rental import is_portal_path
+
+		for path in ("/rental/book", "/rental/my-bookings/RB-1", "/rental/quote/abc123", "/rental/quote"):
+			self.assertTrue(is_portal_path(path), path)
+		for path in ("/rental/quotes", "/rental/bookings", "/rental/quoted"):
+			self.assertFalse(is_portal_path(path), path)

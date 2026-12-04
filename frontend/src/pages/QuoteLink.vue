@@ -5,7 +5,7 @@
     <div v-if="q" class="rounded border p-4">
       <div class="mb-1 flex items-center justify-between">
         <span class="font-medium">{{ q.item }} × {{ q.qty }}</span>
-        <Badge :label="__(q.status)" :theme="theme" data-testid="ql-status" />
+        <span data-testid="ql-status"><Badge :label="__(q.status)" :theme="theme" /></span>
       </div>
       <p class="text-ink-gray-6">{{ fmtDate(q.from_datetime, true) }} → {{ fmtDate(q.to_datetime, true) }}</p>
       <p class="my-3 text-2xl font-semibold" data-testid="ql-total">{{ Number(q.total).toFixed(2) }} {{ q.currency }}</p>
