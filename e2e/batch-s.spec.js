@@ -40,7 +40,7 @@ test('booking messages tab and branding settings', async ({ page }) => {
   await page.goto(`/rental/bookings/${name}`)
   await page.getByRole('button', { name: 'Messages' }).click()
   await expect(page.getByTestId('msg-row').first()).toContainText('park')
-  await page.getByTestId('msg-body').fill('Yes, spot 4 is yours.')
+  await page.locator('textarea[data-testid="msg-body"]').fill('Yes, spot 4 is yours.')
   await page.getByTestId('msg-send').click()
   await expect(page.getByTestId('msg-row')).toHaveCount(2)
   await shot(page, 'booking-messages-f080')
