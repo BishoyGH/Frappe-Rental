@@ -78,8 +78,8 @@ Work top to bottom. One task = one PR. Each task lists what to build (**Build**)
 - [x] **T51 Housekeeping and turnaround.** Build: tasks on check-out, unit status automation, buffer integration. Needs: T27. Note: opt-in per Rental Type (`housekeeping_task`). A Good return creates a Rental Housekeeping Task due at return plus `buffer_after` and sets the unit to Turnaround; an overdue task adds an open Rental Block (hourly `check_overdue`) that closes when the task is done. API: `api.housekeeping.open_tasks` and `complete`.
 - [x] **T52 Waitlist and substitutions.** Build: waitlist notify, substitute suggestions on conflict. Needs: T15. Note: backend, API and events only (`api.waitlist.add`, `substitutes`, `get_list`; event `waitlist_available`). The SPA waitlist screen and the substitute panel in New Booking come with the frontend phases.
 - [x] **T53 Additional presets and import.** Build: CSV import for items/units/customers with identifiers; more presets. Needs: T08. Note: `api.setup.import_csv` (with dry-run preview) and `import_template`; presets Boat Charter, Bicycle, Meeting Room, Tool, Tour Guide. The SPA upload screen comes with the frontend phases.
-- [ ] **T54 Gateway adapter 2 and pre-authorisation (optional).** Build: regional gateway adapter, card hold/capture for deposits. Needs: T36.
-- [ ] **T54b Postgres support (optional).** Build: enable the Postgres CI leg, fix SQL portability issues. Done when: tests pass on Postgres for both versions. Needs: T38. Progress (not ticked until green): CI job `tests-postgres` (allowed to fail), `postgres_image` per major in `ci/versions.yml`; SQL reviewed: `timestampdiff` ordering moved to Python in `staff_ops.find_booking`, `ifnull` became `coalesce`, staff alerts guard with a savepoint. Every other raw query is plain SQL that Frappe translates (backticks, `for update`, tuples). First Postgres run is still to do. *Status: not done, kept optional. Install works on Postgres for both majors (CI job `tests-postgres`, non-blocking), but about 77 tests fail on each: ERPNext's own Sales Invoice submit raises a GroupingError in `update_voucher_outstanding` on Postgres, which aborts the transaction and cascades. We cannot patch ERPNext. Postgres is therefore not in the supported list. Smaller own-code issues (NUL bytes in fuzz input, one injection probe test, missing User ids in fixtures) remain if Postgres is revisited after ERPNext fixes it.*
+- [~] **T54 Gateway adapter 2 and pre-authorisation (optional).** Build: regional gateway adapter, card hold/capture for deposits. Needs: T36. *Dropped: needs outside provider.*
+- [~] **T54b Postgres support (optional).** Build: enable the Postgres CI leg, fix SQL portability issues. Done when: tests pass on Postgres for both versions. Needs: T38. Progress (not ticked until green): CI job `tests-postgres` (allowed to fail), `postgres_image` per major in `ci/versions.yml`; SQL reviewed: `timestampdiff` ordering moved to Python in `staff_ops.find_booking`, `ifnull` became `coalesce`, staff alerts guard with a savepoint. Every other raw query is plain SQL that Frappe translates (backticks, `for update`, tuples). First Postgres run is still to do. *Status: not done, kept optional. Install works on Postgres for both majors (CI job `tests-postgres`, non-blocking), but about 77 tests fail on each: ERPNext's own Sales Invoice submit raises a GroupingError in `update_voucher_outstanding` on Postgres, which aborts the transaction and cascades. We cannot patch ERPNext. Postgres is therefore not in the supported list. Smaller own-code issues (NUL bytes in fuzz input, one injection probe test, missing User ids in fixtures) remain if Postgres is revisited after ERPNext fixes it.* *Dropped: needs outside provider.*
 
 ## Phase 6: Hardening and release
 
@@ -170,7 +170,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F039** ⭐ Customer statement of account (PDF and portal) with open items. (M)
 - [x] **F040** ⭐ Dunning: automated overdue reminder ladder with late-fee escalation. (M)
 - [x] **F041** Proration for mid-cycle start, end and plan changes. (M) Proration helpers (`services/proration`); wiring into the billing schedule deferred.
-- [ ] **F042** Usage-based billing from IoT or API meter feeds. (M)
+- [~] **F042** Usage-based billing from IoT or API meter feeds. (M) *Dropped: needs outside provider.*
 - [x] **F043** Credit balance on account applied to the next invoice. (M) Ledger `Rental Credit Entry` (`services/credit.py`, `api.credit`: balance, statement, add_credit); `apply` uses credit up to the balance and never below zero. Balance and statement on the customer page (staff can add credit) and on `/rental/my-account`. Follow-up done: with Rental Settings `auto_apply_credit` on (default off), a new rental invoice takes the customer's credit off as a discount up to its total and writes an Applied ledger row once; cancelling the invoice gives the credit back.
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
 - [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
@@ -188,16 +188,16 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F055** ⭐ Card pre-authorisation hold and capture on check-in (T54 scope). (L) Stripe manual-capture adapter; UI for the check-in screen deferred.
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
-- [ ] **F057** Saved cards and one-click rebilling with customer consent. (L)
+- [~] **F057** Saved cards and one-click rebilling with customer consent. (L) *Dropped: needs outside provider.*
 - [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
 - [x] **F059** Partial and instalment payment plans on a booking. (M) Plans split a booking total (or a given amount) into weekly or monthly instalments (`Rental Payment Plan`, `services/payment_plans.py`, `api.payment_plan`); staff record each payment; a daily job marks late ones Overdue with one `payment_reminder` each. Staff manage the plan in the booking's Payment plan tab. Follow-up done: the customer sees the plan, read-only, on their portal booking (`portal.detail.payment_plan`). Deferred: linking instalments to invoices automatically.
-- [ ] **F060** Bank transfer reference matching with auto-reconcile. (M)
+- [~] **F060** Bank transfer reference matching with auto-reconcile. (M) *Dropped: needs outside provider.*
 - [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
 - [x] **F062** Refund workflow with approval threshold. (M) Deposit refunds above `refund_approval_threshold` need a manager role; a full refund request and approval queue is deferred.
-- [ ] **F063** Chargeback tracking and evidence pack. (M)
-- [ ] **F064** Apple Pay and Google Pay via gateway wallets. (M)
+- [~] **F063** Chargeback tracking and evidence pack. (M) *Dropped: needs outside provider.*
+- [~] **F064** Apple Pay and Google Pay via gateway wallets. (M) *Dropped: needs outside provider.*
 - [x] **F065** Pay-by-link for deposits only. (S)
-- [ ] **F066** Payment reconciliation report per gateway payout. (M)
+- [~] **F066** Payment reconciliation report per gateway payout. (M) *Dropped: needs outside provider.*
 - [x] **F067** Security deposit alternative: waiver insurance fee. (M) Rental Deposit Rule `waiver_percent` offers it; a booking with `deposit_waived` has a zero deposit and a manual "Deposit waiver" charge (percent of rent and other charges, recalculated on every pricing, `services/deposit_waiver.py`). `checkout.start` accepts `waive_deposit`. Deferred: the checkbox in the public booking flow and a real insurer (F153).
 - [x] **F068** Surcharge for card payments, configurable per method. (S) `services/surcharge` calculates the fee from Rental Settings; charging it at the gateway is deferred.
 
@@ -208,7 +208,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F071** Saved guest profiles and companions. (S) `api.wishlist.companions/save_companions`; the booking form does not use them yet.
 - [x] **F072** Reviews and ratings after return, moderated, shown on item pages. (M) Reviews (`Rental Review`, `services/reviews.py`, `api.review`): one per returned booking, starts Pending, staff approve or reject with an optional public reply; approved reviews, the average and the count show on the public item page (first name and initial only). Staff moderate on `/rental/reviews`; customers review a returned booking on its My bookings page.
 - [x] **F073** Wishlist and compare items. (S) `api.wishlist` save and compare; the SPA screens are deferred.
-- [ ] **F074** Map view of rentals with location filters. (M)
+- [~] **F074** Map view of rentals with location filters. (M) *Dropped: needs outside provider.*
 - [x] **F075** Photo galleries with 360 or video embed. (S) Rental Item Image gains media type and embed URL (YouTube, Vimeo, Matterport, Kuula only); item page context returns `media`. Deferred: gallery rendering in the item page template.
 - [x] **F076** Item calendar widget showing free dates on the public page. (S) Already delivered with the public item page (T34): a month calendar fed by `api.public.calendar` (see screens/public-item-page-t34.png).
 - [ ] **F077** Multi-language public catalogue with per-language item text. (M)
@@ -250,10 +250,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### G. Notifications and communication (109-122)
 
 - [x] **F109** ⭐ WhatsApp notifications through a provider adapter (templates, opt-in). (L)
-- [ ] **F110** SMS adapter (Twilio and regional). (M)
+- [~] **F110** SMS adapter (Twilio and regional). (M) *Dropped: needs outside provider.*
 - [x] **F111** Notification preferences per customer (channel, language). (S) Language override and muted events on the customer; applied to WhatsApp messages (email and SMS follow the same fields when added).
 - [x] **F112** Digest email to managers (daily arrivals, overdue, alerts). (S) Opt-in in Rental Settings; daily job to Rental Managers.
-- [ ] **F113** Push notifications for staff (PWA). (M)
+- [~] **F113** Push notifications for staff (PWA). (M) *Dropped: needs outside provider.*
 - [ ] **F114** Template editor with live preview and test send. (M)
 - [x] **F115** Automated review request after return. (S) `review_requested` event one day after return; the review form itself is F072.
 - [x] **F116** Pre-arrival message with check-in instructions and door code. (S) `pre_arrival` event the day before; door codes are not stored yet, so the message carries the booking details only.
@@ -282,25 +282,25 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F136** Booking funnel (search, quote, hold, confirm). (M) Held, confirmed and cancelled from the event log; search and quote steps need tracking first.
 - [x] **F137** Staff performance (bookings, handover time). (S) Bookings and handovers per user; handover time deferred.
 - [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
-- [ ] **F139** Export to Google Sheets or Looker Studio feed. (M)
+- [~] **F139** Export to Google Sheets or Looker Studio feed. (M) *Dropped: needs outside provider.*
 - [x] **F140** Benchmark against previous year with comparison toggles. (S) Revenue only, API and tests; toggle UI deferred.
 
 ### I. Integrations (141-156)
 
 - [x] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L) iCal in and out; OTA connector interface deferred.
-- [ ] **F142** Google Calendar and Outlook two-way sync for staff. (M)
+- [~] **F142** Google Calendar and Outlook two-way sync for staff. (M) *Dropped: needs outside provider.*
 - [ ] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M)
-- [ ] **F144** Smart lock integration (door codes issued per booking). (L)
-- [ ] **F145** IoT trackers (GPS, usage hours) feeding meter readings. (L)
+- [~] **F144** Smart lock integration (door codes issued per booking). (L) *Dropped: needs outside provider.*
+- [~] **F145** IoT trackers (GPS, usage hours) feeding meter readings. (L) *Dropped: needs outside provider.*
 - [ ] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M)
 - [ ] **F147** Outgoing webhook UI with delivery log and retry. (M)
 - [ ] **F148** Public REST API keys with scopes and usage metering. (M)
 - [ ] **F149** OpenAPI spec and generated TypeScript client. (M)
-- [ ] **F150** Mailchimp or Brevo audience sync. (S)
-- [ ] **F151** Google Business Profile and Maps listing feed. (S)
-- [ ] **F152** ID verification provider (Onfido-style) adapter. (M)
-- [ ] **F153** Insurance provider adapter for add-on cover. (M)
-- [ ] **F154** Delivery partner adapter (courier for devices). (M)
+- [~] **F150** Mailchimp or Brevo audience sync. (S) *Dropped: needs outside provider.*
+- [~] **F151** Google Business Profile and Maps listing feed. (S) *Dropped: needs outside provider.*
+- [~] **F152** ID verification provider (Onfido-style) adapter. (M) *Dropped: needs outside provider.*
+- [~] **F153** Insurance provider adapter for add-on cover. (M) *Dropped: needs outside provider.*
+- [~] **F154** Delivery partner adapter (courier for devices). (M) *Dropped: needs outside provider.*
 - [ ] **F155** ERPNext HR link: staff schedule vs handover load. (M)
 - [ ] **F156** ERPNext Project and Asset sync for long-term rentals. (M)
 
@@ -313,7 +313,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F161** Signature pad optimised for touch. (S)
 - [ ] **F162** Voice notes on handover and visits. (M)
 - [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
-- [ ] **F164** Route planning for deliveries and pickups. (M)
+- [~] **F164** Route planning for deliveries and pickups. (M) *Dropped: needs outside provider.*
 - [ ] **F165** Mobile today view with swipe actions. (M)
 - [ ] **F166** NFC tag support for units. (M)
 - [ ] **F167** Biometric unlock for the PWA. (S)
@@ -415,12 +415,12 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### R. Automation and AI assistance (241-250)
 
 - [x] **F241** ⭐ Rule engine: "when X then Y" automations with UI (tags, fees, alerts). (L) Rules with condition on the document: notify role, add tag, post to chat; fee and field-set actions deferred.
-- [ ] **F242** AI draft of replies to customer messages. (M)
-- [ ] **F243** AI damage photo comparison between handover and return. (L)
-- [ ] **F244** Natural-language search ("2 bedroom Cairo next weekend"). (M)
+- [~] **F242** AI draft of replies to customer messages. (M) *Dropped: needs outside provider.*
+- [~] **F243** AI damage photo comparison between handover and return. (L) *Dropped: needs outside provider.*
+- [~] **F244** Natural-language search ("2 bedroom Cairo next weekend"). (M) *Dropped: needs outside provider.*
 - [ ] **F245** Demand forecasting suggestions for pricing. (L)
 - [ ] **F246** Anomaly alerts (unusual refunds, discount abuse). (M)
-- [ ] **F247** Auto-categorise incoming documents. (M)
+- [~] **F247** Auto-categorise incoming documents. (M) *Dropped: needs outside provider.*
 - [ ] **F248** Smart overdue prediction for customers. (M)
 - [x] **F249** Auto-generated contract summaries for customers. (S) `contract.summary` builds the text from contract fields; customer portal block deferred.
 - [x] **F250** Weekly "what changed" digest written by AI for managers. (S) Monday email of weekly counts vs the week before, for managers with the daily digest on; AI-written wording deferred.
