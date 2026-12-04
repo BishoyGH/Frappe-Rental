@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.services import rental_type as rental_type_service
-from frappe_rental.services import setup_ui, wizard
+from frappe_rental.services import sample_data, setup_ui, wizard
 
 
 @frappe.whitelist(methods=["POST"])
@@ -139,3 +139,23 @@ def import_template(doctype: str) -> str:
 	if not frappe.has_permission(doctype, "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return importer.template(doctype)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def sample_data_preview() -> dict:
+	"""How much sample data (wizard and demo items) exists, and which of it is already in use."""
+	_wizard_permission()
+	return sample_data.preview()
+
+
+@frappe.whitelist(methods=["POST"])
+def clear_sample_data() -> dict:
+	"""Delete unused sample items, units and rate cards. Real data and used samples stay."""
+	return sample_data.clear()
+
+
+@frappe.whitelist(methods=["POST"])
+def reset_sample_data(kind: str) -> dict:
+	"""Clear the sample data, then create the sample for a business type again."""
+	_wizard_permission()
+	return sample_data.reset(kind)
