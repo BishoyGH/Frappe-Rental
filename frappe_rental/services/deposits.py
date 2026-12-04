@@ -90,7 +90,7 @@ def refund(deposit: str, amount=None, cash_account: str | None = None, mode_of_p
 	if not doc.refundable:
 		frappe.throw(_("Deposit {0} is not refundable; forfeit it instead").format(doc.name))
 	amount = _within_balance(doc, amount)
-	check_refund_approval(amount)
+	check_refund_approval(amount, deposit=doc.name)
 	cash = _cash_account(doc.company, cash_account, mode_of_payment)
 	je = _journal(doc, [(doc.liability_account, amount, 0, None), (cash, 0, amount, None)], "Refund")
 	doc.amount_refunded = flt(doc.amount_refunded) + amount
@@ -101,7 +101,7 @@ def refund(deposit: str, amount=None, cash_account: str | None = None, mode_of_p
 APPROVER_ROLES = ("Rental Manager", "Rental Admin", "System Manager")
 
 
-def check_refund_approval(amount, roles=None, threshold=None) -> None:
+def check_refund_approval(amount, roles=None, threshold=None, deposit: str | None = None) -> None:
 	"""Refunds above the Rental Settings threshold need an approver role (F062). No threshold, no limit."""
 	if threshold is None:
 		threshold = flt(frappe.db.get_single_value("Rental Settings", "refund_approval_threshold"))
@@ -111,6 +111,13 @@ def check_refund_approval(amount, roles=None, threshold=None) -> None:
 		roles if roles is not None else frappe.get_roles()
 	) & set(APPROVER_ROLES):
 		return
+	if deposit:  # F175: a manager approved this refund beforehand
+		from frappe_rental.services import approvals
+
+		covering = approvals.is_approved("Refund", amount, "Rental Deposit", deposit)
+		if covering:
+			approvals.consume(covering)
+			return
 	frappe.throw(
 		_("Refunds above {0} need approval from a Rental Manager").format(threshold), frappe.PermissionError
 	)
