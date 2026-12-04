@@ -68,6 +68,7 @@ def setup() -> None:
 	_contract()
 	_batch_s()
 	_batch_t()
+	_batch_w()
 	frappe.db.commit()
 
 
@@ -228,3 +229,26 @@ def _batch_t() -> None:
 	if frappe.db.exists("Rental Contract", {"customer": customer, "status": "Awaiting Signature"}):
 		return
 	contracts.send_for_signature(make_contract(customer=customer))
+
+
+def _batch_w() -> None:
+	"""Something for the technician page: an open cleaning task assigned to Administrator and a contract with visits."""
+	from frappe_rental.services import contracts
+	from frappe_rental.tests.test_contracts import make_contract
+
+	unit = frappe.db.get_value("Rental Unit", {"unit_name": "E2E KIT-10"})
+	if unit and not frappe.db.exists(
+		"Rental Housekeeping Task", {"rental_unit": unit, "assigned_to": "Administrator"}
+	):
+		frappe.get_doc(
+			{
+				"doctype": "Rental Housekeeping Task",
+				"rental_unit": unit,
+				"task_type": "Cleaning",
+				"assigned_to": "Administrator",
+			}
+		).insert()
+	if not frappe.db.exists("Rental Contract Visit", {"status": "Planned"}):
+		doc = make_contract(visit_frequency="Quarterly")
+		contracts.send_for_signature(doc)
+		contracts.activate(doc, "Jane")

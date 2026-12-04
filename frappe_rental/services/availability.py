@@ -87,18 +87,42 @@ def peak_load(rows: list[dict], start: datetime, end: datetime | None) -> float:
 	return peak
 
 
+def capacity(unit_doc, overbook: bool = True) -> float:
+	"""Quantity a pooled unit accepts: its available quantity plus the type's overbook percentage (F007)."""
+	base = flt(unit_doc.quantity_available)
+	if not overbook:
+		return base
+	pct = frappe.db.get_value(
+		"Rental Type",
+		frappe.db.get_value("Rental Item", unit_doc.rental_item, "rental_type"),
+		"overbook_percent",
+	)
+	return base + flt(base * flt(pct) / 100, 6) if flt(pct) > 0 else base
+
+
 def is_available(
-	unit: str, start, end, qty: float = 1, rental_type: str | None = None, exclude=None, locking: bool = False
+	unit: str,
+	start,
+	end,
+	qty: float = 1,
+	rental_type: str | None = None,
+	exclude=None,
+	locking: bool = False,
+	overbook: bool = True,
 ) -> bool:
+	"""``overbook=False`` ignores the type's overbook percentage (used to find honest alternatives)."""
 	unit_doc = frappe.db.get_value(
-		"Rental Unit", unit, ["status", "identification_mode", "quantity_available"], as_dict=True
+		"Rental Unit",
+		unit,
+		["status", "identification_mode", "quantity_available", "rental_item"],
+		as_dict=True,
 	)
 	if not unit_doc or unit_doc.status in UNAVAILABLE_STATUSES:
 		return False
 	busy_from, busy_to = busy_window(start, end, rental_type)
 	rows = overlapping_rows(unit, busy_from, busy_to, exclude, locking)
 	if unit_doc.identification_mode == "Pooled":
-		return peak_load(rows, busy_from, busy_to) + flt(qty) <= flt(unit_doc.quantity_available)
+		return peak_load(rows, busy_from, busy_to) + flt(qty) <= capacity(unit_doc, overbook)
 	return not rows and flt(qty) <= 1
 
 
@@ -116,7 +140,13 @@ def lock_unit(unit: str) -> None:
 
 
 def free_units(
-	rental_item: str, start, end, qty: float = 1, rental_type: str | None = None, exclude=None
+	rental_item: str,
+	start,
+	end,
+	qty: float = 1,
+	rental_type: str | None = None,
+	exclude=None,
+	overbook: bool = True,
 ) -> list[str]:
 	units = frappe.get_all(
 		"Rental Unit",
@@ -124,7 +154,7 @@ def free_units(
 		pluck="name",
 		order_by="name asc",
 	)
-	return [u for u in units if is_available(u, start, end, qty, rental_type, exclude)]
+	return [u for u in units if is_available(u, start, end, qty, rental_type, exclude, overbook=overbook)]
 
 
 def reserve_booking(doc) -> None:

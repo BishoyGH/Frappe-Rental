@@ -205,6 +205,12 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Rental Cash Session": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
 	"Rental Time Request": {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",

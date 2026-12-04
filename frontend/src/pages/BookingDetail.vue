@@ -5,6 +5,7 @@
       <Button :label="__('Print')" data-testid="action-print" @click="printPdf" />
       <Button :label="__('Book again')" data-testid="action-rebook" @click="panel = panel === 'again' ? '' : 'again'" />
       <Button :label="__('Save as template')" data-testid="action-template" @click="panel = panel === 'template' ? '' : 'template'" />
+      <Button v-if="can('split_merge')" :label="__('Split or merge')" data-testid="action-split" @click="panel = panel === 'split' ? '' : 'split'" />
       <Button v-if="can('cancel')" :label="b.status === 'Hold' ? __('Release hold') : __('Cancel')" :loading="busy === 'cancel'" data-testid="action-cancel" @click="act('cancel', 'booking.cancel')" />
       <Button v-if="can('hold')" :label="__('Hold')" :loading="busy === 'hold'" data-testid="action-hold" @click="act('hold', 'booking.create_hold')" />
       <Button v-if="can('invoice')" :label="__('Create invoice')" :loading="busy === 'invoice'" data-testid="action-invoice" @click="act('invoice', 'booking.make_invoice')" />
@@ -20,6 +21,19 @@
       <FormControl v-model="again.to" type="datetime-local" :label="__('New end')" data-testid="rebook-to" />
       <Button variant="solid" :label="__('Create draft')" :loading="busy === 'rebook'" :disabled="!again.from || !again.to" data-testid="rebook-go" @click="rebook" />
       <span class="text-sm text-ink-gray-5">{{ __('Same customer and items. A unit that is busy on the new dates is left empty.') }}</span>
+    </div>
+    <div v-if="panel === 'split'" class="border-b bg-surface-gray-1 px-4 py-3" data-testid="split-panel">
+      <div class="mb-2 font-medium">{{ __('Move lines to a new booking') }}</div>
+      <label v-for="ln in b.lines" :key="ln.idx" class="mr-4 inline-flex items-center gap-1">
+        <input v-model="split.rows" type="checkbox" :value="ln.idx" data-testid="split-row" /> {{ ln.item_name }} {{ ln.unit_name || '' }}
+      </label>
+      <div class="mt-2 flex flex-wrap items-end gap-2">
+        <Button variant="solid" :label="__('Split')" :loading="busy === 'split'" :disabled="!split.rows.length" data-testid="split-go" @click="doSplit" />
+        <span class="mx-3 text-ink-gray-5">{{ __('or') }}</span>
+        <FormControl v-model="split.source" type="text" :label="__('Merge another booking into this one')" placeholder="RB-00001" data-testid="merge-source" />
+        <Button :label="__('Merge')" :loading="busy === 'merge'" :disabled="!split.source" data-testid="merge-go" @click="doMerge" />
+      </div>
+      <p class="mt-2 text-sm text-ink-gray-5">{{ __('Works on draft and held bookings. Merging needs the same customer, type and dates.') }}</p>
     </div>
     <div v-if="panel === 'template'" class="flex flex-wrap items-end gap-2 border-b bg-surface-gray-1 px-4 py-3" data-testid="template-panel">
       <FormControl v-model="tpl.name" type="text" :label="__('Template name')" data-testid="template-name" />
@@ -59,6 +73,7 @@
         <DepositDamageTab v-else-if="tab === 'Deposit & damage'" :name="name" @changed="load" />
         <PaymentPlanTab v-else-if="tab === 'Payment plan'" :name="name" />
         <BookingMessages v-else-if="tab === 'Messages'" :name="name" staff />
+        <FilesPanel v-else-if="tab === 'Files'" doctype="Rental Booking" :name="name" />
         <template v-else-if="tab === 'Documents'">
           <LinkList :links="b.links" />
         </template>
@@ -100,6 +115,7 @@
 import { Badge, Button, FormControl } from 'frappe-ui'
 import { defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import FilesPanel from '../components/FilesPanel.vue'
 import BillingTab from '../components/BillingTab.vue'
 import BookingMessages from '../components/BookingMessages.vue'
 import DepositDamageTab from '../components/DepositDamageTab.vue'
@@ -111,7 +127,7 @@ import { fmtDate, fmtMoney, fromNow } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
-const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Messages', 'Documents', 'Handover']
+const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Messages', 'Files', 'Documents', 'Handover']
 const router = useRouter()
 const tab = ref('Overview')
 const b = ref(null)
@@ -145,6 +161,7 @@ async function act(key, method) {
 
 const panel = ref('')
 const again = reactive({ from: '', to: '' })
+const split = reactive({ rows: [], source: '' })
 const tpl = reactive({ name: '', description: '', saved: '' })
 const toServer = (v) => (v ? v.replace('T', ' ') + (v.length === 16 ? ':00' : '') : '')
 
@@ -161,6 +178,24 @@ async function rebook() {
     busy.value = ''
   }
 }
+
+async function splitOrMerge(key, method, args, after) {
+  busy.value = key
+  error.value = ''
+  try {
+    const r = await api(method, { name: props.name, ...args })
+    panel.value = ''
+    split.rows = []
+    split.source = ''
+    await after(r)
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message || __('Action failed')
+  } finally {
+    busy.value = ''
+  }
+}
+const doSplit = () => splitOrMerge('split', 'booking.split_booking', { rows: JSON.stringify(split.rows) }, (r) => router.push({ name: 'BookingDetail', params: { name: r.new_booking } }))
+const doMerge = () => splitOrMerge('merge', 'booking.merge_booking', { source: split.source }, () => load())
 
 async function saveTemplate() {
   busy.value = 'template'

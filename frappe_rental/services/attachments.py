@@ -1,4 +1,8 @@
-"""Private attachments on bookings, handovers and damage reports (F104). Staff upload a data URL; files stay private."""
+"""Private attachments on bookings, handovers and damage reports (F104). Staff upload a data URL; files stay private.
+
+Also carries voice notes (F162, audio recordings) and annotated damage photos (F160, the marked-up image is
+flattened to a PNG in the browser and uploaded like any photo; the untouched original can be uploaded too).
+"""
 
 import base64
 import binascii
@@ -14,6 +18,11 @@ TYPES = {
 	"image/png": "png",
 	"application/pdf": "pdf",
 	"text/plain": "txt",
+	# voice notes (F162): what browsers' MediaRecorder produces
+	"audio/webm": "webm",
+	"audio/ogg": "ogg",
+	"audio/mp4": "m4a",
+	"audio/mpeg": "mp3",
 }
 DOCTYPES = ("Rental Booking", "Rental Handover", "Rental Damage Report", "Rental Housekeeping Task")
 
@@ -26,9 +35,10 @@ def _safe_name(name: str, ext: str) -> str:
 def add(doc, file_name: str, data_url: str) -> dict:
 	if doc.doctype not in DOCTYPES:
 		frappe.throw(_("Files cannot be attached to this document type"))
-	match = re.fullmatch(r"data:([\w/+.-]+);base64,([A-Za-z0-9+/=\s]+)", data_url or "")
+	# a recorder may add a codec parameter ("audio/webm;codecs=opus"); it is not part of the type
+	match = re.fullmatch(r"data:([\w/+.-]+)(?:;[\w=.,+-]+)*;base64,([A-Za-z0-9+/=\s]+)", data_url or "")
 	if not match or match.group(1) not in TYPES:
-		frappe.throw(_("Upload a JPG, PNG, PDF or text file"))
+		frappe.throw(_("Upload a JPG, PNG, PDF, text or audio file"))
 	try:
 		content = base64.b64decode(match.group(2))
 	except (binascii.Error, ValueError):

@@ -128,7 +128,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F004** Quick rebook: "book again" from a past booking with new dates. (S) API plus a Book again panel on the booking page.
 - [x] **F005** Early check-in and late check-out requests with approve flow and fee. (M) Rental Time Request DocType; customers ask on a confirmed or active booking (`api.time_requests`, up to 24 hours either side), staff approve with a fee (queued as a billable event, billed once) or decline; staff page "Time requests", portal section on the booking. Dates and availability are not changed.
 - [x] **F006** Booking amendment history with diff view and who changed what. (M) `api.booking.amendment_history` (services/amendments.py) lists field, line and charge changes from the Version log with read permission on the booking. Deferred: diff screen.
-- [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
+- [x] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M) Rental Type `overbook_percent` raises pooled capacity (`availability.capacity`); `services/overbooking.py` and page Overbooked list the excess with alternative units. Single (non-pooled) units are not overbooked; suggestions are shown, not applied.
 - [x] **F008** Minimum and maximum stay rules per season and per day of week. (M) Rental Type table `stay_rules` (Rental Stay Rule: season dates, arrival weekday, min and max days); every matching row applies, strictest wins.
 - [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
 - [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Source filter, column and grouping on the bookings list.
@@ -136,7 +136,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
 - [x] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M) `services/blocks.py` and `api/blocks.py` (list, create with the bookings it clashes with, remove); staff page "Blocks". Deferred: drag-to-block on the calendar grid.
 - [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
-- [ ] **F015** Booking merge and split tools for staff. (M)
+- [x] **F015** Booking merge and split tools for staff. (M) `services/booking_tools.py`, buttons on the booking. Draft and held bookings only; confirmed bookings go through amendment.
 - [x] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M) `services/unit_assign.py` ranks free units by `least_waste`, `preferred_location` or `least_used`; `api.unit.best_unit`. Deferred: auto-fill in the booking form and a rule setting per type.
 - [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
 - [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).
@@ -188,7 +188,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F056** ⭐ Second gateway adapter (regional, e.g. Paymob or Tap) behind the same adapter interface. (L)
 - [x] **F058** Payment links by SMS or WhatsApp for outstanding balances. (S) WhatsApp link (SMS provider deferred); F065 deposit-only link uses purpose=Deposit.
 - [x] **F059** Partial and instalment payment plans on a booking. (M) Plans split a booking total (or a given amount) into weekly or monthly instalments (`Rental Payment Plan`, `services/payment_plans.py`, `api.payment_plan`); staff record each payment; a daily job marks late ones Overdue with one `payment_reminder` each. Staff manage the plan in the booking's Payment plan tab. Follow-up done: the customer sees the plan, read-only, on their portal booking (`portal.detail.payment_plan`). Deferred: linking instalments to invoices automatically.
-- [ ] **F061** Cash drawer and POS-style counter payment screen. (M)
+- [x] **F061** Cash drawer and POS-style counter payment screen. (M) Cash sessions with float, counter payments against the invoice or deposit, pay-ins and pay-outs, counted close with variance (`services/cash_drawer.py`, page Cash drawer).
 - [x] **F062** Refund workflow with approval threshold. (M) Deposit refunds above `refund_approval_threshold` need a manager role; a full refund request and approval queue is deferred.
 - [x] **F065** Pay-by-link for deposits only. (S)
 - [x] **F067** Security deposit alternative: waiver insurance fee. (M) Rental Deposit Rule `waiver_percent` offers it; a booking with `deposit_waived` has a zero deposit and a manual "Deposit waiver" charge (percent of rent and other charges, recalculated on every pricing, `services/deposit_waiver.py`). `checkout.start` accepts `waive_deposit`. Deferred: the checkbox in the public booking flow and a real insurer (F153).
@@ -225,7 +225,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F094** Today board: kanban of arrivals, in-house, departures. (M) `api.staff_views.today_board` data; the kanban screen is deferred. Screen: staff page Today board (`/rental/today-board`), screenshot `today-board-f094.png`.
 - [x] **F095** Calendar: zoom levels, week, month, grouping by location. (M) Calendar zoom buttons (week, 2 weeks, month) and a group-by-location switch with location header rows. Deferred: day-by-hour zoom.
 - [x] **F096** Calendar: unit status colours (dirty, clean, maintenance). (S) Dot per unit status (available, occupied, turnaround).
-- [ ] **F097** Inline edit on lists. (M)
+- [x] **F097** Inline edit on lists. (M) Setup lists: double-click a text cell or tick a box to save one field (`columns[].edit` in `lib/screens.js`, existing `setup.save_record`). Other lists are read-only.
 - [x] **F098** Bulk CSV export from every list. (S) Bookings list has the button; other lists to follow through the report builder export.
 - [x] **F099** ⭐ Customer 360 page: bookings, invoices, deposits, notes, timeline. (M)
 - [x] **F100** Unit 360 page: history, utilisation, maintenance, photos. (M) `api.staff_views.unit_360` data (bookings, blocks, housekeeping, utilisation); the page is deferred. Screen: `/rental/unit-360/<unit>`, opened by the 360 view button on a unit, screenshot `unit-360-f100.png`.
@@ -287,13 +287,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### J. Mobile and field (157-168)
 
 - [x] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
-- [ ] **F158** Technician mobile view for visits and checklists. (M)
+- [x] **F158** Technician mobile view for visits and checklists. (M) `services/technician.py`, page My jobs (visits due within 7 days, open tasks, files panel).
 - [ ] **F159** Offline handover with sync on reconnect. (L)
-- [ ] **F160** Photo annotation for damage. (M)
+- [x] **F160** Photo annotation for damage. (M) Pen markup on a picked photo in the Files panel, saved as a flattened PNG.
 - [x] **F161** Signature pad optimised for touch. (S) `SignaturePad.vue`: pointer events, `touch-action: none`, finger-sized strokes, high-DPI canvas; the portal contract page can sign by drawing (`signature_type` Drawn). Deferred: using it in the handover form.
-- [ ] **F162** Voice notes on handover and visits. (M)
+- [x] **F162** Voice notes on handover and visits. (M) Audio files accepted by `api.attachments`; recorder in the Files panel (booking Files tab). Visit rows have no attachment target yet: notes attach to the booking or task.
 - [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
-- [ ] **F165** Mobile today view with swipe actions. (M)
+- [x] **F165** Mobile today view with swipe actions. (M) Page Mobile today with `SwipeRow` (right: handover, left: open booking).
 - [ ] **F166** NFC tag support for units. (M)
 - [ ] **F167** Biometric unlock for the PWA. (S)
 - [x] **F168** Low-bandwidth mode. (S) Lite switch in the staff sidebar (no logo, no animation, kept per browser, starts from the browser's data-saver setting) and `/rentals?lite=1` (or the Save-Data header) drops item photos from the public catalogue. Deferred: lighter payloads from the API.
