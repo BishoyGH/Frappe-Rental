@@ -1,6 +1,7 @@
 <template>
   <PageHeader :title="name" :parent="{ label: __('Contracts'), to: { name: 'Contracts' } }">
     <template #title-extra><StatusBadge v-if="c" :status="c.status" /></template>
+    <Button v-if="c" :label="__('Print')" data-testid="ct-print" @click="print" />
     <Button v-if="c?.actions.send_for_signature" variant="solid" :label="__('Send for signature')" :loading="busy" data-testid="ct-send" @click="act('contract.request_signature')" />
     <Button v-if="c?.actions.countersign" variant="solid" :label="__('Countersign')" :loading="busy" data-testid="ct-countersign" @click="act('contract.countersign')" />
   </PageHeader>
@@ -152,6 +153,7 @@ import { computed, onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
+import { printDoc } from '../lib/print'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 
@@ -234,6 +236,13 @@ async function applyEsc() {
     error.value = errText(e)
   } finally {
     busy.value = false
+  }
+}
+async function print() {
+  try {
+    await printDoc('Rental Contract', props.name)
+  } catch (e) {
+    error.value = errText(e)
   }
 }
 const errText = (e) => e.messages?.[0] || e.message || __('Something went wrong')

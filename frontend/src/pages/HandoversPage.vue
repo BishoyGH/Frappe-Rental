@@ -75,6 +75,7 @@
           <span class="w-24">{{ __(h.handover_type) }}</span>
           <span>{{ fmtDate(h.posted_on, true) }}</span>
           <Badge v-if="h.is_late" :label="__('Late {0} min', [h.late_minutes])" theme="orange" />
+          <Button size="sm" :label="__('Print')" data-testid="ho-print" @click="print(h.name)" />
         </div>
       </template>
     </template>
@@ -102,6 +103,7 @@ import PageHeader from '../components/PageHeader.vue'
 import ScanButton from '../components/ScanButton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
+import { printDoc } from '../lib/print'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 
@@ -195,6 +197,14 @@ async function open(name) {
   error.value = ''
   try {
     load(await api('ops.handover_state', { name }))
+  } catch (e) {
+    error.value = errText(e)
+  }
+}
+
+async function print(name) {
+  try {
+    await printDoc('Rental Handover', name)
   } catch (e) {
     error.value = errText(e)
   }
