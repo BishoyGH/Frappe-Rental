@@ -9,6 +9,9 @@ Last updated 2026-12-04 (batch P: F070, F086, F182, F188, F192, F213, F226, F228
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
+## Batch Q (2026-12-04, with screens)
+F232, F233, F234, F236, F237, F238, F051, F248. New DocTypes: Rental Amendment Request, Rental Clause Version, Rental Provider Payout. API in `api/contract_ops.py`; screens Clause library, Amendment approvals, Overdue risk. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
+
 ## Batch P (2026-12-04, with screens)
 New DocTypes: Rental Inspection Template (+ checklist rows on Rental Housekeeping Task), Rental Customer Document, Rental Issue. New staff pages: Housekeeping (checklists, photo proof), System status (jobs, lock contention, translations), Document verification, Customer issues; portal: documents on My account, report a problem on a booking. `lock_unit` in `services/availability.py` now feeds `services/lock_monitor.py` (cache counters, best effort). Screenshots are in `/mnt/project-files/screens/` (names end in the feature id). Unticked features left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
 

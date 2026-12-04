@@ -3,6 +3,8 @@
 - `generate(contract)` plans one visit per `visit_frequency` period over the contract term (12 months
   ahead when open-ended), on the term's anniversary dates. It only adds dates not planned yet, so it
   is safe to run twice; activation runs it.
+- A contract with allocation sites (F236, multi-site) gets its own visit plan for each site; the visit row
+  carries the `site`, and `site_schedule(contract)` groups allocations and visits by site.
 - `assign(contract, visit, technician, start)` books the technician (a Provider unit, so working hours
   apply) as a Rental Booking under the contract, and marks the visit Booked. Re-assigning cancels the
   previous booking.
@@ -55,12 +57,27 @@ def generate(contract, save: bool = True) -> int:
 	end = contract.end_date if not contract.open_ended else add_months(contract.start_date, 12)
 	if not end:
 		return 0
-	have = {getdate(r.planned_date) for r in contract.get("visits") or [] if r.visit_type == "Scheduled"}
+	sites = sorted(
+		{
+			a.site
+			for a in contract.get("allocations") or []
+			if a.get("site") and a.status in ("Reserved", "Active")
+		}
+	)
+	have = {
+		(getdate(r.planned_date), r.get("site") or "")
+		for r in contract.get("visits") or []
+		if r.visit_type == "Scheduled"
+	}
 	added = 0
-	for d in plan_dates(contract.start_date, end, contract.visit_frequency):
-		if d not in have:
-			contract.append("visits", {"planned_date": d, "visit_type": "Scheduled", "status": "Planned"})
-			added += 1
+	for site in sites or [""]:
+		for d in plan_dates(contract.start_date, end, contract.visit_frequency):
+			if (d, site) not in have:
+				row = {"planned_date": d, "visit_type": "Scheduled", "status": "Planned"}
+				if site:
+					row["site"] = site
+				contract.append("visits", row)
+				added += 1
 	if added and save:
 		contract.save()
 	return added
@@ -185,3 +202,30 @@ def check_sla(now=None) -> int:
 			if values.get("sla_breached"):
 				events.emit("sla_breached", frappe.get_doc("Rental Contract", r.parent), key=r.name)
 	return changed
+
+
+def site_schedule(contract) -> list[dict]:
+	"""Per site: its active allocations and visits (open ones first). Rows without a site are under ""."""
+	sites: dict[str, dict] = {}
+
+	def slot(name):
+		return sites.setdefault(name or "", {"site": name or "", "allocations": [], "visits": []})
+
+	for a in contract.get("allocations") or []:
+		if a.status in ("Reserved", "Active"):
+			slot(a.get("site"))["allocations"].append(
+				{"name": a.name, "unit": a.rental_unit, "item": a.rental_item, "type": a.allocation_type}
+			)
+	for v in contract.get("visits") or []:
+		slot(v.get("site"))["visits"].append(
+			{
+				"name": v.name,
+				"planned_date": str(v.planned_date),
+				"status": v.status,
+				"visit_type": v.visit_type,
+				"sla_breached": v.sla_breached,
+			}
+		)
+	for entry in sites.values():
+		entry["visits"].sort(key=lambda v: (v["status"] not in OPEN, v["planned_date"]))
+	return [sites[k] for k in sorted(sites)]
