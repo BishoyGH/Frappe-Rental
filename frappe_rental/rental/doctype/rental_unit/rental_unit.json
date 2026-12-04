@@ -23,6 +23,7 @@
   "quantity_available",
   "warehouse",
   "employee",
+  "commission_percent",
   "supplier",
   "working_hours",
   "documents_section",
@@ -310,10 +311,17 @@
    "fieldtype": "Currency",
    "label": "Resale value",
    "read_only": 1
+  },
+  {
+   "fieldname": "commission_percent",
+   "fieldtype": "Percent",
+   "label": "Commission (%)",
+   "description": "Kept by the business from this provider's bookings in payouts",
+   "depends_on": "eval:doc.unit_type=='Provider'"
   }
  ],
  "links": [],
- "modified": "2026-11-25 00:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Unit",

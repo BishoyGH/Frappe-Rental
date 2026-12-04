@@ -151,6 +151,24 @@ MATRIX = {
 		"Rental Agent": "rw",
 		"Rental Accountant": "r",
 	},
+	"Rental Amendment Request": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Clause Version": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Provider Payout": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
 	"Rental Issue": {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",

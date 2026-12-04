@@ -43,6 +43,9 @@ EVENTS = (
 	"contract_milestone",
 	"anomaly_detected",
 	"issue_reported",
+	"amendment_requested",
+	"amendment_decided",
+	"rent_escalation_notice",
 )
 
 

@@ -40,6 +40,7 @@
   "column_break_4",
   "sla_response_hours",
   "sla_resolution_hours",
+  "sla_credit_percent",
   "visit_frequency",
   "allocations_section",
   "allocations",
@@ -517,10 +518,16 @@
    "fieldtype": "Table",
    "label": "Visits",
    "options": "Rental Contract Visit"
+  },
+  {
+   "fieldname": "sla_credit_percent",
+   "fieldtype": "Percent",
+   "label": "SLA credit per breach (%)",
+   "description": "Share of one billing period credited to the customer for each missed SLA"
   }
  ],
  "links": [],
- "modified": "2026-11-26 00:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Contract",

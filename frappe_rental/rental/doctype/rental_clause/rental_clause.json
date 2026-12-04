@@ -6,6 +6,7 @@
  "field_order": [
   "title",
   "category",
+  "version",
   "language",
   "column_break_1",
   "mandatory",
@@ -70,10 +71,17 @@
    "label": "Text",
    "reqd": 1,
    "description": "Jinja merge fields allowed, e.g. {{ customer.customer_name }}"
+  },
+  {
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "read_only": 1,
+   "default": "1"
   }
  ],
  "links": [],
- "modified": "2026-11-26 00:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Clause",
