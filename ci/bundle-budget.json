@@ -1,0 +1,5 @@
+{
+  "entry_gzip_kb": 90,
+  "page_chunk_gzip_kb": 15,
+  "shared_chunk_gzip_kb": 70
+}
