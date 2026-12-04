@@ -5,8 +5,8 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
-from frappe_rental.services import booking as booking_service
 from frappe_rental.services import (
+	amendments,
 	booking_notes,
 	booking_templates,
 	booking_views,
@@ -15,6 +15,7 @@ from frappe_rental.services import (
 	lifecycle,
 	recurrence,
 )
+from frappe_rental.services import booking as booking_service
 from frappe_rental.services.idempotency import idempotent
 
 # Create calls: at most this many per IP per minute (frappe.rate_limiter, Redis backed).
@@ -441,3 +442,9 @@ def checkin(
 	"""Take the units back. Lines may carry ``condition`` (Good, Damaged, Missing) and meter readings."""
 	geo = {"latitude": latitude, "longitude": longitude, "accuracy": accuracy}
 	return _handover(name, "Return", scans, lines, geo)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def amendment_history(booking: str, limit: int = 100) -> list[dict]:
+	"""Staff: who changed which field, line or charge of this booking, newest first (F006)."""
+	return amendments.history(booking, cint(limit))

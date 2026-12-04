@@ -39,7 +39,14 @@
   "external_ids",
   "lft",
   "rgt",
-  "old_parent"
+  "old_parent",
+  "lifecycle_section",
+  "purchase_date",
+  "useful_life_years",
+  "salvage_value",
+  "column_break_life",
+  "sold_on",
+  "resale_value"
  ],
  "fields": [
   {
@@ -267,6 +274,42 @@
    "fieldname": "registration_expiry",
    "fieldtype": "Date",
    "label": "Registration Expires"
+  },
+  {
+   "fieldname": "lifecycle_section",
+   "fieldtype": "Section Break",
+   "label": "Lifecycle"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase date"
+  },
+  {
+   "fieldname": "useful_life_years",
+   "fieldtype": "Int",
+   "label": "Useful life (years)"
+  },
+  {
+   "fieldname": "salvage_value",
+   "fieldtype": "Currency",
+   "label": "Salvage value"
+  },
+  {
+   "fieldname": "column_break_life",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sold_on",
+   "fieldtype": "Date",
+   "label": "Sold on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resale_value",
+   "fieldtype": "Currency",
+   "label": "Resale value",
+   "read_only": 1
   }
  ],
  "links": [],

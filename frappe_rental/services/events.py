@@ -41,6 +41,7 @@ EVENTS = (
 	"pre_arrival",
 	"review_requested",
 	"contract_milestone",
+	"anomaly_detected",
 )
 
 
