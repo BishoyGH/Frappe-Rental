@@ -318,3 +318,67 @@ class TestBookingTools(FrappeTestCase):
 			api.merge_booking(held, other)
 		with self.assertRaises(frappe.ValidationError):
 			api.merge_booking(held, held)
+
+
+class TestPublicDisplayCurrency(FrappeTestCase):
+	"""Quote currency in the public booking flow (F034 carryover): an indicative figure, not locked."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		from frappe_rental.compat.erpnext import ensure_setup_complete
+		from frappe_rental.services.setup import create_defaults
+		from frappe_rental.tests.test_public_site import make
+
+		company = ensure_setup_complete()
+		create_defaults()
+		cls.currency = frappe.db.get_value("Company", company, "default_currency")
+		make(
+			"Rental Rate Card",
+			"card_name",
+			"W Pub Card",
+			currency=cls.currency,
+			rates=[{"time_unit": "Hour", "rate": 10}],
+		)
+		make("Rental Type", "type_name", "W Pub Type", mode="Resource", time_unit="Hour")
+		loc = make("Rental Location", "location_name", "W Pub Loc", company=company)
+		cls.item = frappe.get_doc(
+			{
+				"doctype": "Rental Item",
+				"item_name": "W Pub Item",
+				"rental_type": "W Pub Type",
+				"rate_card": "W Pub Card",
+				"location": loc,
+				"is_published": 1,
+			}
+		).insert()
+		frappe.get_doc(
+			{"doctype": "Rental Unit", "unit_name": "W Pub Unit", "rental_item": cls.item.name}
+		).insert()
+
+	def test_display_total_uses_the_rate_and_never_changes_the_charge(self):
+		from frappe_rental.api import public as api
+
+		other = "EUR" if self.currency != "EUR" else "USD"
+		frappe.get_doc(
+			{
+				"doctype": "Currency Exchange",
+				"date": "2026-01-01",
+				"from_currency": self.currency,
+				"to_currency": other,
+				"exchange_rate": 0.5,
+				"for_selling": 1,
+				"for_buying": 1,
+			}
+		).insert(ignore_if_duplicate=True)
+		args = (self.item.name, "2031-04-01 10:00", "2031-04-01 12:00")
+		plain = api.quote(*args)
+		self.assertNotIn("display_total", plain)
+		self.assertIn(other, plain["currencies"])
+		shown = api.quote(*args, display_currency=other)
+		self.assertEqual(shown["grand_total"], plain["grand_total"])  # the charge is unchanged
+		self.assertEqual(shown["currency"], self.currency)
+		self.assertEqual(shown["display_total"], round(plain["grand_total"] * shown["exchange_rate"], 2))
+		with self.assertRaises(frappe.ValidationError):
+			api.quote(*args, display_currency="ZZZ")
+		self.assertNotIn("display_total", api.quote(*args, display_currency=self.currency))

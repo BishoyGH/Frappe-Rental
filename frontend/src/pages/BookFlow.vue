@@ -77,6 +77,17 @@
       <div class="rounded border p-3" data-testid="book-quote">
         <div class="flex justify-between"><span>{{ fmtDate(toServer(form.from), true) }} → {{ fmtDate(toServer(form.to), true) }}</span><span>× {{ form.qty }}</span></div>
         <div class="mt-1 flex justify-between font-medium"><span>{{ __('From') }}</span><span>{{ fmtMoney(quote?.grand_total) }}</span></div>
+        <div v-if="quote?.display_total" class="flex justify-between text-ink-gray-6" data-testid="book-display-total">
+          <span>{{ __('About {0}', [quote.display_currency]) }}</span><span>{{ Number(quote.display_total).toFixed(2) }}</span>
+        </div>
+        <label v-if="quote?.currencies?.length" class="mt-2 flex items-center gap-2 text-sm text-ink-gray-6">
+          {{ __('Show the price in') }}
+          <select v-model="displayCurrency" class="rounded border-gray-300 py-1 text-base" data-testid="book-currency" @change="requote">
+            <option value="">{{ __('Same as the booking') }}</option>
+            <option v-for="c in quote.currencies" :key="c" :value="c">{{ c }}</option>
+          </select>
+        </label>
+        <p v-if="displayCurrency" class="mt-1 text-xs text-ink-gray-5">{{ __('This is a guide. You are charged in {0}.', [quote?.currency]) }}</p>
       </div>
       <div class="flex gap-2">
         <Button :label="__('Back')" @click="step = 'Extras'" />
@@ -138,6 +149,7 @@ const form = reactive({
 })
 const step = ref('Dates')
 const quote = ref(null)
+const displayCurrency = ref('')
 const extraOptions = ref([])
 const waiverPercent = ref(0)
 const state = ref({})
@@ -167,10 +179,15 @@ async function run(fn) {
   }
 }
 
+const requote = () =>
+  run(async () => {
+    quote.value = await api('public.quote', { item, from_datetime: toServer(form.from), to_datetime: toServer(form.to), qty: form.qty, display_currency: displayCurrency.value || undefined })
+  })
+
 const checkDates = () =>
   run(async () => {
     if (!form.from || !form.to) throw new Error(__('Choose your dates'))
-    const q = await api('public.quote', { item, from_datetime: toServer(form.from), to_datetime: toServer(form.to), qty: form.qty })
+    const q = await api('public.quote', { item, from_datetime: toServer(form.from), to_datetime: toServer(form.to), qty: form.qty, display_currency: displayCurrency.value || undefined })
     quote.value = q
     if (!q.available) throw new Error(__('Not available for these dates'))
     extraOptions.value = await api('checkout.extras', { item })

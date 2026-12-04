@@ -126,7 +126,7 @@ def filter_options() -> dict:
 	}
 
 
-def quote(item: str, from_datetime, to_datetime, qty=1, lang=None) -> dict:
+def quote(item: str, from_datetime, to_datetime, qty=1, lang=None, display_currency=None) -> dict:
 	from frappe_rental.services import booking as booking_service
 
 	row = _published(item)
@@ -149,7 +149,12 @@ def quote(item: str, from_datetime, to_datetime, qty=1, lang=None) -> dict:
 		qty=flt(qty) or 1,
 		with_price=False,
 	)
+	shown = _display_price(doc, display_currency)
 	return {
+		**shown,
+		"currencies": frappe.get_all(
+			"Currency", filters={"enabled": 1}, pluck="name", order_by="name", limit=40
+		),
 		"item": row.name,
 		"item_name": translations([row.name], lang).get(row.name, {}).get("item_name") or row.item_name,
 		"available": bool(free),
@@ -162,6 +167,25 @@ def quote(item: str, from_datetime, to_datetime, qty=1, lang=None) -> dict:
 			{"time_unit": ln.time_unit, "units": ln.units, "rate": ln.rate, "amount": ln.amount}
 			for ln in doc.lines
 		],
+	}
+
+
+def _display_price(doc, display_currency) -> dict:
+	"""An indicative grand total in the guest's currency (F034 carryover). It is not locked: the booking itself is
+	priced and invoiced in its own currency, and says so next to the figure."""
+	if not display_currency or display_currency == doc.currency:
+		return {}
+	if not frappe.db.exists("Currency", {"name": display_currency, "enabled": 1}):
+		frappe.throw(_("Unknown currency"))
+	from frappe_rental.services import currency_quote
+
+	rate = currency_quote.lookup_rate(doc.currency, display_currency, doc.from_datetime)
+	if rate <= 0:
+		return {}  # no rate on file: show the booking currency only
+	return {
+		"display_currency": display_currency,
+		"exchange_rate": rate,
+		"display_total": flt(flt(doc.grand_total) * rate, 2),
 	}
 
 
