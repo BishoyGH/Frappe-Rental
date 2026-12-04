@@ -6,6 +6,7 @@ local dates, so a Saturday arrival means Saturday where the unit is.
 
 import frappe
 from frappe import _
+from frappe.utils import cint, getdate
 
 from frappe_rental.services import pricing
 
@@ -25,9 +26,50 @@ def parse(value: str | None) -> set[str]:
 def validate_type(rtype) -> None:
 	parse(rtype.get("arrival_days"))
 	parse(rtype.get("departure_days"))
+	for row in rtype.get("stay_rules") or []:
+		if cint(row.min_days) < 0 or cint(row.max_days) < 0:
+			frappe.throw(_("Stay rule days cannot be negative"))
+		if cint(row.max_days) and cint(row.min_days) > cint(row.max_days):
+			frappe.throw(_("Stay rule minimum cannot exceed its maximum"))
+		if row.from_date and row.to_date and getdate(row.from_date) > getdate(row.to_date):
+			frappe.throw(_("Stay rule season ends before it starts"))
+
+
+def limits_for(rtype, arrival) -> tuple[int, int]:
+	"""(min_days, max_days) for an arrival date: the strictest of every matching Stay Rule row (0 = none)."""
+	arrival = getdate(arrival)
+	low, high = 0, 0
+	for row in rtype.get("stay_rules") or []:
+		if row.from_date and arrival < getdate(row.from_date):
+			continue
+		if row.to_date and arrival > getdate(row.to_date):
+			continue
+		if row.arrival_day and row.arrival_day != DAYS[arrival.weekday()]:
+			continue
+		low = max(low, cint(row.min_days))
+		if cint(row.max_days):
+			high = min(high, cint(row.max_days)) if high else cint(row.max_days)
+	return low, high
+
+
+def validate_stay_length(doc, rtype) -> None:
+	if not (rtype.get("stay_rules") or []):
+		return
+	start, end = pricing.local_range({"from_datetime": doc.from_datetime, "to_datetime": doc.to_datetime})
+	days = (end.date() - start.date()).days
+	low, high = limits_for(rtype, start.date())
+	if low and days < low:
+		frappe.throw(
+			_("{0} bookings starting {1} need at least {2} days").format(doc.rental_type, start.date(), low)
+		)
+	if high and days > high:
+		frappe.throw(
+			_("{0} bookings starting {1} allow at most {2} days").format(doc.rental_type, start.date(), high)
+		)
 
 
 def validate_booking(doc, rtype) -> None:
+	validate_stay_length(doc, rtype)
 	arrival, departure = parse(rtype.get("arrival_days")), parse(rtype.get("departure_days"))
 	if not (arrival or departure):
 		return

@@ -130,7 +130,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F005** Early check-in and late check-out requests with approve flow and fee. (M)
 - [ ] **F006** Booking amendment history with diff view and who changed what. (M)
 - [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
-- [ ] **F008** Minimum and maximum stay rules per season and per day of week. (M)
+- [x] **F008** Minimum and maximum stay rules per season and per day of week. (M) Rental Type table `stay_rules` (Rental Stay Rule: season dates, arrival weekday, min and max days); every matching row applies, strictest wins.
 - [x] **F009** Turnover-day restrictions (arrival and departure only on set weekdays). (S)
 - [x] **F010** Booking source tracking (walk-in, web, phone, partner) with filter. (S) Source filter, column and grouping on the bookings list.
 - [x] **F011** Internal notes and @mentions on bookings. (S) Notes are comments (shown in activity); `@email` mentions notify users who can read the booking.

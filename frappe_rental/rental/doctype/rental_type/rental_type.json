@@ -14,6 +14,7 @@
   "max_duration",
   "arrival_days",
   "departure_days",
+  "stay_rules",
   "buffer_before",
   "buffer_after",
   "allow_quantity",
@@ -107,6 +108,13 @@
    "fieldtype": "Data",
    "label": "Departure Days",
    "description": "Weekdays a booking may end, e.g. Sat,Sun. Empty means any day."
+  },
+  {
+   "fieldname": "stay_rules",
+   "fieldtype": "Table",
+   "label": "Stay Rules",
+   "options": "Rental Stay Rule",
+   "description": "Minimum and maximum stay per season and arrival weekday. Every matching row applies."
   },
   {
    "default": "0",
