@@ -81,6 +81,14 @@ def own_booking(name: str):
 	return doc
 
 
+def waiver_offer(item: str) -> dict:
+	"""The deposit waiver fee percent offered for this published item (0 when none), for the booking flow (F067)."""
+	from frappe_rental.services import deposit_waiver
+
+	row = public_site._published(item)
+	return {"percent": deposit_waiver.percent(row.rental_type)}
+
+
 def extras(item: str) -> list[dict]:
 	"""Optional charges a customer may add to a booking of this published item."""
 	row = public_site._published(item)

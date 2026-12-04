@@ -9,6 +9,7 @@ API = pathlib.Path(__file__).resolve().parent.parent / "api"
 
 GUEST_METHODS = {
 	"checkout.extras",
+	"checkout.waiver_offer",
 	"checkout.start",
 	"public.items",
 	"public.quote",

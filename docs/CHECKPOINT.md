@@ -10,7 +10,7 @@ Last updated 2026-12-03 (after F121, F122, F187, F235). Read this first when pic
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
 ## Follow-up batch (2026-12-03, no-provider features)
-F043 credit auto-apply (setting `auto_apply_credit`), F019 quote link `/rental/quote/<token>`, F059 portal payment plan, F067 deposit waiver fee, F082 add-on shop (portal), F103 undo toast (`lib/undo.js`). New e2e spec `e2e/followups.spec.js`. Still open here: the waiver checkbox in the public booking flow, instalment-to-invoice link.
+F043 credit auto-apply (setting `auto_apply_credit`), F019 quote link `/rental/quote/<token>`, F059 portal payment plan, F067 deposit waiver fee, F082 add-on shop (portal), F103 undo toast (`lib/undo.js`). New e2e spec `e2e/followups.spec.js`. Waiver checkbox in the public booking flow done (`checkout.waiver_offer`). Still open here: instalment-to-invoice link.
 
 ## Working in several threads
 - Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
