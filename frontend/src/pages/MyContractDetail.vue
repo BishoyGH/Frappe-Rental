@@ -20,6 +20,8 @@
         <h2 class="mb-2 font-semibold">{{ __('Sign this contract') }}</h2>
         <div class="space-y-2">
           <FormControl v-model="signer" type="text" :label="__('Type your full name to sign')" data-testid="mc-signer" />
+          <label class="flex items-center gap-2 text-sm"><input v-model="draw" type="checkbox" data-testid="mc-draw" /> {{ __('Sign by drawing instead') }}</label>
+          <SignaturePad v-if="draw" v-model="drawn" />
           <template v-if="c.require_otp">
             <FormControl v-model="otp" type="text" :label="__('Signing code from your email')" data-testid="mc-otp" />
             <Button :label="__('Email me a code')" :loading="busy" data-testid="mc-send-otp" @click="run(() => api('contract.request_otp', { name }), __('Code sent'))" />
@@ -54,6 +56,7 @@
 <script setup>
 import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
+import SignaturePad from '../components/SignaturePad.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
 import { fmtDate } from '../lib/format'
@@ -65,6 +68,8 @@ const busy = ref(false)
 const error = ref('')
 const message = ref('')
 const signer = ref('')
+const draw = ref(false)
+const drawn = ref('')
 const otp = ref('')
 const problem = ref('')
 const pdfUrl = `/api/method/frappe_rental.api.portal.download_contract?name=${encodeURIComponent(props.name)}`
@@ -86,7 +91,14 @@ async function run(fn, done) {
 const load = async () => (c.value = await api('contract.my_contract', { name: props.name }))
 const sign = () =>
   run(async () => {
-    await api('contract.sign', { name: props.name, signer_name: signer.value, signature: signer.value, ...(otp.value ? { otp: otp.value } : {}) })
+    if (draw.value && !drawn.value) throw new Error(__('Draw your signature first'))
+    await api('contract.sign', {
+      name: props.name,
+      signer_name: signer.value,
+      signature: draw.value ? drawn.value : signer.value,
+      signature_type: draw.value ? 'Drawn' : 'Typed',
+      ...(otp.value ? { otp: otp.value } : {}),
+    })
     await load()
   }, __('Thank you. Your signature is recorded.'))
 const request = () =>

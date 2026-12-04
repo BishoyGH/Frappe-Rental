@@ -39,12 +39,13 @@
 
 	{% if error %}<div class="alert alert-warning" role="alert">{{ error }}</div>{% endif %}
 
+	<p class="small mb-1"><a href="{{ lite_url }}" data-testid="rentals-lite">{{ _("Show full version with photos") if lite else _("Low-bandwidth version without photos") }}</a></p>
 	<p class="text-muted" data-testid="rentals-count">{{ _("{0} results").format(result.total) }}</p>
 	<div class="row g-3">
 		{% for item in result["items"] %}
 		<div class="col-sm-6 col-lg-4" data-testid="rentals-card">
 			<a href="/{{ item.route }}" class="card h-100 text-reset text-decoration-none">
-				{% if item.image %}<img src="{{ item.image }}" alt="{{ item.item_name }}" class="card-img-top" loading="lazy" width="400" height="250" style="object-fit: cover">{% endif %}
+				{% if item.image and not lite %}<img src="{{ item.image }}" alt="{{ item.item_name }}" class="card-img-top" loading="lazy" width="400" height="250" style="object-fit: cover">{% endif %}
 				<div class="card-body">
 					<h2 class="h5 card-title">{{ item.item_name }}</h2>
 					<p class="card-text text-muted mb-1">{{ _(item.rental_type) }}{% if item.location %} · {{ item.location }}{% endif %}</p>

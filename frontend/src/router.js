@@ -34,6 +34,7 @@ const built = {
   Issues: () => import('./pages/IssuesPage.vue'),
   TimeRequests: () => import('./pages/TimeRequestsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
+  PricingRules: () => import('./pages/PricingRulesPage.vue'),
   Webhooks: () => import('./pages/WebhooksPage.vue'),
   DocumentQueue: () => import('./pages/DocumentQueuePage.vue'),
   Housekeeping: () => import('./pages/HousekeepingPage.vue'),

@@ -12,6 +12,10 @@
     <FormControl v-model="location" type="select" :options="opt(options.locations, __('Location: all'))" class="w-40" />
     <FormControl v-model="rentalType" type="select" :options="opt(options.rental_types, __('Type: all'))" class="w-40" data-testid="cal-type" />
     <FormControl v-model="startInput" type="date" class="w-40" data-testid="cal-start" />
+    <div class="flex gap-1" role="group" :aria-label="__('Zoom')" data-testid="cal-zoom">
+      <Button v-for="z in ZOOMS" :key="z.days" size="sm" :variant="span === z.days ? 'solid' : 'subtle'" :label="__(z.label)" :aria-pressed="span === z.days" :data-testid="`cal-zoom-${z.days}`" @click="span = z.days" />
+    </div>
+    <label class="flex items-center gap-1.5 text-sm"><input v-model="grouped" type="checkbox" data-testid="cal-group" /> {{ __('Group by location') }}</label>
     <span class="text-sm text-ink-gray-5">{{ __('Drag across empty days to book. Drag a draft or held booking to move it.') }}</span>
   </div>
 
@@ -26,7 +30,9 @@
         {{ d.getDate() }}<br />{{ d.toLocaleDateString(undefined, { weekday: 'short' }) }}
       </div>
 
-      <template v-for="u in units" :key="u.name">
+      <template v-for="(u, ri) in rows" :key="u.header ? `h-${ri}` : u.name">
+        <div v-if="u.header" class="col-span-full border-t bg-surface-gray-1 px-2 py-1 text-sm font-semibold text-ink-gray-7" data-testid="cal-group-header">{{ u.header }}</div>
+        <template v-else>
         <div class="truncate border-t px-2 py-2 font-medium text-ink-gray-8" data-testid="cal-row" :data-unit="u.name">
           <span class="mr-1 inline-block h-2 w-2 rounded-full" :class="UNIT_DOT[u.status] || 'bg-gray-300'" :title="__(u.status || '')" data-testid="unit-status"></span>{{ u.unit_name }}<small class="block truncate font-normal text-ink-gray-5">{{ u.item_name }}</small>
         </div>
@@ -63,6 +69,7 @@
             {{ e.label }}
           </div>
         </div>
+        </template>
       </template>
     </div>
     <p v-if="!loading && !units.length" class="py-10 text-center text-ink-gray-5">{{ __('No units match these filters.') }}</p>
@@ -93,7 +100,14 @@ import { api } from '../lib/api'
 import { addDays, parseDt, startOfDay, toDt } from '../lib/format'
 import { __ } from '../lib/translate'
 
-const DAYS = 14
+const ZOOMS = [
+  { days: 7, label: 'Week' },
+  { days: 14, label: '2 weeks' },
+  { days: 30, label: 'Month' },
+]
+const span = ref(14)
+const DAYS = computed(() => span.value)
+const grouped = ref(false)
 const DAY_MS = 86400000
 const EVENT_CLASS = {
   Draft: 'bg-gray-200 text-gray-700',
@@ -112,8 +126,8 @@ const startInput = computed({
   get: () => toDt(start.value).slice(0, 10),
   set: (v) => v && goto(startOfDay(parseDt(`${v} 00:00:00`))),
 })
-const days = computed(() => Array.from({ length: DAYS }, (_, i) => addDays(start.value, i)))
-const end = computed(() => addDays(start.value, DAYS))
+const days = computed(() => Array.from({ length: DAYS.value }, (_, i) => addDays(start.value, i)))
+const end = computed(() => addDays(start.value, DAYS.value))
 const location = ref('')
 const rentalType = ref('')
 const options = reactive({ locations: [], rental_types: [] })
@@ -151,7 +165,20 @@ async function load() {
     loading.value = false
   }
 }
-watch([start, location, rentalType], load)
+const rows = computed(() => {
+  if (!grouped.value) return units.value
+  const out = []
+  let current
+  for (const u of units.value) {
+    if (u.location !== current) {
+      current = u.location
+      out.push({ header: current || __('No location') })
+    }
+    out.push(u)
+  }
+  return out
+})
+watch([start, location, rentalType, span], load)
 onMounted(async () => {
   load()
   try {
@@ -166,8 +193,8 @@ const COLOURS = { Red: '#dc2626', Orange: '#ea580c', Yellow: '#ca8a04', Green: '
 
 function barStyle(e) {
   const s = Math.max((parseDt(e.start) - start.value) / DAY_MS, 0)
-  const f = Math.min((parseDt(e.end) - start.value) / DAY_MS, DAYS)
-  const style = { left: `calc(${(s / DAYS) * 100}% + 2px)`, width: `calc(${(Math.max(f - s, 0.15) / DAYS) * 100}% - 4px)` }
+  const f = Math.min((parseDt(e.end) - start.value) / DAY_MS, DAYS.value)
+  const style = { left: `calc(${(s / DAYS.value) * 100}% + 2px)`, width: `calc(${(Math.max(f - s, 0.15) / DAYS.value) * 100}% - 4px)` }
   if (COLOURS[e.colour]) style.borderLeft = `4px solid ${COLOURS[e.colour]}`
   return style
 }
