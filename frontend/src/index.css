@@ -1,1 +1,42 @@
 @import 'frappe-ui/style.css';
+
+/* F196: high-contrast theme and reduced motion */
+.high-contrast {
+  --outline-gray-1: #000;
+  --outline-gray-2: #000;
+  --ink-gray-5: #1a1a1a;
+  --ink-gray-6: #111;
+  --ink-gray-7: #000;
+}
+.high-contrast :where(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+.high-contrast .border,
+.high-contrast .border-b,
+.high-contrast .border-t {
+  border-color: #000;
+}
+.high-contrast[data-theme='dark'] {
+  --outline-gray-1: #fff;
+  --outline-gray-2: #fff;
+  --ink-gray-5: #e5e5e5;
+  --ink-gray-6: #f0f0f0;
+  --ink-gray-7: #fff;
+}
+.high-contrast[data-theme='dark'] :where(button, a, input, select, textarea):focus-visible {
+  outline-color: #fff;
+}
+.high-contrast[data-theme='dark'] .border,
+.high-contrast[data-theme='dark'] .border-b,
+.high-contrast[data-theme='dark'] .border-t {
+  border-color: #fff;
+}
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

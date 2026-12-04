@@ -2,6 +2,7 @@ import { FrappeUI, setConfig, frappeRequest } from 'frappe-ui'
 import { createApp } from 'vue'
 import App from './App.vue'
 import { translatePlugin } from './lib/translate'
+import { applyAccess } from './lib/access'
 import { initTheme } from './lib/theme'
 import router from './router'
 import './index.css'
@@ -10,6 +11,7 @@ import './index.css'
 setConfig('resourceFetcher', frappeRequest)
 
 initTheme()
+applyAccess()
 
 createApp(App).use(router).use(translatePlugin).use(FrappeUI).mount('#app')
 
