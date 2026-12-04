@@ -18,6 +18,7 @@ ALERT_EVENTS = (
 	"contract_signed",
 	"contract_notice",
 	"unit_document_expiring",
+	"issue_reported",
 )
 
 REFERENCES = (
@@ -26,6 +27,7 @@ REFERENCES = (
 	"Rental Housekeeping Task",
 	"Rental Booking",
 	"Rental Unit",
+	"Rental Issue",
 )
 
 DEFAULT_RULES = (
@@ -41,6 +43,8 @@ DEFAULT_RULES = (
 	("contract_notice", "Rental Manager"),
 	("unit_document_expiring", "Rental Manager"),
 	("unit_document_expiring", "Rental Agent"),
+	("issue_reported", "Rental Manager"),
+	("issue_reported", "Rental Agent"),
 )
 
 
@@ -54,6 +58,7 @@ def subject(event: str, log) -> str:
 		"contract_signed": _("Contract signed: {0}"),
 		"contract_notice": _("Contract notice period started: {0}"),
 		"unit_document_expiring": _("Unit document expiring: {0}"),
+		"issue_reported": _("Issue reported by a customer: {0}"),
 	}[event].format(ref)
 
 

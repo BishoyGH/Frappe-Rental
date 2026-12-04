@@ -24,6 +24,7 @@ const built = {
   WriteOff: () => import('./pages/WriteOffPage.vue'),
   ActivityFeed: () => import('./pages/ActivityFeedPage.vue'),
   UnitExpiry: () => import('./pages/UnitExpiryPage.vue'),
+  Issues: () => import('./pages/IssuesPage.vue'),
   DocumentQueue: () => import('./pages/DocumentQueuePage.vue'),
   Housekeeping: () => import('./pages/HousekeepingPage.vue'),
   System: () => import('./pages/SystemPage.vue'),

@@ -40,6 +40,7 @@ export const sections = [
       { label: 'Price vs demand', route: 'PriceDemand', icon: 'layout-dashboard' },
       { label: 'Activity feed', route: 'ActivityFeed', icon: 'layout-dashboard' },
       { label: 'Unit expiry', route: 'UnitExpiry', icon: 'calendar-range' },
+      { label: 'Customer issues', route: 'Issues', icon: 'file-text' },
       { label: 'Document verification', route: 'DocumentQueue', icon: 'file-text' },
       { label: 'Housekeeping', route: 'Housekeeping', icon: 'file-text' },
       { label: 'System status', route: 'System', icon: 'settings-2' },
