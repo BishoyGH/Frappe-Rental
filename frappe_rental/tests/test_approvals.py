@@ -23,7 +23,7 @@ class TestApprovals(FrappeTestCase):
 		self.assertTrue(approvals.needs_approval("Refund", 100.5))
 		self.assertFalse(approvals.needs_approval("Refund", 500, roles=["Rental Manager"]))
 		self.assertTrue(approvals.needs_approval("Refund", 500))
-		self.assertFalse(approvals.needs_approval("Discount", 500))  # no limit for discounts yet
+		self.assertFalse(approvals.needs_approval("Discount", 500))  # no discount limit set
 
 	def test_request_decide_and_cover_one_refund(self):
 		agent = staff_user("Rental Agent")
@@ -68,3 +68,29 @@ class TestApprovals(FrappeTestCase):
 		self.assertEqual(approvals.is_approved("Refund", 120, "Rental Deposit", "RDEP-Y", agent), name)
 		self.assertIsNone(approvals.is_approved("Refund", 200, "Rental Deposit", "RDEP-Y", agent))
 		self.assertIsNone(approvals.is_approved("Refund", 120, "Rental Deposit", "RDEP-Y", other))
+
+	def test_discount_over_limit_needs_cover(self):
+		from types import SimpleNamespace
+
+		frappe.db.set_single_value("Rental Settings", "discount_approval_limit", 20)
+		self.addCleanup(frappe.db.set_single_value, "Rental Settings", "discount_approval_limit", 0)
+		agent = staff_user("Rental Agent")
+		frappe.set_user(agent)
+
+		def booking(pct, new=False):
+			line = SimpleNamespace(discount_pct=pct, discount_amount=pct)
+			return SimpleNamespace(lines=[line], is_new=lambda: new, name="RB-DISC")
+
+		approvals.enforce_discount(booking(20))  # at the limit
+		for doc in (booking(25), booking(25, new=True)):
+			with self.assertRaises(frappe.ValidationError):
+				approvals.enforce_discount(doc)
+		name = api.request_approval("Discount", 25, "Loyal client", "Rental Booking", "RB-DISC")["name"]
+		frappe.set_user("Administrator")
+		api.decide_approval(name, 1)
+		frappe.set_user(agent)
+		approvals.enforce_discount(booking(25))
+		with self.assertRaises(frappe.ValidationError):  # approval covers 25, not 30
+			approvals.enforce_discount(booking(30))
+		frappe.set_user("Administrator")
+		approvals.enforce_discount(booking(90, new=True))  # approvers are not held to the limit

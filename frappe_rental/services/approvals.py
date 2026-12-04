@@ -5,8 +5,10 @@ Admin other than the requester approves or rejects it (an Admin may decide their
 (``approval_requested``, ``approval_decided``). An approved request is tied to one reference document and an
 amount: ``is_approved`` tells the action it covers, and ``consume`` marks it Used so one approval cannot
 authorise a second refund. Deposit refunds above ``refund_approval_threshold`` already use this (``deposits.refund``
-accepts a covering approval in place of the approver role). Discount and write-off limits are checked by the
-caller through ``needs_approval``; wiring those two into the booking discount and write-off wizard is deferred.
+accepts a covering approval in place of the approver role). A booking whose manual discount is above
+``discount_approval_limit`` percent is refused on save until a covering Discount approval exists (``enforce_discount``),
+and the write-off wizard clears a balance above ``write_off_limit`` only with a covering Write-off approval for that
+invoice, which it uses up (``write_off.write_off``).
 """
 
 import frappe
@@ -18,7 +20,11 @@ from frappe_rental.services import events
 DOCTYPE = "Rental Approval Request"
 KINDS = ("Refund", "Discount", "Write-off")
 APPROVERS = {"Rental Admin", "Rental Manager", "System Manager"}
-LIMIT_FIELDS = {"Refund": "refund_approval_threshold", "Write-off": "write_off_limit"}
+LIMIT_FIELDS = {
+	"Refund": "refund_approval_threshold",
+	"Write-off": "write_off_limit",
+	"Discount": "discount_approval_limit",
+}
 
 
 def limit(kind: str) -> float:
@@ -34,6 +40,24 @@ def needs_approval(kind: str, amount, roles=None) -> bool:
 	"""True when ``amount`` is over the limit and the user has no approver role. No limit set, no approval."""
 	top = limit(kind)
 	return top > 0 and flt(amount) > top and not is_approver(roles)
+
+
+def enforce_discount(doc) -> None:
+	"""Refuse a booking whose largest line discount is over the limit unless an approver's OK covers it."""
+	top = limit("Discount")
+	if top <= 0 or is_approver():
+		return
+	worst = max((flt(line.discount_pct) for line in doc.lines or []), default=0)
+	if worst <= top:
+		return
+	amount = sum(flt(line.discount_amount) for line in doc.lines)
+	if not doc.is_new() and is_approved("Discount", amount, "Rental Booking", doc.name):
+		return
+	frappe.throw(
+		_("A discount of {0}% is above the {1}% limit. Ask a manager to approve it first.").format(
+			flt(worst), flt(top)
+		)
+	)
 
 
 def request(

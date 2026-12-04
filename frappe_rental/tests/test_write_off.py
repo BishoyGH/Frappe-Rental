@@ -51,6 +51,21 @@ class TestWriteOff(FrappeTestCase):
 			write_off.limit(1000), flt(frappe.db.get_single_value("Rental Settings", "write_off_limit"))
 		)
 
+	def test_over_limit_balance_needs_approved_request_once(self):
+		from frappe_rental.services import approvals
+
+		frappe.db.delete("Rental Approval Request")
+		name = self.invoice_with_balance(50)
+		approvals.request("Write-off", 50, "Customer bankrupt", "Sales Invoice", name)
+		self.assertEqual(write_off.write_off([name])["skipped"], [name])  # still pending
+		request = frappe.db.get_value("Rental Approval Request", {"reference_name": name}, "name")
+		approvals.decide(request, True, "ok")
+		self.assertIn(name, [r["name"] for r in write_off.candidates()])
+		out = write_off.write_off([name])
+		self.assertEqual((out["total"], out["skipped"]), (50, []))
+		self.assertEqual(frappe.db.get_value("Rental Approval Request", request, "status"), "Used")
+		self.assertEqual(flt(frappe.db.get_value("Sales Invoice", name, "outstanding_amount")), 0)
+
 	def test_needs_staff_role(self):
 		user = "writeoff-guest@example.com"
 		if not frappe.db.exists("User", user):

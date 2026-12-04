@@ -21,6 +21,7 @@
   "deposit_forfeiture_income_account",
   "write_off_account",
   "write_off_limit",
+  "discount_approval_limit",
   "rented_out_warehouse",
   "submit_scheduled_invoices",
   "payments_section",
@@ -194,6 +195,12 @@
    "fieldtype": "Currency",
    "label": "Write-off Limit",
    "description": "Largest balance one invoice may be written off with the wizard. 0 turns the wizard off."
+  },
+  {
+   "fieldname": "discount_approval_limit",
+   "fieldtype": "Percent",
+   "label": "Discount approval limit (%)",
+   "description": "A booking discount above this percent needs an approved request from a Rental Manager or Rental Admin. Leave empty for no limit."
   },
   {
    "fieldname": "rented_out_warehouse",

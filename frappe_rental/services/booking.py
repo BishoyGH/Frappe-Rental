@@ -8,7 +8,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import deposit_waiver, discount_rules, pricing, rounding, stay_rules
+from frappe_rental.services import approvals, deposit_waiver, discount_rules, pricing, rounding, stay_rules
 from frappe_rental.services import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
@@ -153,6 +153,7 @@ def apply_pricing(doc) -> None:
 		0 if doc.get("deposit_waived") else deposit_amount(doc.rental_type, doc.grand_total, precision)
 	)
 	doc.balance = flt(doc.grand_total - flt(doc.deposit_paid), precision)
+	approvals.enforce_discount(doc)
 
 
 def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
