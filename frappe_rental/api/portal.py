@@ -4,7 +4,8 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from frappe_rental.services import contract_views, portal
+from frappe_rental.services import addons, contract_views, portal
+from frappe_rental.services.idempotency import idempotent
 
 
 def _signed_in() -> None:
@@ -96,3 +97,18 @@ def extension_quote(name: str, to_datetime: str) -> dict:
 	"""Price of extending my booking to a later end, shown before asking (F087)."""
 	_signed_in()
 	return portal.extension_quote(name, to_datetime)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def addons_offered(name: str) -> dict:
+	"""Extras I can still buy for my booking, and the ones I already bought (F082)."""
+	_signed_in()
+	return addons.offered(name)
+
+
+@frappe.whitelist(methods=["POST"])
+@rate_limit(limit=20, seconds=60)
+@idempotent
+def buy_addon(name: str, charge: str, qty: int = 1) -> dict:
+	_signed_in()
+	return addons.buy(name, charge, int(qty))

@@ -263,6 +263,7 @@ def start(data: dict) -> dict:
 			"to_datetime": end_at,
 			"source": "Portal",
 			"coupon_code": data.get("coupon_code") or None,
+			"deposit_waived": 1 if frappe.parse_json(data.get("waive_deposit") or 0) else 0,
 			"lines": [{"rental_item": item.name, "qty": flt(data.get("qty")) or 1}],
 		}
 	)
@@ -270,6 +271,8 @@ def start(data: dict) -> dict:
 	booking_service.apply_pricing(doc)
 	for row in _extra_rows(item, list(data.get("extras") or []), doc):
 		doc.append("charges", row)
+	if doc.deposit_waived:
+		booking_service.apply_pricing(doc)  # the waiver fee also covers the extras just added
 	with _as_system():  # the customer's own booking: customer set from the session above
 		doc.insert()
 		lifecycle.place_hold(doc)

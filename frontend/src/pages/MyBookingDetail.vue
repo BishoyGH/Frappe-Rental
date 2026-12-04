@@ -35,6 +35,29 @@
         </div>
       </section>
 
+      <section v-if="b.payment_plan" class="mt-4" data-testid="mb-plan">
+        <h2 class="mb-2 font-semibold">{{ __('Payment plan') }}</h2>
+        <p class="mb-2 text-sm text-ink-gray-6">{{ __('Paid {0} of {1}. Still to pay {2}.', [money(b.payment_plan.paid), money(b.payment_plan.total), money(b.payment_plan.balance)]) }}</p>
+        <div v-for="r in b.payment_plan.instalments" :key="r.idx" class="flex items-center justify-between border-b py-1.5" data-testid="mb-plan-row">
+          <span>{{ fmtDate(r.due_date) }}</span>
+          <span class="flex items-center gap-3">
+            <span>{{ money(r.amount) }}</span>
+            <Badge :label="__(r.status)" :theme="r.status === 'Paid' ? 'green' : r.status === 'Overdue' ? 'red' : 'gray'" />
+          </span>
+        </div>
+      </section>
+
+      <section v-if="shop && (shop.can_buy || shop.bought.length)" class="mt-4" data-testid="mb-shop">
+        <h2 class="mb-2 font-semibold">{{ __('Add-ons') }}</h2>
+        <div v-for="e in shop.extras" :key="e.charge" class="flex items-center justify-between border-b py-1.5" data-testid="mb-addon">
+          <span>{{ e.label }} <span class="text-sm text-ink-gray-5">{{ e.blurb }}</span></span>
+          <Button size="sm" :label="__('Add')" :loading="busy" :data-testid="`mb-addon-add-${e.charge}`" @click="buyAddon(e)" />
+        </div>
+        <div v-for="x in shop.bought" :key="x.name" class="flex justify-between py-1 text-sm text-ink-gray-6" data-testid="mb-addon-bought">
+          <span>{{ x.description }}</span><span>{{ money(x.amount) }} · {{ __(x.status) }}</span>
+        </div>
+      </section>
+
       <section v-if="b.documents.length" class="mt-4">
         <h2 class="mb-2 font-semibold">{{ __('Documents') }}</h2>
         <a v-for="d in b.documents" :key="d.ref" :href="downloadUrl(d)" class="me-4 text-ink-blue-3 hover:underline" data-testid="mb-doc">{{ d.label }}</a>
@@ -102,6 +125,7 @@ const busy = ref(false)
 const error = ref('')
 const message = ref('')
 const preview = ref(null)
+const shop = ref(null)
 const from = ref('')
 const to = ref('')
 const rating = ref(0)
@@ -134,7 +158,12 @@ async function run(fn, done) {
   }
 }
 
-const load = () => run(async () => show(await api('portal.detail', { name: props.name })))
+const load = () =>
+  run(async () => {
+    show(await api('portal.detail', { name: props.name }))
+    shop.value = await api('portal.addons_offered', { name: props.name })
+  })
+const buyAddon = (e) => run(async () => (shop.value = await api('portal.buy_addon', { name: props.name, charge: e.charge, qty: 1 })), __('Added. It will be on your next invoice.'))
 const change = () => run(async () => show(await api('portal.change', { name: props.name, from_datetime: toServer(from.value), to_datetime: toServer(to.value) })), __('Dates changed'))
 const showPreview = () => run(async () => (preview.value = await api('portal.cancel_preview', { name: props.name })))
 const cancel = () =>

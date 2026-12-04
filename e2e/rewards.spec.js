@@ -19,7 +19,7 @@ test('gift cards: issue a card, then cancel it', async ({ page }) => {
   const row = page.getByTestId('gc-row').filter({ hasText: code })
   await expect(row).toContainText('Active')
   await row.getByTestId('gc-cancel').click()
-  await expect(row).toContainText('Cancelled')
+  await expect(row).toContainText('Cancelled', { timeout: 15000 }) // held back 6 seconds for the undo toast (F103)
 })
 
 test('quotes: a draft is sent, then accepted', async ({ page, api }) => {

@@ -143,6 +143,7 @@ def detail(name: str) -> dict:
 			order_by="creation desc",
 		)
 		documents = _documents(doc, invoices)
+		plan = _payment_plan(name)
 	can = _can(doc)
 	review = _review(doc)
 	return {
@@ -151,10 +152,29 @@ def detail(name: str) -> dict:
 		"can_review": doc.docstatus == 1 and doc.status in REVIEWABLE and not review,
 		"invoices": invoices,
 		"payments": payments,
+		"payment_plan": plan,
 		"documents": documents,
 		"balance_due": sum(flt(i["outstanding_amount"]) for i in invoices if not i["is_return"]),
 		"can_change": can["change"],
 		"can_cancel": can["cancel"],
+	}
+
+
+def _payment_plan(booking: str) -> dict | None:
+	"""The instalment plan on my booking, read-only (F059 portal view). Caller has checked ownership."""
+	name = frappe.db.get_value("Rental Payment Plan", {"booking": booking, "status": ["!=", "Cancelled"]})
+	if not name:
+		return None
+	plan = frappe.get_doc("Rental Payment Plan", name)
+	return {
+		"status": plan.status,
+		"total": flt(plan.total),
+		"paid": flt(plan.paid),
+		"balance": flt(plan.balance),
+		"instalments": [
+			{"idx": r.idx, "due_date": r.due_date, "amount": flt(r.amount), "status": r.status}
+			for r in plan.instalments
+		],
 	}
 
 

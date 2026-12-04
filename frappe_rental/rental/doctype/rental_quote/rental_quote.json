@@ -16,6 +16,7 @@
   "section_1",
   "total",
   "booking",
+  "access_token",
   "note"
  ],
  "fields": [
@@ -80,6 +81,15 @@
    "label": "Valid Until",
    "read_only": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "access_token",
+   "fieldtype": "Data",
+   "label": "Access Token",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "description": "Secret in the customer's accept link"
   },
   {
    "fieldname": "section_1",

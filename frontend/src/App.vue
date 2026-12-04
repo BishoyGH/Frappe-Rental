@@ -1,4 +1,5 @@
 <template>
+  <UndoToast />
   <div v-if="route.meta.public" class="min-h-screen w-full bg-surface-white text-ink-gray-9">
     <router-view />
   </div>
@@ -15,6 +16,7 @@
 import { useRoute } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
 import CommandPalette from './components/CommandPalette.vue'
+import UndoToast from './components/UndoToast.vue'
 
 const route = useRoute()
 </script>

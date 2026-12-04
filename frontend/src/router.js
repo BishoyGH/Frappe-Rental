@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { pages } from './nav'
 import Placeholder from './pages/Placeholder.vue'
+import { flushPending } from './lib/undo'
 
 const slug = (label) => label.toLowerCase().replace(/\s+/g, '-')
 const built = {
@@ -117,6 +118,13 @@ const routes = [
     meta: { title: 'My booking', public: true },
   },
   {
+    path: '/quote/:token',
+    name: 'QuoteLink',
+    component: () => import('./pages/QuoteLink.vue'),
+    props: true,
+    meta: { title: 'Your quote', public: true },
+  },
+  {
     path: '/my-account',
     name: 'MyAccount',
     component: () => import('./pages/MyAccount.vue'),
@@ -126,6 +134,9 @@ const routes = [
 ]
 
 const router = createRouter({ history: createWebHistory('/rental'), routes })
+router.beforeEach(async () => {
+  await flushPending() // an action still waiting for its Undo runs before the next screen loads (F103)
+})
 router.afterEach((to) => {
   const title = to.params.name || to.meta.title
   document.title = title ? `${title} · Rental` : 'Rental'

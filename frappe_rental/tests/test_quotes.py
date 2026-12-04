@@ -76,3 +76,54 @@ class TestQuotes(FrappeTestCase):
 		quotes.send(name)
 		self.assertNotIn(name, [r["name"] for r in api.listing("Draft")])
 		self.assertEqual(sent_mail.call_args.kwargs["recipients"], ["quote-mail@example.com"])
+
+
+class TestQuoteLink(FrappeTestCase):
+	"""The customer's accept link: no login, only the secret token."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		cls.item = demo.make_demo()["items"]["Device"]
+
+	def sent(self, start="2029-11-03 10:00", end="2029-11-05 10:00"):
+		name = api.create_quote(make_customer(), self.item, start, end)["quote"]
+		quotes.send(name)
+		return name, frappe.db.get_value(quotes.DOCTYPE, name, "access_token")
+
+	def test_link_is_in_the_email_and_view_hides_staff_data(self):
+		with patch("frappe.sendmail") as sent_mail:
+			name = api.create_quote(make_customer(), self.item, "2029-11-10 10:00", "2029-11-12 10:00")[
+				"quote"
+			]
+			frappe.db.set_value(
+				"Customer", frappe.db.get_value(quotes.DOCTYPE, name, "customer"), "email_id", "q@example.com"
+			)
+			quotes.send(name)
+		token = frappe.db.get_value(quotes.DOCTYPE, name, "access_token")
+		self.assertGreaterEqual(len(token), 32)
+		self.assertIn(f"/rental/quote/{token}", sent_mail.call_args.kwargs["message"])
+		view = quotes.view_by_token(token)
+		self.assertTrue(view["can_respond"])
+		self.assertNotIn("note", view)
+		self.assertNotIn("access_token", view)
+
+	def test_guest_accepts_and_it_is_idempotent(self):
+		name, token = self.sent()
+		frappe.set_user("Guest")
+		try:
+			result = api.respond_by_token(token, 1)
+			again = api.respond_by_token(token, 0)  # a second click, even a decline, changes nothing
+		finally:
+			frappe.set_user("Administrator")
+		self.assertEqual(result["status"], "Converted")
+		self.assertEqual(again["status"], "Converted")
+		booking = frappe.db.get_value(quotes.DOCTYPE, name, "booking")
+		self.assertEqual(frappe.db.get_value("Rental Booking", booking, "docstatus"), 1)
+
+	def test_guest_declines_and_bad_tokens_fail(self):
+		name, token = self.sent("2029-11-20 10:00", "2029-11-22 10:00")
+		self.assertEqual(api.respond_by_token(token, 0)["status"], "Declined")
+		for bad in ("", "short", "x" * 40):
+			with self.assertRaises(frappe.DoesNotExistError):
+				api.view_by_token(bad)
