@@ -1,6 +1,6 @@
 # Checkpoint: Phase 7 (F001 to F250)
 
-Last updated 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
+Last updated 2026-12-04 (batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
 
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
@@ -45,6 +45,3 @@ Statement PDF and portal screen (F039), late-fee escalation (F040), repeat contr
 F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook).
 
 - Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.
-
-## Dropped features (2026-12-04)
-Bishoy's decision: every feature that needs an outside provider, account or keys is dropped and marked `[~]` ... "Dropped: needs outside provider" in TASKS.md (T54, F042, F057, F060, F063, F064, F066, F074, F110, F113, F139, F142, F144, F145, F150-F154, F164, F242-F244, F247). Do not build them. Remaining unticked `[ ]` features need no provider.
