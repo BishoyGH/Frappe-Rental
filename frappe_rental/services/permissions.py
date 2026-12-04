@@ -145,6 +145,12 @@ MATRIX = {
 		"Rental Agent": "rw",
 		"Rental Accountant": "r",
 	},
+	"Rental Customer Document": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rw",
+		"Rental Accountant": "r",
+	},
 	"Rental Card Hold": {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",
