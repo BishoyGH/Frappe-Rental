@@ -552,9 +552,64 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Approval Request",
+   "link_count": 0,
+   "link_to": "Rental Approval Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Time Request",
+   "link_count": 0,
+   "link_to": "Rental Time Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Booking Message",
+   "link_count": 0,
+   "link_to": "Rental Booking Message",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Webhook",
+   "link_count": 0,
+   "link_to": "Rental Webhook",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Webhook Delivery",
+   "link_count": 0,
+   "link_to": "Rental Webhook Delivery",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-04 12:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

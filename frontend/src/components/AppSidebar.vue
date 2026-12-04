@@ -4,9 +4,10 @@
     data-testid="sidebar"
   >
     <div class="mb-1.5 flex items-center gap-2 rounded p-1.5">
-      <div class="grid h-7 w-7 place-items-center rounded-md bg-gray-900 text-sm font-semibold text-white">R</div>
+      <img v-if="brand.logo" :src="brand.logo" :alt="brand.name" class="h-7 w-7 rounded-md object-contain" data-testid="brand-logo" />
+      <div v-else class="brand-mark grid h-7 w-7 place-items-center rounded-md bg-gray-900 text-sm font-semibold text-white">{{ brand.name.slice(0, 1).toUpperCase() }}</div>
       <div class="leading-tight">
-        <div class="text-base font-semibold">Rental</div>
+        <div class="text-base font-semibold" data-testid="brand-name">{{ brand.name }}</div>
         <div class="text-xs text-ink-gray-5">{{ boot.company }}</div>
       </div>
     </div>
@@ -66,6 +67,7 @@
 
 <script setup>
 import { Avatar } from 'frappe-ui'
+import { brand } from '../lib/brand'
 import LucideBadgeDollarSign from '~icons/lucide/badge-dollar-sign'
 import LucideBox from '~icons/lucide/box'
 import LucideCalendar from '~icons/lucide/calendar'

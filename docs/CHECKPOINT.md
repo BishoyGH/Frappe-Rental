@@ -9,6 +9,9 @@ Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
+## Batch S (2026-12-04, with screens)
+F005, F080, F088, F146, F147, F175, F190, F209. New DocTypes: Rental Approval Request, Rental Time Request, Rental Booking Message, Rental Webhook, Rental Webhook Delivery. API in `api/webhooks.py`, `approvals.py`, `time_requests.py`, `booking_messages.py`, `branding.py`; pages Webhooks, Approvals, Time requests, a Messages tab on the booking and on the portal booking, Branding in Settings. Every rental event now also feeds `webhooks.dispatch`. Scripts `bundle_budget.py` (CI) and `flaky_tracker.py`. Spec `e2e/batch-s.spec.js`. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
+
 ## Batch R (2026-12-04, with screens)
 Screens for earlier API-only features: contract tabs Service levels (F233), Sites (F236) and Escalation (F051); pages Provider payouts with self-billing statements and CSV (F234, F054) and Bulk contracts (F238). New: Blocks page (F013), Deferred revenue (F053), high-contrast and reduced-motion toggles (F196). API in `api/blocks.py` and `api/contract_ops.py`; spec `e2e/batch-r.spec.js`. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
 

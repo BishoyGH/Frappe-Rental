@@ -22,6 +22,13 @@ Business events are recorded as **Rental Event Log** rows. The unique `event_key
 | `review_requested` | daily: one day after a booking is returned (F115) | Rental Booking |
 | `contract_notice`, `contract_renewed`, `contract_ended` | renewal job (T44): notice period starts, auto-renewal, end without renewal | Rental Contract |
 | `contract_milestone` | daily job (F235): a contract milestone is due within its reminder window | Rental Contract |
+| `approval_requested`, `approval_decided` | a refund, discount or write-off approval is asked for or decided (F175) | Rental Approval Request |
+| `time_request_made`, `time_request_decided` | a customer asks for early check-in or late check-out; staff decide (F005) | Rental Time Request |
+| `booking_message_received` | a customer writes on a booking thread (F080) | Rental Booking Message |
+
+## Outgoing webhooks (F146, F147)
+
+Add endpoints in the staff app under Webhooks (or Desk > Rental Webhook). Each event above creates one **Rental Webhook Delivery** per endpoint whose event list matches (an empty list means all). The body is `{"id", "event", "created", "data"}`; `data` is the event payload. Headers: `X-Rental-Event`, `X-Rental-Delivery` (stable across retries: deduplicate on it), `X-Rental-Timestamp` and `X-Rental-Signature` = `sha256=` + HMAC-SHA256 of `<timestamp>.<raw body>` with the endpoint secret. Reject timestamps older than five minutes. A non-2xx answer marks the delivery Failed; staff can retry it, and the hourly job retries up to five times.
 
 ## Staff alerts
 

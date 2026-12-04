@@ -57,6 +57,7 @@
         <BillingTab v-else-if="tab === 'Billing'" :name="name" />
         <DepositDamageTab v-else-if="tab === 'Deposit & damage'" :name="name" @changed="load" />
         <PaymentPlanTab v-else-if="tab === 'Payment plan'" :name="name" />
+        <BookingMessages v-else-if="tab === 'Messages'" :name="name" staff />
         <template v-else-if="tab === 'Documents'">
           <LinkList :links="b.links" />
         </template>
@@ -99,6 +100,7 @@ import { Badge, Button, FormControl } from 'frappe-ui'
 import { defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import BillingTab from '../components/BillingTab.vue'
+import BookingMessages from '../components/BookingMessages.vue'
 import DepositDamageTab from '../components/DepositDamageTab.vue'
 import PageHeader from '../components/PageHeader.vue'
 import PaymentPlanTab from '../components/PaymentPlanTab.vue'
@@ -108,7 +110,7 @@ import { fmtDate, fmtMoney, fromNow } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
-const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Documents', 'Handover']
+const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Messages', 'Documents', 'Handover']
 const router = useRouter()
 const tab = ref('Overview')
 const b = ref(null)

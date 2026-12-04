@@ -46,6 +46,11 @@ EVENTS = (
 	"amendment_requested",
 	"amendment_decided",
 	"rent_escalation_notice",
+	"approval_requested",
+	"approval_decided",
+	"time_request_made",
+	"time_request_decided",
+	"booking_message_received",
 )
 
 
@@ -60,7 +65,14 @@ def emit(event: str, doc, key: str | None = None, extra: dict | None = None) -> 
 	event_key = f"{event}:{doc.doctype}:{doc.name}" + (f":{key}" if key else "")
 	if frappe.db.exists(LOG, {"event_key": event_key}):
 		return None
-	from frappe_rental.services import automation, chat_webhooks, customer_language, staff_alerts, whatsapp
+	from frappe_rental.services import (
+		automation,
+		chat_webhooks,
+		customer_language,
+		staff_alerts,
+		webhooks,
+		whatsapp,
+	)
 
 	customer = doc.get("customer")
 	log = frappe.get_doc(
@@ -85,6 +97,7 @@ def emit(event: str, doc, key: str | None = None, extra: dict | None = None) -> 
 		return None  # a parallel request fired it first
 	staff_alerts.dispatch(log)
 	chat_webhooks.dispatch(log)
+	webhooks.dispatch(log)
 	with customer_language.using(customer):
 		whatsapp.dispatch(log)
 	automation.run(log)

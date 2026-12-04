@@ -126,7 +126,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F002** ⭐ Group and multi-unit bookings: one booking, many units, split by guest or department. (M)
 - [x] **F003** Booking templates: save a line set (unit, extras, duration) and reuse it. (S) New DocType Rental Booking Template; `api.booking.save_template` and `create_from_template`; booking page has a Save as template panel; a New from template screen is still deferred.
 - [x] **F004** Quick rebook: "book again" from a past booking with new dates. (S) API plus a Book again panel on the booking page.
-- [ ] **F005** Early check-in and late check-out requests with approve flow and fee. (M)
+- [x] **F005** Early check-in and late check-out requests with approve flow and fee. (M) Rental Time Request DocType; customers ask on a confirmed or active booking (`api.time_requests`, up to 24 hours either side), staff approve with a fee (queued as a billable event, billed once) or decline; staff page "Time requests", portal section on the booking. Dates and availability are not changed.
 - [x] **F006** Booking amendment history with diff view and who changed what. (M) `api.booking.amendment_history` (services/amendments.py) lists field, line and charge changes from the Version log with read permission on the booking. Deferred: diff screen.
 - [ ] **F007** Overbooking mode: configurable overbook percentage per type with auto-resolve suggestions. (M)
 - [x] **F008** Minimum and maximum stay rules per season and per day of week. (M) Rental Type table `stay_rules` (Rental Stay Rule: season dates, arrival weekday, min and max days); every matching row applies, strictest wins.
@@ -206,7 +206,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F077** Multi-language public catalogue with per-language item text. (M)
 - [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
 - [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
-- [ ] **F080** Customer chat or message thread per booking. (M)
+- [x] **F080** Customer chat or message thread per booking. (M) Rental Booking Message DocType; thread per booking for the customer (portal booking page) and staff (new Messages tab on the booking), unread marks, event `booking_message_received` alerts. Not done: email notification of staff replies.
 - [x] **F081** Upsell step in the booking flow (extras, insurance). (S) Rental Charge `is_upsell` and `upsell_blurb`; the Extras step shows them first as recommended add-ons. Insurance as a bookable product is F067.
 - [x] **F082** Add-on shop: buy extras after booking. (M) `api.portal.addons_offered` and `buy_addon` (idempotency key, quantity 1 to 20): extras from the item's rate card are queued as billable events (type Other) on a confirmed or checked-out booking, so they join the next invoice. Portal booking page has an Add-ons section.
 - [x] **F083** Referral links with reward. (M) One code per customer (`Rental Referral`, `services/referrals.py`, `api.referral`); a new customer applies it before their first rental; the referrer gets `referral_reward` as credit (F043) once, when that rental is returned. Self-referral and repeat referrers are refused. Code, referrals and applying a friend's code show on `/rental/my-account` (when the reward is above zero). Deferred: shareable link landing page and sign-up form field.
@@ -214,8 +214,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F085** Portal: download invoices, receipts and contracts in one place. (S) `api.portal.documents`; the portal screen is deferred.
 - [x] **F086** Portal: report an issue during the rental, with photo. (M) Rental Issue DocType; customers report on a confirmed or active booking with an optional photo (`api.issues`), staff alert `issue_reported`, staff page "Customer issues" to resolve.
 - [x] **F087** Portal: request extension and see the price instantly. (M) `api.portal.extension_quote` shows the extra price and availability; submitting the extension request is deferred.
-- [ ] **F088** Branded white-label theme settings (logo, colours, domain). (M)
-
+- [x] **F088** Branded white-label theme settings (logo, colours, domain). (M) Brand name, logo link and accent colour in Rental Settings (Branding section, also in the staff Settings page); `www/rental.py` boot data carries them to the sidebar, page title and solid buttons. Custom domain is a hosting setting, not in the app.
 ### F. Staff app UX (89-108)
 
 - [x] **F089** ⭐ Real dashboard replacing the placeholder: today arrivals, departures, overdue, revenue, occupancy. (L)
@@ -278,8 +277,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F141** ⭐ Channel manager sync (iCal in and out, then OTA connector interface). (L) iCal in and out; OTA connector interface deferred.
 - [ ] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M)
-- [ ] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M)
-- [ ] **F147** Outgoing webhook UI with delivery log and retry. (M)
+- [x] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M) Event catalogue (`webhooks.catalogue`) and signed payloads: body `{id, event, created, data}`, headers X-Rental-Event, -Delivery, -Timestamp, -Signature (HMAC-SHA256 of `timestamp.body`); `webhooks.verify` shows the receiver side. Zapier and n8n take it as a plain catch hook.
+- [x] **F147** Outgoing webhook UI with delivery log and retry. (M) Rental Webhook and Rental Webhook Delivery DocTypes; endpoints with event filter and secret, delivery log, retry (manual and hourly, 5 tries), send test; staff page "Webhooks". URLs follow the chat webhook rules (https, public host, no redirects).
 - [ ] **F148** Public REST API keys with scopes and usage metering. (M)
 - [ ] **F149** OpenAPI spec and generated TypeScript client. (M)
 - [ ] **F155** ERPNext HR link: staff schedule vs handover load. (M)
@@ -307,7 +306,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F172** GDPR tools: export and erase a customer's data. (M) `services/gdpr.py`, `api.customer.export_data` and `erase_data` (System Manager or Rental Manager): export lists customer, consent, contacts, bookings, check-ins, credit, reviews; erase anonymises, removes contacts and ID files, refused while a booking is open, repeatable. Invoices and bookings stay. Deferred: staff screen.
 - [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
 - [x] **F174** IP allow-list for the staff app. (S) Rental Settings `staff_ip_allowlist` (addresses or CIDR); a `before_request` hook refuses staff-role users (not System Managers) on the rental API and desk from other addresses. A typo-only list is ignored so nobody is locked out.
-- [ ] **F175** Approval workflows (discount, refund, write-off over limits). (M)
+- [x] **F175** Approval workflows (discount, refund, write-off over limits). (M) Rental Approval Request DocType and `services/approvals.py`: a Refund, Discount or Write-off over the limit is asked for and a manager decides; `deposits.refund` accepts a covering approval (used once). Page "Approvals". Deferred: checking discount and write-off limits inside the booking discount and write-off wizard.
 - [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
 - [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
 - [ ] **F178** Secrets rotation helper for gateway keys. (S)
@@ -325,8 +324,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F187** Idempotency keys on all public POSTs. (S) `@idempotent` now on every record-creating POST (booking template, rebook, notes, waitlist, service requests, on top of create, checkout, payment request); guard test lists them.
 - [x] **F188** Lock monitoring for availability contention. (M) `services/lock_monitor.py` times the unit lock in availability; slow waits, deadlocks and timeouts per day and per unit on the System status page.
 - [x] **F189** Database maintenance command (reindex, vacuum). (S) `bench rental-db-maintenance` runs ANALYZE on rental tables; reindex and vacuum left to the DBA.
-- [ ] **F190** Bundle size budget and lazy loaded routes. (S)
-
+- [x] **F190** Bundle size budget and lazy loaded routes. (S) `scripts/bundle_budget.py` with budgets in `ci/bundle-budget.json`, run in the CI lint job after the frontend build; every route was already a lazy chunk.
 ### M. Accessibility and i18n (191-200)
 
 - [ ] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M)
@@ -350,7 +348,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F206** Storybook for shared Vue components. (M)
 - [x] **F207** Compat shim inventory report in CI. (S) `scripts/compat_inventory.py` (`--check`); CI step deferred.
 - [ ] **F208** API contract tests from OpenAPI. (M)
-- [ ] **F209** Flaky-test tracker. (S)
+- [x] **F209** Flaky-test tracker. (S) `scripts/flaky_tracker.py`: records failed tests from a log into `docs/FLAKY.md` (only the ones that passed on re-run) and reports the worst offenders.
 - [x] **F210** Changelog automation from commit messages. (S) `scripts/changelog.py`; release workflow hook deferred.
 
 ### O. Onboarding and documentation (211-218)

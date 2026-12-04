@@ -78,6 +78,16 @@
         </template>
       </section>
 
+      <section v-if="['Confirmed', 'Checked Out'].includes(b.status)" class="mt-4" data-testid="mb-time-requests">
+        <h2 class="mb-2 font-semibold">{{ __('Early check-in or late check-out') }}</h2>
+        <TimeRequests :name="name" />
+      </section>
+
+      <section v-if="b.status !== 'Cancelled'" class="mt-4" data-testid="mb-messages">
+        <h2 class="mb-2 font-semibold">{{ __('Messages') }}</h2>
+        <BookingMessages :name="name" />
+      </section>
+
       <section v-if="b.can_review || b.review" class="mt-4" data-testid="mb-review">
         <h2 class="mb-2 font-semibold">{{ __('Your review') }}</h2>
         <div v-if="b.review" data-testid="mb-review-done">
@@ -128,7 +138,9 @@
 import { Badge, Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import BookingMessages from '../components/BookingMessages.vue'
 import StatusBadge from '../components/StatusBadge.vue'
+import TimeRequests from '../components/TimeRequests.vue'
 import { api } from '../lib/api'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'

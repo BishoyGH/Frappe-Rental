@@ -169,6 +169,32 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Rental Approval Request": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Time Request": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Booking Message": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Webhook": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "r",
+	},
+	"Rental Webhook Delivery": {
+		"Rental Admin": "rw",
+		"Rental Manager": "r",
+	},
 	"Rental Issue": {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",
