@@ -121,6 +121,7 @@ def listing(status: str = "Pending") -> list[dict]:
 		fields=[
 			"name",
 			"kind",
+			"status",
 			"amount",
 			"reason",
 			"reference_doctype",

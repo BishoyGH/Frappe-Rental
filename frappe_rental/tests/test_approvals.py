@@ -46,6 +46,7 @@ class TestApprovals(FrappeTestCase):
 
 		frappe.set_user(manager)
 		self.assertTrue(api.approval_list()["can_decide"])
+		self.assertEqual(api.approval_list()["rows"][0]["status"], "Pending")
 		with self.assertRaises(frappe.ValidationError):
 			api.decide_approval(name, 0)  # rejecting needs a reason
 		self.assertEqual(api.decide_approval(name, 1, "ok")["status"], "Approved")
