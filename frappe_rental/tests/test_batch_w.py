@@ -206,3 +206,115 @@ class TestOverbooking(FrappeTestCase):
 		_, strict = self.t13.make_unit("W Pool Strict", quantity_available=10)
 		av.reserve_booking(self.t13.fake_booking(strict, start, end, qty=10, rental_type="W Pool Strict"))
 		self.assertFalse(av.is_available(strict, start, end, qty=1, rental_type="W Pool Strict"))
+
+
+class TestBookingTools(FrappeTestCase):
+	"""F015: split and merge on draft and held bookings, reusing the T18 booking fixtures."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		from frappe_rental.compat.erpnext import ensure_setup_complete
+		from frappe_rental.services.setup import create_defaults
+		from frappe_rental.tests.test_lifecycle import make_type
+		from frappe_rental.tests.utils import make_customer
+
+		company = ensure_setup_complete()
+		create_defaults()
+		currency = frappe.db.get_value("Company", company, "default_currency")
+		if not frappe.db.exists("Rental Rate Card", "W Card"):
+			frappe.get_doc(
+				{
+					"doctype": "Rental Rate Card",
+					"card_name": "W Card",
+					"currency": currency,
+					"rates": [{"time_unit": "Day", "rate": 100}],
+				}
+			).insert()
+		cls.rtype = make_type("W Kit Type", requires_hold=0)
+		cls.customer = make_customer()
+		cls.item = (
+			frappe.get_doc(
+				{
+					"doctype": "Rental Item",
+					"item_name": "W Kit",
+					"rental_type": cls.rtype,
+					"rate_card": "W Card",
+				}
+			)
+			.insert()
+			.name
+		)
+
+	def unit(self):
+		from frappe.utils import random_string
+
+		return (
+			frappe.get_doc(
+				{"doctype": "Rental Unit", "unit_name": f"W {random_string(6)}", "rental_item": self.item}
+			)
+			.insert()
+			.name
+		)
+
+	def create(self, start, end, hold=0):
+		from frappe_rental.api import booking as api
+
+		return api.create(
+			{
+				"customer": self.customer,
+				"rental_type": self.rtype,
+				"from_datetime": start,
+				"to_datetime": end,
+				"lines": [{"rental_item": self.item, "rental_unit": self.unit()}],
+			},
+			hold=hold,
+		)["name"]
+
+	tearDown = lambda self: frappe.set_user("Administrator")  # noqa: E731
+
+	def two_line_booking(self, hold=0, start="2031-05-01 10:00", end="2031-05-03 10:00"):
+
+		name = self.create(start, end, hold=hold)
+		doc = frappe.get_doc("Rental Booking", name)
+		doc.append("lines", {"rental_item": self.item, "rental_unit": self.unit(), "qty": 1})
+		doc.save()
+		return name
+
+	def test_split_then_merge_back(self):
+		from frappe_rental.api import booking as api
+
+		name = self.two_line_booking()
+		self.assertIn("split_merge", api.get_detail(name)["actions"])
+		with self.assertRaises(frappe.ValidationError):
+			api.split_booking(name, "[]")
+		with self.assertRaises(frappe.ValidationError):
+			api.split_booking(name, "[1, 2]")  # at least one line stays
+		with self.assertRaises(frappe.ValidationError):
+			api.split_booking(name, "[7]")
+		out = api.split_booking(name, "[2]")
+		self.assertEqual(len(frappe.get_doc("Rental Booking", name).lines), 1)
+		new = frappe.get_doc("Rental Booking", out["new_booking"])
+		self.assertEqual(
+			(len(new.lines), new.customer), (1, frappe.db.get_value("Rental Booking", name, "customer"))
+		)
+		self.assertGreater(new.net_total, 0)
+
+		api.merge_booking(name, new.name)
+		self.assertEqual(len(frappe.get_doc("Rental Booking", name).lines), 2)
+		self.assertEqual(frappe.db.get_value("Rental Booking", new.name, "status"), "Cancelled")
+		with self.assertRaises(frappe.ValidationError):  # a cancelled booking cannot be merged again
+			api.merge_booking(name, new.name)
+
+	def test_held_split_keeps_both_held_and_merge_needs_same_dates(self):
+		from frappe_rental.api import booking as api
+
+		held = self.two_line_booking(hold=1)
+		out = api.split_booking(held, "[1]")
+		self.assertEqual(frappe.db.get_value("Rental Booking", out["new_booking"], "status"), "Hold")
+		self.assertEqual(frappe.db.get_value("Rental Booking", held, "status"), "Hold")
+		other = self.create("2031-06-01 10:00", "2031-06-03 10:00")
+		with self.assertRaises(frappe.ValidationError):
+			api.merge_booking(held, other)
+		with self.assertRaises(frappe.ValidationError):
+			api.merge_booking(held, held)

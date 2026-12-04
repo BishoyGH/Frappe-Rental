@@ -174,6 +174,7 @@ def get_detail(doc) -> dict:
 	out["customer_name"] = frappe.db.get_value("Customer", doc.customer, "customer_name") or doc.customer
 	out["lines"] = [
 		{
+			"idx": ln.idx,
 			"rental_item": ln.rental_item,
 			"item_name": item_titles.get(ln.rental_item, ln.rental_item),
 			"rental_unit": ln.rental_unit,
@@ -247,6 +248,8 @@ def actions(doc) -> list[str]:
 			out.append("confirm")
 		if doc.status == "Hold" and frappe.has_permission("Rental Booking", "write", doc):
 			out.append("cancel")
+		if doc.status in ("Draft", "Hold") and frappe.has_permission("Rental Booking", "write", doc):
+			out.append("split_merge")
 	elif doc.docstatus == 1:
 		if frappe.has_permission("Rental Booking", "cancel", doc):
 			out.append("cancel")

@@ -136,7 +136,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
 - [x] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M) `services/blocks.py` and `api/blocks.py` (list, create with the bookings it clashes with, remove); staff page "Blocks". Deferred: drag-to-block on the calendar grid.
 - [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
-- [ ] **F015** Booking merge and split tools for staff. (M)
+- [x] **F015** Booking merge and split tools for staff. (M) `services/booking_tools.py`, buttons on the booking. Draft and held bookings only; confirmed bookings go through amendment.
 - [x] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M) `services/unit_assign.py` ranks free units by `least_waste`, `preferred_location` or `least_used`; `api.unit.best_unit`. Deferred: auto-fill in the booking form and a rule setting per type.
 - [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
 - [x] **F018** No-show detection job with fee and unit release. (S) No-show fee deferred (staff cancel under the policy).

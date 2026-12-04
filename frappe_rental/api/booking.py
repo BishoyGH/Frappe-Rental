@@ -458,3 +458,22 @@ def checkin(
 def amendment_history(booking: str, limit: int = 100) -> list[dict]:
 	"""Staff: who changed which field, line or charge of this booking, newest first (F006)."""
 	return amendments.history(booking, cint(limit))
+
+
+@frappe.whitelist(methods=["POST"])
+def split_booking(name: str, rows: str | list) -> dict:
+	"""Move some lines of a draft or held booking into a new booking (F015)."""
+	from frappe_rental.services import booking_tools
+
+	rows = json.loads(rows) if isinstance(rows, str) else rows
+	if not isinstance(rows, list):
+		frappe.throw(_("Choose which lines to move"))
+	return booking_tools.split(_get(name, "write"), rows)
+
+
+@frappe.whitelist(methods=["POST"])
+def merge_booking(name: str, source: str) -> dict:
+	"""Move every line of another draft or held booking into this one and cancel it (F015)."""
+	from frappe_rental.services import booking_tools
+
+	return booking_tools.merge(_get(name, "write"), _get(source, "write"))
