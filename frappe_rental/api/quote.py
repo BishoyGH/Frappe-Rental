@@ -81,7 +81,7 @@ def listing(status: str | None = None, limit: int = 100) -> list[dict]:
 	)
 
 
-@frappe.whitelist(allow_guest=True, methods=["GET"])
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"])  # the SPA helper posts
 @rate_limit(limit=30, seconds=60)
 def view_by_token(token: str) -> dict:
 	"""Guest: the quote behind the link in the customer's email."""

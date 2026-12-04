@@ -37,12 +37,15 @@ test('portal booking: payment plan and add-on shop', async ({ page, api, browser
   const me = await ctx.newPage()
   await me.route('**/socket.io/**', (route) => route.abort())
   expect((await me.request.post('/api/method/login', { data: LOGIN })).ok()).toBeTruthy()
+  let csrf = 'test'
   const post = async (method, data) => {
-    const res = await me.request.post(`/api/method/frappe_rental.api.${method}`, { data, headers: { 'X-Frappe-CSRF-Token': 'test' } })
+    const res = await me.request.post(`/api/method/frappe_rental.api.${method}`, { data, headers: { 'X-Frappe-CSRF-Token': csrf } })
     expect(res.ok(), await res.text()).toBeTruthy()
     return (await res.json()).message
   }
-  const { name } = await post('checkout.start', { booking: JSON.stringify({ item: bike, from_datetime: `${day(offset)} 10:00:00`, to_datetime: `${day(offset + 3)} 10:00:00`, details: {} }) })
+  const started = await post('checkout.start', { booking: JSON.stringify({ item: bike, from_datetime: `${day(offset)} 10:00:00`, to_datetime: `${day(offset + 3)} 10:00:00`, details: {} }) })
+  const name = started.name
+  csrf = started.csrf_token || csrf // finishing is not a guest call, so it needs the real token
   await post('checkout.finish', { name })
   await api('payment_plan.create_plan', { booking: name, count: 3, first_due: day(offset - 10) })
   await me.goto(`/rental/my-bookings/${name}`)
