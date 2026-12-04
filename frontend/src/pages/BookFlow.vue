@@ -42,6 +42,13 @@
         <span>{{ e.label }}</span>
         <span class="text-ink-gray-5">{{ e.charge_type === 'Percent' ? `${e.percent}%` : fmtMoney(e.amount) }}</span>
       </label>
+      <label v-if="waiverPercent" class="flex items-start gap-2 rounded border p-2.5" data-testid="book-waive">
+        <input v-model="form.waive_deposit" type="checkbox" class="mt-1" />
+        <span>
+          <span class="font-medium">{{ __('Waive the security deposit') }}</span>
+          <span class="block text-sm text-ink-gray-6">{{ __('Pay a non-refundable fee of {0}% of the rental instead of a deposit.', [waiverPercent]) }}</span>
+        </span>
+      </label>
       <div class="flex gap-2 pt-2">
         <Button :label="__('Back')" @click="step = 'Dates'" />
         <Button variant="solid" :label="__('Continue')" data-testid="book-next" @click="step = 'Details'" />
@@ -112,6 +119,7 @@ const form = reactive({
   to: route.query.to || '',
   qty: Number(route.query.qty) || 1,
   extras: [],
+  waive_deposit: false,
   full_name: '',
   email: '',
   phone: '',
@@ -120,6 +128,7 @@ const form = reactive({
 const step = ref('Dates')
 const quote = ref(null)
 const extraOptions = ref([])
+const waiverPercent = ref(0)
 const state = ref({})
 const busy = ref(false)
 const error = ref('')
@@ -154,6 +163,7 @@ const checkDates = () =>
     quote.value = q
     if (!q.available) throw new Error(__('Not available for these dates'))
     extraOptions.value = await api('checkout.extras', { item })
+    waiverPercent.value = (await api('checkout.waiver_offer', { item })).percent || 0
     step.value = 'Extras'
   })
 
@@ -173,6 +183,7 @@ const startBooking = () =>
         to_datetime: toServer(form.to),
         qty: form.qty,
         extras: form.extras,
+        waive_deposit: waiverPercent.value && form.waive_deposit ? 1 : 0,
         details: { full_name: form.full_name, email: form.email, phone: form.phone },
       }),
     })

@@ -107,6 +107,30 @@ class TestCheckout(FrappeTestCase):
 		done = svc.finish(out["name"])
 		self.assertEqual((done["docstatus"], done["status"]), (1, "Confirmed"))
 
+	def test_guest_can_waive_the_deposit_when_offered(self):
+		item = self.item()
+		rtype = frappe.db.get_value("Rental Item", item, "rental_type")
+		self.assertEqual(svc.waiver_offer(item), {"percent": 0})
+		rule = frappe.get_doc(
+			{
+				"doctype": "Rental Deposit Rule",
+				"rule_name": f"T35 Waive {random_string(5)}",
+				"deposit_type": "Fixed",
+				"amount": 500,
+				"waiver_percent": 10,
+			}
+		).insert()
+		old = frappe.db.get_value("Rental Type", rtype, "deposit_rule")
+		frappe.db.set_value("Rental Type", rtype, "deposit_rule", rule.name)
+		try:
+			self.assertEqual(svc.waiver_offer(item), {"percent": 10})
+			out = self.guest_start(item, waive_deposit=1)
+			self.assertEqual(frappe.db.get_value("Rental Booking", out["name"], "deposit_waived"), 1)
+			self.assertTrue([c for c in out["charges"] if c["description"] == "Deposit waiver"])
+		finally:
+			frappe.set_user("Administrator")
+			frappe.db.set_value("Rental Type", rtype, "deposit_rule", old)
+
 	def test_existing_email_must_sign_in(self):
 		item = self.item()
 		email = f"t35-{random_string(8)}@example.com"

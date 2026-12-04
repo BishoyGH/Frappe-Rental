@@ -10,7 +10,7 @@ Last updated 2026-12-03 (after F121, F122, F187, F235). Read this first when pic
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
 ## Follow-up batch (2026-12-03, no-provider features)
-F043 credit auto-apply (setting `auto_apply_credit`), F019 quote link `/rental/quote/<token>`, F059 portal payment plan, F067 deposit waiver fee, F082 add-on shop (portal), F103 undo toast (`lib/undo.js`). New e2e spec `e2e/followups.spec.js`. Still open here: the waiver checkbox in the public booking flow, instalment-to-invoice link.
+F043 credit auto-apply (setting `auto_apply_credit`), F019 quote link `/rental/quote/<token>`, F059 portal payment plan, F067 deposit waiver fee, F082 add-on shop (portal), F103 undo toast (`lib/undo.js`). New e2e spec `e2e/followups.spec.js`. Waiver checkbox in the public booking flow done (`checkout.waiver_offer`). Still open here: instalment-to-invoice link.
 
 ## Working in several threads
 - Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
@@ -45,3 +45,6 @@ Statement PDF and portal screen (F039), late-fee escalation (F040), repeat contr
 F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook).
 
 - Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.
+
+## Dropped features (2026-12-04)
+Bishoy's decision: every feature that needs an outside provider, account or keys is dropped and marked `[~]` ... "Dropped: needs outside provider" in TASKS.md (T54, F042, F057, F060, F063, F064, F066, F074, F110, F113, F139, F142, F144, F145, F150-F154, F164, F242-F244, F247). Do not build them. Remaining unticked `[ ]` features need no provider.

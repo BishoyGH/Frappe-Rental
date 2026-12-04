@@ -99,3 +99,11 @@ def margin(from_date: str, to_date: str, company: str | None = None) -> list[dic
 	_need("Rental Unit")
 	_need("Sales Invoice")
 	return analytics.margin(from_date, to_date, company)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def unit_cost_of_ownership(unit: str, company: str | None = None) -> dict:
+	"""Total cost of ownership of one unit against its revenue (F230)."""
+	_need("Rental Unit")
+	_need("Sales Invoice")
+	return analytics.total_cost_of_ownership(unit, company)

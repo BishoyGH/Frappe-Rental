@@ -33,6 +33,12 @@ def extras(item: str) -> list[dict]:
 	return checkout.extras(item)
 
 
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"])
+@rate_limit(limit=120, seconds=60)
+def waiver_offer(item: str) -> dict:
+	return checkout.waiver_offer(item)
+
+
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=START_LIMIT, seconds=60)
 @idempotent

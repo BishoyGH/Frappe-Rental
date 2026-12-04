@@ -140,6 +140,29 @@ class TestRentalBooking(FrappeTestCase):
 			self.booking().insert()
 		self.assertTrue(rtype.name)
 
+	def _set_stay_rules(self, rows):
+		rtype = frappe.get_doc("Rental Type", "T12 Device")
+		rtype.set("stay_rules", rows)
+		rtype.save()
+
+	def test_stay_rules_by_season_and_weekday(self):
+		self.addCleanup(self._set_stay_rules, [])
+		with self.assertRaises(frappe.ValidationError):
+			self._set_stay_rules([{"min_days": 5, "max_days": 2}])
+		# the default booking is 3 days from Monday 2026-03-02
+		self._set_stay_rules([{"min_days": 2, "max_days": 7}])
+		self.assertEqual(self.booking().insert().status, "Draft")
+		self._set_stay_rules([{"min_days": 4}])
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self._set_stay_rules([{"from_date": "2026-07-01", "to_date": "2026-08-31", "min_days": 7}])
+		self.assertEqual(self.booking().insert().status, "Draft")  # March is out of season
+		self._set_stay_rules([{"arrival_day": "Mon", "max_days": 2}])
+		with self.assertRaises(frappe.ValidationError):
+			self.booking().insert()
+		self._set_stay_rules([{"arrival_day": "Fri", "max_days": 2}])
+		self.assertEqual(self.booking().insert().status, "Draft")  # Monday arrival is not a Friday
+
 	def _set_turnover(self, arrival, departure):
 		rtype = frappe.get_doc("Rental Type", "T12 Device")
 		rtype.arrival_days, rtype.departure_days = arrival, departure
