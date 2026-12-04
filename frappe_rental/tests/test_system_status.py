@@ -12,7 +12,7 @@ from frappe_rental.tests.test_staff_alerts import staff_user
 class TestSystemStatus(FrappeTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
-		frappe.cache.delete_value(lock_monitor._key(nowdate()))
+		frappe.cache.delete(lock_monitor._key(nowdate()))
 
 	def test_lock_monitor_counts_slow_waits_and_conflicts(self):
 		lock_monitor.record_wait("U1", 5)  # fast: ignored

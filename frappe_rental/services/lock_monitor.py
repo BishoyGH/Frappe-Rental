@@ -6,6 +6,8 @@ Counting is best effort: a cache failure never affects a booking, and a rare los
 contention is acceptable for a monitoring figure. Counters expire after `KEEP_DAYS`.
 """
 
+import json
+
 import frappe
 from frappe.utils import add_days, nowdate
 
@@ -15,20 +17,30 @@ TOP_UNITS = 10
 
 
 def _key(day: str) -> str:
-	return f"rental_lock_stats:{day}"
+	return frappe.cache.make_key(f"rental_lock_stats|{day}")
+
+
+def _read(day: str) -> dict:
+	"""Raw Redis read (get_value keeps a per-request copy that differs between Frappe majors)."""
+	raw = frappe.cache.get(_key(day))
+	try:
+		data = json.loads(raw) if raw else {}
+	except ValueError:
+		return {}
+	return data if isinstance(data, dict) else {}
 
 
 def _bump(unit: str | None, field: str, ms: float = 0.0) -> None:
 	try:
-		key = _key(nowdate())
-		data = frappe.cache.get_value(key) or {}
+		day = nowdate()
+		data = _read(day)
 		data[field] = data.get(field, 0) + 1
 		data["max_ms"] = max(data.get("max_ms", 0), round(ms, 1))
 		data["total_ms"] = round(data.get("total_ms", 0) + ms, 1)
 		if unit:
 			units = data.setdefault("units", {})
 			units[unit] = units.get(unit, 0) + 1
-		frappe.cache.set_value(key, data, expires_in_sec=KEEP_DAYS * 86400)
+		frappe.cache.setex(_key(day), KEEP_DAYS * 86400, json.dumps(data))
 	except Exception:
 		frappe.log_error(title="Rental lock monitor", message=frappe.get_traceback())
 
@@ -49,7 +61,7 @@ def report(days: int = 7) -> dict:
 	units: dict[str, int] = {}
 	for back in range(days):
 		day = add_days(nowdate(), -back)
-		data = frappe.cache.get_value(_key(day)) or {}
+		data = _read(day)
 		rows.append(
 			{
 				"date": day,
