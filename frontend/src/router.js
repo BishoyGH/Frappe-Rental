@@ -32,6 +32,7 @@ const built = {
   DeferredRevenue: () => import('./pages/DeferredRevenuePage.vue'),
   Blocks: () => import('./pages/BlocksPage.vue'),
   Issues: () => import('./pages/IssuesPage.vue'),
+  CashDrawer: () => import('./pages/CashDrawerPage.vue'),
   TimeRequests: () => import('./pages/TimeRequestsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
   DemandPricing: () => import('./pages/DemandPricingPage.vue'),
