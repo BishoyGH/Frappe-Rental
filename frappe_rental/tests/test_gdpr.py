@@ -22,6 +22,9 @@ class TestGdpr(FrappeTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
 
+	def tearDown(self):
+		frappe.set_user("Administrator")
+
 	def new_customer(self):
 		doc = frappe.get_doc(
 			{
