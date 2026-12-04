@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import consent, customer360, customer_settings
+from frappe_rental.services import consent, customer360, customer_settings, gdpr
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -32,3 +32,15 @@ def save_settings(
 ) -> dict:
 	"""Staff: set invoice batching (Weekly, Monthly or empty) and the message language."""
 	return customer_settings.save(customer, invoice_batch, notify_language)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def export_data(customer: str) -> dict:
+	"""Manager: everything the app holds about a customer (F172)."""
+	return gdpr.export(customer)
+
+
+@frappe.whitelist(methods=["POST"])
+def erase_data(customer: str) -> dict:
+	"""Manager: anonymise a customer and remove contacts and ID documents (F172)."""
+	return gdpr.erase(customer)

@@ -324,7 +324,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F169** ⭐ Audit trail UI: who viewed or changed sensitive fields, exportable. (M) Change log API and CSV export; "who viewed" is not recorded by Frappe core, deferred.
 - [x] **F170** Two-factor enforcement for staff roles. (S) `health.two_factor_enforce` flags staff roles and System Settings; wizard step deferred.
 - [ ] **F171** Field-level masking of ID numbers and PII with reveal log. (M)
-- [ ] **F172** GDPR tools: export and erase a customer's data. (M)
+- [x] **F172** GDPR tools: export and erase a customer's data. (M) `services/gdpr.py`, `api.customer.export_data` and `erase_data` (System Manager or Rental Manager): export lists customer, consent, contacts, bookings, check-ins, credit, reviews; erase anonymises, removes contacts and ID files, refused while a booking is open, repeatable. Invoices and bookings stay. Deferred: staff screen.
 - [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
 - [ ] **F174** IP allow-list for the staff app. (S)
 - [ ] **F175** Approval workflows (discount, refund, write-off over limits). (M)
