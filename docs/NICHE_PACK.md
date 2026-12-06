@@ -1,0 +1,58 @@
+# Niche pack: metering, security guarding, cleaning, niche reports (F269 to F296)
+
+Approved by Bishoy 2026-12-06. Order does not matter. Each group can be one fresh thread, after batch AC.
+
+## Decisions
+- Meters are a first-class concept, separate from timesheets. Timesheets measure people's time (guards, cleaners, technicians); meters measure a unit's use (hours run, km, pages, kWh). Both feed the same Billable Event path.
+- Each niche ships ready-made Script Reports and a dashboard tab. They switch on with the preset (installing a preset enables its reports and dashboard, uninstalling hides them). Reports are Query or Script Reports run through the public report API so the SPA can list them.
+- Official job titles are data in the preset (per language), never hard-coded.
+
+## Official titles (researched 2026-12-06)
+Security guarding. Law 86 of 2015 (حراسة المنشآت ونقل الأموال), Art. 1 to 4: the company is "شركة حراسة المنشآت ونقل الأموال" (joint-stock, licensed by the Interior Minister); the person is "القائم بأعمال الحراسة"; the head is "مدير الشركة". Licensed activity: "حراسة المنشآت" and "نقل الأموال". Rules for personnel: age 21 or more, literate, military service met or exempt, medically fit, a training course for the assigned work type. Licence can be suspended up to 3 months (Art. 14) or cancelled (Art. 15). The law defines no supervisor title; "مشرف أمن" and "قائد وردية" are market terms: label them as such. UI default wording: "القائم بأعمال الحراسة" (short: "فرد الحراسة"). Still to confirm from the executive regulations before F276: required licence and course certificate names. Source: https://lawyeregypt.net (text of Law 86/2015).
+Cleaning. No licensing law found. Market titles: "عامل نظافة", "مشرف نظافة", "مدير موقع", "فني نظافة"; services: "نظافة دورية", "نظافة عميقة", "نظافة ما بعد التشطيب". Mark as market terms.
+Machine rental. No official titles; use the existing Rental Type terms.
+Open: confirm the above with Bishoy or a legal source before release.
+
+## A. Full metering (F269 to F274)
+- [ ] **F269** Meter per unit. (M) Rental Meter (unit, kind, unit of measure, start value, rollover limit); handover and API readings link to it; reading history.
+- [ ] **F270** Contract allowance pooled across the period. (L) Monthly, quarterly or yearly allowance per contract (per unit or pooled over all units), carry-over and expiry rule; replaces the per-booking-only count where the contract says so.
+- [ ] **F271** Overage billing from meters. (M) Billable Event per period for use above the allowance; tiered rates; minimum charge; invoice line shows start, end, allowance, extra.
+- [ ] **F272** Periodic readings and reminders. (M) Reading schedule per contract, portal and mobile entry, missed-reading alert, estimated reading flag with true-up.
+- [ ] **F273** Meter swap, reset and rollover. (S) Replace or reset a meter without losing history; rollover on a full dial; reading sanity checks (lower than last, jump too large) go to approval.
+- [ ] **F274** Meters screen and usage report. (M) Staff page and portal view with usage against allowance, near-limit alert, Meter usage script report.
+
+## B. Security and guarding (F275 to F284)
+- [ ] **F275** Security preset and terms. (M) Preset with the official titles above, service types (fixed post, patrol, escort, event security), per-language names.
+- [ ] **F276** Guard register and licences. (M) Each guard with licence, training certificate, medical, expiry alerts; cannot be rostered when expired.
+- [ ] **F277** Posts (client sites). (M) Post per site with required headcount per shift, equipment, instructions; links to contract sites (F236).
+- [ ] **F278** Shift roster. (L) 8 and 12 hour patterns, rotations, weekly rest, cover for absence, replacement guard, conflict and overtime check.
+- [ ] **F279** Attendance and handover of post. (M) Check-in and out, late and absent flags, post log, incident entry; reuses the time entry and offline queue.
+- [ ] **F280** Billing per guard, per shift or per hour. (L) Rates by post and shift, night and holiday premium, overtime, billed through the timesheet path.
+- [ ] **F281** Minimum coverage and shortfall credit. (M) Contract promises headcount; unfilled shifts create a credit or penalty line.
+- [ ] **F282** Incident reports. (M) Photo, severity, client notification, portal view for the client.
+- [ ] **F283** Security equipment issue. (S) Radios, uniforms, torches issued to guards and returned, through handovers.
+- [ ] **F284** Security reports and dashboard. (M) See section E.
+
+## C. Cleaning companies (F285 to F290)
+- [ ] **F285** Cleaning preset and terms. (S) Titles above, service types, per-language names.
+- [ ] **F286** Cleaning crews and sites. (M) Crew with members and supervisor, site list per contract, area in square metres.
+- [ ] **F287** Recurring visit schedule. (M) Daily, weekly, monthly patterns per site; missed-visit alert; makes housekeeping tasks (F226 checklists) per visit.
+- [ ] **F288** Supplies and machines used. (M) Consumables and machine hours per visit through parts (F258) and meters (A).
+- [ ] **F289** Client quality score. (S) Client or staff rates each visit, score trend, complaint link to Customer issues (F086).
+- [ ] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs.
+
+## D. Niche report packs (F291 to F294)
+- [ ] **F291** Report pack engine. (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
+- [ ] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A.
+- [ ] **F293** Packs for the biggest existing niches. (L) Vehicles, equipment, halls and events, housing and stays, tools; about 5 reports and 4 KPI cards each.
+- [ ] **F294** Pack for each remaining preset group. (L) Generic pack by archetype so every installed preset has at least utilisation, revenue, overdue and customer reports.
+
+## E. Reports per niche
+- Guarding: coverage vs required, absences and replacements, overtime, licence expiry, billing vs payroll hours, incidents. Dashboard: today's posts filled, expiring licences, open incidents.
+- Cleaning: visits done vs planned, quality score by site, supplies cost, margin per site. Dashboard: today's visits, missed visits, low scores.
+- Machines: usage vs allowance, overage to bill, readings due, hours run per machine, utilisation. Dashboard: near-limit contracts, readings due, overage this month.
+- Every pack also has: revenue, receivables, overdue, top customers.
+
+## F. Closing (F295, F296)
+- [ ] **F295** Arabic strings and icons for the packs (S) through F261 and F264.
+- [ ] **F296** Screens and e2e spec per group (S).
