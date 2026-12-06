@@ -121,3 +121,13 @@ stays for sites that already use a payment gateway app.
 - Spare parts (F221): stock is issued when the maintenance task is Done, once; visit parts (F258) stay the billable flow.
 - Project and Asset (F156): a Project per active contract and `rental_customer` / `rental_contract` marks on Assets; no new accounting entries.
 - HR (F155): Leave Application and Shift Assignment are used only when the HR app is installed, checked per doctype.
+
+## Batch Z (2026-12-06)
+F108, F159, F166, F167, F079, F212, F215, F138.
+- Offline writes (F108, F159) go through `apiWrite`: only network failures are queued; server refusals stay in the banner with the reason and a Discard button. Replays rely on `@idempotent`, so a request that arrived but lost its answer is not done twice. Only handovers and new bookings use it so far; other forms stay online-only.
+- Biometric unlock (F167) is a device-local convenience lock (WebAuthn platform authenticator, no server check). The lock screen always offers "Turn the lock off" so a changed fingerprint cannot lock a user out; sign-in is untouched.
+- NFC (F166) matches the tag's serial number, stored in `Rental Unit.nfc_tag`; writing tags is out of scope.
+- Widget (F079): only origins listed in Rental Settings may frame `/rental/embed`; the hook drops `X-Frame-Options` for that path only. A reverse proxy that adds its own `X-Frame-Options` must be told not to for `/rental/embed`. Payment redirects leave the frame (return pages open in the full page).
+- Tour (F212) does not auto-start when `navigator.webdriver` is true, so end-to-end specs are not blocked by the overlay.
+- Template gallery (F215) reuses the setup wizard (sample items, idempotent); hotel, cars and studio are new wizard kinds, equipment already existed.
+- Dashboards (F138): a layout is an ordered tile list; user layout beats role layout beats default. Layouts only reorder and hide the existing tiles; adding new tile types (charts) is later work.
