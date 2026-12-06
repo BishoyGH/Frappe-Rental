@@ -131,3 +131,13 @@ F108, F159, F166, F167, F079, F212, F215, F138.
 - Tour (F212) does not auto-start when `navigator.webdriver` is true, so end-to-end specs are not blocked by the overlay.
 - Template gallery (F215) reuses the setup wizard (sample items, idempotent); hotel, cars and studio are new wizard kinds, equipment already existed.
 - Dashboards (F138): a layout is an ordered tile list; user layout beats role layout beats default. Layouts only reorder and hide the existing tiles; adding new tile types (charts) is later work.
+
+## Batch AA (2026-12-06)
+F148, F149, F208, F181, F184, F183, F185, F178.
+- API keys (F148) authenticate through a header (`X-Rental-Api-Key`), not Frappe's `Authorization` header, so they never collide with Frappe's own token and OAuth checks. v1 methods are guest-allowed whitelisted methods whose first act is the key check; the key's user then runs the call. Metering rows are committed straight away (a refused or read-only call would otherwise roll its own count back).
+- The OpenAPI file and TypeScript client (F149) are generated from the v1 code and committed; a test keeps them current. The older staff-API reference `docs/api/openapi.yaml` is unchanged.
+- Search cache (F181) stores only the free-unit list, never prices. Invalidation is a generation counter bumped on every busy-row, unit, item or type write and again after commit; 120 s expiry as a backstop.
+- Fuzzy search (F184) keeps its index in worker memory (rebuilt at most every 30 s per DocType) and returns names only; results are re-read through `get_list`, so permissions apply.
+- Archive (F183): a booking moves only if nothing outside the allowed Rental records links to it, found from DocType metadata, so ERPNext links (invoices, orders, projects) keep it live. Deferred: archiving together with invoices. Naming series counters are kept after a delete so numbers are never reused and restore cannot clash.
+- Perf budget (F185) runs in its own workflow (weekly, manual, or label `perf`) to protect CI minutes; limits are about 5 times the local numbers at 50,000 busy rows.
+- Secrets (F178): the helper never reads or returns secret values; it records when a Password field is saved with a new value and reports age. Rotating a gateway key at the gateway is the user's step.

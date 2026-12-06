@@ -72,11 +72,11 @@ ERPNext must be installed on the site first. To create dev benches see `docs/DEV
 
 ### Notifications and integrations
 - Email notifications with an editable template editor, quiet hours, preferences, escalation, digests and a notification log.
-- REST API v1, signed outgoing webhooks with delivery log, rule engine for automations, calendar invites (ICS).
+- Public REST API v1 with scoped keys, usage metering, OpenAPI spec and a TypeScript client, secrets rotation reminders, signed outgoing webhooks with delivery log, rule engine for automations, calendar invites (ICS).
 
 ### Security, quality and operations
 - Audit trail, field masking with reveal log, GDPR export and erase, retention policies, consent records, two-factor and IP allow-list, rate limits, idempotent POSTs.
-- Health check, background job and lock dashboards, database maintenance command, import wizard, help centre.
+- Redis-cached availability search, fuzzy search box, archive of old bookings, load-test budget in CI, health check, background job and lock dashboards, database maintenance command, import wizard, help centre.
 - English and Arabic with RTL, locale-aware formats, translation management screen.
 - One codebase for Frappe and ERPNext v15 and v16 with a compat layer, CI matrix, Playwright browser tests and visual regression screens.
 

@@ -37,6 +37,10 @@ doc_events = {
 			"frappe_rental.services.split_billing.invoice_on_cancel",
 		],
 	},
+	"Rental Settings": {
+		"validate": "frappe_rental.services.secret_rotation.settings_validate",
+		"on_update": "frappe_rental.services.secret_rotation.settings_on_update",
+	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
 	"Communication": {"after_insert": "frappe_rental.services.inbound_email.on_communication"},
 	"Item": {"on_update": "frappe_rental.services.rental_item.item_on_update"},
@@ -49,6 +53,25 @@ doc_events = {
 		"on_cancel": "frappe_rental.services.timesheets.on_cancel",
 	},
 }
+
+
+def _also(doctype: str, events: tuple[str, ...], handler: str) -> None:
+	"""Add ``handler`` to ``events`` of ``doctype`` without replacing handlers registered above."""
+	table = doc_events.setdefault(doctype, {})
+	for event in events:
+		current = table.get(event, [])
+		table[event] = [*([current] if isinstance(current, str) else current), handler]
+
+
+# Anything that changes which units are free invalidates the cached availability searches (F181).
+for _doctype in ("Rental Unit", "Rental Item", "Rental Type", "Rental Availability Cache"):
+	_also(
+		_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.search_cache.invalidate"
+	)
+
+for _doctype in ("Rental Booking", "Customer", "Rental Unit", "Rental Item"):
+	_also(_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.fuzzy_index.bump")
+
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 
 jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}
@@ -87,6 +110,9 @@ scheduler_events = {
 		"frappe_rental.services.quotes.expire",
 		"frappe_rental.services.anomalies.run",
 		"frappe_rental.services.scheduled_reports.run_due",
+		"frappe_rental.services.secret_rotation.remind",
+		"frappe_rental.services.api_keys.purge_usage",
+		"frappe_rental.services.booking_archive.run_due",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",

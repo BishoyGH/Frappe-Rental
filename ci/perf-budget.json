@@ -1,0 +1,10 @@
+{
+  "bookings": 50000,
+  "units": 300,
+  "samples": 100,
+  "limits": {
+    "is_available_p95_ms": 25,
+    "search_p95_ms": 500,
+    "search_cached_p95_ms": 60
+  }
+}

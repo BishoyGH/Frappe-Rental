@@ -101,12 +101,19 @@ def run(bookings: int = 100000, units: int = 500, samples: int = 200, rental_typ
 		f = start + timedelta(days=random.randint(0, 700))
 		search.search(f, f + timedelta(days=3), rental_type=rental_type, limit=50)
 
+	fixed = start + timedelta(days=10)
+
+	def cached_search():
+		search.search(fixed, fixed + timedelta(days=3), rental_type=rental_type, limit=50)
+
+	cached_search()  # first call fills the Redis cache (F181), the timed ones read it
 	result = {
 		"bookings": bookings,
 		"units": units,
 		"seed_seconds": seeded,
 		"is_available_ms": _timed(one_check, samples),
 		"search_ms": _timed(one_search, max(20, samples // 10)),
+		"search_cached_ms": _timed(cached_search, samples),
 	}
 	frappe.db.rollback()
 	print(result)

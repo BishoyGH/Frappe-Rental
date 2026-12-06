@@ -60,6 +60,8 @@ const built = {
   ScheduledReports: () => import('./pages/ScheduledReportsPage.vue'),
   TemplateEditor: () => import('./pages/TemplateEditorPage.vue'),
   Help: () => import('./pages/HelpPage.vue'),
+  ApiAccess: () => import('./pages/ApiAccessPage.vue'),
+  Archive: () => import('./pages/ArchivePage.vue'),
   TemplateGallery: () => import('./pages/TemplateGalleryPage.vue'),
   BookingWidget: () => import('./pages/BookingWidgetPage.vue'),
 }

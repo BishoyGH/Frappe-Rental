@@ -71,6 +71,7 @@ def setup() -> None:
 	_batch_w()
 	_batch_x()
 	_batch_y()
+	_batch_aa()
 	frappe.db.commit()
 
 
@@ -459,3 +460,38 @@ def _batch_y() -> None:
 			"status": "Active",
 		}
 	).insert()
+
+
+def _batch_aa() -> None:
+	"""Batch AA: two old closed bookings for the Archive page (one already archived), a key and a webhook."""
+	from frappe.utils import add_days, nowdate
+
+	from frappe_rental.services import booking_archive
+
+	if frappe.db.exists("Rental Booking Archive", {"customer": CUSTOMER}):
+		return
+	item = frappe.db.get_value("Rental Item", {"item_name": KIT})
+	made = []
+	for n in range(2):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Rental Booking",
+				"customer": CUSTOMER,
+				"rental_type": KIT_TYPE,
+				"from_datetime": f"2199-0{n + 1}-10 10:00:00",
+				"to_datetime": f"2199-0{n + 1}-12 10:00:00",
+				"lines": [{"rental_item": item}],
+			}
+		).insert()
+		old = add_days(nowdate(), -900 - n)
+		frappe.db.set_value(
+			"Rental Booking",
+			doc.name,
+			{"status": "Closed", "from_datetime": f"{old} 10:00:00", "to_datetime": f"{old} 14:00:00"},
+		)
+		made.append(doc.name)
+	from frappe_rental.services import availability
+
+	for name in made:
+		availability.release("Rental Booking", name)
+	booking_archive.archive_booking(made[0])

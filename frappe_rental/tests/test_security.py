@@ -21,6 +21,13 @@ GUEST_METHODS = {
 	"payment.tap_webhook",
 	"ical.feed",
 	"health.check",
+	"v1.openapi_spec",
+	"v1.catalogue",
+	"v1.availability",
+	"v1.bookings",
+	"v1.booking",
+	"v1.create_booking",
+	"v1.usage",
 }
 
 

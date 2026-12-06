@@ -64,6 +64,8 @@ export const sections = [
       { label: 'Demand pricing', route: 'DemandPricing', icon: 'tag' },
       { label: 'Seasons', route: 'Seasons', icon: 'calendar-range' },
       { label: 'Webhooks', route: 'Webhooks', icon: 'settings-2' },
+      { label: 'API access', route: 'ApiAccess', icon: 'settings-2' },
+      { label: 'Archive', route: 'Archive', icon: 'layers' },
       { label: 'Document verification', route: 'DocumentQueue', icon: 'file-text' },
       { label: 'Housekeeping', route: 'Housekeeping', icon: 'file-text' },
       { label: 'System status', route: 'System', icon: 'settings-2' },

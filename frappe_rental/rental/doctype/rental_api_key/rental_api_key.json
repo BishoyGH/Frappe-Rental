@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "autoname": "format:RAK-{#####}",
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "enabled",
+  "user",
+  "scopes",
+  "column_break_1",
+  "expires_on",
+  "rate_limit",
+  "section_break_1",
+  "key_prefix",
+  "secret_hash",
+  "last_used",
+  "calls_total",
+  "rotated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "Acts as user",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Calls with this key run with this user's permissions."
+  },
+  {
+   "fieldname": "scopes",
+   "fieldtype": "Small Text",
+   "label": "Scopes",
+   "reqd": 1,
+   "description": "Comma separated scopes."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break",
+   "label": "Column Break 1"
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Date",
+   "label": "Expires On"
+  },
+  {
+   "fieldname": "rate_limit",
+   "fieldtype": "Int",
+   "label": "Calls per minute",
+   "default": "60"
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Section Break 1"
+  },
+  {
+   "fieldname": "key_prefix",
+   "fieldtype": "Data",
+   "label": "Key Prefix",
+   "read_only": 1
+  },
+  {
+   "fieldname": "secret_hash",
+   "fieldtype": "Data",
+   "label": "Secret Hash",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_used",
+   "fieldtype": "Datetime",
+   "label": "Last Used",
+   "read_only": 1
+  },
+  {
+   "fieldname": "calls_total",
+   "fieldtype": "Int",
+   "label": "Calls Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rotated_on",
+   "fieldtype": "Datetime",
+   "label": "Rotated On",
+   "read_only": 1
+  }
+ ],
+ "modified": "2026-12-06 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental",
+ "name": "Rental API Key",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title"
+}

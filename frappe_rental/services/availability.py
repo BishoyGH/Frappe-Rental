@@ -17,7 +17,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import lock_monitor
+from frappe_rental.services import lock_monitor, search_cache
 
 CACHE = "Rental Availability Cache"
 FAR_FUTURE = datetime(9999, 12, 31)
@@ -225,6 +225,8 @@ def release(source_doctype: str, source_name: str) -> int:
 	)
 	for name in rows:
 		frappe.db.delete(CACHE, {"name": name})
+	if rows:
+		search_cache.invalidate()
 	return len(rows)
 
 
@@ -245,3 +247,4 @@ def _insert(unit, busy_from, busy_to, qty, source_doctype, source_name, source_r
 		True  # the source may still be unsaved when it reserves (e.g. a hold during validate)
 	)
 	row.insert(ignore_permissions=True)  # cache is system-maintained; callers already checked the source doc
+	search_cache.invalidate()

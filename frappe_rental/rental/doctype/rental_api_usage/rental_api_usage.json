@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "api_key",
+  "day",
+  "calls",
+  "denied"
+ ],
+ "fields": [
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Link",
+   "label": "API key",
+   "options": "Rental API Key",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "day",
+   "fieldtype": "Date",
+   "label": "Day",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "calls",
+   "fieldtype": "Int",
+   "label": "Calls",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "denied",
+   "fieldtype": "Int",
+   "label": "Denied",
+   "description": "Refused calls: wrong scope or over the limit."
+  }
+ ],
+ "modified": "2026-12-06 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental",
+ "name": "Rental API Usage",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
