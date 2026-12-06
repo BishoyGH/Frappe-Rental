@@ -1,5 +1,7 @@
 <template>
-  <PageHeader :title="__('Help')" />
+  <PageHeader :title="__('Help')" icon="❓" :hint="__('Short guides in plain language. Search for what you want to do.')">
+    <Button :label="__('Replay the tour')" data-testid="help-tour" @click="startTour" />
+  </PageHeader>
   <div class="grid min-h-0 flex-1 overflow-auto lg:grid-cols-[320px_minmax(0,1fr)]" data-testid="help-page">
     <aside class="border-e p-3">
       <FormControl v-model="q" type="text" :placeholder="__('Search help')" class="mb-3" data-testid="help-search" @update:model-value="schedule" />
@@ -20,10 +22,11 @@
 </template>
 
 <script setup>
-import { FormControl } from 'frappe-ui'
+import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
+import { start as startTour } from '../lib/tour'
 import { __ } from '../lib/translate'
 
 const q = ref('')

@@ -2,6 +2,7 @@
   <aside
     class="hidden w-56 shrink-0 flex-col gap-0.5 border-e bg-surface-menu-bar p-2 sm:flex"
     data-testid="sidebar"
+    data-tour="nav"
   >
     <div class="mb-1.5 flex items-center gap-2 rounded p-1.5">
       <img v-if="brand.logo && !lowData" :src="brand.logo" :alt="brand.name" class="h-7 w-7 rounded-md object-contain" data-testid="brand-logo" />
@@ -19,6 +20,7 @@
         v-for="item in section.items"
         :key="item.route"
         :to="{ name: item.route }"
+        :data-tour="item.route.toLowerCase()"
         class="flex items-center gap-2 rounded px-2 py-1.5 text-base text-ink-gray-7 hover:bg-surface-gray-2"
         :class="isActive(item) && 'bg-surface-white font-medium text-ink-gray-9 shadow-sm'"
       >
