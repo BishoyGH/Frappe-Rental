@@ -81,7 +81,8 @@
   "embed_allowed_origins",
   "calendar_section",
   "extra_calendar",
-  "calendar_overrides"
+  "calendar_overrides",
+  "numerals"
  ],
  "fields": [
   {
@@ -555,6 +556,13 @@
    "label": "Extra calendar",
    "options": "\nHijri\nCoptic\nBoth",
    "description": "Shown after the date in lists, PDFs, emails and the portal. Each person can choose their own in the app."
+  },
+  {
+   "fieldname": "numerals",
+   "fieldtype": "Select",
+   "label": "Digits",
+   "options": "\nWestern\nArabic-Indic",
+   "description": "Leave empty to follow the language: Arabic shows ٠١٢٣, others show 0123. Each person can choose their own in the app."
   },
   {
    "fieldname": "calendar_overrides",

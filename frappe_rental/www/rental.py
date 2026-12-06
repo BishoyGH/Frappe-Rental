@@ -7,7 +7,7 @@ import re
 import frappe
 from frappe import _
 
-from frappe_rental.services import branding, calendars
+from frappe_rental.services import branding, calendars, numerals
 from frappe_rental.services.permissions import MATRIX
 
 no_cache = 1
@@ -102,6 +102,7 @@ def boot_data() -> dict:
 		"messages": messages(),
 		"brand": branding.get(),
 		"calendar": calendars.get_mode(user),
+		"numerals": numerals.get_mode(user),
 	}
 
 
@@ -115,4 +116,5 @@ def portal_boot() -> dict:
 		"messages": messages(),
 		"brand": branding.get(),
 		"calendar": calendars.get_mode(None if user == "Guest" else user),
+		"numerals": numerals.get_mode(None if user == "Guest" else user),
 	}

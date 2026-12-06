@@ -36,6 +36,29 @@ function readCalendar() {
 }
 export const extraCalendar = ref(readCalendar())
 export const hijri = extraCalendar
+
+// Digits (F262): the person's choice, else the server setting, else Arabic-Indic for an Arabic page
+const NUMERALS = ['Western', 'Arabic-Indic']
+function readNumerals() {
+  try {
+    const v = localStorage.getItem('rental-numerals')
+    if (NUMERALS.includes(v)) return v
+  } catch {
+    /* storage unavailable */
+  }
+  const boot = typeof window !== 'undefined' && window.rental_boot && window.rental_boot.numerals
+  if (NUMERALS.includes(boot)) return boot
+  return typeof document !== 'undefined' && (document.documentElement.lang || '').startsWith('ar') ? 'Arabic-Indic' : 'Western'
+}
+export const numerals = ref(readNumerals())
+export function cycleNumerals() {
+  numerals.value = numerals.value === 'Western' ? 'Arabic-Indic' : 'Western'
+  try {
+    localStorage.setItem('rental-numerals', numerals.value)
+  } catch {
+    /* the choice lasts until reload */
+  }
+}
 export const highContrast = ref(read(KEYS.contrast, false))
 export const reduceMotion = ref(read(KEYS.motion, systemMotion()))
 

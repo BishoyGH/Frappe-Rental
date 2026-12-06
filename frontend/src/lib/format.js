@@ -20,10 +20,20 @@ const STATUS_THEME = {
   Planned: 'blue',
   Done: 'green',
 }
-import { extraCalendar } from './access'
+import { extraCalendar, numerals } from './access'
 
 // The page language (set by the server from the user's language), so dates and numbers follow it
 const lang = () => document.documentElement.lang || undefined
+
+// Locale for numbers and dates with the chosen digits (F262): Western 0-9 or Arabic-Indic ٠-٩, whatever the language
+const loc = () => `${(lang() || 'en').split('-')[0]}-u-nu-${numerals.value === 'Arabic-Indic' ? 'arab' : 'latn'}`
+const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+// Digits of any text in the chosen system (for strings built by hand, such as Coptic dates)
+export const toDigits = (text) =>
+  String(text ?? '').replace(/[0-9٠-٩]/g, (c) => {
+    const n = c <= '9' ? Number(c) : ARABIC_DIGITS.indexOf(c)
+    return numerals.value === 'Arabic-Indic' ? ARABIC_DIGITS[n] : String(n)
+  })
 
 export const statusTheme = (s) => STATUS_THEME[s] || 'gray'
 
@@ -33,7 +43,7 @@ export function fmtDate(value, withTime = false) {
   if (Number.isNaN(d.getTime())) return value
   const opts = { day: 'numeric', month: 'short' }
   if (withTime) Object.assign(opts, { year: 'numeric', hour: '2-digit', minute: '2-digit' })
-  const text = d.toLocaleString(lang(), opts)
+  const text = d.toLocaleString(loc(), opts)
   const extra = fmtExtraCalendar(d)
   return extra ? `${text} (${extra})` : text
 }
@@ -63,13 +73,13 @@ export function copticParts(d) {
 export function fmtCoptic(d) {
   const { year, month, day } = copticParts(d)
   const names = COPTIC_MONTHS[(lang() || 'en').startsWith('ar') ? 'ar' : 'en']
-  return `${day} ${names[month - 1]} ${year}`
+  return toDigits(`${day} ${names[month - 1]} ${year}`)
 }
 
 // Islamic (Umm al-Qura) calendar date of a Date (F193); empty when the browser has no such calendar
 export function fmtHijri(d) {
   try {
-    return new Intl.DateTimeFormat(lang(), { calendar: 'islamic-umalqura', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
+    return new Intl.DateTimeFormat(loc(), { calendar: 'islamic-umalqura', day: 'numeric', month: 'short', year: 'numeric' }).format(d)
   } catch {
     return ''
   }
@@ -80,21 +90,21 @@ export function fmtMoney(value, currency) {
   const n = Number(value || 0)
   if (currency) {
     try {
-      return n.toLocaleString(lang(), { style: 'currency', currency })
+      return n.toLocaleString(loc(), { style: 'currency', currency })
     } catch {
       /* unknown code: fall through to the plain amount */
     }
   }
-  return n.toLocaleString(lang(), { minimumFractionDigits: 0, maximumFractionDigits: 2 })
+  return n.toLocaleString(loc(), { minimumFractionDigits: 0, maximumFractionDigits: 2 })
 }
 
-export const fmtNumber = (value, digits = 0) => Number(value || 0).toLocaleString(lang(), { maximumFractionDigits: digits })
+export const fmtNumber = (value, digits = 0) => Number(value || 0).toLocaleString(loc(), { maximumFractionDigits: digits })
 
 export function fromNow(value, now) {
   if (!value) return ''
   const parse = (v) => new Date(String(v).replace(' ', 'T')).getTime()
   const sec = ((now ? parse(now) : Date.now()) - parse(value)) / 1000
-  const rtf = new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' })
+  const rtf = new Intl.RelativeTimeFormat(loc(), { numeric: 'auto' })
   for (const [unit, s] of [['day', 86400], ['hour', 3600], ['minute', 60]]) {
     if (Math.abs(sec) >= s) return rtf.format(-Math.round(sec / s), unit)
   }
@@ -137,4 +147,4 @@ export const startOfDay = (d) => {
 }
 
 // Short weekday name in the page language
-export const fmtWeekday = (d) => d.toLocaleDateString(lang(), { weekday: 'short' })
+export const fmtWeekday = (d) => d.toLocaleDateString(loc(), { weekday: 'short' })

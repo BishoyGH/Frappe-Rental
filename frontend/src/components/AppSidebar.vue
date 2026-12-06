@@ -85,6 +85,16 @@
       >
         {{ extraCalendar ? calendarNames[extraCalendar] : __('Calendar') }}
       </button>
+      <button
+        type="button"
+        class="rounded px-1.5 py-0.5 text-xs text-ink-gray-6 hover:bg-surface-gray-2"
+        :title="__('Digits: 0123 or ٠١٢٣')"
+        :aria-label="__('Digits: 0123 or ٠١٢٣')"
+        data-testid="numerals-toggle"
+        @click="cycleNumerals"
+      >
+        {{ numerals === 'Arabic-Indic' ? '٠١٢' : '012' }}
+      </button>
       <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
   </aside>
@@ -109,7 +119,7 @@ import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
-import { cycleCalendar, extraCalendar, highContrast, lowData, reduceMotion, toggleContrast, toggleLowData, toggleMotion } from '../lib/access'
+import { cycleCalendar, cycleNumerals, extraCalendar, numerals, highContrast, lowData, reduceMotion, toggleContrast, toggleLowData, toggleMotion } from '../lib/access'
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 
