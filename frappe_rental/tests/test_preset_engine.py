@@ -63,6 +63,9 @@ class TestEngine(FrappeTestCase):
 	def _clean():
 		sample_data.clear()
 		svc.uninstall()
+		# commit: installing commits (custom fields are DDL), so an uncommitted delete would be rolled back at the
+		# end of the class and leave a type without its terms template behind for other tests
+		frappe.db.commit()  # nosemgrep
 
 	def test_groups_and_catalogue_follow_language(self):
 		groups = svc.groups("ar")
