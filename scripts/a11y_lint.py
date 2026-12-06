@@ -14,7 +14,7 @@ Catches the mistakes a screen reader or a keyboard user hits first:
 
     python scripts/a11y_lint.py [--baseline]    exit 1 on findings not listed in scripts/a11y_baseline.txt
 `--baseline` rewrites the baseline from the current findings (use sparingly, with a reason in the PR).
-Not a replacement for testing with a screen reader: e2e/a11y.spec.js covers the booking flow by keyboard.
+Not a replacement for testing with a screen reader: e2e/quality-a11y.spec.js covers the booking flow by keyboard.
 """
 
 import pathlib

@@ -1,3 +1,4 @@
+// Named quality-* so it runs after batch-x: its keyboard booking adds a booking that batch-x would otherwise pick first.
 // Accessibility audit (F195) and keyboard-only booking flow (F197).
 //  - Every control on the main staff and customer screens has an accessible name; the page has a language, one h1,
 //    a main landmark, a navigation landmark and a skip link that works.
