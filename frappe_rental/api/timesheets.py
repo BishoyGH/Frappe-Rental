@@ -19,6 +19,12 @@ def my_bookings() -> list[dict]:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
+def my_contracts() -> list[dict]:
+	_signed_in()
+	return time_entry.my_contracts()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
 def my_totals(day: str | None = None) -> dict:
 	_signed_in()
 	return time_entry.totals(day)
@@ -27,16 +33,17 @@ def my_totals(day: str | None = None) -> dict:
 @frappe.whitelist(methods=["POST"])
 @idempotent
 def log_time(
-	booking: str,
+	booking: str | None = None,
 	hours: float | None = None,
 	day: str | None = None,
 	note: str | None = None,
 	parts: list | str | None = None,
+	contract: str | None = None,
 ) -> dict:
 	_signed_in()
 	if isinstance(parts, str):
 		parts = frappe.parse_json(parts)
-	return time_entry.log(booking, hours=hours, day=day, note=note, parts=parts)
+	return time_entry.log(booking or None, hours=hours, day=day, note=note, parts=parts, contract=contract)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -114,3 +121,15 @@ def issue_part(name: str) -> dict:
 	if not frappe.has_permission("Rental Visit Part", "write", name):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return visit_parts.issue(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def rate_rules() -> list[dict]:
+	return timesheets.rate_rules()
+
+
+@frappe.whitelist(methods=["POST"])
+def save_rate_rules(rules: list | str | None = None) -> list[dict]:
+	if isinstance(rules, str):
+		rules = frappe.parse_json(rules)
+	return timesheets.save_rate_rules(rules or [])

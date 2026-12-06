@@ -111,3 +111,13 @@ stays for sites that already use a payment gateway app.
 - Rate rules live in Rental Settings (child table); the most specific row wins: contract, then provider, then rental type. A flat per-visit fee replaces hourly billing for its included hours.
 - Approval is a custom field on Timesheet (`rental_approval`); only managers submit an unapproved Timesheet. Rejected entries stay Draft.
 - Parts used are Rental Visit Part rows (Stock Entry plus a Parts billable event, once per part), not rows on ERPNext's Timesheet Detail.
+
+## Contracts and booking money (batch Y, F014, F046, F047, F155, F156, F176, F198, F120, F221)
+- Mid-stay changes (F014, F046) keep the confirmed booking as it is: the availability row of the line is closed at the change moment and the rest is reserved on the new unit; each change is a Rental Stay Change. An upgrade is a `Upgrade` billable event, a downgrade is customer credit (ledger kind `Adjustment`), both from the booking's own pricing of the rest of the stay.
+- Split billing (F047): the booking customer must be one of the payers and is first; their invoice is the booking's own (it keeps the Sales Order link), the others are standalone siblings with the same `rental_payer_group`. Payers can change only until the first invoice exists. Credit notes are not split.
+- Signed PDFs (F176): the timestamp is the server clock; the SHA-256 of the PDF is stored on the contract and the public page shows names and times only. A verification code (not the contract name alone) is needed.
+- RTL (F198): output is built through `services/rtl.py` inside the customer's language; ad hoc `frappe.sendmail` calls to customers should use `rtl.mail`.
+- Inbound email (F120) accepts only mail from an address of the booking's customer; everything else is left untouched.
+- Spare parts (F221): stock is issued when the maintenance task is Done, once; visit parts (F258) stay the billable flow.
+- Project and Asset (F156): a Project per active contract and `rental_customer` / `rental_contract` marks on Assets; no new accounting entries.
+- HR (F155): Leave Application and Shift Assignment are used only when the HR app is installed, checked per doctype.

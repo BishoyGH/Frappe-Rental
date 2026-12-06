@@ -239,7 +239,8 @@ def my_detail(name: str) -> dict:
 		hours = timesheets.hours_lines(
 			frappe.get_all(
 				"Rental Booking", filters={"rental_contract": doc.name, "docstatus": 1}, pluck="name"
-			)
+			),
+			contract=doc.name,
 		)
 		pools = timesheets.balance(doc.name)
 	return {

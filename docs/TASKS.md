@@ -135,7 +135,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F011** Internal notes and @mentions on bookings. (S) Notes are comments (shown in activity); `@email` mentions notify users who can read the booking.
 - [x] **F012** Booking tags and colour labels shown on the calendar. (S) Colour label only; free-form tags use Frappe tags (see F020).
 - [x] **F013** Blocks UI: block a unit for maintenance or owner use from the calendar. (M) `services/blocks.py` and `api/blocks.py` (list, create with the bookings it clashes with, remove); staff page "Blocks". Deferred: drag-to-block on the calendar grid.
-- [ ] **F014** Split stay: move a guest between units mid-stay without rebooking. (M)
+- [x] **F014** Split stay: move a guest between units mid-stay without rebooking. (M) Done: `services/split_stay.py` `move` (ends the line's reservation on the old unit at a moment and reserves the rest on another unit of the same item; booking, order and invoices unchanged), Rental Stay Change log, Changes tab on the booking. Deferred: per-night price difference between units of one item (same item, same rate).
 - [x] **F015** Booking merge and split tools for staff. (M) `services/booking_tools.py`, buttons on the booking. Draft and held bookings only; confirmed bookings go through amendment.
 - [x] **F016** Auto-assign best unit: choose a unit by rules (least waste, closest, preferred floor). (M) `services/unit_assign.py` ranks free units by `least_waste`, `preferred_location` or `least_used`; `api.unit.best_unit`. Deferred: auto-fill in the booking form and a rule setting per type.
 - [x] **F017** Customer preferences carried to bookings (accessible room, quiet floor). (S)
@@ -172,8 +172,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F043** Credit balance on account applied to the next invoice. (M) Ledger `Rental Credit Entry` (`services/credit.py`, `api.credit`: balance, statement, add_credit); `apply` uses credit up to the balance and never below zero. Balance and statement on the customer page (staff can add credit) and on `/rental/my-account`. Follow-up done: with Rental Settings `auto_apply_credit` on (default off), a new rental invoice takes the customer's credit off as a discount up to its total and writes an Applied ledger row once; cancelling the invoice gives the credit back.
 - [x] **F044** ⭐ Invoice preview before the job runs, with edit and skip. (M)
 - [x] **F045** Pause and resume a subscription with billing holiday. (M) `api.billing_holiday.pause/resume` skip and restore Planned rows in a date range; screen: staff page Activity feed (`/rental/activity-feed`), screenshot `activity-feed-f101.png`.
-- [ ] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L)
-- [ ] **F047** Split billing: bill several payers (company and employee) per booking. (M)
+- [x] **F046** Upgrade and downgrade of rented item mid-contract with credit. (L) Done: `split_stay.swap` and `quote_swap`: prices the rest of the stay on both items with the booking's own pricing, upgrade queues an Upgrade billable event, downgrade adds Adjustment credit (ledger kind), unit moves with it; Changes tab. Deferred: re-issuing the Sales Order line for the new item.
+- [x] **F047** Split billing: bill several payers (company and employee) per booking. (M) Done: `Rental Booking Payer` table, `services/split_billing.py`: every rental invoice is written once per payer (booking customer first, last payer takes the rounding), siblings submit and cancel with the first, PO reference per payer, Payers tab. Deferred: credit notes are not split; payer currency must match.
 - [x] **F048** Billing calendar view: all upcoming invoices by date and total. (S) `api.statement.upcoming`; the calendar screen is deferred. Screen: staff page Billing calendar (`/rental/billing-calendar`) with a Billing holiday panel for F045 pause and resume, screenshot `billing-calendar-f048.png`.
 - [x] **F049** Invoice batching by customer email schedule. (S) Customer `rental_invoice_batch` (Weekly Monday, Monthly 1st) holds due period rows and sends one invoice on the batch day; no email-time setting yet.  Setting editable on the Customer 360 screen (with message language).
 - [x] **F050** Recurring extras (monthly cleaning) as separate schedule lines. (S) Booking `recurring_extras` table; each extra gets its own tagged schedule rows (`extra_label`) and one invoice line per period; extras are not part of `net_total`. Desk form only, no portal screen.
@@ -249,7 +249,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F117** Escalation rules: alert unread for N hours goes to manager. (S) Hourly job; "Escalate unread alerts after (hours)" in Rental Settings (0 = off). Settings screen: "Message limits and escalation" section, screenshot `settings-limits-f121.png`.
 - [x] **F118** ⭐ Slack and Teams webhooks for key events. (S) Posts `{"text": ...}` to one https URL after commit; per-event filter in Rental Settings.
 - [x] **F119** Calendar invite (ICS) attached to confirmations. (S) `api.portal.calendar_invite` returns the .ics; attaching it to the confirmation email is deferred.
-- [ ] **F120** Inbound email to booking thread. (M)
+- [x] **F120** Inbound email to booking thread. (M) Done: `services/inbound_email.py`: staff messages are emailed with `[RB-...]` in the subject; a received Communication whose subject names a booking and whose sender is the customer's address joins the thread (quotes and signatures cut, once per email, in-app alert). Needs an Email Account set up to receive.
 - [x] **F121** Quiet hours and rate limits for outbound messages. (S) Quiet hours (may cross midnight) and a per-customer hourly cap in Rental Settings; WhatsApp messages that must wait are parked and released by an hourly job. Email follows Frappe's own queue; Screen: Settings page, "Message limits and escalation" (`api.alerts.save_limits`), screenshot `settings-limits-f121.png`.
 - [x] **F122** Notification log with delivery status and resend. (S) `notification_log.list_messages` and `resend` (staff API) over the Email Queue rows of Rental Event Log. Screen: staff page Notification log (`/rental/notification-log`) with status filter and Resend, screenshot `notification-log-f122.png`.
 
@@ -281,8 +281,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F147** Outgoing webhook UI with delivery log and retry. (M) Rental Webhook and Rental Webhook Delivery DocTypes; endpoints with event filter and secret, delivery log, retry (manual and hourly, 5 tries), send test; staff page "Webhooks". URLs follow the chat webhook rules (https, public host, no redirects).
 - [ ] **F148** Public REST API keys with scopes and usage metering. (M)
 - [ ] **F149** OpenAPI spec and generated TypeScript client. (M)
-- [ ] **F155** ERPNext HR link: staff schedule vs handover load. (M)
-- [ ] **F156** ERPNext Project and Asset sync for long-term rentals. (M)
+- [x] **F155** ERPNext HR link: staff schedule vs handover load. (M) Done: `services/hr_load.py` and Staff load page: handovers due per day against Employees with rental roles minus Holiday List, approved leave and (when used) shifts; setting `handovers_per_staff_per_day`. Leave and shifts used only when the HR app is installed.
+- [x] **F156** ERPNext Project and Asset sync for long-term rentals. (M) Done: `services/project_asset.py`: one Project per active contract, Asset marked with customer and contract (cleared on termination, Project completed), `economics` (asset cost, book value, invoiced). Cost field via `compat.asset_cost_field` (v15 `gross_purchase_amount`, v16 `purchase_amount`).
 
 ### J. Mobile and field (157-168)
 
@@ -307,7 +307,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F173** Data retention policies with scheduled purge of ID images. (M) Rental Settings `id_retention_days` (0 keeps); daily `retention.purge_expired` deletes the private ID file and number of check-ins whose booking ended that many days ago; status and signature stay. Deferred: other file types.
 - [x] **F174** IP allow-list for the staff app. (S) Rental Settings `staff_ip_allowlist` (addresses or CIDR); a `before_request` hook refuses staff-role users (not System Managers) on the rental API and desk from other addresses. A typo-only list is ignored so nobody is locked out.
 - [x] **F175** Approval workflows (discount, refund, write-off over limits). (M) Rental Approval Request DocType and `services/approvals.py`: a Refund, Discount or Write-off over the limit is asked for and a manager decides; `deposits.refund` accepts a covering approval (used once). Page "Approvals". Discount limit (setting `discount_approval_limit`, percent) is enforced on booking save and a write-off above the limit needs a covering approval (used once).
-- [ ] **F176** Signed and timestamped contract PDFs with verification page. (M)
+- [x] **F176** Signed and timestamped contract PDFs with verification page. (M) Done: `services/contract_verify.py`: verification code and SHA-256 on the signed PDF, UTC times and terms fingerprint printed on it, public page `/rental/verify/<contract>/<code>` with drop-your-copy check (hash in the browser), guest API `contract.verify_signed` (rate limited). Not a third-party timestamp authority.
 - [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
 - [ ] **F178** Secrets rotation helper for gateway keys. (S)
 - [x] **F179** Consent records (marketing, terms version) per customer. (S) Customer custom fields and `customer.record_consent`; portal consent checkbox deferred.
@@ -334,7 +334,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
 - [x] **F196** High-contrast theme and reduced-motion mode. (S) High-contrast and reduced-motion toggles in the staff sidebar (`lib/access.js`, classes on `<html>`, kept per browser; reduced motion starts from the system setting).
 - [ ] **F197** Keyboard-only booking flow audit. (S)
-- [ ] **F198** RTL check for PDFs and emails. (S)
+- [x] **F198** RTL check for PDFs and emails. (S) Done: `services/rtl.py` (`wrap`, `mail`, `pdf`); signing-code email, signed PDF and quote email are built in the customer's language with `dir="rtl"` for Arabic and other RTL languages. Deferred: statement and scheduled-report PDFs still use the site language.
 - [x] **F199** Per-customer language on documents and notifications. (S) Customer language applies while customer Notifications and WhatsApp render; PDF print language deferred.
 - [x] **F200** Plain-language mode for the booking form. (S) Checkbox on the booking form: larger text and a short plain sentence for each step, kept per browser. Deferred: simpler field labels on the other portal pages.
 
@@ -366,7 +366,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F219** ⭐ Preventive maintenance schedules per unit (hours, days, usage) with auto tasks. (L) Day-based intervals; usage-based intervals deferred.
 - [x] **F220** Maintenance work orders and cost tracking. (M) `api.analytics.maintenance_cost` rolls finished maintenance task cost up by unit and month. Deferred: screen.
-- [ ] **F221** Spare parts and consumables stock link to ERPNext stock. (M)
+- [x] **F221** Spare parts and consumables stock link to ERPNext stock. (M) Done: `services/spare_parts.py`: Item flag `rental_spare_part`, parts list on housekeeping and maintenance tasks (`Rental Task Part`), issued once as a Material Issue when the task is Done, cost on the task (`parts_cost`, added to maintenance cost and margin reports), stock levels and low-stock by Item Reorder, Spare parts page.
 - [x] **F222** Unit lifecycle: purchase cost, depreciation, resale. (M) Rental Unit `purchase_date`, `useful_life_years`, `salvage_value`; straight-line `api.unit.depreciation`, `sell_unit` records sale and gain. Deferred: ledger posting and screen.
 - [x] **F223** Warranty and service contract tracking. (S) Warranty and service contract dates on the unit with expiry alerts. Screen: staff page Unit expiry (`/rental/unit-expiry`), screenshot `unit-expiry-f223.png`.
 - [x] **F224** Fuel and charge level on handover. (S) `fuel_level` on handover lines; Handovers screen has a Fuel / charge % column (`booking.checkout/checkin` lines accept `fuel_level`), screenshot `handover-fuel-location-f224.png`.
