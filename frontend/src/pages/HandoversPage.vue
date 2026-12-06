@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :title="__('Handovers')" />
+  <PageHeader :title="__('Handovers')" icon="📦" :hint="__('Hand items out and take them back. Scan a barcode, tap an NFC tag or type a booking number. Works offline: changes are sent when you are back online.')" />
 
   <form class="flex flex-wrap items-end gap-2 border-b px-4 py-2" @submit.prevent="lookup">
     <FormControl
@@ -12,6 +12,7 @@
       data-testid="ho-scan"
     />
     <ScanButton @scan="onScan" />
+    <NfcButton @scan="onScan" />
     <Button type="submit" variant="solid" :label="booking ? __('Add') : __('Find')" :loading="loading" data-testid="ho-find" />
     <Button v-if="booking" :label="__('Clear')" @click="reset" />
   </form>
@@ -19,6 +20,9 @@
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3">
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="ho-error">{{ error }}</div>
     <div v-if="message" class="mb-3 rounded bg-green-50 p-2.5 text-green-800" data-testid="ho-message">{{ message }}</div>
+    <div v-if="stale" class="mb-3 rounded bg-amber-50 p-2.5 text-amber-900" data-testid="ho-stale">
+      {{ __('You are offline. Showing the last copy saved on this device. Hand-overs you save now are sent when you are back online.') }}
+    </div>
 
     <template v-if="booking">
       <div class="mb-3 flex flex-wrap items-center gap-3">
@@ -40,7 +44,7 @@
               <th :class="th">{{ __('Unit') }}</th>
               <th :class="th">{{ __('Serial / barcode') }}</th>
               <th v-if="isReturn" :class="th">{{ __('Condition') }}</th>
-              <th :class="th">{{ __('Fuel / charge %') }}</th>
+              <th :class="th">{{ __('Fuel / charge %') }}<Tip :text="__('Enter the fuel or battery level in percent when the item goes out or comes back.')" /></th>
               <th v-if="isReturn" :class="th">{{ __('Notes') }}</th>
             </tr>
           </thead>
@@ -100,9 +104,12 @@ import { Badge, Button, FormControl } from 'frappe-ui'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
+import NfcButton from '../components/NfcButton.vue'
+import Tip from '../components/Tip.vue'
 import ScanButton from '../components/ScanButton.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
+import { apiWrite, cached, isNetworkError } from '../lib/outbox'
 import { printDoc } from '../lib/print'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
@@ -119,9 +126,10 @@ const submitting = ref(false)
 const error = ref('')
 const message = ref('')
 const geo = ref(null)
+const stale = ref(false)
 
 const isReturn = computed(() => booking.value?.next_step === 'Return')
-const eligible = computed(() => (booking.value?.lines || []).filter((l) => (isReturn.value ? l.out : !l.out)))
+const eligible = computed(() => (booking.value?.lines || []).filter((l) => !l.queued && (isReturn.value ? l.out : !l.out)))
 const picked = computed(() => eligible.value.filter((l) => l.picked))
 const submitLabel = computed(() =>
   isReturn.value ? __('Take back {0}', [picked.value.length]) : __('Hand out {0}', [picked.value.length]),
@@ -155,7 +163,7 @@ function locate() {
 
 function matchLine(c) {
   const v = c.trim().toLowerCase()
-  return eligible.value.find((l) => [l.rental_unit, l.serial_no, l.barcode, l.unit_name].some((x) => x && String(x).toLowerCase() === v))
+  return eligible.value.find((l) => [l.rental_unit, l.serial_no, l.barcode, l.nfc_tag, l.unit_name].some((x) => x && String(x).toLowerCase() === v))
 }
 
 function onScan(value) {
@@ -187,6 +195,7 @@ async function lookup() {
     }
     code.value = ''
   } catch (e) {
+    if (isNetworkError(e)) return open(c) // offline: the copy saved when the list loaded, if there is one
     error.value = errText(e)
   } finally {
     loading.value = false
@@ -196,7 +205,9 @@ async function lookup() {
 async function open(name) {
   error.value = ''
   try {
-    load(await api('ops.handover_state', { name }))
+    const r = await cached(`handover:${name}`, () => api('ops.handover_state', { name }))
+    stale.value = r.stale
+    load(r.value)
   } catch (e) {
     error.value = errText(e)
   }
@@ -220,7 +231,17 @@ async function submit() {
     ...(isReturn.value ? { condition: l.condition, notes: l.notes } : {}),
   }))
   try {
-    const out = await api(isReturn.value ? 'booking.checkin' : 'booking.checkout', { name: booking.value.name, lines: JSON.stringify(lines), ...(geo.value || {}) })
+    const label = `${isReturn.value ? __('Return') : __('Check-out')} ${booking.value.name}`
+    const out = await apiWrite(isReturn.value ? 'booking.checkin' : 'booking.checkout', { name: booking.value.name, lines: JSON.stringify(lines), ...(geo.value || {}) }, label)
+    if (out.queued) {
+      // Offline: the lines count as done on this screen; the server gets them when the connection returns.
+      picked.value.forEach((l) => {
+        l.queued = true
+        l.picked = false
+      })
+      message.value = __('Saved on this device. It is sent when you are back online.')
+      return
+    }
     message.value = __('{0} saved', [out.name])
     load(await api('ops.handover_state', { name: booking.value.name }))
   } catch (e) {
@@ -232,6 +253,7 @@ async function submit() {
 
 function reset() {
   booking.value = null
+  stale.value = false
   message.value = ''
   error.value = ''
   loadToday()
@@ -239,7 +261,14 @@ function reset() {
 
 async function loadToday() {
   try {
-    today.value = await api('ops.todays_handovers')
+    const r = await cached('handovers-today', () => api('ops.todays_handovers'))
+    today.value = r.value
+    stale.value = r.stale
+    if (!r.stale) {
+      // Keep a copy of each due booking so hand-overs still work if the signal drops.
+      for (const row of [...r.value.outgoing, ...r.value.incoming])
+        cached(`handover:${row.name}`, () => api('ops.handover_state', { name: row.name })).catch(() => {})
+    }
   } catch (e) {
     error.value = errText(e)
   }

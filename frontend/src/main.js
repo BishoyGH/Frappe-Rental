@@ -5,6 +5,7 @@ import { translatePlugin } from './lib/translate'
 import { applyAccess } from './lib/access'
 import { applyBrand } from './lib/brand'
 import { initTheme } from './lib/theme'
+import { startSync } from './lib/outbox'
 import router from './router'
 import './index.css'
 
@@ -16,6 +17,8 @@ applyBrand()
 applyAccess()
 
 createApp(App).use(router).use(translatePlugin).use(FrappeUI).mount('#app')
+
+startSync()
 
 // Installable app: the worker is served from /rental/ so it can control the whole app (F157).
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
