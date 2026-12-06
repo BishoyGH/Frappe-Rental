@@ -104,7 +104,7 @@ jobs:
       - name: Tests
         run: |
           cd ~/bench
-          bench pip install coverage
+          bench pip install coverage hypothesis
           bench --site test.localhost run-tests --app frappe_rental --coverage
       - name: Frontend build (matrix Node)
         run: cd ~/bench/apps/frappe_rental/frontend && yarn install --frozen-lockfile && yarn build

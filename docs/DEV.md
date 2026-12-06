@@ -82,3 +82,8 @@ Composite indexes for these paths live in `frappe_rental/services/indexes.py` an
 
 Measured 2026-11-26 (100k bookings, 500 units): `is_available` p50/p95 0.7/0.8 ms on v15 and 0.4/0.6 ms on
 v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing target is not measured yet.
+
+## Property-based and mutation tests (F202, F203)
+
+- `tests/test_properties.py` states laws for pricing (a longer rental never costs less, discounts never exceed the base, totals add up) and availability (`peak_load` agrees with a brute-force count). It uses Hypothesis, derandomized so a failure reproduces. `pip install hypothesis` in the bench env (`cloud-bench.sh test` and CI do it); without it the module skips.
+- `scripts/mutation_check.py` changes one operator or constant at a time in a service file and checks that the tests notice. Example: `python scripts/mutation_check.py --target frappe_rental/services/rounding.py --runner "scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_rounding" --limit 8`. Survivors are untested behaviour: add a test, as done for the default precision of `round_amount`. The workflow `mutation.yml` runs pricing, proration and rounding monthly and on demand (not on pull requests, it is slow), and may fail without blocking anything.

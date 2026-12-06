@@ -1,0 +1,92 @@
+# Mutation testing of the pure service modules (F203). Changes one operator or constant at a time and checks
+# that a test notices (scripts/mutation_check.py). Slow (every mutant is a test run), so it runs monthly and on
+# demand, never on pull requests. A low score is a report to read, not a release blocker: the job is allowed to fail.
+name: Mutation testing
+on:
+  schedule:
+    - cron: "0 5 1 * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Mutants per module"
+        default: "25"
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - id: m
+        run: echo "matrix=$(python scripts/ci-matrix.py)" >> "$GITHUB_OUTPUT"
+
+  mutation:
+    name: mutation (v${{ matrix.major }})
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    services:
+      mariadb:
+        image: ${{ matrix.mariadb_image }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis-cache:
+        image: redis:${{ matrix.redis }}-alpine
+        ports: ["13000:6379"]
+      redis-queue:
+        image: redis:${{ matrix.redis }}-alpine
+        ports: ["11000:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: MariaDB charset
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client libmariadb-dev cron
+          printf "[client]\nskip-ssl\n" > ~/.my.cnf
+          mariadb --skip-ssl -h127.0.0.1 -uroot -proot -e "SET GLOBAL character_set_server='utf8mb4'; SET GLOBAL collation_server='utf8mb4_unicode_ci';"
+      - run: pip install frappe-bench pyyaml
+      - name: Bench
+        run: |
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch ${{ matrix.frappe_branch }} --python "$(which python)" ~/bench
+          cd ~/bench
+          bench set-config -g redis_cache redis://127.0.0.1:13000
+          bench set-config -g redis_queue redis://127.0.0.1:11000
+          bench set-config -g redis_socketio redis://127.0.0.1:11000
+          bench set-config -g db_host 127.0.0.1
+          bench get-app https://github.com/frappe/erpnext --branch ${{ matrix.erpnext_branch }} --skip-assets
+          bench new-site test.localhost --db-root-username root --mariadb-root-password root --admin-password admin --db-host 127.0.0.1
+          bench --site test.localhost install-app erpnext
+          bench get-app "$GITHUB_WORKSPACE" --skip-assets
+          bench --site test.localhost install-app frappe_rental
+          bench --site test.localhost migrate
+          bench --site test.localhost set-config allow_tests true
+          bench pip install hypothesis
+      - name: Mutate the pricing, proration and rounding services
+        run: |
+          cd ~/bench/apps/frappe_rental
+          limit="${{ github.event.inputs.limit || '25' }}"
+          run() { # module under mutation, its tests
+            python scripts/mutation_check.py --target "frappe_rental/services/$1.py" --limit "$limit" --min-score 60 \
+              --runner "cd ~/bench && bench --site test.localhost run-tests --app frappe_rental --module frappe_rental.tests.$2"
+          }
+          status=0
+          run pricing test_pricing || status=1
+          run proration test_proration || status=1
+          run rounding test_rounding || status=1
+          exit $status

@@ -66,3 +66,41 @@ class TestFlakyTracker(unittest.TestCase):
 			top = ft.report(ledger)[0]
 		self.assertEqual(top, ("frappe_rental.tests.test_x.TestX.test_alpha", 2))
 		self.assertEqual(ft.record("16", "all good", ledger), [])
+
+
+class TestMutationCheck(unittest.TestCase):
+	SOURCE = "def over(a, b):\n\tif a > b and b != 0:\n\t\treturn a - b * 2\n\treturn not a\n"
+
+	def test_every_site_gives_a_different_valid_program(self):
+		import ast
+
+		mc = load("mutation_check")
+		found = mc.sites(ast.parse(self.SOURCE))
+		self.assertEqual(
+			sorted({kind for kind, _l, _i in found}), ["binary", "bool", "compare", "constant", "not"]
+		)
+		baseline = ast.unparse(ast.parse(self.SOURCE))
+		for site in found:
+			mutant = mc.mutate(self.SOURCE, site)
+			ast.parse(mutant)
+			self.assertNotEqual(mutant, baseline, site)
+
+	def test_runner_decides_killed_or_survived_and_the_file_is_restored(self):
+		mc = load("mutation_check")
+		with tempfile.TemporaryDirectory() as tmp:
+			target = Path(tmp) / "svc.py"
+			target.write_text(self.SOURCE)
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", "true", "--limit", "50", "--min-score", "1"]), 1
+			)
+			cmp = f"cmp -s {target} {target}.orig"
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", cmp, "--limit", "3"]), 2
+			)  # red baseline
+			Path(f"{target}.orig").write_text(self.SOURCE)
+			# Any change to the file makes this "test suite" fail, so every mutant is killed.
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", cmp, "--limit", "50", "--min-score", "100"]), 0
+			)
+			self.assertEqual(target.read_text(), self.SOURCE)
+			self.assertEqual(mc.main(["--target", str(target), "--list", "--limit", "3"]), 0)
