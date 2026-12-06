@@ -10,7 +10,7 @@ from frappe import _
 from frappe.utils import flt
 
 DOCTYPE = "Rental Credit Entry"
-KINDS = ("Manual", "Refund", "Gift Card", "Loyalty", "Referral", "Applied", "Expired")
+KINDS = ("Manual", "Refund", "Gift Card", "Loyalty", "Referral", "Applied", "Expired", "Adjustment")
 
 
 def validate_credit_entry(doc) -> None:

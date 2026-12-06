@@ -43,7 +43,7 @@
     </div>
     <nav class="flex gap-4 border-b px-4" data-testid="tabs">
       <button
-        v-for="t in TABS"
+        v-for="t in tabs"
         :key="t"
         class="py-2.5 text-base"
         :class="tab === t ? 'font-medium text-ink-gray-9 shadow-[inset_0_-2px_0_theme(colors.gray.900)]' : 'text-ink-gray-5'"
@@ -72,6 +72,9 @@
         <BillingTab v-else-if="tab === 'Billing'" :name="name" />
         <DepositDamageTab v-else-if="tab === 'Deposit & damage'" :name="name" @changed="load" />
         <PaymentPlanTab v-else-if="tab === 'Payment plan'" :name="name" />
+        <StayChangesTab v-else-if="tab === 'Changes'" :name="name" :lines="b.lines" :can-change="can('stay_changes')" @changed="load" />
+        <PayersTab v-else-if="tab === 'Payers'" :name="name" />
+        <PartsTab v-else-if="tab === 'Parts'" :name="name" />
         <BookingMessages v-else-if="tab === 'Messages'" :name="name" staff />
         <FilesPanel v-else-if="tab === 'Files'" doctype="Rental Booking" :name="name" />
         <template v-else-if="tab === 'Documents'">
@@ -113,21 +116,24 @@
 
 <script setup>
 import { Badge, Button, FormControl } from 'frappe-ui'
-import { defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
+import { computed, defineComponent, h, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import FilesPanel from '../components/FilesPanel.vue'
 import BillingTab from '../components/BillingTab.vue'
 import BookingMessages from '../components/BookingMessages.vue'
 import DepositDamageTab from '../components/DepositDamageTab.vue'
 import PageHeader from '../components/PageHeader.vue'
+import PartsTab from '../components/PartsTab.vue'
+import PayersTab from '../components/PayersTab.vue'
 import PaymentPlanTab from '../components/PaymentPlanTab.vue'
+import StayChangesTab from '../components/StayChangesTab.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
 import { fmtDate, fmtMoney, fromNow } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
-const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Messages', 'Files', 'Documents', 'Handover']
+const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan', 'Changes', 'Payers', 'Parts', 'Messages', 'Files', 'Documents', 'Handover']
 const router = useRouter()
 const tab = ref('Overview')
 const b = ref(null)
@@ -136,6 +142,8 @@ const busy = ref('')
 
 const money = (v) => fmtMoney(v)
 const can = (a) => b.value?.actions?.includes(a)
+// Changes and Parts only make sense once the booking is confirmed
+const tabs = computed(() => TABS.filter((t) => !['Changes', 'Parts'].includes(t) || b.value?.docstatus === 1))
 
 async function load() {
   error.value = ''

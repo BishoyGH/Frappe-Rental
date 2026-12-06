@@ -217,6 +217,12 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Rental Stay Change": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 	"Rental Visit Part": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",

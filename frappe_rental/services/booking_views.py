@@ -255,6 +255,8 @@ def actions(doc) -> list[str]:
 			out.append("cancel")
 		if not doc.sales_invoice and frappe.has_permission("Sales Invoice", "create"):
 			out.append("invoice")
+		if frappe.has_permission("Rental Booking", "write", doc):
+			out.append("stay_changes")
 	return out
 
 

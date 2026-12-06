@@ -20,7 +20,10 @@ from frappe_rental.services.rental_item import _item_group, _stock_uom, income_a
 
 
 def _existing(doctype: str, booking: str) -> str | None:
-	return frappe.db.get_value(doctype, {"rental_booking": booking, "docstatus": ["<", 2]}, "name")
+	# oldest first: a split-billed booking (F047) has sibling invoices, and the first one is the booking's own
+	return frappe.db.get_value(
+		doctype, {"rental_booking": booking, "docstatus": ["<", 2]}, "name", order_by="creation asc"
+	)
 
 
 def make_sales_order(booking) -> str:
@@ -108,6 +111,8 @@ def reverse(booking) -> None:
 		pluck="name",
 	):
 		si = frappe.get_doc("Sales Invoice", name)
+		if si.docstatus != 1:
+			continue  # already cancelled with its first invoice (split billing, F047)
 		si.flags.ignore_permissions = True  # reversal follows the permitted booking cancel
 		if flt(si.outstanding_amount) == flt(si.rounded_total or si.grand_total):
 			si.cancel()
