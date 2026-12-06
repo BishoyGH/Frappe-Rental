@@ -21,7 +21,11 @@ def sample_item_names() -> set[str]:
 
 
 def _items() -> list[str]:
-	return frappe.get_all(ITEM, filters={"item_name": ["in", sorted(sample_item_names())]}, pluck="name")
+	"""Named samples plus the sample items made by preset installs (name starts with Sample or نموذج)."""
+	names = frappe.get_all(ITEM, filters={"item_name": ["in", sorted(sample_item_names())]}, pluck="name")
+	for prefix in ("Sample ", "نموذج "):
+		names += frappe.get_all(ITEM, filters={"item_name": ["like", f"{prefix}%"]}, pluck="name")
+	return list(dict.fromkeys(names))
 
 
 def _in_use(item: str) -> bool:
@@ -85,7 +89,11 @@ def clear() -> dict:
 
 
 def _is_sample_card(card: str) -> bool:
-	return card in demo.CARDS or card in demo.EXTRA_CARDS or card.startswith(tuple(sample_item_names()))
+	return (
+		card in demo.CARDS
+		or card in demo.EXTRA_CARDS
+		or card.startswith((*sample_item_names(), "Sample ", "نموذج "))
+	)
 
 
 def reset(kind: str) -> dict:

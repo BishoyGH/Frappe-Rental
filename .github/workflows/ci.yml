@@ -42,6 +42,8 @@ jobs:
         run: cd frontend && { yarn audit --groups dependencies || code=$?; }; exit $(( ${code:-0} & 24 ))
       - name: Customer-facing strings have Arabic translations
         run: python scripts/extract_messages.py --check ar
+      - name: New strings have Arabic translations (F261)
+        run: python scripts/extract_messages.py --check-all ar
       - name: Secrets scan
         run: "! git grep -nE 'sk_live_|whsec_[A-Za-z0-9]{20,}|BEGIN (RSA |EC )?PRIVATE KEY|AKIA[0-9A-Z]{16}' -- . ':!docs' ':!frappe_rental/tests' ':!.github'"
       - run: pip install pyyaml

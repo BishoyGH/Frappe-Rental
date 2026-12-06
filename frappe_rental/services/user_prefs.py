@@ -11,6 +11,7 @@ CHOICES = {
 	"theme": {"light", "dark", "auto"},
 	"calendar_view": {"day", "week", "month"},
 	"extra_calendar": {"Default", "None", "Hijri", "Coptic", "Both"},
+	"numerals": {"Default", "Western", "Arabic-Indic"},
 }
 FREE_TEXT = ("timezone", "default_location")
 MAX_FAVOURITES = 30

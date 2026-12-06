@@ -27,9 +27,10 @@ def rental_demo(context, with_bookings=False, basic=False):
 
 @click.command("rental-install-industries")
 @click.option("--category", help="Only this category, for example Vehicles")
+@click.option("--lang", help="Language of the names and terms, for example ar (default: English)")
 @click.argument("keys", nargs=-1)
 @pass_context
-def rental_install_industries(context, keys, category=None):
+def rental_install_industries(context, keys, category=None, lang=None):
 	"""Install industry presets (all, one category, or the given keys). Safe to run twice."""
 	import frappe
 
@@ -39,7 +40,7 @@ def rental_install_industries(context, keys, category=None):
 	try:
 		from frappe_rental.services.industry_presets import install
 
-		created = install(list(keys) or None, category)
+		created = install(list(keys) or None, category, lang or "en")
 		frappe.db.commit()
 		click.echo(f"Installed {len(created)} industry presets")
 	finally:

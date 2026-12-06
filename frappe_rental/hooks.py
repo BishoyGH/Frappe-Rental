@@ -78,6 +78,7 @@ jinja = {
 	"methods": [
 		"frappe_rental.services.unit.qr_data_uri",
 		"frappe_rental.services.calendars.date_with_calendar",
+		"frappe_rental.services.numerals.show",
 	]
 }
 

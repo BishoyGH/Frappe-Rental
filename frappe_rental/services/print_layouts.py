@@ -22,18 +22,18 @@ _STYLE = (
 
 BOOKING_HTML = (
 	_STYLE
-	+ """<div class="rl"><h2>{{ _("Booking confirmation") }}</h2><p class="muted">{{ doc.name }}</p>
-<p><b>{{ _("Customer") }}:</b> {{ doc.customer }}<br><b>{{ _("From") }}:</b> {{ frappe.format(doc.from_datetime, {"fieldtype": "Datetime"}) }}
-<br><b>{{ _("To") }}:</b> {{ frappe.format(doc.to_datetime, {"fieldtype": "Datetime"}) }}</p>
+	+ """<div class="rl"><h2>{{ _("Booking confirmation") }}</h2><p class="muted">{{ show(doc.name) }}</p>
+<p><b>{{ _("Customer") }}:</b> {{ doc.customer }}<br><b>{{ _("From") }}:</b> {{ show(frappe.format(doc.from_datetime, {"fieldtype": "Datetime"})) }}
+<br><b>{{ _("To") }}:</b> {{ show(frappe.format(doc.to_datetime, {"fieldtype": "Datetime"})) }}</p>
 <table><tr><th>{{ _("Item") }}</th><th>{{ _("Qty") }}</th><th>{{ _("Amount") }}</th></tr>
-{% for l in doc.lines %}<tr><td>{{ l.rental_item }}</td><td>{{ l.qty }}</td><td>{{ l.get_formatted("amount") }}</td></tr>{% endfor %}</table>
-<p><b>{{ _("Total") }}:</b> {{ doc.get_formatted("grand_total") }}
-{% if doc.deposit_required %}<br><b>{{ _("Deposit") }}:</b> {{ doc.get_formatted("deposit_required") }}{% endif %}</p></div>"""
+{% for l in doc.lines %}<tr><td>{{ l.rental_item }}</td><td>{{ show(l.qty) }}</td><td>{{ show(l.get_formatted("amount")) }}</td></tr>{% endfor %}</table>
+<p><b>{{ _("Total") }}:</b> {{ show(doc.get_formatted("grand_total")) }}
+{% if doc.deposit_required %}<br><b>{{ _("Deposit") }}:</b> {{ show(doc.get_formatted("deposit_required")) }}{% endif %}</p></div>"""
 )
 
 HANDOVER_HTML = (
 	_STYLE
-	+ """<div class="rl"><h2>{{ _("Handover form") }}</h2><p class="muted">{{ doc.name }} - {{ doc.handover_type }}</p>
+	+ """<div class="rl"><h2>{{ _("Handover form") }}</h2><p class="muted">{{ show(doc.name) }} - {{ doc.handover_type }}</p>
 <p><b>{{ _("Booking") }}:</b> {{ doc.rental_booking }}<br><b>{{ _("Customer") }}:</b> {{ doc.customer }}</p>
 <table><tr><th>{{ _("Unit") }}</th><th>{{ _("Qty") }}</th></tr>
 {% for l in doc.lines %}<tr><td>{{ l.rental_unit or l.rental_item }}</td><td>{{ l.get("qty") or "" }}</td></tr>{% endfor %}</table>
@@ -42,11 +42,11 @@ HANDOVER_HTML = (
 
 CONTRACT_HTML = (
 	_STYLE
-	+ """<div class="rl"><h2>{{ _("Rental contract") }}</h2><p class="muted">{{ doc.name }}</p>
-<p><b>{{ _("Customer") }}:</b> {{ doc.customer }}<br><b>{{ _("Start") }}:</b> {{ doc.start_date }}
-<br><b>{{ _("End") }}:</b> {{ doc.end_date or _("Open-ended") }}</p>
+	+ """<div class="rl"><h2>{{ _("Rental contract") }}</h2><p class="muted">{{ show(doc.name) }}</p>
+<p><b>{{ _("Customer") }}:</b> {{ doc.customer }}<br><b>{{ _("Start") }}:</b> {{ show(doc.start_date) }}
+<br><b>{{ _("End") }}:</b> {{ show(doc.end_date) if doc.end_date else _("Open-ended") }}</p>
 <div>{{ doc.rendered_terms or "" }}</div>
-<p><b>{{ _("Signed by") }}:</b> {{ doc.signed_by or "" }} {{ doc.signed_on or "" }}</p></div>"""
+<p><b>{{ _("Signed by") }}:</b> {{ doc.signed_by or "" }} {{ show(doc.signed_on or "") }}</p></div>"""
 )
 
 DEFAULTS = {

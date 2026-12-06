@@ -509,3 +509,220 @@ corrected,معدّل
 "{0} blocks added, {1} already there, {2} bookings clash",تمت إضافة {0} قفل، و{1} موجود قبل كده، و{2} حجز متعارض
 Ready-made kinds of rental. Open What you get on a card to see what installing it creates before you choose it.,أنواع إيجار جاهزة. افتح إيه اللي هتاخده على أي كارت عشان تشوف هيتعمل إيه قبل ما تختاره.
 "Date ranges for pricing and closing days: high season, holidays, feasts, fasts and school terms.",فترات للتسعير وأيام الإقفال: الموسم العالي والإجازات والأعياد والأصوام والفصول الدراسية.
+A booking name is required,اسم الحجز مطلوب
+A booking with at least one line is required,يلزم حجز فيه بند واحد على الأقل
+Add credit,إضافة رصيد
+Add part,إضافة قطعة غيار
+Add payer,إضافة طرف دافع
+Adjust points,تعديل النقاط
+Adjust points (negative removes),تعديل النقاط (الرقم السالب يخصم)
+Amount must be greater than zero,يجب أن يكون المبلغ أكبر من صفر
+Balance,الرصيد
+Booking {0} has no submitted invoice to pay,الحجز {0} ليس له فاتورة معتمدة للدفع
+Booking {0} not found,الحجز {0} غير موجود
+Cancel plan,إلغاء الخطة
+Cancelled by must be customer or provider,يجب أن يكون الإلغاء من العميل أو مقدم الخدمة
+Category is not valid,التصنيف غير صحيح
+Change,تغيير
+Changes must be valid JSON,يجب أن تكون التغييرات بصيغة JSON صحيحة
+Choose between 1 and {0} bookings,اختر من حجز واحد إلى {0} حجوزات
+Choose presets or a category to remove,اختر قوالب أو مجموعة للحذف
+Choose which lines to move,اختر البنود المراد نقلها
+Contract not found,العقد غير موجود
+Contrast,التباين
+Create plan,إنشاء خطة
+"Credit, points and referrals",الرصيد والنقاط والإحالات
+Damage report {0} not found,تقرير التلف {0} غير موجود
+Data,البيانات
+Date,التاريخ
+Deposit {0} not found,العربون {0} غير موجود
+Difference,الفرق
+Digits: 0123 or ٠١٢٣,الأرقام: 0123 أو ٠١٢٣
+Discard,تجاهل
+Draw your signature above,ارسم توقيعك في الأعلى
+Each line must be an object,يجب أن يكون كل بند بيانات صحيحة
+Enter a tag,اكتب وسمًا
+Every,كل
+Fee,رسوم
+Files cannot be attached to this document type,لا يمكن إرفاق ملفات بهذا النوع من المستندات
+Filters,الفلاتر
+Filters must be an object,يجب أن تكون الفلاتر بيانات صحيحة
+First due,أول استحقاق
+Friends referred: {0}. Earned: {1},الأصدقاء المُحالون: {0}. المكسب: {1}
+High contrast,تباين عالٍ
+Hold the phone near the tag…,قرّب الموبايل من الوسم…
+Identifier is required,المعرّف مطلوب
+Instalments,الأقساط
+Invoice {0} is already paid,الفاتورة {0} مدفوعة بالفعل
+Issue now,صرف الآن
+Item switched,تم تبديل القطعة
+"Items must be a list of {rental_item, qty}","يجب أن تكون القطع قائمة من {rental_item, qty}"
+Items must be a non-empty list of objects,يجب أن تكون القطع قائمة غير فارغة
+Language is not valid,اللغة غير صحيحة
+Limits cannot be negative,لا يمكن أن تكون الحدود سالبة
+Line,بند
+Lite,خفيف
+Log in to leave a review,سجّل الدخول لكتابة تقييم
+Log in to log time,سجّل الدخول لتسجيل الوقت
+Log in to manage your documents,سجّل الدخول لإدارة مستنداتك
+Log in to redeem a gift card,سجّل الدخول لاستخدام بطاقة الهدية
+Log in to report an issue,سجّل الدخول للإبلاغ عن مشكلة
+Log in to see your contracts,سجّل الدخول لمشاهدة عقودك
+Log in to see your credit,سجّل الدخول لمشاهدة رصيدك
+Log in to see your points,سجّل الدخول لمشاهدة نقاطك
+Log in to see your referral link,سجّل الدخول لمشاهدة رابط الإحالة
+Log in to see your statement,سجّل الدخول لمشاهدة كشف حسابك
+Log in to send a message,سجّل الدخول لإرسال رسالة
+Log in to send a request,سجّل الدخول لإرسال طلب
+Looks good,تمام
+"Low-bandwidth mode: no images, no animation",وضع الإنترنت الضعيف: بدون صور وبدون حركة
+Mark paid,تسجيل كمدفوع
+Mark up a photo,الكتابة على صورة
+Measures,المقاييس
+Message,رسالة
+Motion,الحركة
+Move,نقل
+"Move the guest to another unit, or switch to a different item, in the middle of a stay. The booking, its invoices and its dates stay as they are.",انقل الضيف إلى وحدة أخرى أو بدّل القطعة في منتصف الإقامة. يبقى الحجز وفواتيره ومواعيده كما هي.
+Move to another unit,النقل إلى وحدة أخرى
+NFC is not available or was not allowed,خاصية NFC غير متاحة أو لم يتم السماح بها
+New item,قطعة جديدة
+New unit,وحدة جديدة
+No changes during this stay.,لا توجد تغييرات خلال هذه الإقامة.
+No files yet.,لا توجد ملفات بعد.
+No invoices yet.,لا توجد فواتير بعد.
+No messages yet.,لا توجد رسائل بعد.
+No parts used yet.,لم تُستخدم قطع غيار بعد.
+No price difference.,لا يوجد فرق في السعر.
+Not found,غير موجود
+Note,ملاحظة
+Note (optional),ملاحظة (اختياري)
+Nothing found,لا يوجد نتائج
+Outstanding,المتبقي
+Part,قطعة غيار
+Parts used on visits for this booking. When a part is issued it leaves stock and is added to the next invoice.,قطع الغيار المستخدمة في زيارات هذا الحجز. عند صرف القطعة تخرج من المخزون وتُضاف إلى الفاتورة التالية.
+Payer,الدافع
+Payer reference,مرجع الدافع
+Product tour,جولة تعريفية
+Reason,السبب
+Record voice note,تسجيل ملاحظة صوتية
+Reduce motion,تقليل الحركة
+Referral code,كود الإحالة
+Rental is locked,التطبيق مقفول
+Request,طلب
+Retry now,أعد المحاولة الآن
+Rows must be a list of objects,يجب أن تكون الصفوف قائمة بيانات صحيحة
+Save marked photo,حفظ الصورة بعد الكتابة عليها
+Save payers,حفظ الدافعين
+Scan with camera,مسح بالكاميرا
+"Search bookings, customers, units, items",ابحث في الحجوزات والعملاء والوحدات والقطع
+Search on {0} is not allowed,البحث في {0} غير مسموح
+Send,إرسال
+Send request,إرسال الطلب
+"Set both quiet hours times, or leave both empty",حدد وقتي ساعات الهدوء معًا أو اتركهما فارغين
+"Settle by Deposit, Invoice or Write-off",التسوية بالعربون أو بالفاتورة أو بالإعدام
+Share %,النسبة %
+Share percent,نسبة الحصة
+"Share the bill between several payers, for example a company and the employee. Each payer gets their own invoice for their share.",قسّم الفاتورة بين أكثر من دافع، مثلًا الشركة والموظف. كل دافع يحصل على فاتورة بحصته.
+Show the difference,عرض الفرق
+Signature area. Draw your signature with your finger or mouse.,مكان التوقيع. ارسم توقيعك بإصبعك أو بالماوس.
+Skip,تخطي
+Some changes are waiting to be sent.,بعض التغييرات في انتظار الإرسال.
+Split the amount into instalments the customer pays over time.,قسّم المبلغ إلى أقساط يدفعها العميل على مدى الوقت.
+Status,الحالة
+Step {0} of {1},الخطوة {0} من {1}
+Stop recording,إيقاف التسجيل
+Switch,تبديل
+Tap an NFC tag,المس وسم NFC
+That did not work. Try again.,لم تنجح العملية. حاول مرة أخرى.
+That tag could not be read. Try again.,تعذرت قراءة الوسم. حاول مرة أخرى.
+"The booking has been invoiced, so the payers can no longer change.",تمت فوترة الحجز، فلا يمكن تغيير الدافعين.
+The camera is not available,الكاميرا غير متاحة
+The column mapping is not valid,ربط الأعمدة غير صحيح
+The guest gets {0} in credit.,يحصل الضيف على رصيد {0}.
+The guest has been moved.,تم نقل الضيف.
+The guest pays {0} more.,يدفع الضيف {0} إضافية.
+The item has been switched.,تم تبديل القطعة.
+The microphone is not available,الميكروفون غير متاح
+Their reference (PO),مرجعهم (أمر الشراء)
+Theme,المظهر
+This document has no rental print layout,هذا المستند ليس له تصميم طباعة
+Time,الوقت
+Total {0}%,الإجمالي {0}%
+Turn the lock off,إيقاف القفل
+Unit moved,تم نقل الوحدة
+Unknown bulk action,إجراء جماعي غير معروف
+Unknown calendar,تقويم غير معروف
+Unknown kind of event,نوع مناسبة غير معروف
+Unknown print format,تصميم طباعة غير معروف
+Unknown rule kind,نوع قاعدة غير معروف
+Unknown settlement {0},تسوية غير معروفة {0}
+Unknown status,حالة غير معروفة
+Unlock,فتح القفل
+Upgrade or downgrade,ترقية أو تخفيض
+Use your fingerprint or face to continue.,استخدم بصمتك أو وجهك للمتابعة.
+Warehouse,المخزن
+When,متى
+You are offline. Changes are kept on this device and sent when you are back online.,أنت غير متصل. التغييرات محفوظة على جهازك وستُرسل عند عودة الاتصال.
+keys must be a list of event keys,يجب أن تكون المفاتيح قائمة مفاتيح مناسبات
+keys must be a list of preset keys,يجب أن تكون المفاتيح قائمة مفاتيح قوالب
+units must be a list of unit names,يجب أن تكون الوحدات قائمة أسماء وحدات
+{0} cannot be imported,لا يمكن استيراد {0}
+{0} is not valid JSON,{0} ليست بصيغة JSON صحيحة
+{0} waiting,{0} في الانتظار
+Add a sample item with a sample price,إضافة قطعة تجريبية بسعر تجريبي
+Added {0} missing items to installed types,تمت إضافة {0} عنصرًا ناقصًا إلى الأنواع المثبتة
+All categories,كل المجموعات
+Before you install,قبل التثبيت
+Category,المجموعة
+Click again to remove,اضغط مرة أخرى للحذف
+Could not load industries,تعذر تحميل المجالات
+Could not load the preview,تعذر تحميل المعاينة
+Deposit {0}%,عربون {0}%
+Everything is up to date,كل شيء محدّث
+Groups,المجموعات
+Industries,المجالات
+Install failed,فشل التثبيت
+Install selected,تثبيت المحدد
+Install these,تثبيت هذه
+Installed,مثبّت
+Installed {0} industries,تم تثبيت {0} مجال
+No industries match.,لا يوجد مجال مطابق.
+"Pick the kinds of rental you offer. Each one sets up a rental type with its details, deposit, terms and handover checklist. Types you already have are never changed.",اختر أنواع التأجير التي تقدمها. كل نوع يجهّز نوع تأجير بتفاصيله والعربون والشروط وقائمة التسليم. الأنواع الموجودة عندك لا تتغير أبدًا.
+Preview,معاينة
+Remove failed,فشل الحذف
+Remove unused,حذف غير المستخدم
+"Removed {0}, kept {1} that are in use",تم حذف {0} وإبقاء {1} لأنها مستخدمة
+Resource,مورد
+Search industries,بحث في المجالات
+Select all shown,تحديد كل المعروض
+Service,خدمة
+Update failed,فشل التحديث
+Update installed,تحديث المثبّت
+{0} industries,{0} مجال
+{0} installed in this view,{0} مثبّتة في هذا العرض
+"{0} new types, {1} ready clauses, {2} extra details, {3} checklist steps. {4} already installed and left as they are.",{0} أنواع جديدة و{1} بنود جاهزة و{2} تفاصيل إضافية و{3} خطوات في قائمة التسليم. {4} مثبّتة بالفعل وتُترك كما هي.
+Book again,احجز مرة أخرى
+Could not book again,تعذر الحجز مرة أخرى
+Could not print,تعذرت الطباعة
+Could not save the template,تعذر حفظ القالب
+Create draft,إنشاء مسودة
+Customer 360,ملف العميل الكامل
+Description,الوصف
+Merge,دمج
+Merge another booking into this one,دمج حجز آخر في هذا الحجز
+Move lines to a new booking,نقل بنود إلى حجز جديد
+New end,النهاية الجديدة
+New start,البداية الجديدة
+Print,طباعة
+Same customer and items. A unit that is busy on the new dates is left empty.,نفس العميل ونفس القطع. الوحدة المشغولة في المواعيد الجديدة تُترك فارغة.
+Save as template,حفظ كقالب
+Save template,حفظ القالب
+Saved as {0},تم الحفظ باسم {0}
+Split,فصل
+Split or merge,فصل أو دمج
+Template name,اسم القالب
+"Works on draft and held bookings. Merging needs the same customer, type and dates.",يعمل على المسودات والحجوزات المحجوزة مؤقتًا. الدمج يحتاج نفس العميل والنوع والمواعيد.
+or,أو
+It has rental items,عليه قطع للتأجير
+Other records use it,سجلات أخرى تستخدمه
+Unknown industry preset: {0},قالب مجال غير معروف: {0}

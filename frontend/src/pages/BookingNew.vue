@@ -48,7 +48,7 @@
           <span>{{ __('Total {0}', [quote.currency || '']) }}</span><span class="tabular-nums">{{ fmtMoney(quote.grand_total) }}</span>
         </div>
         <div v-if="quote.quote_currency && quote.quoted_total" class="flex justify-between py-1" data-testid="quote-converted">
-          <span class="text-ink-gray-5">{{ __('In {0} (rate {1})', [quote.quote_currency, quote.exchange_rate]) }}</span><span class="tabular-nums">{{ Number(quote.quoted_total).toLocaleString(undefined, { maximumFractionDigits: 2 }) }}</span>
+          <span class="text-ink-gray-5">{{ __('In {0} (rate {1})', [quote.quote_currency, quote.exchange_rate]) }}</span><span class="tabular-nums">{{ fmtMoney(quote.quoted_total) }}</span>
         </div>
         <div v-if="quote.deposit_required" class="flex justify-between py-1">
           <span class="text-ink-gray-5">{{ __('Deposit') }}</span><span class="tabular-nums">{{ fmtMoney(quote.deposit_required) }}</span>
