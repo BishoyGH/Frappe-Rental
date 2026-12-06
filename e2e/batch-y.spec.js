@@ -65,9 +65,9 @@ test('spare parts page', async ({ page }) => {
 test('staff load page', async ({ page }) => {
   await page.goto('/rental/staff-load')
   await expect(page.getByTestId('sl-day').first()).toBeVisible()
-  await field(page, 'sl-from').fill('2028-07-08')
+  await field(page, 'sl-from').fill('2028-05-08')
   await page.getByRole('button', { name: 'Refresh' }).click()
-  await expect(page.getByTestId('sl-day').first()).toContainText('Jul 8')
+  await expect(page.getByTestId('sl-day').first()).toContainText('May 8')
   await shot(page, 'staff-load-f155')
 })
 

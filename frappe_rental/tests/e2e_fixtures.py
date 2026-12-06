@@ -398,8 +398,8 @@ def _batch_y() -> None:
 			"customer": CUSTOMER,
 			"rental_type": "E2E Stay",
 			"company": company,
-			"from_datetime": "2028-07-10 14:00:00",
-			"to_datetime": "2028-07-14 11:00:00",
+			"from_datetime": "2028-05-10 14:00:00",
+			"to_datetime": "2028-05-14 11:00:00",
 			"lines": [{"rental_item": items["E2E Suite"], "rental_unit": unit, "qty": 1}],
 		}
 	).insert().submit()
