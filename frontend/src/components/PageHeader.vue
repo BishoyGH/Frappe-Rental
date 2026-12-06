@@ -9,8 +9,11 @@
     <span class="flex-1" />
     <slot />
   </header>
+  <p v-if="hint" class="border-b bg-surface-gray-1 px-4 py-2 text-sm text-ink-gray-6" data-testid="page-hint">
+    <span v-if="icon" class="me-1" aria-hidden="true">{{ icon }}</span>{{ hint }}
+  </p>
 </template>
 
 <script setup>
-defineProps({ title: String, parent: Object })
+defineProps({ title: String, parent: Object, hint: String, icon: String })
 </script>

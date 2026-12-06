@@ -2,6 +2,7 @@
 
 import frappe
 from frappe import _
+from frappe.rate_limiter import rate_limit
 
 from frappe_rental.services import contract_insights, esign
 from frappe_rental.services.idempotency import idempotent
@@ -165,3 +166,12 @@ def renewal_pipeline(months: int = 12) -> dict:
 	if not frappe.has_permission("Rental Contract", "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return contract_insights.renewal_pipeline(months=int(months))
+
+
+@frappe.whitelist(allow_guest=True, methods=["GET", "POST"])  # the SPA helper posts
+@rate_limit(limit=30, seconds=60)
+def verify_signed(contract: str, code: str, fingerprint: str | None = None) -> dict:
+	"""Guest: check a signed contract PDF by the address and code printed on it (F176)."""
+	from frappe_rental.services import contract_verify
+
+	return contract_verify.verify(contract, code, fingerprint)

@@ -374,3 +374,17 @@ def make_write_off_entry(sales_invoice: str, amount, expense_account: str) -> st
 	je.insert()
 	je.submit()
 	return je.name
+
+
+def asset_cost_field() -> str:
+	"""The Asset field holding what the asset cost to buy.
+
+	v15 calls it ``gross_purchase_amount``; v16 ``purchase_amount`` (``net_purchase_amount`` is the part excluding
+	tax). Detected by feature, not version number.
+	Removal: when v15 support is dropped, read ``purchase_amount`` directly.
+	"""
+	return (
+		"gross_purchase_amount"
+		if frappe.get_meta("Asset").has_field("gross_purchase_amount")
+		else "purchase_amount"
+	)

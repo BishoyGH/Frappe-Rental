@@ -71,8 +71,11 @@ def customer_thread(booking_name: str) -> list[dict]:
 def staff_send(booking_name: str, body: str) -> dict:
 	if not frappe.has_permission("Rental Booking", "read", booking_name):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import inbound_email
+
 	booking = frappe.get_doc("Rental Booking", booking_name)
-	return {"name": _add(booking, "Staff", body).name}
+	doc = _add(booking, "Staff", body)
+	return {"name": doc.name, "emailed": inbound_email.notify_customer(booking_name, doc.body)}
 
 
 def staff_thread(booking_name: str) -> list[dict]:

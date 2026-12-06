@@ -22,7 +22,7 @@ def _done(from_date, to_date, unit=None):
 	}
 	if unit:
 		filters["rental_unit"] = unit
-	return frappe.get_all(TASK, filters, ["rental_unit", "cost", "completed_on"])
+	return frappe.get_all(TASK, filters, ["rental_unit", "cost", "parts_cost", "completed_on"])
 
 
 def by_unit(from_date, to_date) -> list[dict]:
@@ -30,7 +30,7 @@ def by_unit(from_date, to_date) -> list[dict]:
 	for row in _done(from_date, to_date):
 		item = totals.setdefault(row.rental_unit, {"unit": row.rental_unit, "tasks": 0, "cost": 0.0})
 		item["tasks"] += 1
-		item["cost"] += flt(row.cost)
+		item["cost"] += flt(row.cost) + flt(row.parts_cost)
 	out = []
 	for item in totals.values():
 		item["cost"] = flt(item["cost"], 2)
@@ -43,5 +43,5 @@ def by_month(from_date, to_date, unit=None) -> list[dict]:
 	months: dict[str, float] = {}
 	for row in _done(from_date, to_date, unit):
 		key = getdate(row.completed_on).strftime("%Y-%m")
-		months[key] = months.get(key, 0.0) + flt(row.cost)
+		months[key] = months.get(key, 0.0) + flt(row.cost) + flt(row.parts_cost)
 	return [{"month": k, "cost": flt(v, 2)} for k, v in sorted(months.items())]

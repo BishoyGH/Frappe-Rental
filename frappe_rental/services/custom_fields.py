@@ -41,6 +41,26 @@ CUSTOM_FIELDS = {
 	"Sales Invoice": [
 		_link("rental_booking", "Rental Booking", "Rental Booking", "customer_name", in_standard_filter=1),
 		{
+			"fieldname": "rental_payer_group",
+			"label": "Rental Payer Group",
+			"fieldtype": "Data",
+			"insert_after": "rental_booking",
+			"read_only": 1,
+			"no_copy": 0,
+			"search_index": 1,
+			"module": "Rental",
+			"description": "First invoice of a split-billed booking (F047)",
+		},
+		{
+			"fieldname": "rental_payer_share",
+			"label": "Rental Payer Share %",
+			"fieldtype": "Percent",
+			"insert_after": "rental_payer_group",
+			"read_only": 1,
+			"no_copy": 0,
+			"module": "Rental",
+		},
+		{
 			"fieldname": "rental_billing_row",
 			"label": "Rental Billing Row",
 			"fieldtype": "Data",
@@ -158,9 +178,26 @@ CUSTOM_FIELDS = {
 	],
 	"Stock Entry": [_link("rental_handover", "Rental Handover", "Rental Handover", "stock_entry_type")],
 	"Asset Movement": [_link("rental_handover", "Rental Handover", "Rental Handover", "purpose")],
-	"Asset": [_link("rental_unit", "Rental Unit", "Rental Unit", "item_name")],
-	"Item": [_link("rental_item", "Rental Item", "Rental Item", "item_name")],
-	"Project": [_link("rental_booking", "Rental Booking", "Rental Booking", "customer", search_index=1)],
+	"Asset": [
+		_link("rental_unit", "Rental Unit", "Rental Unit", "item_name"),
+		_link("rental_customer", "Rented to", "Customer", "rental_unit"),
+		_link("rental_contract", "Rental Contract", "Rental Contract", "rental_customer"),
+	],
+	"Item": [
+		_link("rental_item", "Rental Item", "Rental Item", "item_name"),
+		{
+			"fieldname": "rental_spare_part",
+			"label": "Rental spare part or consumable",
+			"fieldtype": "Check",
+			"insert_after": "rental_item",
+			"module": "Rental",
+			"description": "Shown on the Spare parts page; used on maintenance tasks and visits",
+		},
+	],
+	"Project": [
+		_link("rental_booking", "Rental Booking", "Rental Booking", "customer", search_index=1),
+		_link("rental_contract", "Rental Contract", "Rental Contract", "rental_booking", search_index=1),
+	],
 	"Timesheet": [
 		{
 			"fieldname": "rental_approval",

@@ -23,11 +23,22 @@ doc_events = {
 		)
 	},
 	"Sales Invoice": {
-		"before_insert": "frappe_rental.services.credit.invoice_before_insert",
-		"after_insert": "frappe_rental.services.credit.invoice_after_insert",
-		"on_cancel": "frappe_rental.services.credit.invoice_on_cancel",
+		"before_insert": [
+			"frappe_rental.services.split_billing.invoice_before_insert",
+			"frappe_rental.services.credit.invoice_before_insert",
+		],
+		"after_insert": [
+			"frappe_rental.services.split_billing.invoice_after_insert",
+			"frappe_rental.services.credit.invoice_after_insert",
+		],
+		"on_submit": "frappe_rental.services.split_billing.invoice_on_submit",
+		"on_cancel": [
+			"frappe_rental.services.credit.invoice_on_cancel",
+			"frappe_rental.services.split_billing.invoice_on_cancel",
+		],
 	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
+	"Communication": {"after_insert": "frappe_rental.services.inbound_email.on_communication"},
 	"Item": {"on_update": "frappe_rental.services.rental_item.item_on_update"},
 	"Timesheet": {
 		"before_submit": "frappe_rental.services.timesheets.before_submit",

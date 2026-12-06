@@ -32,6 +32,9 @@ CUSTOMER = (
 	"frappe_rental/services/public_site.py",
 	"frappe_rental/services/payments.py",
 	"frappe_rental/services/esign.py",
+	"frappe_rental/services/contract_verify.py",
+	"frappe_rental/services/inbound_email.py",
+	"frontend/src/pages/VerifyContract.vue",
 )
 
 

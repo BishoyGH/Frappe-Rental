@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-12-04 00:00:00.000000",
+ "modified": "2026-12-06 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "owner": "Administrator",
@@ -26,7 +26,10 @@
   "cost",
   "notes",
   "maintenance_plan",
-  "checks"
+  "checks",
+  "parts_section",
+  "parts",
+  "parts_cost"
  ],
  "fields": [
   {
@@ -124,6 +127,25 @@
    "fieldtype": "Table",
    "label": "Checklist",
    "options": "Rental Housekeeping Check"
+  },
+  {
+   "fieldname": "parts_section",
+   "fieldtype": "Section Break",
+   "label": "Parts used"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Spare parts and consumables",
+   "options": "Rental Task Part",
+   "description": "Issued from stock when the task is done."
+  },
+  {
+   "fieldname": "parts_cost",
+   "fieldtype": "Currency",
+   "label": "Parts cost",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "naming_rule": "Expression",

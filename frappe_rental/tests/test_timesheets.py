@@ -171,6 +171,41 @@ class TestTimesheets(FrappeTestCase):
 		self.assertEqual(self.amounts(b.name), [])
 		self.assertEqual(timesheets.balance(doc.name)[0]["remaining"], 2)
 
+	# contract-only time logging (batch X leftover)
+	def test_hours_on_a_contract_without_a_booking(self):
+		from frappe_rental.tests.test_calloff import TestCalloff
+
+		active = TestCalloff.__dict__["active"]
+		doc = active(
+			frappe._dict(customer=self.customer),
+			[{"allocation_type": "Provider time", "rental_unit": None, "capacity": 2, "exclusive": 0}],
+		)
+		self.set_rules([{"rental_contract": doc.name, "hourly_rate": 40}])
+		self.assertIn(doc.name, [c["name"] for c in time_entry.my_contracts()])
+		out = time_entry.log(contract=doc.name, hours=3, day="2026-07-01", note="On site")
+		self.assertEqual(out["status"], "Submitted")
+		# 2 h come from the contract's pool, the extra hour is billed at the contract's own rule
+		events = frappe.get_all(
+			"Rental Billable Event",
+			filters={"rental_contract": doc.name, "event_type": "Timesheet"},
+			fields=["amount", "hours", "rental_booking", "customer"],
+		)
+		self.assertEqual([(flt(e.amount), flt(e.hours), e.rental_booking) for e in events], [(40, 1, None)])
+		self.assertEqual(events[0].customer, self.customer)
+		self.assertEqual(timesheets.balance(doc.name)[0]["remaining"], 0)
+		self.assertEqual(frappe.db.count("Project", {"rental_contract": doc.name}), 1)
+		self.assertEqual(time_entry.totals("2026-07-01")["entries"][0]["rental_contract"], doc.name)
+		self.assertEqual(timesheets.hours_lines([], contract=doc.name)[0]["hours"], 1)
+		with self.assertRaises(frappe.ValidationError):
+			time_entry.log(contract=doc.name, hours=1, parts=[{"item_code": "x", "qty": 1}])
+		with self.assertRaises(frappe.DoesNotExistError):
+			time_entry.log(contract="RC-NOPE", hours=1)
+		ts = frappe.get_all(
+			"Timesheet", {"customer": self.customer}, pluck="name", order_by="creation desc", limit=1
+		)[0]
+		frappe.get_doc("Timesheet", ts).cancel()  # gives the pool hours back and drops the charge
+		self.assertEqual(timesheets.balance(doc.name)[0]["remaining"], 2)
+
 	def events(self, ts):
 		return frappe.get_all("Rental Billable Event", filters={"source_name": ts.name}, pluck="name")
 
@@ -362,3 +397,18 @@ class TestTimesheets(FrappeTestCase):
 		self.assertEqual(
 			[(p.item_code, p.status, p.timesheet) for p in parts], [(code, "Issued", result["name"])]
 		)
+
+	# rate rules screen (batch X leftover)
+	def test_rate_rules_are_saved_and_used(self):
+		out = timesheets.save_rate_rules(
+			[{"rental_type": "T45 Shoot", "hourly_rate": 33}, {"visit_fee": 90, "visit_included_hours": 2}]
+		)
+		self.assertEqual([r["hourly_rate"] for r in out], [33, 0])
+		self.assertEqual(out[0]["overtime_multiplier"], 1.5)
+		b, _unit = self.provider_booking()
+		self.assertEqual(timesheets.rate_rule(b.name).hourly_rate, 33)
+		with self.assertRaises(frappe.ValidationError):
+			timesheets.save_rate_rules([{"hourly_rate": -1}])
+		with self.assertRaises(frappe.ValidationError):
+			timesheets.save_rate_rules([{"rental_type": "T45 Shoot"}])  # no rate at all
+		self.assertEqual(timesheets.save_rate_rules([]), [])

@@ -34,7 +34,7 @@
    "fieldname": "kind",
    "fieldtype": "Select",
    "label": "Kind",
-   "options": "Manual\nRefund\nGift Card\nLoyalty\nReferral\nApplied\nExpired",
+   "options": "Manual\nRefund\nGift Card\nLoyalty\nReferral\nApplied\nExpired\nAdjustment",
    "default": "Manual",
    "in_list_view": 1
   },
@@ -59,7 +59,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-03 00:00:00.000000",
+ "modified": "2026-12-06 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Credit Entry",

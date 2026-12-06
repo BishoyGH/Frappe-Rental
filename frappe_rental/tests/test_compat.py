@@ -76,3 +76,10 @@ class TestSerialSwitch(FrappeTestCase):
 		if frappe.get_meta("Stock Settings").has_field(field):
 			self.assertEqual(frappe.db.get_single_value("Stock Settings", field), 1)
 		enable_serial_numbers()  # idempotent
+
+
+class TestAssetCostField(FrappeTestCase):
+	def test_names_a_real_asset_column(self):
+		from frappe_rental.compat.erpnext import asset_cost_field
+
+		self.assertTrue(frappe.db.has_column("Asset", asset_cost_field()))

@@ -14,7 +14,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, get_datetime, getdate, now_datetime
 
-from frappe_rental.services import provider, timesheets, visit_parts
+from frappe_rental.services import project_asset, provider, timesheets, visit_parts
 
 ACTIVITY = "Rental visit"
 STATUS_OF = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
@@ -84,8 +84,43 @@ def _next_start(day) -> datetime:
 	return start
 
 
-def log(booking, hours=None, day=None, from_time=None, to_time=None, note=None, parts=None) -> dict:
-	_check(booking)
+def may_log_contract(contract: str, user: str | None = None) -> bool:
+	user = user or frappe.session.user
+	return bool(
+		contract
+		and frappe.db.exists("Rental Contract", contract)
+		and (
+			timesheets.is_manager(user)
+			or frappe.has_permission("Rental Contract", "read", contract, user=user)
+		)
+	)
+
+
+def my_contracts() -> list[dict]:
+	"""Active contracts the user can log hours on without choosing a booking (staff only)."""
+	if not (timesheets.is_manager() or frappe.has_permission("Rental Contract", "read")):
+		return []
+	rows = frappe.get_all(
+		"Rental Contract",
+		filters={"status": "Active"},
+		fields=["name", "customer"],
+		order_by="modified desc",
+		limit=100,
+	)
+	for r in rows:
+		r["customer_name"] = frappe.db.get_value("Customer", r["customer"], "customer_name") or r["customer"]
+		r["balance"] = timesheets.balance(r["name"])
+	return rows
+
+
+def log(
+	booking=None, hours=None, day=None, from_time=None, to_time=None, note=None, parts=None, contract=None
+) -> dict:
+	"""Log hours on a booking, or on a contract alone when no booking is given (billed to the contract)."""
+	if booking:
+		_check(booking)
+	elif not may_log_contract(contract):
+		frappe.throw(_("Choose a booking or a contract"), frappe.DoesNotExistError)
 	if from_time and to_time:
 		start, end = get_datetime(from_time), get_datetime(to_time)
 	else:
@@ -97,11 +132,20 @@ def log(booking, hours=None, day=None, from_time=None, to_time=None, note=None, 
 		frappe.throw(_("Hours must be more than zero"))
 	if hours > 24:
 		frappe.throw(_("One entry cannot be longer than 24 hours"))
-	doc = frappe.get_doc("Rental Booking", booking)
-	if doc.docstatus != 1:
-		frappe.throw(_("Log hours on a submitted booking"))
-	project = provider.ensure_project(doc, force=True)
-	rule = timesheets.rate_rule(booking)
+	if booking:
+		doc = frappe.get_doc("Rental Booking", booking)
+		if doc.docstatus != 1:
+			frappe.throw(_("Log hours on a submitted booking"))
+		project = provider.ensure_project(doc, force=True)
+		rule = timesheets.rate_rule(booking)
+	else:
+		if parts:
+			frappe.throw(_("Parts are added to a booking"))
+		doc = frappe.get_doc("Rental Contract", contract)
+		if doc.status != "Active":
+			frappe.throw(_("Log hours on an active contract"))
+		project = project_asset.ensure_project(doc)
+		rule = timesheets.rate_rule(None, contract=contract)
 	employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
 	ts = frappe.get_doc(
 		{
@@ -128,7 +172,7 @@ def log(booking, hours=None, day=None, from_time=None, to_time=None, note=None, 
 	needs_approval = timesheets.approval_required() and not timesheets.is_manager()
 	if needs_approval:
 		ts.rental_approval = "Pending"
-	ts.flags.ignore_permissions = True  # permission checked by `_check` for this booking
+	ts.flags.ignore_permissions = True  # permission checked above for this booking or contract
 	ts.insert()
 	for part in parts or []:  # issued when the Timesheet is submitted (F258)
 		if part.get("item_code") and flt(part.get("qty")):
@@ -177,9 +221,16 @@ def totals(day=None) -> dict:
 			)
 		}
 		for log in logs:
-			booking = frappe.db.get_value("Project", log.project, "rental_booking") if log.project else None
-			if not booking:
+			info = (
+				frappe.db.get_value(
+					"Project", log.project, ["rental_booking", "rental_contract"], as_dict=True
+				)
+				if log.project
+				else None
+			)
+			if not info or not (info.rental_booking or info.rental_contract):
 				continue
+			booking = info.rental_booking
 			t = meta[log.parent]
 			rows.append(
 				{
@@ -187,6 +238,7 @@ def totals(day=None) -> dict:
 					"date": getdate(log.from_time),
 					"hours": flt(log.hours, 2),
 					"rental_booking": booking,
+					"rental_contract": info.rental_contract if not booking else None,
 					"note": log.description,
 					"status": (t.rental_approval or "Draft") if t.docstatus == 0 else STATUS_OF[t.docstatus],
 				}

@@ -70,6 +70,7 @@ def setup() -> None:
 	_batch_t()
 	_batch_w()
 	_batch_x()
+	_batch_y()
 	frappe.db.commit()
 
 
@@ -346,3 +347,115 @@ def _batch_x() -> None:
 	frappe.db.delete("Rental Billable Event", {"source_name": stale.name})
 	frappe.db.set_value("Timesheet", stale.name, "rental_billed", 0)
 	assert timesheets.unbilled()
+
+
+def _batch_y() -> None:
+	"""Contracts and booking money (batch Y): a confirmed stay with a spare unit and a pricier item (Changes tab),
+	a signed contract with a verification code (public check page), a low spare part (Spare parts page) and a staff
+	Employee (Staff load page)."""
+	from unittest import mock
+
+	from frappe_rental.services import contracts, esign
+	from frappe_rental.tests.test_contracts import make_contract
+	from frappe_rental.tests.test_esign import tiny_pdf
+
+	if frappe.db.exists("Rental Type", "E2E Stay"):
+		return
+	company = frappe.db.get_single_value("Rental Settings", "default_company") or ensure_setup_complete()
+	currency = frappe.db.get_value("Company", company, "default_currency")
+	for name, rate in (("E2E Stay Card", 100), ("E2E Stay Premium Card", 180)):
+		frappe.get_doc(
+			{
+				"doctype": "Rental Rate Card",
+				"card_name": name,
+				"currency": currency,
+				"rates": [{"time_unit": "Day", "rate": rate}],
+			}
+		).insert()
+	frappe.get_doc(
+		{
+			"doctype": "Rental Type",
+			"type_name": "E2E Stay",
+			"mode": "Resource",
+			"time_unit": "Day",
+			"requires_hold": 0,
+		}
+	).insert()
+	items = {}
+	for title, card in (("E2E Suite", "E2E Stay Card"), ("E2E Penthouse", "E2E Stay Premium Card")):
+		item = frappe.get_doc(
+			{"doctype": "Rental Item", "item_name": title, "rental_type": "E2E Stay", "rate_card": card}
+		).insert()
+		items[title] = item.name
+		for n in range(1, 3):
+			frappe.get_doc(
+				{"doctype": "Rental Unit", "unit_name": f"{title} {n}", "rental_item": item.name}
+			).insert()
+	unit = frappe.db.get_value("Rental Unit", {"unit_name": "E2E Suite 1"})
+	frappe.get_doc(
+		{
+			"doctype": "Rental Booking",
+			"customer": CUSTOMER,
+			"rental_type": "E2E Stay",
+			"company": company,
+			"from_datetime": "2028-05-10 14:00:00",
+			"to_datetime": "2028-05-14 11:00:00",
+			"lines": [{"rental_item": items["E2E Suite"], "rental_unit": unit, "qty": 1}],
+		}
+	).insert().submit()
+	contract = make_contract(customer=CUSTOMER, start_date="2020-02-01", end_date="2028-12-31")
+	contracts.send_for_signature(contract)
+	esign.customer_sign(contract, "Verify Jane", "Verify Jane")
+	with mock.patch("frappe.utils.pdf.get_pdf", return_value=tiny_pdf()):
+		esign.countersign(contract)
+	frappe.db.set_value("Rental Contract", contract.name, "verify_code", "e2e-verify-code")
+	part = frappe.get_doc(
+		{
+			"doctype": "Item",
+			"item_code": "E2E Brake pad",
+			"item_name": "E2E Brake pad",
+			"item_group": frappe.db.get_value("Item Group", {"is_group": 0}),
+			"stock_uom": "Nos",
+			"is_stock_item": 1,
+			"rental_spare_part": 1,
+			"reorder_levels": [
+				{
+					"warehouse": frappe.db.get_value("Warehouse", {"company": company, "is_group": 0}),
+					"warehouse_reorder_level": 5,
+					"warehouse_reorder_qty": 10,
+					"material_request_type": "Purchase",
+				}
+			],
+		}
+	).insert()
+	entry = frappe.new_doc("Stock Entry")
+	entry.update({"stock_entry_type": "Material Receipt", "purpose": "Material Receipt", "company": company})
+	entry.append(
+		"items",
+		{"item_code": part.name, "qty": 2, "t_warehouse": part.reorder_levels[0].warehouse, "basic_rate": 20},
+	)
+	entry.insert()
+	entry.submit()
+	if not frappe.db.exists("Gender", "Female"):
+		frappe.get_doc({"doctype": "Gender", "gender": "Female"}).insert()
+	user = frappe.get_doc(
+		{
+			"doctype": "User",
+			"email": "e2e-desk@example.com",
+			"first_name": "Desk",
+			"send_welcome_email": 0,
+			"roles": [{"role": "Rental Agent"}],
+		}
+	).insert()
+	frappe.get_doc(
+		{
+			"doctype": "Employee",
+			"first_name": "Dina Desk",
+			"gender": "Female",
+			"date_of_birth": "1992-03-04",
+			"date_of_joining": "2022-01-01",
+			"company": company,
+			"user_id": user.name,
+			"status": "Active",
+		}
+	).insert()

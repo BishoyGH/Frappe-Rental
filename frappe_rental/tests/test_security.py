@@ -14,6 +14,7 @@ GUEST_METHODS = {
 	"public.items",
 	"public.quote",
 	"quote.view_by_token",
+	"contract.verify_signed",
 	"quote.respond_by_token",
 	"public.calendar",
 	"payment.stripe_webhook",

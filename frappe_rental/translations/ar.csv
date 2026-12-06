@@ -444,3 +444,24 @@ Hours,الساعات
 Hours worked,ساعات العمل
 h,س
 left,المتبقي
+A message about your booking,رسالة بخصوص حجزك
+Cannot be confirmed,لا يمكن التأكد منها
+Check a signed contract,التحقق من عقد موقّع
+Check this document at,تحقق من هذا المستند على
+Check your copy,تحقق من نسختك
+Contract,العقد
+Countersigned,تم التوقيع المقابل
+Countersigned on,تاريخ التوقيع المقابل
+Customer signed,وقّع العميل
+Inbound booking email failed,تعذّر استلام بريد الحجز
+Our stored copy,النسخة المحفوظة لدينا
+Reply to this email to answer us.,ردّ على هذا البريد للتواصل معنا.
+Signed by,وقّع بواسطة
+Terms fingerprint (SHA-256),بصمة الشروط (SHA-256)
+This is a genuine signed contract.,هذا عقد موقّع وأصلي.
+This page confirms who signed a contract and when. Drop your PDF to check that it is the exact file that was signed.,تؤكد هذه الصفحة من وقّع العقد ومتى. أسقط ملف PDF الخاص بك للتأكد من أنه الملف نفسه الذي تم توقيعه.
+Unchanged since signing,دون تغيير منذ التوقيع
+Verification,التحقق
+We could not confirm this contract. Check the address printed on the document.,تعذّر التأكد من هذا العقد. راجع العنوان المطبوع على المستند.
+Your copy is different from the signed file.,نسختك تختلف عن الملف الموقّع.
+Your copy is identical to the signed file.,نسختك مطابقة للملف الموقّع.

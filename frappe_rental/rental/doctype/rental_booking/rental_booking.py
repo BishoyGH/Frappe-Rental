@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import billing, calloff, lifecycle, provider
+from frappe_rental.services import billing, calloff, lifecycle, provider, split_billing
 from frappe_rental.services import booking as booking_service
 
 
@@ -10,6 +10,7 @@ class RentalBooking(Document):
 		booking_service.apply_pricing(self)
 		calloff.validate(self)
 		provider.validate_booking(self)
+		split_billing.validate(self)
 		billing.update_schedule(self)
 
 	def on_update(self):

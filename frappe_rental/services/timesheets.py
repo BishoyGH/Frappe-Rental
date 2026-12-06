@@ -35,15 +35,30 @@ def approval_required() -> bool:
 	return bool(cint(frappe.db.get_single_value("Rental Settings", "timesheet_approval_required")))
 
 
+CONTRACT_KEY = "contract:"
+
+
+def split_key(key: str) -> tuple[str | None, str | None]:
+	"""(booking, contract) of a `rental_logs` key: a booking name, or `contract:<name>` for hours on a contract alone."""
+	if key.startswith(CONTRACT_KEY):
+		return None, key[len(CONTRACT_KEY) :]
+	return key, None
+
+
 def rental_logs(timesheet) -> dict:
-	"""{rental booking: [billable time log rows]} of a Timesheet."""
+	"""{rental booking (or `contract:<name>`): [billable time log rows]} of a Timesheet."""
 	out = {}
 	for log in timesheet.get("time_logs") or []:
 		if not log.project:
 			continue
-		booking = frappe.db.get_value("Project", log.project, "rental_booking")
-		if booking:
-			out.setdefault(booking, []).append(log)
+		info = frappe.db.get_value(
+			"Project", log.project, ["rental_booking", "rental_contract"], as_dict=True
+		)
+		key = info.rental_booking or (
+			f"{CONTRACT_KEY}{info.rental_contract}" if info.rental_contract else None
+		)
+		if key:
+			out.setdefault(key, []).append(log)
 	return out
 
 
@@ -58,10 +73,18 @@ def provider_of(booking: str) -> str | None:
 # ---- rate rules (F254) -------------------------------------------------------------------------
 
 
-def rate_rule(booking: str, provider: str | None = None):
-	"""The most specific rate rule for a booking, or None."""
-	info = frappe.db.get_value("Rental Booking", booking, ["rental_contract", "rental_type"], as_dict=True)
-	provider = provider or provider_of(booking)
+def rate_rule(booking: str | None, provider: str | None = None, contract: str | None = None):
+	"""The most specific rate rule for a booking (or, with no booking, a contract), or None."""
+	if booking:
+		info = frappe.db.get_value(
+			"Rental Booking", booking, ["rental_contract", "rental_type"], as_dict=True
+		)
+		provider = provider or provider_of(booking)
+	else:
+		info = frappe._dict(
+			rental_contract=contract,
+			rental_type=frappe.db.get_value("Rental Contract", contract, "rental_type"),
+		)
 	best, best_score = None, -1
 	for row in frappe.get_single("Rental Settings").get("timesheet_rates") or []:
 		score = 0
@@ -111,11 +134,13 @@ def charge(hours, base_amount, rule=None, pooled=0.0) -> dict:
 # ---- contract draw-down (F251) -----------------------------------------------------------------
 
 
-def pool_row(booking: str, day):
-	"""The live Provider-time allocation of the booking's contract that the hours draw on."""
-	info = frappe.db.get_value(
-		"Rental Booking", booking, ["rental_contract", "contract_allocation"], as_dict=True
-	)
+def pool_row(booking: str | None, day, contract: str | None = None):
+	"""The live Provider-time allocation of the booking's (or the given) contract that the hours draw on."""
+	info = frappe._dict(rental_contract=contract, contract_allocation=None)
+	if booking:
+		info = frappe.db.get_value(
+			"Rental Booking", booking, ["rental_contract", "contract_allocation"], as_dict=True
+		)
 	if not info.rental_contract:
 		return None
 	rows = frappe.get_all(
@@ -183,18 +208,19 @@ def bill(timesheet) -> list[str]:
 	if len(by_booking) > 1:
 		frappe.throw(_("Log hours for one rental booking per Timesheet"))
 	out = []
-	for booking, logs in by_booking.items():
+	for key, logs in by_booking.items():
+		booking, contract = split_key(key)
 		logs = [log for log in logs if log.get("is_billable")]
 		hours = sum(flt(log.get("billing_hours") or log.hours) for log in logs)
 		base = sum(flt(log.billing_amount) for log in logs)
 		if not hours:
 			continue
 		day = getdate(timesheet.get("end_date") or timesheet.get("start_date"))
-		row = pool_row(booking, day)
+		row = pool_row(booking, day, contract)
 		drawn = _draw(row.name, hours) if row else 0.0
-		provider = provider_of(booking)
+		provider = provider_of(booking) if booking else None
 		provider_name = frappe.db.get_value("Rental Unit", provider, "unit_name") if provider else None
-		calc = charge(hours, base, rate_rule(booking, provider), drawn)
+		calc = charge(hours, base, rate_rule(booking, provider, contract), drawn)
 		if calc["amount"] > 0:
 			out.append(
 				billable_events.add(
@@ -208,6 +234,7 @@ def bill(timesheet) -> list[str]:
 					+ (" (" + _("{0} h from the contract allowance").format(drawn) + ")" if drawn else ""),
 					source=timesheet,
 					event_date=day,
+					contract=contract,
 					hours=calc["hours"],
 					hourly_rate=calc["rate"],
 					provider=provider,
@@ -218,29 +245,37 @@ def bill(timesheet) -> list[str]:
 	return out
 
 
-def hours_lines(bookings: list[str]) -> list[dict]:
-	"""Billed hours of bookings, as the customer sees them (F257): date, hours, rate, provider, amount."""
-	if not bookings:
+def hours_lines(bookings: list[str], contract: str | None = None) -> list[dict]:
+	"""Billed hours of bookings (and of a contract logged without a booking), as the customer sees them (F257)."""
+	if not bookings and not contract:
 		return []
-	rows = frappe.get_all(
-		billable_events.DOCTYPE,
-		filters={
-			"rental_booking": ["in", list(bookings)],
-			"event_type": "Timesheet",
-			"status": ["!=", "Cancelled"],
-		},
-		fields=[
-			"rental_booking",
-			"event_date",
-			"hours",
-			"hourly_rate",
-			"provider",
-			"amount",
-			"currency",
-			"status",
-		],
-		order_by="event_date asc, creation asc",
-	)
+	fields = [
+		"rental_booking",
+		"rental_contract",
+		"event_date",
+		"hours",
+		"hourly_rate",
+		"provider",
+		"amount",
+		"currency",
+		"status",
+		"creation",
+	]
+	base = {"event_type": "Timesheet", "status": ["!=", "Cancelled"]}
+	rows = []
+	if bookings:
+		rows += frappe.get_all(
+			billable_events.DOCTYPE, filters={**base, "rental_booking": ["in", list(bookings)]}, fields=fields
+		)
+	if contract:
+		rows += frappe.get_all(
+			billable_events.DOCTYPE,
+			filters={**base, "rental_contract": contract, "rental_booking": ["is", "not set"]},
+			fields=fields,
+		)
+	rows.sort(key=lambda r: (str(r.event_date), str(r.creation)))
+	for r in rows:
+		r.pop("creation")
 	names = {
 		u: frappe.db.get_value("Rental Unit", u, "unit_name") or u
 		for u in {r.provider for r in rows if r.provider}
@@ -275,8 +310,9 @@ def on_cancel(doc, method=None) -> None:
 		frappe.db.set_value(billable_events.DOCTYPE, e.name, "status", "Cancelled")
 	drawn = flt(doc.get("rental_hours_drawn"))
 	if drawn:
-		for booking in rental_logs(doc):
-			row = pool_row(booking, getdate(doc.get("start_date") or nowdate()))
+		for key in rental_logs(doc):
+			booking, contract = split_key(key)
+			row = pool_row(booking, getdate(doc.get("start_date") or nowdate()), contract)
 			if row:
 				frappe.db.set_value(
 					"Rental Contract Allocation",
@@ -306,7 +342,7 @@ def pending_approvals() -> list[dict]:
 	for r in rows:
 		ts = frappe.get_doc("Timesheet", r.name)
 		bookings = list(rental_logs(ts))
-		r["rental_booking"] = bookings[0] if bookings else None
+		r["rental_booking"], r["rental_contract"] = split_key(bookings[0]) if bookings else (None, None)
 		r["owner_name"] = frappe.db.get_value("User", r.owner, "full_name") or r.owner
 	return rows
 
@@ -359,10 +395,12 @@ def unbilled(days: int | None = None) -> list[dict]:
 			billable_events.DOCTYPE, {"source_doctype": "Timesheet", "source_name": r.name}
 		):
 			continue
+		booking, contract = split_key(bookings[0])
 		out.append(
 			{
 				**r,
-				"rental_booking": bookings[0],
+				"rental_booking": booking,
+				"rental_contract": contract,
 				"days": (getdate(nowdate()) - getdate(r.start_date)).days,
 			}
 		)
@@ -374,3 +412,53 @@ def bill_now(name: str) -> list[str]:
 	_need_manager()
 	doc = frappe.get_doc("Timesheet", name)
 	return bill(doc)
+
+
+# ---- rate rules screen (batch X leftover) -------------------------------------------------------
+
+RULE_FIELDS = (
+	"provider",
+	"rental_type",
+	"rental_contract",
+	"hourly_rate",
+	"overtime_after_hours",
+	"overtime_multiplier",
+	"minimum_hours",
+	"visit_fee",
+	"visit_included_hours",
+)
+
+
+def rate_rules() -> list[dict]:
+	_need_manager()
+	return [
+		{f: row.get(f) for f in RULE_FIELDS}
+		for row in frappe.get_single("Rental Settings").get("timesheet_rates") or []
+	]
+
+
+def save_rate_rules(rows: list[dict]) -> list[dict]:
+	"""Replace the hourly rate rules. The most specific rule wins (contract, then provider, then type)."""
+	_need_manager()
+	clean = []
+	for i, row in enumerate(rows or [], 1):
+		values = {f: (row.get(f) or None) for f in RULE_FIELDS}
+		for f in (
+			"hourly_rate",
+			"overtime_after_hours",
+			"minimum_hours",
+			"visit_fee",
+			"visit_included_hours",
+		):
+			if flt(values[f]) < 0:
+				frappe.throw(_("Row {0}: {1} cannot be negative").format(i, _(f.replace("_", " "))))
+			values[f] = flt(values[f])
+		values["overtime_multiplier"] = flt(row.get("overtime_multiplier")) or 1.5
+		if not any(values[f] for f in ("hourly_rate", "visit_fee", "minimum_hours")):
+			frappe.throw(_("Row {0}: give an hourly rate or a per-visit fee").format(i))
+		clean.append(values)
+	settings = frappe.get_single("Rental Settings")
+	settings.set("timesheet_rates", clean)
+	settings.flags.ignore_permissions = True  # a manager's rule edit; Rental Settings is admin only
+	settings.save()
+	return rate_rules()

@@ -51,7 +51,7 @@
         </template>
         <template v-else>
           <p class="mb-2 text-ink-gray-6">{{ __('Start a timer on the booking chosen on the left.') }}</p>
-          <Button variant="solid" theme="green" :label="__('Start timer')" :disabled="!form.booking" :loading="busy" data-testid="te-start" @click="startTimer" />
+          <Button variant="solid" theme="green" :label="__('Start timer')" :disabled="!form.booking || isContract" :loading="busy" data-testid="te-start" @click="startTimer" />
         </template>
       </section>
 
@@ -66,7 +66,7 @@
           <tbody>
             <tr v-for="e in totals.entries" :key="e.timesheet + e.date" data-testid="te-entry">
               <td :class="td">{{ fmtDate(e.date) }}</td>
-              <td :class="td"><router-link :to="{ name: 'BookingDetail', params: { name: e.rental_booking } }" class="text-ink-blue-3 hover:underline">{{ e.rental_booking }}</router-link></td>
+              <td :class="td"><router-link v-if="e.rental_booking" :to="{ name: 'BookingDetail', params: { name: e.rental_booking } }" class="text-ink-blue-3 hover:underline">{{ e.rental_booking }}</router-link><span v-else>{{ e.rental_contract }}</span></td>
               <td :class="td">{{ e.hours }}</td>
               <td :class="td">{{ e.note || '-' }}</td>
               <td :class="td"><Badge :label="__(e.status)" :theme="statusTheme(e.status)" /></td>
@@ -83,7 +83,7 @@
         <tbody>
           <tr v-for="r in pending" :key="r.name" data-testid="te-pending">
             <td :class="td">{{ r.owner_name }}</td>
-            <td :class="td">{{ r.rental_booking }}</td>
+            <td :class="td">{{ r.rental_booking || r.rental_contract }}</td>
             <td :class="td">{{ fmtDate(r.start_date) }}</td>
             <td :class="td">{{ r.total_hours }}</td>
             <td :class="td">{{ r.note || '-' }}</td>
@@ -106,7 +106,7 @@
         <tbody>
           <tr v-for="r in unbilled" :key="r.name" data-testid="te-unbilled-row">
             <td :class="td">{{ r.name }}</td>
-            <td :class="td">{{ r.rental_booking }}</td>
+            <td :class="td">{{ r.rental_booking || r.rental_contract }}</td>
             <td :class="td">{{ fmtDate(r.start_date) }}</td>
             <td :class="td">{{ r.total_billable_hours }}</td>
             <td :class="td">{{ r.days }}</td>
@@ -132,6 +132,7 @@ const td = 'border-b px-2.5 py-2 text-ink-gray-7'
 const route = useRoute()
 const tab = ref(route.query.tab || 'mine')
 const bookings = ref([])
+const contracts = ref([])
 const totals = ref({ day_hours: 0, week_hours: 0, entries: [] })
 const pending = ref([])
 const unbilled = ref([])
@@ -162,8 +163,13 @@ const tabs = computed(() => [
 const bookingOptions = computed(() => [
   { label: '', value: '' },
   ...bookings.value.map((b) => ({ label: `${b.name} · ${b.customer_name}`, value: b.name })),
+  ...contracts.value.map((c) => ({ label: `${__('Contract')} ${c.name} · ${c.customer_name}`, value: `contract:${c.name}` })),
 ])
-const pools = computed(() => bookings.value.find((b) => b.name === form.booking)?.balance || [])
+const isContract = computed(() => form.booking.startsWith('contract:'))
+const pools = computed(() => {
+  if (isContract.value) return contracts.value.find((c) => `contract:${c.name}` === form.booking)?.balance || []
+  return bookings.value.find((b) => b.name === form.booking)?.balance || []
+})
 const clock = computed(() => {
   const s = Math.max(0, (timer.value?.elapsed_seconds || 0) + Math.floor((now.value - timer.value.loadedAt) / 1000))
   const p = (n) => String(n).padStart(2, '0')
@@ -183,8 +189,9 @@ async function guarded(fn) {
   }
 }
 async function loadMine() {
-  const [b, t, tm] = await Promise.all([api('timesheets.my_bookings'), api('timesheets.my_totals'), api('timesheets.timer_status')])
+  const [b, t, tm, c] = await Promise.all([api('timesheets.my_bookings'), api('timesheets.my_totals'), api('timesheets.timer_status'), api('timesheets.my_contracts')])
   bookings.value = b
+  contracts.value = c
   totals.value = t
   timer.value = tm ? { ...tm, loadedAt: Date.now() } : null
 }
@@ -213,7 +220,8 @@ async function reload() {
 const logTime = () =>
   guarded(async () => {
     const parts = part.item_code && Number(part.qty) ? [{ item_code: part.item_code, qty: Number(part.qty), warehouse: part.warehouse || undefined }] : undefined
-    const r = await api('timesheets.log_time', { booking: form.booking, day: form.day, hours: Number(form.hours), note: form.note || undefined, parts })
+    const target = isContract.value ? { contract: form.booking.slice('contract:'.length) } : { booking: form.booking }
+    const r = await api('timesheets.log_time', { ...target, day: form.day, hours: Number(form.hours), note: form.note || undefined, parts })
     message.value = r.status === 'Submitted' ? __('Logged {0} h.').replace('{0}', r.hours) : __('Logged {0} h. It waits for approval.').replace('{0}', r.hours)
     form.hours = ''
     form.note = ''

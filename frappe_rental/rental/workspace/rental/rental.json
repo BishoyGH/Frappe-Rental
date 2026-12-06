@@ -590,6 +590,17 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Stay Change",
+   "link_count": 0,
+   "link_to": "Rental Stay Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Visit Part",
    "link_count": 0,
    "link_to": "Rental Visit Part",
@@ -697,7 +708,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-06 18:00:00.000000",
+ "modified": "2026-12-06 19:30:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

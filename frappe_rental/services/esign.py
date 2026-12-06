@@ -18,7 +18,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_to_date, date_diff, get_datetime, getdate, now_datetime, nowdate
 
-from frappe_rental.services import contracts, events
+from frappe_rental.services import contract_verify, contracts, customer_language, events, rtl
 
 OTP_MINUTES = 10
 REMIND_EVERY_DAYS = 3
@@ -49,12 +49,14 @@ def request_otp(doc) -> None:
 	)
 	email = frappe.db.get_value("Customer", doc.customer, "email_id")
 	if email:
-		frappe.sendmail(
-			recipients=[email],
-			subject=_("Your signing code for {0}").format(doc.name),
-			message=_("Your code is {0}. It expires in {1} minutes.").format(code, OTP_MINUTES),
-			now=False,
-		)
+		with customer_language.using(doc.customer) as lang:
+			rtl.mail(
+				[email],
+				_("Your signing code for {0}").format(doc.name),
+				_("Your code is {0}. It expires in {1} minutes.").format(code, OTP_MINUTES),
+				lang,
+				now=False,
+			)
 
 
 def can_sign_for(customer: str, user: str | None = None) -> bool:
@@ -147,15 +149,16 @@ def audit_html(doc) -> str:
 		f"<p>{_('Customer')}: {esc(doc.signed_by or '')} {signature}<br>{_('Signed on')}: {doc.signed_on} "
 		f"IP {esc(doc.signer_ip or '-')}</p>"
 		f"<p>{_('Countersigned by')}: {esc(doc.countersigned_by or '')} {_('on')} {doc.countersigned_on}</p>"
+		+ (contract_verify.footer_html(doc) if doc.verify_code else "")
 	)
 
 
 def _signed_pdf(doc) -> str | None:
 	"""Attach a private PDF of the signed terms and audit trail. Returns the file URL."""
-	from frappe.utils.pdf import get_pdf
-
+	doc.verify_code = contract_verify.prepare(doc)
 	try:
-		content = get_pdf(audit_html(doc))
+		with customer_language.using(doc.customer) as lang:
+			content = rtl.pdf(audit_html(doc), lang)
 	except Exception:
 		frappe.log_error(title=_("Signed PDF failed for {0}").format(doc.name))
 		return None
@@ -171,6 +174,7 @@ def _signed_pdf(doc) -> str | None:
 	)
 	file.flags.ignore_permissions = True  # the signed copy of a permitted contract
 	file.insert()
+	contract_verify.stamp(doc, content)
 	return file.file_url
 
 
