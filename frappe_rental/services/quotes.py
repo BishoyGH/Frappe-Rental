@@ -9,6 +9,8 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, flt, get_datetime, getdate, now_datetime, today
 
+from frappe_rental.services import customer_language, rtl
+
 DOCTYPE = "Rental Quote"
 MAX_DAYS = 90
 
@@ -81,15 +83,17 @@ def _email(quote, total: float, valid_until) -> None:
 		return
 	item = frappe.db.get_value("Rental Item", quote.rental_item, "item_name") or quote.rental_item
 	try:
-		frappe.sendmail(
-			recipients=[email],
-			subject=_("Your quote {0}").format(quote.name),
-			message=_("{0}: {1} to {2}. Total {3}. We hold it for you until {4}.").format(
-				item, quote.from_datetime, quote.to_datetime, total, valid_until
+		with customer_language.using(quote.customer) as lang:
+			rtl.mail(
+				[email],
+				_("Your quote {0}").format(quote.name),
+				_("{0}: {1} to {2}. Total {3}. We hold it for you until {4}.").format(
+					item, quote.from_datetime, quote.to_datetime, total, valid_until
+				)
+				+ f"<p><a href='{link(quote)}'>{_('Review and accept this quote')}</a></p>",
+				lang,
+				now=False,
 			)
-			+ f"<p><a href='{link(quote)}'>{_('Review and accept this quote')}</a></p>",
-			now=False,
-		)
 	except frappe.OutgoingEmailError:  # no outgoing account yet: the quote itself is still valid
 		frappe.log_error(title="Rental quote email not sent")
 

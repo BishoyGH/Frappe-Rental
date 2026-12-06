@@ -64,6 +64,8 @@
   "otp_hash",
   "otp_expires_on",
   "signed_pdf",
+  "signed_pdf_hash",
+  "verify_code",
   "column_break_5",
   "countersigned_by",
   "countersigned_on",
@@ -524,10 +526,25 @@
    "fieldtype": "Percent",
    "label": "SLA credit per breach (%)",
    "description": "Share of one billing period credited to the customer for each missed SLA"
+  },
+  {
+   "fieldname": "signed_pdf_hash",
+   "fieldtype": "Data",
+   "label": "Signed PDF fingerprint",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "SHA-256 of the signed PDF, used by the verification page."
+  },
+  {
+   "fieldname": "verify_code",
+   "fieldtype": "Data",
+   "label": "Verification code",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "links": [],
- "modified": "2026-12-04 12:00:00.000000",
+ "modified": "2026-12-06 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Contract",

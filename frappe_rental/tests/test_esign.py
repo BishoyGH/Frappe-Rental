@@ -103,3 +103,63 @@ class TestEsign(FrappeTestCase):
 		)
 		self.assertGreaterEqual(esign.remind_unsigned(nowdate()), 1)
 		self.assertEqual(esign.remind_unsigned(nowdate()), 0)
+
+
+def tiny_pdf(marker: int = 0) -> bytes:
+	from io import BytesIO
+
+	from pypdf import PdfWriter
+
+	writer = PdfWriter()
+	writer.add_blank_page(72 + marker, 72)
+	out = BytesIO()
+	writer.write(out)
+	return out.getvalue()
+
+
+class TestContractVerify(FrappeTestCase):
+	"""F176: the signed PDF is fingerprinted and checked by its printed address and code."""
+
+	PDF = tiny_pdf()
+
+	def signed(self):
+		doc = make_contract()
+		esign.request_signature(doc)
+		esign.customer_sign(doc, "Jane Customer", "Jane Customer")
+		with patch("frappe.utils.pdf.get_pdf", return_value=self.PDF):
+			esign.countersign(doc)
+		doc.reload()
+		return doc
+
+	def test_fingerprint_and_public_check(self):
+		from frappe_rental.services import contract_verify
+
+		doc = self.signed()
+		self.assertEqual(doc.signed_pdf_hash, contract_verify.sha256(self.PDF))
+		self.assertIn(doc.verify_code, contract_verify.footer_html(doc))
+		out = contract_verify.verify(doc.name, doc.verify_code)
+		self.assertTrue(out["valid"])
+		self.assertEqual(out["signed_by"], "Jane Customer")
+		self.assertTrue(out["stored_file_intact"])
+		self.assertNotIn("signature", out)
+		self.assertTrue(
+			contract_verify.verify(doc.name, doc.verify_code, doc.signed_pdf_hash)["your_copy_matches"]
+		)
+		self.assertFalse(contract_verify.verify(doc.name, doc.verify_code, "0" * 64)["your_copy_matches"])
+
+	def test_wrong_code_and_unknown_contract_look_alike(self):
+		from frappe_rental.services import contract_verify
+
+		doc = self.signed()
+		self.assertEqual(contract_verify.verify(doc.name, "nope"), {"valid": False})
+		self.assertEqual(contract_verify.verify("RC-NOPE", doc.verify_code), {"valid": False})
+
+	def test_tampered_stored_file_is_flagged(self):
+		from frappe_rental.services import contract_verify
+
+		doc = self.signed()
+		file = frappe.get_doc("File", {"file_url": doc.signed_pdf, "attached_to_name": doc.name})
+		with open(file.get_full_path(), "wb") as f:
+			f.write(tiny_pdf(5))
+		out = contract_verify.verify(doc.name, doc.verify_code)
+		self.assertFalse(out["stored_file_intact"])

@@ -38,6 +38,9 @@ const built = {
   CashDrawer: () => import('./pages/CashDrawerPage.vue'),
   TimeEntry: () => import('./pages/TimeEntryPage.vue'),
   TimeRequests: () => import('./pages/TimeRequestsPage.vue'),
+  StaffLoad: () => import('./pages/StaffLoadPage.vue'),
+  RateRules: () => import('./pages/RateRulesPage.vue'),
+  SpareParts: () => import('./pages/SparePartsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
   DemandPricing: () => import('./pages/DemandPricingPage.vue'),
   Seasons: () => import('./pages/SeasonsPage.vue'),
@@ -150,6 +153,13 @@ const routes = [
     component: () => import('./pages/QuoteLink.vue'),
     props: true,
     meta: { title: 'Your quote', public: true },
+  },
+  {
+    path: '/verify/:contract/:code',
+    name: 'VerifyContract',
+    component: () => import('./pages/VerifyContract.vue'),
+    props: true,
+    meta: { title: 'Check a signed contract', public: true },
   },
   {
     path: '/my-account',

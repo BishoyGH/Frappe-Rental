@@ -12,7 +12,9 @@
   "column_break_1",
   "read_by_other",
   "section_break_1",
-  "body"
+  "body",
+  "communication",
+  "via_email"
  ],
  "fields": [
   {
@@ -67,9 +69,23 @@
    "fieldtype": "Small Text",
    "label": "Body",
    "reqd": 1
+  },
+  {
+   "fieldname": "communication",
+   "fieldtype": "Link",
+   "label": "Email",
+   "options": "Communication",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "via_email",
+   "fieldtype": "Check",
+   "label": "Arrived by email",
+   "read_only": 1
   }
  ],
- "modified": "2026-12-04 13:00:00.000000",
+ "modified": "2026-12-06 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Booking Message",
