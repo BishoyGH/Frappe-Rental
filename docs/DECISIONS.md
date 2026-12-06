@@ -141,3 +141,10 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 - Archive (F183): a booking moves only if nothing outside the allowed Rental records links to it, found from DocType metadata, so ERPNext links (invoices, orders, projects) keep it live. Deferred: archiving together with invoices. Naming series counters are kept after a delete so numbers are never reused and restore cannot clash.
 - Perf budget (F185) runs in its own workflow (weekly, manual, or label `perf`) to protect CI minutes; limits are about 5 times the local numbers at 50,000 busy rows.
 - Secrets (F178): the helper never reads or returns secret values; it records when a Password field is saved with a new value and reports age. Rotating a gateway key at the gateway is the user's step.
+
+## 2026-12-06: batch AB tooling choices
+- Property tests use Hypothesis as a test-only dependency installed by CI and the local bench script, not listed in `pyproject.toml` (it is not a runtime need); the module skips itself when missing.
+- Mutation testing is a small in-repo script instead of a third-party tool: it needs no extra install, works with `bench run-tests`, and is covered by tests. It runs monthly, not on pull requests, and may fail without blocking.
+- Storybook builds with its own Vite config (no frappe proxy or build output), with the prop-table generator removed because it fails on frappe-ui's ListView.
+- A placeholder counts as a name for text and date fields in the accessibility lint, but never for selects.
+- Dev container and ZAP workflow were written without being able to run Docker in the sandbox; first CI or local run is the check.

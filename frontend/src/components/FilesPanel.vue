@@ -2,7 +2,7 @@
   <div data-testid="files-panel">
     <div v-if="error" class="mb-2 rounded bg-red-50 p-2 text-red-700" data-testid="fp-error">{{ error }}</div>
     <div class="mb-3 flex flex-wrap items-center gap-2">
-      <input type="file" accept="image/*,application/pdf,text/plain,audio/*" data-testid="fp-upload" @change="upload" />
+      <input type="file" :aria-label="__('Upload a file')" accept="image/*,application/pdf,text/plain,audio/*" data-testid="fp-upload" @change="upload" />
       <Button v-if="canRecord" size="sm" :label="recording ? __('Stop recording') : __('Record voice note')" :variant="recording ? 'solid' : 'subtle'" :theme="recording ? 'red' : 'gray'" data-testid="fp-record" @click="toggleRecord" />
       <label class="text-sm text-ink-gray-6">
         {{ __('Mark up a photo') }}

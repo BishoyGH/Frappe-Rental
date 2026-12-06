@@ -17,3 +17,9 @@ class TestRounding(FrappeTestCase):
 		self.assertEqual(round_amount(0.3, "Ends in .99"), 0.99)
 		self.assertEqual(round_amount(0, "Ends in .99"), 0)
 		self.assertEqual(round_amount(50, "Unknown rule"), 50)
+
+	def test_default_precision_is_two_decimals_and_can_be_changed(self):
+		"""Found by mutation testing (F203): nothing pinned the default precision."""
+		self.assertEqual(round_amount(10.126, None), 10.13)
+		self.assertEqual(round_amount(10.126, None, 3), 10.126)
+		self.assertEqual(round_amount(10.126, None, 0), 10)

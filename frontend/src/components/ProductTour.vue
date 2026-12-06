@@ -1,6 +1,6 @@
 <template>
   <div v-if="active" class="fixed inset-0 z-[90]" role="dialog" aria-modal="true" :aria-label="__('Product tour')" data-testid="tour">
-    <div class="absolute inset-0 bg-black/40" @click="finish" />
+    <div class="absolute inset-0 bg-black/40" role="presentation" tabindex="-1" @click="finish" />
     <div v-if="box" class="pointer-events-none absolute rounded ring-4 ring-blue-400" :style="box" data-testid="tour-spot" />
     <div class="absolute w-[min(92vw,22rem)] rounded bg-white p-4 shadow-xl" :style="card">
       <p class="text-xs text-ink-gray-5" data-testid="tour-count">{{ __('Step {0} of {1}', [step + 1, STEPS.length]) }}</p>

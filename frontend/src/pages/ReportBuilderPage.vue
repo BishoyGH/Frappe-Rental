@@ -5,10 +5,10 @@
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="report-builder">
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="rb-error">{{ error }}</div>
     <div v-if="current" class="mb-3 flex flex-wrap items-end gap-2">
-      <FormControl v-model="doctype" type="select" :options="sourceOptions" data-testid="rb-source" />
-      <FormControl v-model="groupBy" type="select" :options="groupOptions" data-testid="rb-group" />
-      <FormControl v-if="groupBy && isDate" v-model="period" type="select" :options="periodOptions" />
-      <FormControl v-model="filterField" type="select" :options="filterOptions" />
+      <FormControl :aria-label="__('Source')" v-model="doctype" type="select" :options="sourceOptions" data-testid="rb-source" />
+      <FormControl :aria-label="__('Group by')" v-model="groupBy" type="select" :options="groupOptions" data-testid="rb-group" />
+      <FormControl :aria-label="__('Period')" v-if="groupBy && isDate" v-model="period" type="select" :options="periodOptions" />
+      <FormControl :aria-label="__('Filter field')" v-model="filterField" type="select" :options="filterOptions" />
       <FormControl v-model="filterValue" type="text" :placeholder="__('Equals')" />
       <Button :label="__('Run')" variant="solid" data-testid="rb-run" @click="run" />
     </div>

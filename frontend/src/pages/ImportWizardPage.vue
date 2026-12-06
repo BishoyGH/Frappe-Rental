@@ -5,7 +5,7 @@
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="import-error">{{ error }}</div>
     <div class="mb-3 grid max-w-3xl grid-cols-2 items-end gap-3">
       <FormControl v-model="doctype" type="select" :label="__('Import into')" :options="doctypes" data-testid="import-doctype" />
-      <input type="file" accept=".csv,text/csv" class="text-sm" data-testid="import-file" @change="onFile" />
+      <input type="file" :aria-label="__('CSV file')" accept=".csv,text/csv" class="text-sm" data-testid="import-file" @change="onFile" />
     </div>
     <FormControl v-model="content" type="textarea" :rows="5" :label="__('Or paste CSV text')" class="mb-3 max-w-3xl" data-testid="import-text" />
     <Button variant="solid" :label="__('Check file')" :disabled="!content" :loading="busy" data-testid="import-check" @click="check()" />
@@ -17,7 +17,7 @@
         <tbody>
           <tr v-for="h in info.headers" :key="h" data-testid="map-row">
             <td :class="td">{{ h }}</td>
-            <td :class="td"><FormControl v-model="mapping[h]" type="select" :options="targetOptions" :data-testid="`map-${h}`" @update:model-value="recheck" /></td>
+            <td :class="td"><FormControl :aria-label="__('Import this column as')" v-model="mapping[h]" type="select" :options="targetOptions" :data-testid="`map-${h}`" @update:model-value="recheck" /></td>
             <td :class="td">{{ info.sample[0]?.[h] }}</td>
           </tr>
         </tbody>

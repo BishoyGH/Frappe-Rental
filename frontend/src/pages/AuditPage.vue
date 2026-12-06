@@ -4,10 +4,10 @@
   </PageHeader>
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="audit">
     <div class="mb-3 flex flex-wrap items-end gap-2">
-      <FormControl v-model="filters.doctype" type="select" :options="doctypeOptions" data-testid="audit-doctype" />
+      <FormControl :aria-label="__('Document type')" v-model="filters.doctype" type="select" :options="doctypeOptions" data-testid="audit-doctype" />
       <FormControl v-model="filters.name" type="text" :placeholder="__('Document name')" data-testid="audit-name" />
-      <FormControl v-model="filters.from_date" type="date" />
-      <FormControl v-model="filters.to_date" type="date" />
+      <FormControl :aria-label="__('From date')" v-model="filters.from_date" type="date" />
+      <FormControl :aria-label="__('To date')" v-model="filters.to_date" type="date" />
       <Button :label="__('Search')" variant="solid" data-testid="audit-search" @click="load" />
     </div>
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="audit-error">{{ error }}</div>

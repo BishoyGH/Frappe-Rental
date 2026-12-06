@@ -3,6 +3,7 @@
     <div class="w-full max-w-lg overflow-hidden rounded-lg border bg-surface-white shadow-xl" role="dialog" :aria-label="__('Search')">
       <input
         ref="input"
+        :aria-label="__('Search')"
         v-model="query"
         type="search"
         class="w-full border-b px-4 py-3 outline-none"
@@ -13,12 +14,15 @@
         @keydown.up.prevent="move(-1)"
         @keydown.enter.prevent="go(results[active])"
       />
-      <ul class="max-h-80 overflow-auto" data-testid="palette-results">
+      <ul class="max-h-80 overflow-auto" role="listbox" :aria-label="__('Results')" data-testid="palette-results">
         <li
           v-for="(r, i) in results"
           :key="r.doctype + r.name"
           class="flex cursor-pointer items-center gap-3 px-4 py-2"
           :class="i === active ? 'bg-surface-gray-2' : ''"
+          role="option"
+          tabindex="-1"
+          :aria-selected="i === active"
           data-testid="palette-result"
           @click="go(r)"
         >

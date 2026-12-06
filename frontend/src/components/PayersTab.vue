@@ -10,9 +10,9 @@
       <thead><tr class="border-b text-ink-gray-5"><th class="py-1.5 pr-3">{{ __('Payer') }}</th><th class="pr-3">{{ __('Share %') }}</th><th class="pr-3">{{ __('Their reference (PO)') }}</th><th></th></tr></thead>
       <tbody>
         <tr v-for="(r, i) in rows" :key="i" data-testid="payer-row">
-          <td class="py-1 pr-3"><FormControl v-model="r.customer" type="text" :disabled="!canEdit" data-testid="payer-customer" /></td>
-          <td class="pr-3"><FormControl v-model="r.share_percent" type="number" :disabled="!canEdit" data-testid="payer-share" /></td>
-          <td class="pr-3"><FormControl v-model="r.reference" type="text" :disabled="!canEdit" data-testid="payer-ref" /></td>
+          <td class="py-1 pr-3"><FormControl :aria-label="__('Payer')" v-model="r.customer" type="text" :disabled="!canEdit" data-testid="payer-customer" /></td>
+          <td class="pr-3"><FormControl :aria-label="__('Share percent')" v-model="r.share_percent" type="number" :disabled="!canEdit" data-testid="payer-share" /></td>
+          <td class="pr-3"><FormControl :aria-label="__('Payer reference')" v-model="r.reference" type="text" :disabled="!canEdit" data-testid="payer-ref" /></td>
           <td><Button v-if="canEdit" size="sm" :label="__('Remove')" @click="rows.splice(i, 1)" /></td>
         </tr>
       </tbody>

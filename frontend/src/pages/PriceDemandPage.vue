@@ -2,8 +2,8 @@
   <PageHeader :title="__('Price vs demand')" />
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="price-demand">
     <div class="mb-3 flex flex-wrap items-end gap-2">
-      <FormControl v-model="from" type="date" data-testid="pd-from" />
-      <FormControl v-model="to" type="date" data-testid="pd-to" />
+      <FormControl :aria-label="__('From date')" v-model="from" type="date" data-testid="pd-from" />
+      <FormControl :aria-label="__('To date')" v-model="to" type="date" data-testid="pd-to" />
       <Button :label="__('Show')" variant="solid" data-testid="pd-show" @click="load" />
     </div>
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="pd-error">{{ error }}</div>

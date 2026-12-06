@@ -8,16 +8,17 @@
 
   <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2" data-testid="filters">
     <FormControl v-model="filters.search" type="text" :placeholder="__('Search ID or customer')" class="w-48" />
-    <FormControl v-model="filters.status" type="select" :options="opt(options.statuses, __('Status: any'))" class="w-36" data-testid="filter-status" />
-    <FormControl v-model="filters.rental_type" type="select" :options="opt(options.rental_types, __('Type: any'))" class="w-36" />
-    <FormControl v-model="filters.location" type="select" :options="opt(options.locations, __('Location: any'))" class="w-36" />
-    <FormControl v-model="filters.source" type="select" :options="opt(options.sources, __('Source: any'))" class="w-36" data-testid="filter-source" />
-    <FormControl v-model="filters.from_date" type="date" class="w-36" :title="__('From')" />
-    <FormControl v-model="filters.to_date" type="date" class="w-36" :title="__('To')" />
+    <FormControl :aria-label="__('Status')" v-model="filters.status" type="select" :options="opt(options.statuses, __('Status: any'))" class="w-36" data-testid="filter-status" />
+    <FormControl :aria-label="__('Type')" v-model="filters.rental_type" type="select" :options="opt(options.rental_types, __('Type: any'))" class="w-36" />
+    <FormControl :aria-label="__('Location')" v-model="filters.location" type="select" :options="opt(options.locations, __('Location: any'))" class="w-36" />
+    <FormControl :aria-label="__('Source')" v-model="filters.source" type="select" :options="opt(options.sources, __('Source: any'))" class="w-36" data-testid="filter-source" />
+    <FormControl :aria-label="__('From date')" v-model="filters.from_date" type="date" class="w-36" :title="__('From')" />
+    <FormControl :aria-label="__('To date')" v-model="filters.to_date" type="date" class="w-36" :title="__('To')" />
     <span class="flex-1" />
-    <FormControl v-model="groupBy" type="select" :options="groupOptions" class="w-36" data-testid="group-by" />
-    <FormControl v-model="sort" type="select" :options="sortOptions" class="w-36" data-testid="sort" />
-    <Button :tooltip="__('Sort order')" @click="order = order === 'desc' ? 'asc' : 'desc'">
+    <FormControl :aria-label="__('Group by')" v-model="groupBy" type="select" :options="groupOptions" class="w-36" data-testid="group-by" />
+    <FormControl :aria-label="__('Sort by')" v-model="sort" type="select" :options="sortOptions" class="w-36" data-testid="sort" />
+    <Button :tooltip="__('Sort order')" :aria-label="__('Sort order')" @click="order = order === 'desc' ? 'asc' : 'desc'">
+      <span class="sr-only">{{ __('Sort order') }}</span>
       <LucideArrowDownWideNarrow v-if="order === 'desc'" class="h-4 w-4" />
       <LucideArrowUpNarrowWide v-else class="h-4 w-4" />
     </Button>
@@ -55,8 +56,11 @@
             v-for="r in g.rows"
             :key="r.name"
             class="cursor-pointer hover:bg-surface-gray-1"
+            role="row"
+            tabindex="0"
             data-testid="booking-row"
             @click="router.push({ name: 'BookingDetail', params: { name: r.name } })"
+            @keydown.enter="router.push({ name: 'BookingDetail', params: { name: r.name } })"
           >
             <td v-for="c in columns" :key="c.key" :class="[td, c.num && 'text-end tabular-nums']">
               <template v-if="c.key === 'name'"><span class="font-medium text-ink-gray-9">{{ r.name }}</span></template>

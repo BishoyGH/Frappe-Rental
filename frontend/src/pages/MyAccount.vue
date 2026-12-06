@@ -57,7 +57,7 @@
         <div class="mt-3 flex flex-wrap items-end gap-2">
           <FormControl v-model="docType" type="select" :options="docTypes" :label="__('Document type')" data-testid="ma-doc-type" />
           <FormControl v-model="docExpiry" type="date" :label="__('Expires on')" data-testid="ma-doc-expiry" />
-          <input type="file" accept="image/*,application/pdf" data-testid="ma-doc-file" @change="pickDoc" />
+          <input type="file" :aria-label="__('Choose a document to upload')" accept="image/*,application/pdf" data-testid="ma-doc-file" @change="pickDoc" />
           <Button variant="solid" :label="__('Upload')" :disabled="!docFile" data-testid="ma-doc-upload" @click="uploadDoc" />
         </div>
       </section>

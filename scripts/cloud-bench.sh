@@ -96,6 +96,7 @@ case "$cmd" in
     if [ "$h" != "$(cat "$B/.schema-hash" 2>/dev/null)" ]; then
       (cd "$B" && bench --site "rental$M.localhost" migrate >/tmp/migrate-$M.log 2>&1 || { tail -20 /tmp/migrate-$M.log; exit 1; }) && echo "$h" >"$B/.schema-hash"
     fi
+    "$B/env/bin/python" -c 'import hypothesis' 2>/dev/null || uv pip install -q --python "$B/env/bin/python" hypothesis   # property tests (F202)
     cd "$B" && exec bench --site "rental$M.localhost" run-tests --app frappe_rental "$@" ;;
   lint)
     command -v ruff >/dev/null || uv tool install ruff >/dev/null

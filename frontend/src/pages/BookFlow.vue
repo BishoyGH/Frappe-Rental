@@ -82,7 +82,7 @@
         </div>
         <label v-if="quote?.currencies?.length" class="mt-2 flex items-center gap-2 text-sm text-ink-gray-6">
           {{ __('Show the price in') }}
-          <select v-model="displayCurrency" class="rounded border-gray-300 py-1 text-base" data-testid="book-currency" @change="requote">
+          <select v-model="displayCurrency" :aria-label="__('Show the price in')" class="rounded border-gray-300 py-1 text-base" data-testid="book-currency" @change="requote">
             <option value="">{{ __('Same as the booking') }}</option>
             <option v-for="c in quote.currencies" :key="c" :value="c">{{ c }}</option>
           </select>

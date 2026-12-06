@@ -66,3 +66,121 @@ class TestFlakyTracker(unittest.TestCase):
 			top = ft.report(ledger)[0]
 		self.assertEqual(top, ("frappe_rental.tests.test_x.TestX.test_alpha", 2))
 		self.assertEqual(ft.record("16", "all good", ledger), [])
+
+
+class TestMutationCheck(unittest.TestCase):
+	SOURCE = "def over(a, b):\n\tif a > b and b != 0:\n\t\treturn a - b * 2\n\treturn not a\n"
+
+	def test_every_site_gives_a_different_valid_program(self):
+		import ast
+
+		mc = load("mutation_check")
+		found = mc.sites(ast.parse(self.SOURCE))
+		self.assertEqual(
+			sorted({kind for kind, _l, _i in found}), ["binary", "bool", "compare", "constant", "not"]
+		)
+		baseline = ast.unparse(ast.parse(self.SOURCE))
+		for site in found:
+			mutant = mc.mutate(self.SOURCE, site)
+			ast.parse(mutant)
+			self.assertNotEqual(mutant, baseline, site)
+
+	def test_runner_decides_killed_or_survived_and_the_file_is_restored(self):
+		mc = load("mutation_check")
+		with tempfile.TemporaryDirectory() as tmp:
+			target = Path(tmp) / "svc.py"
+			target.write_text(self.SOURCE)
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", "true", "--limit", "50", "--min-score", "1"]), 1
+			)
+			cmp = f"cmp -s {target} {target}.orig"
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", cmp, "--limit", "3"]), 2
+			)  # red baseline
+			Path(f"{target}.orig").write_text(self.SOURCE)
+			# Any change to the file makes this "test suite" fail, so every mutant is killed.
+			self.assertEqual(
+				mc.main(["--target", str(target), "--runner", cmp, "--limit", "50", "--min-score", "100"]), 0
+			)
+			self.assertEqual(target.read_text(), self.SOURCE)
+			self.assertEqual(mc.main(["--target", str(target), "--list", "--limit", "3"]), 0)
+
+
+class TestDevContainerEnv(unittest.TestCase):
+	def test_env_file_comes_from_versions_yml_for_both_majors(self):
+		import yaml
+
+		env = load("devcontainer_env")
+		data = yaml.safe_load((SCRIPTS.parent / "ci" / "versions.yml").read_text())["versions"]
+		for major in ("15", "16"):
+			text = env.render(major)
+			self.assertIn(f"MARIADB_IMAGE={data[major]['mariadb_image']}\n", text)
+			self.assertIn(f"REDIS_VERSION={data[major]['redis']}\n", text)
+
+	def test_compose_file_hard_codes_no_versions(self):
+		compose = (SCRIPTS.parent / ".devcontainer" / "docker-compose.yml").read_text()
+		self.assertIn("${MARIADB_IMAGE}", compose)
+		self.assertNotRegex(compose, r"mariadb:\d")
+
+
+class TestA11yLint(unittest.TestCase):
+	def test_flags_the_usual_mistakes_and_passes_good_markup(self):
+		lint = load("a11y_lint")
+		bad = """<template><div>
+<img src="a.png">
+<button><svg /></button>
+<Button :tooltip="'x'"><Icon /></Button>
+<div @click="go">row</div>
+<input type="text">
+<FormControl v-model="a" type="select" />
+<a>no target</a>
+<span tabindex="3">x</span>
+<input aria-label="ok" autofocus>
+</div></template>"""
+		rules = sorted(f.split(" ")[1] for f in lint.lint_text(bad, "x.vue"))
+		self.assertEqual(
+			rules,
+			[
+				"autofocus",
+				"button-name",
+				"button-name",
+				"click-keyboard",
+				"img-alt",
+				"input-label",
+				"input-label",
+				"link-target",
+				"tabindex-positive",
+			],
+		)
+		good = """<template><div>
+<img src="a.png" alt="logo"><button>Save</button><Button :label="x" /><Button><span class="sr-only">Go</span><I /></Button>
+<div role="button" tabindex="0" @click="go">row</div><td @click.stop>cell</td>
+<label>Name <input type="text"></label><input aria-label="Search"><FormControl :label="a" />
+<FormControl placeholder="Search" type="text" /><a href="/x">x</a>
+</div></template>"""
+		self.assertEqual(lint.lint_text(good, "y.vue"), [])
+
+	def test_app_has_no_new_findings(self):
+		lint = load("a11y_lint")
+		if not lint.SRC.exists():  # an installed copy has no frontend sources
+			self.skipTest("frontend sources not present")
+		self.assertEqual(lint.main([]), 0)
+
+
+class TestWalkthroughScripts(unittest.TestCase):
+	def test_script_has_a_row_per_scene_with_timings(self):
+		wt = load("walkthrough_scripts")
+		data = {
+			"id": "demo",
+			"title": "Demo",
+			"steps": [
+				{"image": "01.png", "show": "Page", "say": "One two three four five six seven."},
+				{"image": "02.png", "show": "Next", "say": "Done."},
+			],
+		}
+		text = wt.render(data)
+		self.assertIn("# Video: Demo", text)
+		self.assertIn("![Page](img/demo-01.png)", text)
+		self.assertEqual(text.count("\n| "), 4)  # header, divider and two scenes
+		self.assertEqual(wt.seconds("Done."), 2)  # one word plus the pause, rounded
+		self.assertGreater(wt.seconds("word " * 70), wt.seconds("word " * 7))

@@ -2,7 +2,7 @@
   <PageHeader :title="__('Notification log')" />
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="notification-log">
     <div class="mb-3 flex flex-wrap items-end gap-2">
-      <FormControl v-model="status" type="select" :options="statusOptions" data-testid="notif-status" @update:model-value="load" />
+      <FormControl :aria-label="__('Status')" v-model="status" type="select" :options="statusOptions" data-testid="notif-status" @update:model-value="load" />
       <Button :label="__('Refresh')" data-testid="notif-refresh" @click="load" />
     </div>
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="notif-error">{{ error }}</div>

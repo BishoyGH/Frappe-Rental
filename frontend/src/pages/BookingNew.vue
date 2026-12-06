@@ -24,10 +24,10 @@
       <div v-for="(l, i) in form.lines" :key="l.key" class="mb-2 grid grid-cols-[minmax(0,2fr)_minmax(0,2fr)_80px_minmax(0,1fr)_32px] items-end gap-2" data-testid="line">
         <LinkPicker v-model="l.rental_item" doctype="Rental Item" :placeholder="__('Item')" data-testid="line-item" />
         <LinkPicker v-model="l.rental_unit" doctype="Rental Unit" :rental-item="l.rental_item" :placeholder="__('Unit (optional)')" data-testid="line-unit" />
-        <FormControl v-model="l.qty" type="number" min="1" />
+        <FormControl :aria-label="__('Quantity')" v-model="l.qty" type="number" min="1" />
         <FormControl v-model="l.group_label" type="text" :placeholder="__('Group (optional)')" data-testid="line-group" />
-        <Button :disabled="form.lines.length === 1" :tooltip="__('Remove')" @click="form.lines.splice(i, 1)">
-          <LucideX class="h-4 w-4" />
+        <Button :disabled="form.lines.length === 1" :tooltip="__('Remove')" :aria-label="__('Remove')" @click="form.lines.splice(i, 1)">
+          <span class="sr-only">{{ __('Remove') }}</span><LucideX class="h-4 w-4" aria-hidden="true" />
         </Button>
       </div>
       <Button :label="__('Add item')" @click="addLine"><template #prefix><LucidePlus class="h-4 w-4" /></template></Button>

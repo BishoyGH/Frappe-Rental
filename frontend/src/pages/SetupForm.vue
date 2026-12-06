@@ -63,14 +63,14 @@
             <tbody>
               <tr v-for="(row, i) in form.rows" :key="row._k" class="border-b" data-testid="rows-row">
                 <td v-for="c in screen.rowsEditor.columns" :key="c.key" class="px-1 py-1">
-                  <FormControl
+                  <FormControl :aria-label="__(c.label)"
                     v-model="row[c.key]"
                     :type="c.type"
                     :options="c.options ? c.options.map((o) => ({ label: o, value: o })) : undefined"
                     :data-testid="`row-${c.key}`"
                   />
                 </td>
-                <td><Button @click="form.rows.splice(i, 1)"><LucideX class="h-4 w-4" /></Button></td>
+                <td><Button @click="form.rows.splice(i, 1)"><span class="sr-only">{{ __('Remove') }}</span><LucideX class="h-4 w-4" aria-hidden="true" /></Button></td>
               </tr>
             </tbody>
           </table>
@@ -90,13 +90,13 @@
           class="grid grid-cols-[130px_minmax(0,1fr)_minmax(0,1fr)_110px_minmax(0,1fr)_50px_32px] items-center gap-2 border-b py-1.5"
           data-testid="cf-row"
         >
-          <FormControl v-model="row.applies_to" type="select" :options="(options.applies_to || []).map((o) => ({ label: o, value: o }))" />
-          <FormControl v-model="row.label" type="text" data-testid="cf-label" @update:model-value="(v) => autoName(row, v)" />
-          <FormControl v-model="row.fieldname" type="text" data-testid="cf-fieldname" @input="row._touched = true" />
-          <FormControl v-model="row.fieldtype" type="select" :options="(options.field_types || []).map((o) => ({ label: o, value: o }))" data-testid="cf-type" />
+          <FormControl :aria-label="__('Applies to')" v-model="row.applies_to" type="select" :options="(options.applies_to || []).map((o) => ({ label: o, value: o }))" />
+          <FormControl :aria-label="__('Label')" v-model="row.label" type="text" data-testid="cf-label" @update:model-value="(v) => autoName(row, v)" />
+          <FormControl :aria-label="__('Field name')" v-model="row.fieldname" type="text" data-testid="cf-fieldname" @input="row._touched = true" />
+          <FormControl :aria-label="__('Field type')" v-model="row.fieldtype" type="select" :options="(options.field_types || []).map((o) => ({ label: o, value: o }))" data-testid="cf-type" />
           <FormControl v-model="row.options" type="text" :placeholder="row.fieldtype === 'Select' ? __('One per line, use |') : ''" />
           <input v-model="row.reqd" type="checkbox" :aria-label="__('Required')" :true-value="1" :false-value="0" />
-          <Button @click="form.custom_fields.splice(i, 1)"><LucideX class="h-4 w-4" /></Button>
+          <Button @click="form.custom_fields.splice(i, 1)"><span class="sr-only">{{ __('Remove') }}</span><LucideX class="h-4 w-4" aria-hidden="true" /></Button>
         </div>
         <Button class="mt-2" :label="__('Add field')" data-testid="cf-add" @click="addCustomField"><template #prefix><LucidePlus class="h-4 w-4" /></template></Button>
       </template>

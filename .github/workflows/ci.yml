@@ -31,6 +31,10 @@ jobs:
           args: format --check
       - name: Frontend build
         run: cd frontend && yarn install --frozen-lockfile && yarn build
+      - name: Accessibility lint (F195)
+        run: python3 scripts/a11y_lint.py
+      - name: Storybook builds (F206)
+        run: cd frontend && yarn build-storybook
       - name: Bundle size budget (F190)
         run: python3 scripts/bundle_budget.py
       - name: Dependency audit (fails on high findings)
@@ -104,7 +108,7 @@ jobs:
       - name: Tests
         run: |
           cd ~/bench
-          bench pip install coverage
+          bench pip install coverage hypothesis
           bench --site test.localhost run-tests --app frappe_rental --coverage
       - name: Frontend build (matrix Node)
         run: cd ~/bench/apps/frappe_rental/frontend && yarn install --frozen-lockfile && yarn build

@@ -7,7 +7,7 @@
   </PageHeader>
   <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2">
     <FormControl v-model="search" type="text" :placeholder="__('Search')" class="w-56" data-testid="setup-search" />
-    <FormControl
+    <FormControl :aria-label="__(f.label)"
       v-for="f in screen.filters || []"
       :key="f.key"
       v-model="filters[f.key]"
@@ -28,12 +28,15 @@
           v-for="r in rows"
           :key="r.name"
           class="cursor-pointer hover:bg-surface-gray-1"
+          role="row"
+          tabindex="0"
           data-testid="setup-row"
           @click="router.push({ name: `${screenKey}Form`, params: { name: r.name } })"
+          @keydown.self.enter="router.push({ name: `${screenKey}Form`, params: { name: r.name } })"
         >
           <td v-for="(c, i) in screen.columns" :key="c.key" :class="[td, i === 0 && 'font-medium text-ink-gray-9']" :data-testid="c.edit ? 'inline-cell' : undefined" @click="c.edit && $event.stopPropagation()" @dblclick="c.edit === 'text' && startEdit(r, c)">
             <input v-if="c.edit === 'check'" type="checkbox" :checked="!!r[c.key]" :aria-label="__(c.label)" data-testid="inline-check" @change="saveCell(r, c, $event.target.checked ? 1 : 0)" />
-            <input v-else-if="editing && editing.name === r.name && editing.key === c.key" v-model="editing.value" class="w-full rounded border px-1" data-testid="inline-input" autofocus @keydown.enter.prevent="commit(r, c)" @keydown.esc="editing = null" @blur="commit(r, c)" />
+            <input v-else-if="editing && editing.name === r.name && editing.key === c.key" v-model="editing.value" class="w-full rounded border px-1" :aria-label="__(c.label)" data-testid="inline-input" autofocus @keydown.enter.prevent="commit(r, c)" @keydown.esc="editing = null" @blur="commit(r, c)" />
             <template v-else-if="c.check">{{ r[c.key] ? __('Yes') : __('No') }}</template>
             <template v-else>{{ r[c.key] || '-' }}</template>
           </td>

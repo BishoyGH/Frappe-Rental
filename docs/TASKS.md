@@ -311,7 +311,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
 - [x] **F178** Secrets rotation helper for gateway keys. (S) Done: `services/secret_rotation.py`: rotation records when Rental Settings secrets are saved, age report on API access, weekly reminder to Rental Admins, new webhook secret. Gateway key replacement itself stays manual.
 - [x] **F179** Consent records (marketing, terms version) per customer. (S) Customer custom fields and `customer.record_consent`; portal consent checkbox deferred.
-- [ ] **F180** Penetration-test checklist and automated ZAP run in CI. (M)
+- [x] **F180** Penetration-test checklist and automated ZAP run in CI. (M) Done: `docs/PENTEST.md` (manual checklist per guest endpoint; a test keeps it in step with the guest list) and workflow `zap.yml` (weekly and on demand: ZAP baseline of public pages and API scan of `docs/openapi.json` against a throw-away site, accepted rules in `ci/zap-rules.tsv`). The workflow could not be run in the sandbox (no Docker): check its first run.
 
 ### L. Performance and reliability (181-190)
 
@@ -327,13 +327,13 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F190** Bundle size budget and lazy loaded routes. (S) `scripts/bundle_budget.py` with budgets in `ci/bundle-budget.json`, run in the CI lint job after the frontend build; every route was already a lazy chunk.
 ### M. Accessibility and i18n (191-200)
 
-- [ ] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M)
+- [x] **F191** More languages: French, Spanish, Turkish, Urdu starter packs. (M) Done: starter packs `fr`, `es`, `tr`, `ur` (about 100 strings each: booking flow, portal basics, plain-language steps), placeholders tested; needs native review before advertising.
 - [x] **F192** Translation management screen with missing-string report. (M) System status page, tab Translations: missing strings per language and saving a translation as a Translation record (`services/translations.py`).
 - [x] **F193** Hijri and Gregorian dual calendar display. (M) Switch `Hijri` in the staff sidebar adds the Umm al-Qura date after every date from `fmtDate` (`lib/format.js`, `fmtHijri`); kept per browser. Deferred: Hijri date inputs and the portal and public pages.
 - [x] **F194** Locale-aware number, date and currency formats everywhere. (S) Money and numbers go through `fmtMoney(value, currency)` and `fmtNumber` (browser Intl, page language), and the calendar weekday names follow the page language. Deferred: PDFs and emails (server side formats).
-- [ ] **F195** Screen-reader audit of the staff app, fixes. (M)
+- [x] **F195** Screen-reader audit of the staff app, fixes. (M) Done: `docs/ACCESSIBILITY.md`, `scripts/a11y_lint.py` (CI) and `e2e/quality-a11y.spec.js`; fixes: named navigation, skip link, focus after navigation, icon button names, 35 form labels, keyboard rows. Deferred: real screen reader pass, chart text alternatives.
 - [x] **F196** High-contrast theme and reduced-motion mode. (S) High-contrast and reduced-motion toggles in the staff sidebar (`lib/access.js`, classes on `<html>`, kept per browser; reduced motion starts from the system setting).
-- [ ] **F197** Keyboard-only booking flow audit. (S)
+- [x] **F197** Keyboard-only booking flow audit. (S) Done: `e2e/quality-a11y.spec.js` books an item with the keyboard only and fails on a keyboard trap; calendar drag has no keyboard alternative (listed in `docs/ACCESSIBILITY.md`).
 - [x] **F198** RTL check for PDFs and emails. (S) Done: `services/rtl.py` (`wrap`, `mail`, `pdf`); signing-code email, signed PDF and quote email are built in the customer's language with `dir="rtl"` for Arabic and other RTL languages. Deferred: statement and scheduled-report PDFs still use the site language.
 - [x] **F199** Per-customer language on documents and notifications. (S) Customer language applies while customer Notifications and WhatsApp render; PDF print language deferred.
 - [x] **F200** Plain-language mode for the booking form. (S) Checkbox on the booking form: larger text and a short plain sentence for each step, kept per browser. Deferred: simpler field labels on the other portal pages.
@@ -341,11 +341,11 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### N. Testing and developer experience (201-210)
 
 - [x] **F201** ⭐ Visual regression tests with Playwright screenshots across both versions. (M) Screens saved per version as CI artifacts; no pixel baselines (they flake across hosts).
-- [ ] **F202** Property-based tests for pricing and availability. (M)
-- [ ] **F203** Mutation testing on services. (M)
+- [x] **F202** Property-based tests for pricing and availability. (M) Done: `tests/test_properties.py` (Hypothesis, derandomized): pricing laws and `peak_load` against a brute-force count.
+- [x] **F203** Mutation testing on services. (M) Done: `scripts/mutation_check.py` (own small mutation runner, tested) and monthly workflow `mutation.yml` on pricing, proration and rounding; first run found an untested default in `round_amount`, now covered.
 - [x] **F204** Seed data profiles (small, hotel, equipment, 100k load). (S) `bench --site <site> rental-seed <small|hotel|equipment|load> [--count N]` (`services/seed_profiles.py`); repeatable, bookings go through normal validation. The 100k load run takes hours: use `--count` for smaller runs.
-- [ ] **F205** Dev container and one-command setup. (M)
-- [ ] **F206** Storybook for shared Vue components. (M)
+- [x] **F205** Dev container and one-command setup. (M) Done: `scripts/dev-up.sh`, `.devcontainer` with MariaDB and Redis from `ci/versions.yml`, `DB_HOST` support in `bench-setup.sh`. Container start not run in the sandbox (no Docker).
+- [x] **F206** Storybook for shared Vue components. (M) Done: Storybook 8 with stories for seven shared components, RTL and high-contrast toolbar switches; `yarn build-storybook` runs in the CI lint job.
 - [x] **F207** Compat shim inventory report in CI. (S) `scripts/compat_inventory.py` (`--check`); CI step deferred.
 - [x] **F208** API contract tests from OpenAPI. (M) Done: `tests/test_openapi.py` calls every operation and validates the answer against the spec schema, checks 401 and 403 contracts.
 - [x] **F209** Flaky-test tracker. (S) `scripts/flaky_tracker.py`: records failed tests from a log into `docs/FLAKY.md` (only the ones that passed on re-run) and reports the worst offenders.
@@ -359,7 +359,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F214** Import wizard with column mapping and dry run. (M) _Done: Import wizard: suggested column mapping, editable, dry-run preview, then import._
 - [x] **F215** Template gallery (hotel, car, equipment, studio). (M)
 - [x] **F216** Embedded help and docs search. (M) _Done: Help page with article search (Markdown in `frappe_rental/help`)._
-- [ ] **F217** Video walkthrough scripts and screenshots auto-generated. (S)
+- [x] **F217** Video walkthrough scripts and screenshots auto-generated. (S) Done: `e2e/walkthrough.spec.js` records three flows; `scripts/walkthrough_scripts.py` writes narration scripts with timings and screenshots to `docs/guide/walkthroughs/`. Video recording itself stays manual.
 - [x] **F218** Setup health check page listing missing config. (S) API `health.setup_issues`; page deferred.
 
 ### P. Assets, maintenance and fleet (219-230)

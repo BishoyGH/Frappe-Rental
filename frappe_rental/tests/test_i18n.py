@@ -33,3 +33,39 @@ class TestI18n(FrappeTestCase):
 			self.assertIn("Sign in", rental.portal_boot()["messages"])
 		finally:
 			frappe.local.lang = "en"
+
+
+class TestStarterPacks(FrappeTestCase):
+	"""F191: French, Spanish, Turkish and Urdu starter packs cover the booking flow and keep placeholders."""
+
+	LANGS = ("fr", "es", "tr", "ur")
+
+	def test_packs_load_and_match_the_arabic_core(self):
+		for lang in self.LANGS:
+			pack = rental.messages(lang)
+			self.assertGreaterEqual(len(pack), 90, lang)
+			for key in (
+				"Confirm booking",
+				"Total",
+				"My bookings",
+				"Step 1. Choose the day and time you want to start, and the day and time you want to give it back.",
+			):
+				self.assertTrue(pack.get(key), f"{lang}: {key}")
+
+	def test_placeholders_survive_in_every_pack(self):
+		import re
+
+		for lang in self.LANGS:
+			for source, text in rental.messages(lang).items():
+				self.assertEqual(
+					sorted(re.findall(r"\{\d\}", source)),
+					sorted(re.findall(r"\{\d\}", text)),
+					f"{lang}: {source}",
+				)
+
+	def test_regional_codes_fall_back_and_urdu_is_rtl(self):
+		self.assertEqual(rental.messages("fr-CA"), rental.messages("fr"))
+		self.assertEqual(rental.messages("es-MX")["Total"], rental.messages("es")["Total"])
+		self.assertEqual(rental.direction("ur"), "rtl")
+		for lang in ("fr", "es", "tr"):
+			self.assertEqual(rental.direction(lang), "ltr")
