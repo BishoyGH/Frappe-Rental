@@ -5,6 +5,7 @@ one for candidate units, one for the cache rows that touch the widest busy windo
 Type for buffers. Overlap is then checked in memory with the same rules as `availability`.
 Results are ranked by price (cheapest first), then units at the requested location, then name.
 Prices come from `pricing.quote` once per Rental Item, not per unit.
+The free-unit list is cached in Redis (`search_cache`, F181); prices are always computed live.
 """
 
 import calendar as pycalendar
@@ -15,7 +16,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, get_datetime
 
-from frappe_rental.services import availability, pricing
+from frappe_rental.services import availability, pricing, search_cache
 from frappe_rental.services import booking as booking_service
 
 ITEM_FILTER_FIELDS = ("rental_type", "location", "is_published", "capacity_people")
@@ -35,26 +36,11 @@ def search(
 	start, end = get_datetime(start), get_datetime(end)
 	availability.validate_range(start, end)
 	qty = flt(qty) or 1
-	units = _candidate_units(rental_type, rental_item, location, filters)
-	if not units:
+	free = _free_units(start, end, rental_type, rental_item, qty, location, filters)
+	if not free:
 		return []
-	windows = _windows(start, end, {u.rental_type for u in units})
-	rows = _cache_rows([u.name for u in units], windows)
-	free = [u for u in units if _is_free(u, rows.get(u.name, []), windows[u.rental_type], qty)]
-	prices = _prices({u.rental_item for u in free}, start, end, qty, location) if with_price else {}
-	result = [
-		{
-			"rental_unit": u.name,
-			"unit_name": u.unit_name,
-			"rental_item": u.rental_item,
-			"item_name": u.item_name,
-			"rental_type": u.rental_type,
-			"location": u.location,
-			"free_qty": _free_qty(u, rows.get(u.name, []), windows[u.rental_type]),
-			**prices.get(u.rental_item, {"price": None, "currency": None}),
-		}
-		for u in free
-	]
+	prices = _prices({u["rental_item"] for u in free}, start, end, qty, location) if with_price else {}
+	result = [{**u, **prices.get(u["rental_item"], {"price": None, "currency": None})} for u in free]
 	result.sort(
 		key=lambda r: (
 			r["price"] is None,
@@ -64,6 +50,43 @@ def search(
 		)
 	)
 	return result[:limit] if limit else result
+
+
+def _free_units(start, end, rental_type, rental_item, qty, location, filters) -> list[dict]:
+	"""Free units for the period, without prices. Cached in Redis until a busy row, unit, item or type changes."""
+	parts = {
+		"start": start.isoformat(),
+		"end": end.isoformat(),
+		"type": rental_type,
+		"item": rental_item,
+		"qty": qty,
+		"location": location,
+		"filters": filters or {},
+	}
+	cached = search_cache.get(parts)
+	if cached is not None:
+		return cached
+	units = _candidate_units(rental_type, rental_item, location, filters)
+	if not units:
+		free = []
+	else:
+		windows = _windows(start, end, {u.rental_type for u in units})
+		rows = _cache_rows([u.name for u in units], windows)
+		free = [
+			{
+				"rental_unit": u.name,
+				"unit_name": u.unit_name,
+				"rental_item": u.rental_item,
+				"item_name": u.item_name,
+				"rental_type": u.rental_type,
+				"location": u.location,
+				"free_qty": _free_qty(u, rows.get(u.name, []), windows[u.rental_type]),
+			}
+			for u in units
+			if _is_free(u, rows.get(u.name, []), windows[u.rental_type], qty)
+		]
+	search_cache.put(parts, free)
+	return free
 
 
 def calendar(year: int, month: int, rental_unit: str | None = None, rental_item: str | None = None) -> dict:

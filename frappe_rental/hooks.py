@@ -53,6 +53,22 @@ doc_events = {
 		"on_cancel": "frappe_rental.services.timesheets.on_cancel",
 	},
 }
+
+
+def _also(doctype: str, events: tuple[str, ...], handler: str) -> None:
+	"""Add ``handler`` to ``events`` of ``doctype`` without replacing handlers registered above."""
+	table = doc_events.setdefault(doctype, {})
+	for event in events:
+		current = table.get(event, [])
+		table[event] = [*([current] if isinstance(current, str) else current), handler]
+
+
+# Anything that changes which units are free invalidates the cached availability searches (F181).
+for _doctype in ("Rental Unit", "Rental Item", "Rental Type", "Rental Availability Cache"):
+	_also(
+		_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.search_cache.invalidate"
+	)
+
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 
 jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}

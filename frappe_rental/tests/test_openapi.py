@@ -203,7 +203,9 @@ class TestOpenApi(FrappeTestCase):
 				if name == "openapi_spec":
 					continue
 				self.assertIn(name, samples, f"add a sample for {name} to test_openapi.samples")
-				answer = json.loads(frappe.as_json(self.call(name, **samples[name])))  # as the HTTP layer sends it
+				answer = json.loads(
+					frappe.as_json(self.call(name, **samples[name]))
+				)  # as the HTTP layer sends it
 				schema = op["responses"]["200"]["content"]["application/json"]["schema"]["properties"][
 					"message"
 				]
