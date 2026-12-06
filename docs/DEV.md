@@ -28,7 +28,7 @@ scripts/bench-setup.sh 16   # ~/bench-v16, site rental16.localhost
 scripts/test-both.sh        # run the app tests on both, non-zero if either fails
 ```
 
-The script reads branches, Python and Node from `ci/versions.yml`. Optional env: `SITE`, `ADMIN_PASSWORD`, `DB_ROOT_PASSWORD`, `BENCH_DIR_V15`, `BENCH_DIR_V16` (for the test helper). Prerequisites: `bench` CLI, git, running MariaDB (10.6 for v15, 11.8 for v16; use separate servers or ports, or one 10.6-compatible server for dev) and Redis, plus `nvm` and the required Python. The app is installed once `pyproject.toml` exists (T01). `.devcontainer/` is a minimal starting point.
+The script reads branches, Python and Node from `ci/versions.yml`. Optional env: `SITE`, `ADMIN_PASSWORD`, `DB_ROOT_PASSWORD`, `BENCH_DIR_V15`, `BENCH_DIR_V16` (for the test helper). Prerequisites: `bench` CLI, git, running MariaDB (10.6 for v15, 11.8 for v16; use separate servers or ports, or one 10.6-compatible server for dev) and Redis, plus `nvm` and the required Python. The app is installed once `pyproject.toml` exists (T01). 
 
 Verified 2026-11-25 in a Linux sandbox (Ubuntu 24.04, MariaDB 10.11 for both, Redis, Python 3.11/3.14, Node 18/24 from nodejs.org): Frappe/ERPNext v15.128/15.127 and v16.61, `install-app frappe_rental`, `migrate` and `run-tests --app frappe_rental` all pass on both. Gotchas found:
 - Run `bench` as a non-root user; it refuses root.
@@ -87,3 +87,9 @@ v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing tar
 
 - `tests/test_properties.py` states laws for pricing (a longer rental never costs less, discounts never exceed the base, totals add up) and availability (`peak_load` agrees with a brute-force count). It uses Hypothesis, derandomized so a failure reproduces. `pip install hypothesis` in the bench env (`cloud-bench.sh test` and CI do it); without it the module skips.
 - `scripts/mutation_check.py` changes one operator or constant at a time in a service file and checks that the tests notice. Example: `python scripts/mutation_check.py --target frappe_rental/services/rounding.py --runner "scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_rounding" --limit 8`. Survivors are untested behaviour: add a test, as done for the default precision of `round_amount`. The workflow `mutation.yml` runs pricing, proration and rounding monthly and on demand (not on pull requests, it is slow), and may fail without blocking anything.
+
+## One command setup (F205)
+
+`scripts/dev-up.sh [15|16]` takes a fresh checkout to a running site: it installs the bench CLI if missing, runs `bench-setup.sh`, loads demo data, builds the frontend and prints how to start. Safe to run again. Needs MariaDB and Redis reachable (see the prerequisites above).
+
+In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontainer/docker-compose.yml` starts MariaDB and two Redis services, with image tags taken from `ci/versions.yml` by `scripts/devcontainer_env.py` (written to the git-ignored `.devcontainer/.env`), then `postCreateCommand` runs `scripts/dev-up.sh`. Set `DEV_MAJOR=15` on the host to build against v15. The container setup was not run in the cloud sandbox (no Docker there); the scripts are covered by `test_dev_scripts`.

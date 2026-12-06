@@ -25,9 +25,11 @@ cd "$BENCH_DIR"
 bench set-config -g redis_cache "${REDIS_CACHE:-redis://127.0.0.1:13000}"
 bench set-config -g redis_queue "${REDIS_QUEUE:-redis://127.0.0.1:11000}"
 bench set-config -g redis_socketio "${REDIS_QUEUE:-redis://127.0.0.1:11000}"
+# DB_HOST: a database on another host (the dev container uses the compose service `mariadb`)
+DBH=(); if [ -n "${DB_HOST:-}" ]; then bench set-config -g db_host "$DB_HOST"; DBH=(--db-host "$DB_HOST"); fi
 bench get-app https://github.com/frappe/erpnext --branch "$EB" $SKIP || true
 if [ ! -d "sites/$SITE" ]; then
-  bench new-site "$SITE" --mariadb-root-password "$DB_ROOT_PASSWORD" --admin-password "$ADMIN_PASSWORD"
+  bench new-site "$SITE" ${DBH[@]+"${DBH[@]}"} --mariadb-root-password "$DB_ROOT_PASSWORD" --admin-password "$ADMIN_PASSWORD"
 fi
 bench --site "$SITE" install-app erpnext
 if [ -f "$ROOT/pyproject.toml" ]; then

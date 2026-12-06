@@ -1,6 +1,18 @@
 {
   "name": "frappe-rental",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "postCreateCommand": "echo 'Install bench, MariaDB and Redis, then run scripts/bench-setup.sh 15 and 16 (see docs/DEV.md)'",
-  "forwardPorts": [8000, 8001]
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/frappe-rental",
+  "initializeCommand": "python3 scripts/devcontainer_env.py",
+  "postCreateCommand": "scripts/dev-up.sh",
+  "forwardPorts": [8000, 9000],
+  "portsAttributes": {
+    "8000": { "label": "Frappe site (bench start)" },
+    "9000": { "label": "Rental app dev server (yarn dev)" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "charliermarsh.ruff", "Vue.volar"]
+    }
+  }
 }

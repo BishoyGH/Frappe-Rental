@@ -104,3 +104,20 @@ class TestMutationCheck(unittest.TestCase):
 			)
 			self.assertEqual(target.read_text(), self.SOURCE)
 			self.assertEqual(mc.main(["--target", str(target), "--list", "--limit", "3"]), 0)
+
+
+class TestDevContainerEnv(unittest.TestCase):
+	def test_env_file_comes_from_versions_yml_for_both_majors(self):
+		import yaml
+
+		env = load("devcontainer_env")
+		data = yaml.safe_load((SCRIPTS.parent / "ci" / "versions.yml").read_text())["versions"]
+		for major in ("15", "16"):
+			text = env.render(major)
+			self.assertIn(f"MARIADB_IMAGE={data[major]['mariadb_image']}\n", text)
+			self.assertIn(f"REDIS_VERSION={data[major]['redis']}\n", text)
+
+	def test_compose_file_hard_codes_no_versions(self):
+		compose = (SCRIPTS.parent / ".devcontainer" / "docker-compose.yml").read_text()
+		self.assertIn("${MARIADB_IMAGE}", compose)
+		self.assertNotRegex(compose, r"mariadb:\d")
