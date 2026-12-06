@@ -20,7 +20,7 @@
               </span>
             </div>
             <div class="mt-1 flex items-center gap-2 text-sm">
-              <input type="file" accept="image/*" capture="environment" :data-testid="`hk-photo-${c.name}`" @change="(e) => photo(t, c, e)" />
+              <input type="file" :aria-label="__('Photo proof')" accept="image/*" capture="environment" :data-testid="`hk-photo-${c.name}`" @change="(e) => photo(t, c, e)" />
               <a v-if="c.photo" :href="c.photo" target="_blank" class="text-ink-blue-3 hover:underline">{{ __('Photo') }}</a>
             </div>
           </div>

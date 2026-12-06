@@ -1,17 +1,17 @@
 <template>
   <PageHeader :title="__('Calendar')">
     <Button :label="__('Today')" @click="goto(startOfDay(new Date()))" />
-    <Button :tooltip="__('Previous')" data-testid="prev" @click="goto(addDays(start, -DAYS))"><LucideChevronLeft class="h-4 w-4" /></Button>
-    <Button :tooltip="__('Next')" data-testid="next" @click="goto(addDays(start, DAYS))"><LucideChevronRight class="h-4 w-4" /></Button>
+    <Button :tooltip="__('Previous')" :aria-label="__('Previous')" data-testid="prev" @click="goto(addDays(start, -DAYS))"><span class="sr-only">{{ __('Previous') }}</span><LucideChevronLeft class="h-4 w-4" aria-hidden="true" /></Button>
+    <Button :tooltip="__('Next')" :aria-label="__('Next')" data-testid="next" @click="goto(addDays(start, DAYS))"><span class="sr-only">{{ __('Next') }}</span><LucideChevronRight class="h-4 w-4" aria-hidden="true" /></Button>
     <Button variant="solid" :label="__('New booking')" @click="router.push({ name: 'BookingNew' })">
       <template #prefix><LucidePlus class="h-4 w-4" /></template>
     </Button>
   </PageHeader>
 
   <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2">
-    <FormControl v-model="location" type="select" :options="opt(options.locations, __('Location: all'))" class="w-40" />
-    <FormControl v-model="rentalType" type="select" :options="opt(options.rental_types, __('Type: all'))" class="w-40" data-testid="cal-type" />
-    <FormControl v-model="startInput" type="date" class="w-40" data-testid="cal-start" />
+    <FormControl :aria-label="__('Location')" v-model="location" type="select" :options="opt(options.locations, __('Location: all'))" class="w-40" />
+    <FormControl :aria-label="__('Type')" v-model="rentalType" type="select" :options="opt(options.rental_types, __('Type: all'))" class="w-40" data-testid="cal-type" />
+    <FormControl v-model="startInput" type="date" :aria-label="__('Start date')" class="w-40" data-testid="cal-start" />
     <div class="flex gap-1" role="group" :aria-label="__('Zoom')" data-testid="cal-zoom">
       <Button v-for="z in ZOOMS" :key="z.days" size="sm" :variant="span === z.days ? 'solid' : 'subtle'" :label="__(z.label)" :aria-pressed="span === z.days" :data-testid="`cal-zoom-${z.days}`" @click="span = z.days" />
     </div>
@@ -59,12 +59,16 @@
             :style="barStyle(e)"
             :draggable="e.movable"
             :title="`${e.label} · ${e.name}`"
+            :role="e.kind === 'booking' ? 'button' : 'img'"
+            tabindex="0"
+            :aria-label="`${e.label} · ${e.name}`"
             data-testid="cal-event"
             :data-name="e.name"
             @dragstart="dragging = { event: e, unit: u }"
             @dragend="dragging = null; dragOver = ''"
             @mousedown.stop
             @click="e.kind === 'booking' && router.push({ name: 'BookingDetail', params: { name: e.name } })"
+            @keydown.enter="e.kind === 'booking' && router.push({ name: 'BookingDetail', params: { name: e.name } })"
           >
             {{ e.label }}
           </div>

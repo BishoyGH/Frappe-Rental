@@ -1,6 +1,8 @@
 <template>
   <aside
     class="hidden w-56 shrink-0 flex-col gap-0.5 border-e bg-surface-menu-bar p-2 sm:flex"
+    role="navigation"
+    :aria-label="__('Main menu')"
     data-testid="sidebar"
     data-tour="nav"
   >

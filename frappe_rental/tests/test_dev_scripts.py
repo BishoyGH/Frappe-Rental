@@ -121,3 +121,66 @@ class TestDevContainerEnv(unittest.TestCase):
 		compose = (SCRIPTS.parent / ".devcontainer" / "docker-compose.yml").read_text()
 		self.assertIn("${MARIADB_IMAGE}", compose)
 		self.assertNotRegex(compose, r"mariadb:\d")
+
+
+class TestA11yLint(unittest.TestCase):
+	def test_flags_the_usual_mistakes_and_passes_good_markup(self):
+		lint = load("a11y_lint")
+		bad = """<template><div>
+<img src="a.png">
+<button><svg /></button>
+<Button :tooltip="'x'"><Icon /></Button>
+<div @click="go">row</div>
+<input type="text">
+<FormControl v-model="a" type="select" />
+<a>no target</a>
+<span tabindex="3">x</span>
+<input aria-label="ok" autofocus>
+</div></template>"""
+		rules = sorted(f.split(" ")[1] for f in lint.lint_text(bad, "x.vue"))
+		self.assertEqual(
+			rules,
+			[
+				"autofocus",
+				"button-name",
+				"button-name",
+				"click-keyboard",
+				"img-alt",
+				"input-label",
+				"input-label",
+				"link-target",
+				"tabindex-positive",
+			],
+		)
+		good = """<template><div>
+<img src="a.png" alt="logo"><button>Save</button><Button :label="x" /><Button><span class="sr-only">Go</span><I /></Button>
+<div role="button" tabindex="0" @click="go">row</div><td @click.stop>cell</td>
+<label>Name <input type="text"></label><input aria-label="Search"><FormControl :label="a" />
+<FormControl placeholder="Search" type="text" /><a href="/x">x</a>
+</div></template>"""
+		self.assertEqual(lint.lint_text(good, "y.vue"), [])
+
+	def test_app_has_no_new_findings(self):
+		lint = load("a11y_lint")
+		if not lint.SRC.exists():  # an installed copy has no frontend sources
+			self.skipTest("frontend sources not present")
+		self.assertEqual(lint.main([]), 0)
+
+
+class TestWalkthroughScripts(unittest.TestCase):
+	def test_script_has_a_row_per_scene_with_timings(self):
+		wt = load("walkthrough_scripts")
+		data = {
+			"id": "demo",
+			"title": "Demo",
+			"steps": [
+				{"image": "01.png", "show": "Page", "say": "One two three four five six seven."},
+				{"image": "02.png", "show": "Next", "say": "Done."},
+			],
+		}
+		text = wt.render(data)
+		self.assertIn("# Video: Demo", text)
+		self.assertIn("![Page](img/demo-01.png)", text)
+		self.assertEqual(text.count("\n| "), 4)  # header, divider and two scenes
+		self.assertEqual(wt.seconds("Done."), 2)  # one word plus the pause, rounded
+		self.assertGreater(wt.seconds("word " * 70), wt.seconds("word " * 7))

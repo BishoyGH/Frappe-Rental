@@ -80,7 +80,7 @@
         <template v-if="['Confirmed', 'Checked Out'].includes(b.status)">
           <FormControl v-model="issueText" type="textarea" :label="__('What is wrong?')" data-testid="mb-issue-text" />
           <div class="mt-2 flex flex-wrap items-center gap-2">
-            <input type="file" accept="image/*" capture="environment" data-testid="mb-issue-photo" @change="pickIssuePhoto" />
+            <input type="file" :aria-label="__('Add a photo')" accept="image/*" capture="environment" data-testid="mb-issue-photo" @change="pickIssuePhoto" />
             <Button variant="solid" :label="__('Send report')" :disabled="issueText.length < 5" :loading="busy" data-testid="mb-issue-send" @click="sendIssue" />
           </div>
         </template>

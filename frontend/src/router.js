@@ -1,3 +1,4 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import { pages } from './nav'
 import Placeholder from './pages/Placeholder.vue'
@@ -184,8 +185,10 @@ const router = createRouter({ history: createWebHistory('/rental'), routes })
 router.beforeEach(async () => {
   await flushPending() // an action still waiting for its Undo runs before the next screen loads (F103)
 })
-router.afterEach((to) => {
+router.afterEach((to, from) => {
   const title = to.params.name || to.meta.title
   document.title = title ? `${title} · Rental` : 'Rental'
+  // Move focus to the new page so keyboard and screen reader users start at its top, not in the old menu (F195).
+  if (from.name) nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
 })
 export default router

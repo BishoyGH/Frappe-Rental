@@ -17,3 +17,4 @@ frontend/test-results/
 e2e/screens/
 .devcontainer/.env
 storybook-static/
+e2e/walkthrough/

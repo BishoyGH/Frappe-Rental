@@ -9,10 +9,10 @@
         <FormControl v-model="item" type="text" :label="__('Item code (leave empty to let guests choose)')" data-testid="widget-item" @change="load" />
         <div>
           <h2 class="mb-1 font-semibold">{{ __('1. Paste this on your website') }}</h2>
-          <textarea readonly rows="3" class="w-full rounded border-gray-300 font-mono text-xs" :value="snippet.script" data-testid="widget-script" />
+          <textarea readonly rows="3" :aria-label="__('Script snippet')" class="w-full rounded border-gray-300 font-mono text-xs" :value="snippet.script" data-testid="widget-script" />
           <Button size="sm" :label="copied === 'script' ? __('Copied') : __('Copy')" @click="copy('script')" />
           <p class="mt-1 text-sm text-ink-gray-5">{{ __('Or use a plain frame, if your site builder does not allow scripts:') }}</p>
-          <textarea readonly rows="3" class="w-full rounded border-gray-300 font-mono text-xs" :value="snippet.iframe" data-testid="widget-iframe" />
+          <textarea readonly rows="3" :aria-label="__('Iframe snippet')" class="w-full rounded border-gray-300 font-mono text-xs" :value="snippet.iframe" data-testid="widget-iframe" />
           <Button size="sm" :label="copied === 'iframe' ? __('Copied') : __('Copy')" @click="copy('iframe')" />
         </div>
         <form @submit.prevent="save">

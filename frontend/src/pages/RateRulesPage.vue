@@ -9,7 +9,7 @@
         <thead><tr><th v-for="c in cols" :key="c.key" :class="th">{{ __(c.label) }}</th><th :class="th"></th></tr></thead>
         <tbody>
           <tr v-for="(r, i) in rows" :key="i" data-testid="rr-row">
-            <td v-for="c in cols" :key="c.key" class="border-b px-1.5 py-1.5"><FormControl v-model="r[c.key]" :type="c.type" :data-testid="`rr-${c.key}`" class="min-w-24" /></td>
+            <td v-for="c in cols" :key="c.key" class="border-b px-1.5 py-1.5"><FormControl :aria-label="__(c.label)" v-model="r[c.key]" :type="c.type" :data-testid="`rr-${c.key}`" class="min-w-24" /></td>
             <td class="border-b px-1.5"><Button size="sm" :label="__('Remove')" @click="rows.splice(i, 1)" /></td>
           </tr>
         </tbody>

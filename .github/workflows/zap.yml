@@ -1,0 +1,105 @@
+# OWASP ZAP scan of a throw-away site (F180): a baseline scan of the public pages and an API scan of docs/openapi.json.
+# Heavy (full bench build), so weekly and on demand, never on pull requests. Fails only on FAIL rules; warnings are in
+# the artifact. Accepted rules: ci/zap-rules.tsv. Checklist for the manual part: docs/PENTEST.md.
+name: ZAP scan
+on:
+  schedule:
+    - cron: "0 6 * * 2"
+  workflow_dispatch:
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - id: m
+        run: echo "matrix=$(python scripts/ci-matrix.py)" >> "$GITHUB_OUTPUT"
+
+  zap:
+    name: zap (v${{ matrix.major }})
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    services:
+      mariadb:
+        image: ${{ matrix.mariadb_image }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis-cache:
+        image: redis:${{ matrix.redis }}-alpine
+        ports: ["13000:6379"]
+      redis-queue:
+        image: redis:${{ matrix.redis }}-alpine
+        ports: ["11000:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: MariaDB charset
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-client libmariadb-dev cron
+          printf "[client]\nskip-ssl\n" > ~/.my.cnf
+          mariadb --skip-ssl -h127.0.0.1 -uroot -proot -e "SET GLOBAL character_set_server='utf8mb4'; SET GLOBAL collation_server='utf8mb4_unicode_ci';"
+      - run: pip install frappe-bench pyyaml
+      - name: Bench
+        run: |
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch ${{ matrix.frappe_branch }} --python "$(which python)" ~/bench
+          cd ~/bench
+          bench set-config -g redis_cache redis://127.0.0.1:13000
+          bench set-config -g redis_queue redis://127.0.0.1:11000
+          bench set-config -g redis_socketio redis://127.0.0.1:11000
+          bench set-config -g db_host 127.0.0.1
+          bench get-app https://github.com/frappe/erpnext --branch ${{ matrix.erpnext_branch }} --skip-assets
+          bench new-site test.localhost --db-root-username root --mariadb-root-password root --admin-password admin --db-host 127.0.0.1
+          bench --site test.localhost install-app erpnext
+          bench get-app "$GITHUB_WORKSPACE" --skip-assets
+          bench --site test.localhost install-app frappe_rental
+          bench --site test.localhost migrate
+      - name: Frontend and demo data
+        run: |
+          cd ~/bench/apps/frappe_rental/frontend && yarn install --frozen-lockfile && yarn build
+          cd ~/bench
+          mkdir -p sites/assets && ln -sfn ~/bench/apps/frappe_rental/frappe_rental/public sites/assets/frappe_rental
+          bench --site test.localhost execute frappe_rental.tests.e2e_fixtures.setup
+          bench --site test.localhost rental-demo --with-bookings
+          nohup bench --site test.localhost serve --port 8000 > ~/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://127.0.0.1:8000/api/method/ping && break; sleep 2; done
+      - name: ZAP baseline scan (public pages)
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/zap" && chmod 777 "$GITHUB_WORKSPACE/zap"
+          cp ci/zap-rules.tsv zap/rules.tsv
+          code=0
+          docker run --rm --network host -v "$GITHUB_WORKSPACE/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:8000/rental -c rules.tsv -r baseline.html -J baseline.json || code=$?
+          echo "baseline exit code $code (0 clean, 1 failures, 2 warnings)"
+          [ "$code" -le 2 ] && [ "$code" -ne 1 ]
+      - name: ZAP API scan (/api/v1 from docs/openapi.json)
+        run: |
+          cp docs/openapi.json zap/openapi.json
+          code=0
+          docker run --rm --network host -v "$GITHUB_WORKSPACE/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-api-scan.py -t openapi.json -f openapi -O http://127.0.0.1:8000 -c rules.tsv -r api.html -J api.json || code=$?
+          echo "api scan exit code $code (0 clean, 1 failures, 2 warnings)"
+          [ "$code" -le 2 ] && [ "$code" -ne 1 ]
+      - name: ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report-${{ matrix.major }}
+          path: zap
+          retention-days: 30

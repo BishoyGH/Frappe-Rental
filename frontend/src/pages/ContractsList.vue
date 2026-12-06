@@ -2,7 +2,7 @@
   <PageHeader :title="__('Contracts')" />
   <div class="flex flex-wrap items-center gap-2 border-b px-4 py-2" data-testid="filters">
     <FormControl v-model="search" type="text" :placeholder="__('Search contract or customer')" class="w-60" data-testid="ct-search" />
-    <FormControl v-model="status" type="select" :options="statusOptions" class="w-44" data-testid="ct-status" />
+    <FormControl :aria-label="__('Status')" v-model="status" type="select" :options="statusOptions" class="w-44" data-testid="ct-status" />
   </div>
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3">
     <div v-if="error" class="rounded bg-surface-red-1 p-3 text-ink-red-4">{{ error }}</div>
@@ -13,7 +13,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="r in rows" :key="r.name" class="cursor-pointer hover:bg-surface-gray-1" data-testid="ct-row" @click="open(r.name)">
+        <tr v-for="r in rows" :key="r.name" class="cursor-pointer hover:bg-surface-gray-1" role="row" tabindex="0" data-testid="ct-row" @click="open(r.name)" @keydown.enter="open(r.name)">
           <td class="border-b px-2.5 py-2 font-medium">{{ r.name }}</td>
           <td class="border-b px-2.5 py-2">{{ r.customer_name }}</td>
           <td class="border-b px-2.5 py-2"><StatusBadge :status="r.status" /></td>

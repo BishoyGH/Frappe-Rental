@@ -2,7 +2,7 @@
   <PageHeader :title="__('Price changes')" />
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="price-history">
     <div class="mb-3 flex flex-wrap items-end gap-2">
-      <FormControl v-model="card" type="select" :options="cardOptions" data-testid="ph-card" @update:model-value="load" />
+      <FormControl :aria-label="__('Rate card')" v-model="card" type="select" :options="cardOptions" data-testid="ph-card" @update:model-value="load" />
     </div>
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="ph-error">{{ error }}</div>
     <p v-if="loaded && !rows.length" class="text-ink-gray-5" data-testid="ph-empty">{{ __('No price changes yet') }}</p>

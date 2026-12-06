@@ -1,0 +1,5 @@
+# OWASP ZAP rule overrides for the scheduled scan (F180). Format: rule id <TAB> IGNORE|WARN|FAIL <TAB> reason.
+# Every IGNORE needs a reason. Keep this list short.
+10096	IGNORE	(Timestamp disclosure) Frappe sends build timestamps in public asset names; not sensitive.
+10027	IGNORE	(Suspicious comments) Bundled library comments; no secrets (CI secrets scan covers the source).
+10015	WARN	(Re-examine cache-control) Public catalogue pages are cacheable on purpose; check API responses by hand.
