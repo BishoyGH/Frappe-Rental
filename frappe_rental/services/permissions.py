@@ -245,6 +245,22 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Rental API Key": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "r",
+	},
+	"Rental API Usage": {
+		"Rental Admin": "r",
+		"Rental Manager": "r",
+	},
+	"Rental Secret Rotation": {
+		"Rental Admin": "r",
+		"Rental Manager": "r",
+	},
+	"Rental Booking Archive": {
+		"Rental Admin": "r",
+		"Rental Manager": "r",
+	},
 	"Rental Webhook": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "r",

@@ -37,6 +37,10 @@ doc_events = {
 			"frappe_rental.services.split_billing.invoice_on_cancel",
 		],
 	},
+	"Rental Settings": {
+		"validate": "frappe_rental.services.secret_rotation.settings_validate",
+		"on_update": "frappe_rental.services.secret_rotation.settings_on_update",
+	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
 	"Communication": {"after_insert": "frappe_rental.services.inbound_email.on_communication"},
 	"Item": {"on_update": "frappe_rental.services.rental_item.item_on_update"},
@@ -87,6 +91,8 @@ scheduler_events = {
 		"frappe_rental.services.quotes.expire",
 		"frappe_rental.services.anomalies.run",
 		"frappe_rental.services.scheduled_reports.run_due",
+		"frappe_rental.services.secret_rotation.remind",
+		"frappe_rental.services.api_keys.purge_usage",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",
