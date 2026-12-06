@@ -15,31 +15,106 @@ def install_presets() -> list[str]:
 	return rental_type_service.install_presets()
 
 
-@frappe.whitelist(methods=["GET", "POST"])
-def industry_catalogue(category: str | None = None, search: str | None = None) -> dict:
-	"""Industry presets for the picker, with which are already installed."""
-	if not frappe.has_permission("Rental Type", "read"):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
-
-	return {
-		"categories": industry_presets.categories(),
-		"industries": industry_presets.catalogue(category, search),
-	}
-
-
-@frappe.whitelist(methods=["POST"])
-def install_industries(keys: str | list | None = None, category: str | None = None) -> list[str]:
-	"""Install the chosen industry presets (JSON list of keys; omit for all, or limit by category)."""
-	if not frappe.has_permission("Rental Type", "create"):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+def _industry_args(keys, category, lang) -> tuple:
 	if isinstance(keys, str):
 		keys = json.loads(keys) if keys else None
 	if keys is not None and not (isinstance(keys, list) and all(isinstance(k, str) for k in keys)):
 		frappe.throw(_("keys must be a list of preset keys"))
+	if category is not None and not isinstance(category, str):
+		frappe.throw(_("Category is not valid"))
+	if lang is not None and not (isinstance(lang, str) and len(lang) <= 10):
+		frappe.throw(_("Language is not valid"))
+	return keys, category or None, lang or None
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def industry_catalogue(
+	category: str | None = None, search: str | None = None, lang: str | None = None
+) -> dict:
+	"""Industry presets for the picker (names in ``lang``, session language by default), with installed flags."""
+	if not frappe.has_permission("Rental Type", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	from frappe_rental.services import industry_presets
 
-	return industry_presets.install(keys, category)
+	_k, category, lang = _industry_args(None, category, lang)
+	return {
+		"categories": industry_presets.categories(),
+		"groups": industry_presets.groups(lang),
+		"language": industry_presets.language(lang),
+		"industries": industry_presets.catalogue(category, search, lang),
+	}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def industry_preview(
+	keys: str | list | None = None, category: str | None = None, lang: str | None = None
+) -> dict:
+	"""What installing these presets would create. Nothing is saved."""
+	if not frappe.has_permission("Rental Type", "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import industry_presets
+
+	keys, category, lang = _industry_args(keys, category, lang)
+	return industry_presets.preview(keys, category, lang)
+
+
+@frappe.whitelist(methods=["POST"])
+def install_industries(
+	keys: str | list | None = None,
+	category: str | None = None,
+	lang: str | None = None,
+	sample_prices: int | bool = 0,
+) -> list[str]:
+	"""Install the chosen industry presets (JSON list of keys; omit for all, or limit by category)."""
+	if not frappe.has_permission("Rental Type", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import industry_presets
+
+	keys, category, lang = _industry_args(keys, category, lang)
+	if int(sample_prices or 0) and not all(
+		frappe.has_permission(d, "create") for d in ("Rental Item", "Rental Rate Card")
+	):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return industry_presets.install(keys, category, lang, bool(int(sample_prices or 0)))
+
+
+@frappe.whitelist(methods=["POST"])
+def uninstall_industries(keys: str | list | None = None, category: str | None = None) -> dict:
+	"""Remove installed presets nothing uses; the rest are kept and listed with the reason."""
+	if not frappe.has_permission("Rental Type", "delete"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import industry_presets
+
+	keys, category, _lang = _industry_args(keys, category, None)
+	if keys is None and not category:
+		frappe.throw(_("Choose presets or a category to remove"))
+	return industry_presets.uninstall(keys, category)
+
+
+@frappe.whitelist(methods=["POST"])
+def update_industries(
+	keys: str | list | None = None, category: str | None = None, lang: str | None = None
+) -> dict:
+	"""Add what a newer preset has and the installed type lacks. Nothing is overwritten."""
+	if not frappe.has_permission("Rental Type", "write"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	from frappe_rental.services import industry_presets
+
+	keys, category, lang = _industry_args(keys, category, lang)
+	return industry_presets.update(keys, category, lang)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def type_terms(rental_type: str) -> dict:
+	"""The words a Rental Type uses for its items and customers, e.g. {"unit": "Room", "customer": "Guest"} (F261)."""
+	if not isinstance(rental_type, str) or not frappe.has_permission("Rental Type", "read", doc=rental_type):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	raw = frappe.db.get_value("Rental Type", rental_type, "terminology")
+	try:
+		terms = json.loads(raw) if raw else {}
+	except ValueError:
+		terms = {}
+	return {k: str(terms[k]) for k in ("unit", "customer") if isinstance(terms.get(k), str) and terms[k]}
 
 
 @frappe.whitelist(methods=["GET", "POST"])
