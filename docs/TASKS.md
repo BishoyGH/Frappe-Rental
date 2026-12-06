@@ -279,8 +279,8 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F143** Accounting export beyond ERPNext (QuickBooks, Xero) via journal CSV. (M) _Done: Accounting export page: journal CSV in generic, Xero and QuickBooks layouts from posted rental invoices._
 - [x] **F146** Zapier and n8n friendly webhooks catalogue with signed payloads. (M) Event catalogue (`webhooks.catalogue`) and signed payloads: body `{id, event, created, data}`, headers X-Rental-Event, -Delivery, -Timestamp, -Signature (HMAC-SHA256 of `timestamp.body`); `webhooks.verify` shows the receiver side. Zapier and n8n take it as a plain catch hook.
 - [x] **F147** Outgoing webhook UI with delivery log and retry. (M) Rental Webhook and Rental Webhook Delivery DocTypes; endpoints with event filter and secret, delivery log, retry (manual and hourly, 5 tries), send test; staff page "Webhooks". URLs follow the chat webhook rules (https, public host, no redirects).
-- [ ] **F148** Public REST API keys with scopes and usage metering. (M)
-- [ ] **F149** OpenAPI spec and generated TypeScript client. (M)
+- [x] **F148** Public REST API keys with scopes and usage metering. (M) Done: Rental API Key (hashed secret, scopes, expiry, per-minute limit), Rental API Usage per key and day, `api.v1` behind `X-Rental-Api-Key`, staff page API access.
+- [x] **F149** OpenAPI spec and generated TypeScript client. (M) Done: `services/openapi.py` generates `docs/openapi.json` (OpenAPI 3.1) and `clients/typescript/rental-api.ts`; `scripts/gen_openapi.py`; also served by `v1.openapi_spec`.
 - [x] **F155** ERPNext HR link: staff schedule vs handover load. (M) Done: `services/hr_load.py` and Staff load page: handovers due per day against Employees with rental roles minus Holiday List, approved leave and (when used) shifts; setting `handovers_per_staff_per_day`. Leave and shifts used only when the HR app is installed.
 - [x] **F156** ERPNext Project and Asset sync for long-term rentals. (M) Done: `services/project_asset.py`: one Project per active contract, Asset marked with customer and contract (cleared on termination, Project completed), `economics` (asset cost, book value, invoiced). Cost field via `compat.asset_cost_field` (v15 `gross_purchase_amount`, v16 `purchase_amount`).
 
@@ -309,17 +309,17 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F175** Approval workflows (discount, refund, write-off over limits). (M) Rental Approval Request DocType and `services/approvals.py`: a Refund, Discount or Write-off over the limit is asked for and a manager decides; `deposits.refund` accepts a covering approval (used once). Page "Approvals". Discount limit (setting `discount_approval_limit`, percent) is enforced on booking save and a write-off above the limit needs a covering approval (used once).
 - [x] **F176** Signed and timestamped contract PDFs with verification page. (M) Done: `services/contract_verify.py`: verification code and SHA-256 on the signed PDF, UTC times and terms fingerprint printed on it, public page `/rental/verify/<contract>/<code>` with drop-your-copy check (hash in the browser), guest API `contract.verify_signed` (rate limited). Not a third-party timestamp authority.
 - [x] **F177** Rate limit dashboard and blocklist. (S) Blocklist done: Rental Settings `ip_blocklist` refused on rental API and public pages (System Managers exempt). Deferred: the rate-limit hit dashboard (Frappe does not log hits).
-- [ ] **F178** Secrets rotation helper for gateway keys. (S)
+- [x] **F178** Secrets rotation helper for gateway keys. (S) Done: `services/secret_rotation.py`: rotation records when Rental Settings secrets are saved, age report on API access, weekly reminder to Rental Admins, new webhook secret. Gateway key replacement itself stays manual.
 - [x] **F179** Consent records (marketing, terms version) per customer. (S) Customer custom fields and `customer.record_consent`; portal consent checkbox deferred.
 - [ ] **F180** Penetration-test checklist and automated ZAP run in CI. (M)
 
 ### L. Performance and reliability (181-190)
 
-- [ ] **F181** Redis cache for availability search hot paths. (M)
+- [x] **F181** Redis cache for availability search hot paths. (M) Done: `services/search_cache.py`: free-unit lists cached in Redis, generation bump on busy-row, unit, item and type writes; prices live. Search at 50k rows: 80 ms, cached 1 ms.
 - [x] **F182** Background job dashboard (queued, failed, retry). (M) System status page, tab Background jobs: queued, running and failed RQ jobs, failed scheduled jobs with retry for this app's own jobs (`services/job_monitor.py`).
-- [ ] **F183** Archive old bookings to cold tables. (L)
-- [ ] **F184** Search index with fast fuzzy match. (M)
-- [ ] **F185** Load tests in CI with budget thresholds. (M)
+- [x] **F183** Archive old bookings to cold tables. (L) Done: `services/booking_archive.py`, Rental Booking Archive, daily job, Archive page with check, run now, view, restore. Bookings with invoices or other outside links stay live (deferred: archive with invoices).
+- [x] **F184** Search index with fast fuzzy match. (M) Done: `services/fuzzy_index.py` (gram index, Arabic and accent aware) tops up the staff search box with near matches.
+- [x] **F185** Load tests in CI with budget thresholds. (M) Done: `ci/perf-budget.json`, `perf/budget.py`, workflow `perf.yml` (weekly, manual, or PR label `perf`).
 - [x] **F186** Health-check endpoint and status page. (S) Public `health.check` (database, cache) for monitors; status page UI deferred.
 - [x] **F187** Idempotency keys on all public POSTs. (S) `@idempotent` now on every record-creating POST (booking template, rebook, notes, waitlist, service requests, on top of create, checkout, payment request); guard test lists them.
 - [x] **F188** Lock monitoring for availability contention. (M) `services/lock_monitor.py` times the unit lock in availability; slow waits, deadlocks and timeouts per day and per unit on the System status page.
@@ -347,7 +347,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F205** Dev container and one-command setup. (M)
 - [ ] **F206** Storybook for shared Vue components. (M)
 - [x] **F207** Compat shim inventory report in CI. (S) `scripts/compat_inventory.py` (`--check`); CI step deferred.
-- [ ] **F208** API contract tests from OpenAPI. (M)
+- [x] **F208** API contract tests from OpenAPI. (M) Done: `tests/test_openapi.py` calls every operation and validates the answer against the spec schema, checks 401 and 403 contracts.
 - [x] **F209** Flaky-test tracker. (S) `scripts/flaky_tracker.py`: records failed tests from a log into `docs/FLAKY.md` (only the ones that passed on re-run) and reports the worst offenders.
 - [x] **F210** Changelog automation from commit messages. (S) `scripts/changelog.py`; release workflow hook deferred.
 
