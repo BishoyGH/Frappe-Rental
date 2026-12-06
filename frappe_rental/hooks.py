@@ -74,7 +74,12 @@ for _doctype in ("Rental Booking", "Customer", "Rental Unit", "Rental Item"):
 
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 
-jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}
+jinja = {
+	"methods": [
+		"frappe_rental.services.unit.qr_data_uri",
+		"frappe_rental.services.calendars.date_with_calendar",
+	]
+}
 
 # Other apps may append dotted paths to fn(request, result) -> result to adjust quotes.
 rental_pricing_hooks = []

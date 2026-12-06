@@ -10,6 +10,7 @@ CHOICES = {
 	"date_format": {"dd-mm-yyyy", "mm-dd-yyyy", "yyyy-mm-dd"},
 	"theme": {"light", "dark", "auto"},
 	"calendar_view": {"day", "week", "month"},
+	"extra_calendar": {"Default", "None", "Hijri", "Coptic", "Both"},
 }
 FREE_TEXT = ("timezone", "default_location")
 MAX_FAVOURITES = 30

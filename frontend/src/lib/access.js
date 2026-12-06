@@ -20,7 +20,22 @@ const saveData = () => typeof navigator !== 'undefined' && navigator.connection?
 
 export const lowData = ref(read(KEYS.lowData, saveData()))
 export const plainLanguage = ref(read(KEYS.plain, false))
-export const hijri = ref(read(KEYS.hijri, false))
+// Extra calendar shown after dates (F259, F193): '', 'Hijri', 'Coptic' or 'Both'. Starts from the server setting
+// (Rental Settings or the user's own choice), then the browser's own choice wins.
+const MODES = ['', 'Hijri', 'Coptic', 'Both']
+function readCalendar() {
+  try {
+    const v = localStorage.getItem('rental-calendar')
+    if (v !== null) return MODES.includes(v) ? v : ''
+    if (localStorage.getItem(KEYS.hijri) === '1') return 'Hijri'
+  } catch {
+    /* storage unavailable */
+  }
+  const boot = (typeof window !== 'undefined' && window.rental_boot && window.rental_boot.calendar) || ''
+  return MODES.includes(boot) ? boot : ''
+}
+export const extraCalendar = ref(readCalendar())
+export const hijri = extraCalendar
 export const highContrast = ref(read(KEYS.contrast, false))
 export const reduceMotion = ref(read(KEYS.motion, systemMotion()))
 
@@ -64,7 +79,11 @@ export function togglePlain() {
   applyAccess()
 }
 
-export function toggleHijri() {
-  hijri.value = !hijri.value
-  save(KEYS.hijri, hijri.value)
+export function cycleCalendar() {
+  extraCalendar.value = MODES[(MODES.indexOf(extraCalendar.value) + 1) % MODES.length]
+  try {
+    localStorage.setItem('rental-calendar', extraCalendar.value)
+  } catch {
+    /* the choice lasts until reload */
+  }
 }
