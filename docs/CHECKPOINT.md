@@ -9,6 +9,16 @@ Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
+## Plan for the remaining queue (2026-12-06)
+34 features left, excluding the timesheet batch X (F251 to F258, being built now). Four batches, one fresh thread each, about 8 to 10 features per draft PR, ordered by dependency. Estimate: 4 threads after batch X.
+
+- **Batch Y, contracts and booking money (9):** F014, F046, F047, F176, F221, F155, F156, F198, F120. Backend first; F046 and F047 touch billing, so they go first. F221 and F156 add ERPNext links through `compat`. F198 checks PDFs and emails in RTL, so run it after F176.
+- **Batch Z, field and offline (8):** F108, F159, F166, F167, F079, F212, F215, F138. F108 then F159 (offline handover reuses the retry queue). F138 is the large one; put it last and cut scope if needed.
+- **Batch AA, platform and performance (8):** F148, F149, F208, F181, F184, F183, F185, F178. F149 before F208 (contract tests use the OpenAPI spec); F148 feeds F149. F183 is large: needs a migration patch and a test on both versions.
+- **Batch AB, quality and polish (9):** F191, F195, F197, F202, F203, F205, F206, F217, F180. Mostly tests, audits and tooling; F180 and F203 add CI jobs, so keep them optional or scheduled to protect CI time. F217 last (screens come from the finished app).
+
+Rules: fresh thread per batch, one at a time; docs-only commits skip CI; status post after every 5 finished threads; screenshots into `/mnt/project-files/screens/` for every new screen. Carry-over from the deferred list above can ride along with the batch that touches the same area.
+
 ## Batch W (2026-12-04, with screens)
 F007, F015, F061, F097, F158, F160, F162, F165, plus Print buttons on handovers and contracts (`lib/print.js`) and an indicative display currency in the public booking flow (`public.quote(display_currency=)`, not locked; the guest is charged in the booking currency). New DocTypes: Rental Cash Session (+ Rental Cash Entry); Rental Type `overbook_percent`. Services `cash_drawer.py`, `overbooking.py`, `technician.py`, `booking_tools.py`; `availability.capacity` and `is_available(overbook=)`; `attachments` accepts audio. Pages Cash drawer, Overbooked, My jobs, Mobile today (`SwipeRow.vue`), Files tab with `FilesPanel.vue` (voice notes, photo markup), inline edit on setup lists, Split or merge on a draft or held booking. Spec `e2e/batch-w.spec.js`. Unticked left: run `grep -c '^- \[ \] \*\*F' docs/TASKS.md`.
 
