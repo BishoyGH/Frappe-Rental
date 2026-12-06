@@ -166,6 +166,9 @@ def activate(doc, signed_by: str, countersigned_by: str | None = None) -> str:
 
 	visits.generate(doc, save=False)
 	transition(doc, "Active")
+	from frappe_rental.services import project_asset
+
+	project_asset.sync(doc)
 	return doc.erpnext_contract
 
 
@@ -209,6 +212,9 @@ def terminate(doc, reason: str, on=None) -> None:
 	from frappe_rental.services import allocations
 
 	allocations.release_all(doc)
+	from frappe_rental.services import project_asset
+
+	project_asset.release(doc)
 
 
 def for_booking(booking) -> str | None:

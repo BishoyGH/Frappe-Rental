@@ -72,7 +72,9 @@
   "timesheet_section",
   "timesheet_approval_required",
   "unbilled_hours_days",
-  "timesheet_rates"
+  "timesheet_rates",
+  "staffing_section",
+  "handovers_per_staff_per_day"
  ],
  "fields": [
   {
@@ -497,11 +499,23 @@
    "label": "Hourly rate rules",
    "options": "Rental Timesheet Rate",
    "description": "Most specific row wins: contract, then provider, then rental type, then a row with none of them."
+  },
+  {
+   "fieldname": "staffing_section",
+   "fieldtype": "Section Break",
+   "label": "Staffing"
+  },
+  {
+   "fieldname": "handovers_per_staff_per_day",
+   "fieldtype": "Int",
+   "label": "Handovers one staff member can do per day",
+   "default": "8",
+   "description": "Used by the Staff load page to compare handovers due with staff on duty."
   }
  ],
  "issingle": 1,
  "links": [],
- "modified": "2026-12-04 13:00:00.000000",
+ "modified": "2026-12-06 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental Settings",

@@ -387,7 +387,7 @@ def margin(from_date, to_date, company=None) -> list[dict]:
 	):
 		row(r.unit)["revenue"] = flt(r.amount, 2)
 	for r in frappe.db.sql(
-		"""select rental_unit as unit, task_type, sum(cost) as cost from `tabRental Housekeeping Task`
+		"""select rental_unit as unit, task_type, sum(cost + ifnull(parts_cost, 0)) as cost from `tabRental Housekeeping Task`
 		where status = 'Done' and cost > 0 and date(completed_on) between %(f)s and %(t)s
 		group by rental_unit, task_type""",
 		{"f": first, "t": last},

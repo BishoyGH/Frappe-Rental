@@ -87,6 +87,9 @@ def on_task_update(task) -> None:
 	if not task.completed_on:
 		task.db_set("completed_on", now_datetime(), update_modified=False)
 	_end_block(task, get_datetime(task.completed_on))
+	from frappe_rental.services import spare_parts
+
+	spare_parts.on_task_done(task)
 	if task.get("maintenance_plan"):
 		from frappe_rental.services import maintenance
 
