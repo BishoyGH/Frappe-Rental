@@ -204,8 +204,8 @@ def bill(timesheet) -> list[str]:
 					_("Billable hours on {0}: {1} h at {2}").format(
 						timesheet.name, calc["hours"], calc["rate"]
 					)
-					+ (_(", {0}").format(provider_name) if provider_name else "")
-					+ (_(" ({0} h from the contract allowance)").format(drawn) if drawn else ""),
+					+ (f", {provider_name}" if provider_name else "")
+					+ (" (" + _("{0} h from the contract allowance").format(drawn) + ")" if drawn else ""),
 					source=timesheet,
 					event_date=day,
 					hours=calc["hours"],

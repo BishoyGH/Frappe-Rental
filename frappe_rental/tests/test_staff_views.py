@@ -25,7 +25,7 @@ class TestStaffViews(FrappeTestCase):
 		)
 		board = staff_views.today_board("2029-07-11")
 		self.assertIn(name, [r.name for r in board["arrivals"]])
-		self.assertEqual(set(board), {"arrivals", "in_house", "departures"})
+		self.assertEqual(set(board), {"arrivals", "in_house", "departures", "unbilled_hours"})
 
 	def test_activity_feed_filters_by_event(self):
 		demo.book(
