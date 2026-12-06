@@ -93,3 +93,7 @@ v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing tar
 `scripts/dev-up.sh [15|16]` takes a fresh checkout to a running site: it installs the bench CLI if missing, runs `bench-setup.sh`, loads demo data, builds the frontend and prints how to start. Safe to run again. Needs MariaDB and Redis reachable (see the prerequisites above).
 
 In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontainer/docker-compose.yml` starts MariaDB and two Redis services, with image tags taken from `ci/versions.yml` by `scripts/devcontainer_env.py` (written to the git-ignored `.devcontainer/.env`), then `postCreateCommand` runs `scripts/dev-up.sh`. Set `DEV_MAJOR=15` on the host to build against v15. The container setup was not run in the cloud sandbox (no Docker there); the scripts are covered by `test_dev_scripts`.
+
+## Storybook (F206)
+
+`cd frontend && yarn storybook` opens the shared components (page header, status badge, tip, swipe row, signature pad, offline banner, undo toast) at http://localhost:6006, with toolbar switches for right-to-left and the high-contrast theme. `yarn build-storybook` writes a static copy to `frontend/storybook-static` (git-ignored); the CI lint job runs it so a broken story fails the build. Add a `Name.stories.js` next to a component to add one. The stories are not part of the app bundle. The prop-table generator is switched off because it fails on frappe-ui's ListView.

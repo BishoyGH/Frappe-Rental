@@ -16,3 +16,4 @@ frontend/components.d.ts
 frontend/test-results/
 e2e/screens/
 .devcontainer/.env
+storybook-static/

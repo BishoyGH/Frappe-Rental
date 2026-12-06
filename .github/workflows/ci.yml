@@ -31,6 +31,8 @@ jobs:
           args: format --check
       - name: Frontend build
         run: cd frontend && yarn install --frozen-lockfile && yarn build
+      - name: Storybook builds (F206)
+        run: cd frontend && yarn build-storybook
       - name: Bundle size budget (F190)
         run: python3 scripts/bundle_budget.py
       - name: Dependency audit (fails on high findings)
