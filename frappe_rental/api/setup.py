@@ -50,6 +50,13 @@ def wizard_options() -> list[dict]:
 
 
 @frappe.whitelist(methods=["GET", "POST"])
+def template_gallery() -> list[dict]:
+	"""Hotel, car, equipment and studio starting points with an icon and a plain description (F215)."""
+	_wizard_permission()
+	return wizard.gallery()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
 def wizard_plan(kind: str) -> list[dict]:
 	"""What the wizard would create for a business type."""
 	_wizard_permission()

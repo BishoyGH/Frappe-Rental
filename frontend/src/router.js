@@ -60,6 +60,8 @@ const built = {
   ScheduledReports: () => import('./pages/ScheduledReportsPage.vue'),
   TemplateEditor: () => import('./pages/TemplateEditorPage.vue'),
   Help: () => import('./pages/HelpPage.vue'),
+  TemplateGallery: () => import('./pages/TemplateGalleryPage.vue'),
+  BookingWidget: () => import('./pages/BookingWidgetPage.vue'),
 }
 const SETUP = ['RateCards', 'ItemTypes', 'Items', 'Units', 'Customers']
 
@@ -98,6 +100,12 @@ const routes = [
     path: '/book',
     name: 'Book',
     component: () => import('./pages/BookFlow.vue'),
+    meta: { title: 'Book', public: true },
+  },
+  {
+    path: '/embed',
+    name: 'Embed',
+    component: () => import('./pages/EmbedPage.vue'),
     meta: { title: 'Book', public: true },
   },
   {

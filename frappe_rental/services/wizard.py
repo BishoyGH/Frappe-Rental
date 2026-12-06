@@ -48,12 +48,67 @@ BUSINESS_TYPES = {
 			"Maintenance": ("Sample maintenance plan", 3000, []),
 		},
 	},
+	"hotel": {
+		"label": "Hotel and guest house",
+		"types": {
+			"Hotel Room": ("Sample double room", 1200, ["Room 101", "Room 102"]),
+			"Meeting Room": ("Sample function room", 400, ["Hall 1"]),
+		},
+	},
+	"cars": {
+		"label": "Car rental",
+		"types": {"Vehicle": ("Sample compact car", 900, [])},
+	},
+	"studio": {
+		"label": "Photo and video studio",
+		"types": {
+			"Photographer": ("Sample studio session", 800, ["Studio A"]),
+			"Device": ("Sample lighting kit", 300, []),
+		},
+	},
+}
+# What the template gallery (F215) shows: an icon, a plain "what you get" line and the wizard kind behind it.
+GALLERY = {
+	"hotel": {
+		"icon": "🏨",
+		"blurb": "Rooms rented by the night with check-in, housekeeping and a security deposit, plus a function room by the hour.",
+	},
+	"cars": {
+		"icon": "🚗",
+		"blurb": "Cars rented by the day with a contract, a deposit, fuel level at hand-over and damage checks on return.",
+	},
+	"equipment": {
+		"icon": "🛠️",
+		"blurb": "Cameras, tools and party gear rented by the day, tracked by serial number with a deposit.",
+	},
+	"studio": {
+		"icon": "📷",
+		"blurb": "A studio booked by the hour or session, with lighting gear as an extra and a simple deposit.",
+	},
 }
 SAMPLE_PREFIX = "Sample"
 
 
 def business_types() -> list[dict]:
 	return [{"key": k, "label": _(v["label"]), "types": list(v["types"])} for k, v in BUSINESS_TYPES.items()]
+
+
+def gallery() -> list[dict]:
+	"""Ready-made starting points: hotel, car, equipment and studio (F215). Each is a wizard kind."""
+	out = []
+	for key, meta in GALLERY.items():
+		b = BUSINESS_TYPES[key]
+		out.append(
+			{
+				"key": key,
+				"label": _(b["label"]),
+				"icon": meta["icon"],
+				"blurb": _(meta["blurb"]),
+				"types": list(b["types"]),
+				"items": [v[0] for v in b["types"].values()],
+			}
+		)
+	return out
 
 
 def _bundle(kind: str) -> dict:
