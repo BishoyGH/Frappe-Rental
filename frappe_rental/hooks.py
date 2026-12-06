@@ -112,6 +112,7 @@ scheduler_events = {
 		"frappe_rental.services.scheduled_reports.run_due",
 		"frappe_rental.services.secret_rotation.remind",
 		"frappe_rental.services.api_keys.purge_usage",
+		"frappe_rental.services.booking_archive.run_due",
 	],
 	"hourly": [
 		"frappe_rental.services.lifecycle.mark_no_shows",
