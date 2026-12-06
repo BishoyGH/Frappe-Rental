@@ -365,10 +365,21 @@ def _batch_y() -> None:
 	currency = frappe.db.get_value("Company", company, "default_currency")
 	for name, rate in (("E2E Stay Card", 100), ("E2E Stay Premium Card", 180)):
 		frappe.get_doc(
-			{"doctype": "Rental Rate Card", "card_name": name, "currency": currency, "rates": [{"time_unit": "Day", "rate": rate}]}
+			{
+				"doctype": "Rental Rate Card",
+				"card_name": name,
+				"currency": currency,
+				"rates": [{"time_unit": "Day", "rate": rate}],
+			}
 		).insert()
 	frappe.get_doc(
-		{"doctype": "Rental Type", "type_name": "E2E Stay", "mode": "Resource", "time_unit": "Day", "requires_hold": 0}
+		{
+			"doctype": "Rental Type",
+			"type_name": "E2E Stay",
+			"mode": "Resource",
+			"time_unit": "Day",
+			"requires_hold": 0,
+		}
 	).insert()
 	items = {}
 	for title, card in (("E2E Suite", "E2E Stay Card"), ("E2E Penthouse", "E2E Stay Premium Card")):
@@ -428,7 +439,13 @@ def _batch_y() -> None:
 	if not frappe.db.exists("Gender", "Female"):
 		frappe.get_doc({"doctype": "Gender", "gender": "Female"}).insert()
 	user = frappe.get_doc(
-		{"doctype": "User", "email": "e2e-desk@example.com", "first_name": "Desk", "send_welcome_email": 0, "roles": [{"role": "Rental Agent"}]}
+		{
+			"doctype": "User",
+			"email": "e2e-desk@example.com",
+			"first_name": "Desk",
+			"send_welcome_email": 0,
+			"roles": [{"role": "Rental Agent"}],
+		}
 	).insert()
 	frappe.get_doc(
 		{
