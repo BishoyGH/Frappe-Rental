@@ -18,7 +18,6 @@
  "autoname": "field:layout_key",
  "owner": "Administrator",
  "permissions": [
-  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
   {"role": "Rental Admin", "read": 1, "write": 1, "create": 1, "delete": 1},
   {"role": "Rental Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
  ],
