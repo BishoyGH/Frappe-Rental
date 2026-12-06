@@ -69,6 +69,9 @@ for _doctype in ("Rental Unit", "Rental Item", "Rental Type", "Rental Availabili
 		_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.search_cache.invalidate"
 	)
 
+for _doctype in ("Rental Booking", "Customer", "Rental Unit", "Rental Item"):
+	_also(_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.fuzzy_index.bump")
+
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 
 jinja = {"methods": ["frappe_rental.services.unit.qr_data_uri"]}
