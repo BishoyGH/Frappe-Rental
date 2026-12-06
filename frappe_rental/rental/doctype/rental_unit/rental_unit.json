@@ -16,6 +16,7 @@
   "is_group",
   "identity_section",
   "barcode",
+  "nfc_tag",
   "serial_no",
   "batch_no",
   "asset",
@@ -130,6 +131,14 @@
    "unique": 1,
    "no_copy": 1,
    "description": "Defaults to the unit code"
+  },
+  {
+   "fieldname": "nfc_tag",
+   "fieldtype": "Data",
+   "label": "NFC tag",
+   "unique": 1,
+   "no_copy": 1,
+   "description": "The tag's id or text. Tap the tag with a phone on the Handovers page to find the unit."
   },
   {
    "fieldname": "serial_no",

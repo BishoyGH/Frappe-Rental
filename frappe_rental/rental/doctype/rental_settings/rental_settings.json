@@ -74,7 +74,9 @@
   "unbilled_hours_days",
   "timesheet_rates",
   "staffing_section",
-  "handovers_per_staff_per_day"
+  "handovers_per_staff_per_day",
+  "embed_section",
+  "embed_allowed_origins"
  ],
  "fields": [
   {
@@ -511,6 +513,17 @@
    "label": "Handovers one staff member can do per day",
    "default": "8",
    "description": "Used by the Staff load page to compare handovers due with staff on duty."
+  },
+  {
+   "fieldname": "embed_section",
+   "fieldtype": "Section Break",
+   "label": "Booking widget"
+  },
+  {
+   "fieldname": "embed_allowed_origins",
+   "fieldtype": "Small Text",
+   "label": "Websites that may embed the booking form",
+   "description": "One address per line, such as https://example.com. Leave empty to allow none. Your web server must not add its own X-Frame-Options header."
   }
  ],
  "issingle": 1,
