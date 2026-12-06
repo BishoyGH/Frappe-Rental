@@ -29,7 +29,14 @@ doc_events = {
 	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
 	"Item": {"on_update": "frappe_rental.services.rental_item.item_on_update"},
-	"Timesheet": {"on_submit": "frappe_rental.services.provider.on_timesheet_submit"},
+	"Timesheet": {
+		"before_submit": "frappe_rental.services.timesheets.before_submit",
+		"on_submit": [
+			"frappe_rental.services.provider.on_timesheet_submit",
+			"frappe_rental.services.visit_parts.on_timesheet_submit",
+		],
+		"on_cancel": "frappe_rental.services.timesheets.on_cancel",
+	},
 }
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 

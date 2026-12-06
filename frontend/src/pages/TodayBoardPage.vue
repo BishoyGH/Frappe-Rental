@@ -2,6 +2,14 @@
   <PageHeader :title="__('Today board')" />
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3" data-testid="today-board">
     <div v-if="error" class="mb-3 rounded bg-red-50 p-2.5 text-red-700" data-testid="tb-error">{{ error }}</div>
+    <router-link
+      v-if="board.unbilled_hours"
+      :to="{ name: 'TimeEntry', query: { tab: 'unbilled' } }"
+      class="mb-3 block rounded bg-orange-50 p-2.5 text-orange-800 hover:underline"
+      data-testid="tb-unbilled"
+    >
+      {{ __('{0} timesheets with hours that were never billed. Fix them.').replace('{0}', board.unbilled_hours) }}
+    </router-link>
     <div class="grid gap-3 md:grid-cols-3">
       <section v-for="col in columns" :key="col.key" class="rounded border bg-surface-gray-1 p-2" :data-testid="`tb-${col.key}`">
         <h2 class="mb-2 flex items-center justify-between font-semibold">

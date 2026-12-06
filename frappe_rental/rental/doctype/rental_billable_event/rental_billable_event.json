@@ -18,7 +18,10 @@
   "status",
   "sales_invoice",
   "source_doctype",
-  "source_name"
+  "source_name",
+  "hours",
+  "hourly_rate",
+  "provider"
  ],
  "fields": [
   {
@@ -34,7 +37,7 @@
    "fieldname": "event_type",
    "fieldtype": "Select",
    "label": "Type",
-   "options": "Late fee\nDamage\nDelivery\nExtension\nTermination fee\nTimesheet\nOverage\nOther",
+   "options": "Late fee\nDamage\nDelivery\nExtension\nTermination fee\nTimesheet\nOverage\nOther\nParts",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -125,6 +128,24 @@
    "label": "Contract",
    "options": "Rental Contract",
    "in_standard_filter": 1
+  },
+  {
+   "fieldname": "hours",
+   "fieldtype": "Float",
+   "label": "Hours",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hourly_rate",
+   "fieldtype": "Currency",
+   "label": "Hourly rate",
+   "read_only": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Data",
+   "label": "Provider",
+   "read_only": 1
   }
  ],
  "links": [],

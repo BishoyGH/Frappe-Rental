@@ -579,6 +579,28 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Rental Timer",
+   "link_count": 0,
+   "link_to": "Rental Timer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Visit Part",
+   "link_count": 0,
+   "link_to": "Rental Visit Part",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Rental Time Request",
    "link_count": 0,
    "link_to": "Rental Time Request",
@@ -675,7 +697,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-06 00:00:00.000000",
+ "modified": "2026-12-06 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

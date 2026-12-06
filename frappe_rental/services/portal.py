@@ -16,7 +16,7 @@ from frappe import _
 from frappe.utils import cint, flt
 
 from frappe_rental.services import booking as booking_service
-from frappe_rental.services import cancellation, checkout, lifecycle, timeline
+from frappe_rental.services import cancellation, checkout, lifecycle, timeline, timesheets
 from frappe_rental.services.reviews import REVIEWABLE
 
 
@@ -144,6 +144,7 @@ def detail(name: str) -> dict:
 		)
 		documents = _documents(doc, invoices)
 		plan = _payment_plan(name)
+		hours = timesheets.hours_lines([name])
 	can = _can(doc)
 	review = _review(doc)
 	return {
@@ -153,6 +154,7 @@ def detail(name: str) -> dict:
 		"invoices": invoices,
 		"payments": payments,
 		"payment_plan": plan,
+		"hours": hours,
 		"documents": documents,
 		"balance_due": sum(flt(i["outstanding_amount"]) for i in invoices if not i["is_return"]),
 		"can_change": can["change"],

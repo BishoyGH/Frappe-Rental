@@ -1,6 +1,6 @@
 # Checkpoint: Phase 7 (F001 to F250)
 
-Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F234, F236, F238, F051; batch P: F070, F086, F182, F188, F192, F213, F226, F228; batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
+Last updated 2026-12-06 (batch X, timesheets: F251 to F258). Earlier 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F234, F236, F238, F051; batch P: F070, F086, F182, F188, F192, F213, F226, F228; batch O: F006, F016, F171, F220, F222, F246). Earlier: 2026-12-03 (after F121, F122, F187, F235). Read this first when picking the work up on a new thread.
 
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
@@ -9,8 +9,11 @@ Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
+## Batch X (2026-12-06, timesheets, with screens)
+F251 to F258. New DocTypes: Rental Timer (one per user), Rental Visit Part, Rental Timesheet Rate (child of Rental Settings, "Hourly rate rules"). Settings: `timesheet_approval_required`, `unbilled_hours_days`. Custom fields on Timesheet (`rental_approval`, `rental_billed`, `rental_hours_drawn`, `rental_reject_reason`); `hours_logged` on Rental Contract Allocation; Billable Event gained `hours`, `hourly_rate`, `provider` and the type Parts. Services `timesheets.py` (rates, draw-down, approval, unbilled), `time_entry.py` (log, totals, timer), `visit_parts.py`; API `api/timesheets.py`; page Time entry (tabs My time, Approvals, Unbilled hours), Today board alert, hours on the portal booking and contract. Spec `e2e/batch-x.spec.js` (not re-runnable on the same data: it approves and bills the fixture rows). Decisions in DECISIONS.md. Deferred: a screen for the rate rules (desk form), a parts list on the booking page, logging against a contract without picking a booking.
+
 ## Plan for the remaining queue (2026-12-06)
-34 features left, excluding the timesheet batch X (F251 to F258, being built now). Four batches, one fresh thread each, about 8 to 10 features per draft PR, ordered by dependency. Estimate: 4 threads after batch X.
+34 features left after the timesheet batch X (F251 to F258, done). Four batches, one fresh thread each, about 8 to 10 features per draft PR, ordered by dependency. Estimate: 4 threads.
 
 - **Batch Y, contracts and booking money (9):** F014, F046, F047, F176, F221, F155, F156, F198, F120. Backend first; F046 and F047 touch billing, so they go first. F221 and F156 add ERPNext links through `compat`. F198 checks PDFs and emails in RTL, so run it after F176.
 - **Batch Z, field and offline (8):** F108, F159, F166, F167, F079, F212, F215, F138. F108 then F159 (offline handover reuses the retry queue). F138 is the large one; put it last and cut scope if needed.
@@ -77,6 +80,6 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 Statement PDF and portal screen (F039), late-fee escalation (F040), repeat controls in the booking form (F001), saved report definitions (F123), side-by-side renewal and e-sign (F231), usage-based maintenance (F219), OTA connector (F141), fee and set-field automation actions (F241), "who viewed" audit (F169), card hold check-in UI (F055), portal self check-in screen (F069), source filter UI (F010), book-again button (F004), bulk-price screen (F033), no-show fee (F018), SMS provider (F058), preferences and favourites screens (F106, F107), attachments widget (F104), portal documents screen (F085), billing calendar screen (F048), template buttons (F003).
 
 ## Good next picks (small, backend first)
-F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook). Timesheet batch (requested 2026-12-06, build Mon 2026-12-07): F251 to F258, backend first (F251, F254, F255, F256), then F252, F253, F257 with screens.
+F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook). Timesheet batch F251 to F258 is done (batch X).
 
 - Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.

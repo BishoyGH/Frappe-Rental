@@ -25,7 +25,10 @@ def today_board(as_of=None) -> dict:
 	"""Three columns: arriving today, in house, departing today."""
 	start, end = _day(as_of)
 	get = frappe.get_list
+	from frappe_rental.services import timesheets
+
 	return {
+		"unbilled_hours": len(timesheets.unbilled()) if timesheets.is_manager() else 0,
 		"arrivals": get(
 			"Rental Booking",
 			filters={"status": "Confirmed", "from_datetime": ["between", [start, end]]},

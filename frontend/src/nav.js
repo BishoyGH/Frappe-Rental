@@ -10,6 +10,7 @@ export const sections = [
       { label: 'Contracts', route: 'Contracts', icon: 'file-text' },
       { label: 'Quotes', route: 'Quotes', icon: 'file-text' },
       { label: 'Handovers', route: 'Handovers', icon: 'package' },
+      { label: 'Time entry', route: 'TimeEntry', icon: 'calendar-range' },
       { label: 'Today board', route: 'TodayBoard', icon: 'layout-dashboard' },
       { label: 'Billing calendar', route: 'BillingCalendar', icon: 'calendar-range' },
       { label: 'Mobile today', route: 'MobileToday', icon: 'layout-dashboard' },

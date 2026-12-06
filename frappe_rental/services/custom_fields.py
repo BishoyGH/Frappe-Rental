@@ -161,6 +161,46 @@ CUSTOM_FIELDS = {
 	"Asset": [_link("rental_unit", "Rental Unit", "Rental Unit", "item_name")],
 	"Item": [_link("rental_item", "Rental Item", "Rental Item", "item_name")],
 	"Project": [_link("rental_booking", "Rental Booking", "Rental Booking", "customer", search_index=1)],
+	"Timesheet": [
+		{
+			"fieldname": "rental_approval",
+			"label": "Rental Approval",
+			"fieldtype": "Select",
+			"options": "\nPending\nApproved\nRejected",
+			"insert_after": "note",
+			"read_only": 1,
+			"no_copy": 1,
+			"search_index": 1,
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_reject_reason",
+			"label": "Rental Reject Reason",
+			"fieldtype": "Data",
+			"insert_after": "rental_approval",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_billed",
+			"label": "Rental Hours Processed",
+			"fieldtype": "Check",
+			"insert_after": "rental_reject_reason",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_hours_drawn",
+			"label": "Rental Hours Drawn From Allocation",
+			"fieldtype": "Float",
+			"insert_after": "rental_billed",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "Rental",
+		},
+	],
 }
 
 

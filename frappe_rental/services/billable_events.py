@@ -19,6 +19,7 @@ ACCOUNT_SETTING = {
 	"Termination fee": "rental_income_account",
 	"Delivery": "rental_income_account",
 	"Extension": "rental_income_account",
+	"Parts": "rental_income_account",
 	"Other": "rental_income_account",
 }
 
@@ -49,6 +50,7 @@ def add(
 	source=None,
 	event_date=None,
 	contract=None,
+	**extra,
 ) -> str:
 	"""Queue a charge. With `source` (a document), the same source never queues twice."""
 	if source is not None:
@@ -69,6 +71,7 @@ def add(
 			"event_date": event_date or nowdate(),
 			"source_doctype": source.doctype if source is not None else None,
 			"source_name": source.name if source is not None else None,
+			**extra,
 		}
 	)
 	doc.flags.ignore_permissions = True  # queued by a permitted operation (return, damage, change)
