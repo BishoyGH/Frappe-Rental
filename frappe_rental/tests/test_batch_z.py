@@ -24,7 +24,9 @@ class TestBatchZ(FrappeTestCase):
 		cls.data = demo.make_demo()
 
 	def setUp(self):
-		self.data = demo.make_demo()  # idempotent; other tests (the gallery clears samples) may have removed rows
+		self.data = (
+			demo.make_demo()
+		)  # idempotent; other tests (the gallery clears samples) may have removed rows
 
 	def tearDown(self):
 		frappe.set_user("Administrator")
