@@ -42,7 +42,7 @@ Open: confirm the above with Bishoy or a legal source before release.
 - [ ] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs.
 
 ## D. Niche report packs (F291 to F294)
-- [ ] **F291** Report pack engine. (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
+- [ ] **F291** Report pack engine (after F263, which adds preset uninstall and update). (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
 - [ ] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A.
 - [ ] **F293** Packs for the biggest existing niches. (L) Vehicles, equipment, halls and events, housing and stays, tools; about 5 reports and 4 KPI cards each.
 - [ ] **F294** Pack for each remaining preset group. (L) Generic pack by archetype so every installed preset has at least utilisation, revenue, overdue and customer reports.

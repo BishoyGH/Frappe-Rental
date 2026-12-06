@@ -461,7 +461,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [ ] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs.
 
-- [ ] **F291** Report pack engine. (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
+- [ ] **F291** Report pack engine (after F263, which adds preset uninstall and update). (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
 
 - [ ] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A.
 
