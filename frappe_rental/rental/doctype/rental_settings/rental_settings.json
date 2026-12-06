@@ -68,7 +68,11 @@
   "branding_section",
   "brand_name",
   "brand_logo",
-  "brand_color"
+  "brand_color",
+  "timesheet_section",
+  "timesheet_approval_required",
+  "unbilled_hours_days",
+  "timesheet_rates"
  ],
  "fields": [
   {
@@ -469,6 +473,30 @@
    "fieldtype": "Color",
    "label": "Brand Colour",
    "description": "Main button and link colour of the booking pages, for example #2563eb."
+  },
+  {
+   "fieldname": "timesheet_section",
+   "fieldtype": "Section Break",
+   "label": "Timesheets"
+  },
+  {
+   "fieldname": "timesheet_approval_required",
+   "fieldtype": "Check",
+   "label": "Timesheets need manager approval",
+   "description": "Hours logged on the time entry screen wait for approval before they are submitted and billed."
+  },
+  {
+   "fieldname": "unbilled_hours_days",
+   "fieldtype": "Int",
+   "label": "Flag unbilled hours after (days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "timesheet_rates",
+   "fieldtype": "Table",
+   "label": "Hourly rate rules",
+   "options": "Rental Timesheet Rate",
+   "description": "Most specific row wins: contract, then provider, then rental type, then a row with none of them."
   }
  ],
  "issingle": 1,

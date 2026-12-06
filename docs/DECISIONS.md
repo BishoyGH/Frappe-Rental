@@ -104,3 +104,10 @@ marks a row Paid and posts accounting: deposits through `deposits.collect`, bala
 Entry against the booking's invoice. Paid is final, so replays and late duplicates post nothing. Retrying
 after a failure creates a new attempt. ERPNext's own Payment Request path (`api.payment.create_request`)
 stays for sites that already use a payment gateway app.
+
+## Timesheets (batch X, F251 to F258)
+- Draw-down pool: submitted Timesheet hours on a contract's rental project take from the live Provider-time allocation (the booking's own row first), tracked in `Rental Contract Allocation.hours_logged`. It is separate from `capacity_used`, which call-off bookings fill with booked hours, so a visit is not counted twice and the manager sees booked and worked hours apart. Overage hours are billed through the rate rules.
+- A Timesheet is processed once (`rental_billed`); the Billable Event of type Timesheet is the record of what was billed.
+- Rate rules live in Rental Settings (child table); the most specific row wins: contract, then provider, then rental type. A flat per-visit fee replaces hourly billing for its included hours.
+- Approval is a custom field on Timesheet (`rental_approval`); only managers submit an unapproved Timesheet. Rejected entries stay Draft.
+- Parts used are Rental Visit Part rows (Stock Entry plus a Parts billable event, once per part), not rows on ERPNext's Timesheet Detail.

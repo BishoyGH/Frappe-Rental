@@ -17,9 +17,9 @@ from datetime import datetime, timedelta
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt, get_datetime, get_time, getdate
+from frappe.utils import add_days, get_datetime, get_time, getdate
 
-from frappe_rental.services import availability, billable_events
+from frappe_rental.services import availability
 
 WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 
@@ -182,9 +182,9 @@ def is_provider_booking(doc) -> bool:
 	)
 
 
-def ensure_project(doc) -> str | None:
-	"""One Project per provider booking; safe to run twice."""
-	if not is_provider_booking(doc):
+def ensure_project(doc, force: bool = False) -> str | None:
+	"""One Project per provider booking (any booking with force); safe to run twice."""
+	if not force and not is_provider_booking(doc):
 		return None
 	existing = frappe.db.get_value("Project", {"rental_booking": doc.name})
 	if existing:
@@ -206,37 +206,10 @@ def ensure_project(doc) -> str | None:
 
 
 def bill_timesheet(timesheet) -> list[str]:
-	"""Queue the billable amount of a submitted Timesheet's rental project as one Billable Event.
+	"""Queue the billable amount of a submitted Timesheet's rental project (see `timesheets.bill`)."""
+	from frappe_rental.services import timesheets
 
-	Idempotent per Timesheet (the event's source). A Timesheet is expected to log one rental project;
-	hours for a second rental project on the same Timesheet are refused at submit.
-	"""
-	if timesheet.docstatus != 1:
-		return []
-	totals = {}
-	for log in timesheet.time_logs:
-		if not log.project or not log.get("is_billable"):
-			continue
-		totals[log.project] = totals.get(log.project, 0) + flt(log.billing_amount)
-	rental = [p for p in totals if frappe.db.get_value("Project", p, "rental_booking")]
-	if len(rental) > 1:
-		frappe.throw(_("Log hours for one rental booking per Timesheet"))
-	out = []
-	for project, amount in totals.items():
-		booking = frappe.db.get_value("Project", project, "rental_booking")
-		if not booking or amount <= 0:
-			continue
-		out.append(
-			billable_events.add(
-				booking,
-				"Timesheet",
-				amount,
-				_("Billable hours on {0}").format(timesheet.name),
-				source=timesheet,
-				event_date=getdate(timesheet.get("end_date") or timesheet.get("start_date")),
-			)
-		)
-	return out
+	return timesheets.bill(timesheet)
 
 
 def on_timesheet_submit(doc, method=None) -> None:

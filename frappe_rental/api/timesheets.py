@@ -1,0 +1,116 @@
+"""Time entry, timer, approvals, unbilled hours and parts used (F252, F253, F255, F256, F258)."""
+
+import frappe
+from frappe import _
+
+from frappe_rental.services import time_entry, timesheets, visit_parts
+from frappe_rental.services.idempotency import idempotent
+
+
+def _signed_in() -> None:
+	if frappe.session.user == "Guest":
+		frappe.throw(_("Log in to log time"), frappe.PermissionError)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def my_bookings() -> list[dict]:
+	_signed_in()
+	return time_entry.my_bookings()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def my_totals(day: str | None = None) -> dict:
+	_signed_in()
+	return time_entry.totals(day)
+
+
+@frappe.whitelist(methods=["POST"])
+@idempotent
+def log_time(
+	booking: str,
+	hours: float | None = None,
+	day: str | None = None,
+	note: str | None = None,
+	parts: list | str | None = None,
+) -> dict:
+	_signed_in()
+	if isinstance(parts, str):
+		parts = frappe.parse_json(parts)
+	return time_entry.log(booking, hours=hours, day=day, note=note, parts=parts)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def timer_status() -> dict | None:
+	_signed_in()
+	return time_entry.timer_status()
+
+
+@frappe.whitelist(methods=["POST"])
+def timer_start(booking: str, note: str | None = None) -> dict:
+	_signed_in()
+	return time_entry.timer_start(booking, note)
+
+
+@frappe.whitelist(methods=["POST"])
+def timer_stop() -> dict:
+	_signed_in()
+	return time_entry.timer_stop()
+
+
+@frappe.whitelist(methods=["POST"])
+def timer_discard() -> None:
+	_signed_in()
+	time_entry.timer_discard()
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def pending_approvals() -> list[dict]:
+	return timesheets.pending_approvals()
+
+
+@frappe.whitelist(methods=["POST"])
+def approve_timesheet(name: str) -> dict:
+	return timesheets.approve(name)
+
+
+@frappe.whitelist(methods=["POST"])
+def reject_timesheet(name: str, reason: str | None = None) -> dict:
+	return timesheets.reject(name, reason)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def unbilled_hours(days: int | None = None) -> list[dict]:
+	timesheets._need_manager()
+	return timesheets.unbilled(days)
+
+
+@frappe.whitelist(methods=["POST"])
+def bill_unbilled(name: str) -> list[str]:
+	return timesheets.bill_now(name)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def booking_parts(booking: str) -> list[dict]:
+	if not frappe.has_permission("Rental Booking", "read", booking):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return visit_parts.for_booking(booking)
+
+
+@frappe.whitelist(methods=["POST"])
+def add_part(
+	booking: str,
+	item_code: str,
+	qty: float = 1,
+	warehouse: str | None = None,
+	timesheet: str | None = None,
+) -> dict:
+	if not frappe.has_permission("Rental Visit Part", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return {"name": visit_parts.add(booking, item_code, qty, warehouse, timesheet)}
+
+
+@frappe.whitelist(methods=["POST"])
+def issue_part(name: str) -> dict:
+	if not frappe.has_permission("Rental Visit Part", "write", name):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return visit_parts.issue(name)

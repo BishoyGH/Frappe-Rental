@@ -19,7 +19,8 @@
   "status",
   "substitution_allowed",
   "swapped_from",
-  "change_reason"
+  "change_reason",
+  "hours_logged"
  ],
  "fields": [
   {
@@ -117,6 +118,13 @@
    "fieldtype": "Data",
    "label": "Reason",
    "read_only": 1
+  },
+  {
+   "fieldname": "hours_logged",
+   "fieldtype": "Float",
+   "label": "Hours logged",
+   "read_only": 1,
+   "description": "Timesheet hours drawn from this pool."
   }
  ],
  "links": [],

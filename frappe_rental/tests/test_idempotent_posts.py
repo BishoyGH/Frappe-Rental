@@ -16,6 +16,7 @@ CREATING = {
 	"waitlist.add",
 	"contract.request_service",
 	"portal.buy_addon",
+	"timesheets.log_time",
 }
 
 

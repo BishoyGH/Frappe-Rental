@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from frappe_rental.services import checkout, esign
+from frappe_rental.services import checkout, esign, timesheets
 
 LIST_FIELDS = [
 	"name",
@@ -186,6 +186,7 @@ def detail(name: str) -> dict:
 		},
 		"allocations": _allocations(doc),
 		"billing": {"plan": _plan(doc), "bookings": _bookings(doc)},
+		"hour_pools": timesheets.balance(doc.name),
 		"visits": _visits(doc),
 		"milestones": [
 			{"title": m.title, "due_date": m.due_date, "done": m.done, "reminder_days": m.reminder_days}
@@ -235,7 +236,15 @@ def my_detail(name: str) -> dict:
 	with checkout._as_system():
 		visits = _visits(doc)
 		allocations = _allocations(doc)
+		hours = timesheets.hours_lines(
+			frappe.get_all(
+				"Rental Booking", filters={"rental_contract": doc.name, "docstatus": 1}, pluck="name"
+			)
+		)
+		pools = timesheets.balance(doc.name)
 	return {
+		"hours": hours,
+		"hour_pools": pools,
 		"name": doc.name,
 		**_overview(doc),
 		"terms_html": doc.rendered_terms,
