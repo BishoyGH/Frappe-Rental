@@ -75,7 +75,7 @@ def find_unit(identifier: str) -> str | None:
 		return None
 	if frappe.db.exists("Rental Unit", identifier):
 		return identifier
-	for field in ("barcode", *IDENTITY_FIELDS):
+	for field in ("barcode", "nfc_tag", *IDENTITY_FIELDS):
 		name = frappe.db.get_value("Rental Unit", {field: identifier}, "name")
 		if name:
 			return name

@@ -130,6 +130,7 @@ export const screens = {
           { key: 'status', label: 'Status', type: 'select', options: 'unit_statuses' },
           { key: 'location', label: 'Location', type: 'select', options: 'locations', blank: true },
           { key: 'barcode', label: 'Barcode', type: 'text' },
+          { key: 'nfc_tag', label: 'NFC tag', type: 'text' },
           { key: 'serial_no', label: 'Serial No', type: 'text' },
           { key: 'quantity_available', label: 'Quantity (pooled)', type: 'number' },
         ],

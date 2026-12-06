@@ -101,6 +101,7 @@ scheduler_events = {
 }
 
 before_request = ["frappe_rental.services.ip_allowlist.check"]
+after_request = ["frappe_rental.services.embed.after_request"]
 
 page_renderer = ["frappe_rental.pwa.ServiceWorkerRenderer"]
 

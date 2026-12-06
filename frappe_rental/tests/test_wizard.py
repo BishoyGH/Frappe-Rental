@@ -15,7 +15,7 @@ class TestWizard(FrappeTestCase):
 
 	def test_options_and_plan(self):
 		keys = {o["key"] for o in api.wizard_options()}
-		self.assertEqual(keys, {"equipment", "property", "vehicles", "services"})
+		self.assertEqual(keys, {"equipment", "property", "vehicles", "services", "hotel", "cars", "studio"})
 		plan = api.wizard_plan("property")
 		self.assertIn("Hotel Room", [p["rental_type"] for p in plan])
 		with self.assertRaises(frappe.ValidationError):

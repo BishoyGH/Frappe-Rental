@@ -205,7 +205,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F076** Item calendar widget showing free dates on the public page. (S) Already delivered with the public item page (T34): a month calendar fed by `api.public.calendar` (see screens/public-item-page-t34.png).
 - [x] **F077** Multi-language public catalogue with per-language item text. (M) _Done: Rental Item Translation rows (language, name, description); `lang` on public items/quote and the `/rentals` page; item page shows the page language._
 - [x] **F078** SEO: structured data (schema.org Product and Offer) and sitemap. (S) Product and Offer JSON-LD on item pages; Frappe generates the sitemap for published web views.
-- [ ] **F079** Embeddable booking widget for external sites (iframe or script). (M)
+- [x] **F079** Embeddable booking widget for external sites (iframe or script). (M)
 - [x] **F080** Customer chat or message thread per booking. (M) Rental Booking Message DocType; thread per booking for the customer (portal booking page) and staff (new Messages tab on the booking), unread marks, event `booking_message_received` alerts. Not done: email notification of staff replies.
 - [x] **F081** Upsell step in the booking flow (extras, insurance). (S) Rental Charge `is_upsell` and `upsell_blurb`; the Extras step shows them first as recommended add-ons. Insurance as a bookable product is F067.
 - [x] **F082** Add-on shop: buy extras after booking. (M) `api.portal.addons_offered` and `buy_addon` (idempotency key, quantity 1 to 20): extras from the item's rate card are queued as billable events (type Other) on a confirmed or checked-out booking, so they join the next invoice. Portal booking page has an Add-ons section.
@@ -236,7 +236,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F105** Role-based home screens (front desk, manager, technician). (M) `api.staff_views.home_layout` by role; the SPA does not redirect on it yet.
 - [x] **F106** User preferences: timezone, date format, default location. (S) Stored per user (`api.preferences`); the SPA settings screen is deferred.
 - [x] **F107** Favourites and recent items sidebar. (S) Favourites and recent list API; the sidebar UI is deferred.
-- [ ] **F108** Offline-tolerant forms with retry banner. (M)
+- [x] **F108** Offline-tolerant forms with retry banner. (M)
 
 ### G. Notifications and communication (109-122)
 
@@ -270,7 +270,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [x] **F135** Tax summary report for filing. (S) API and tests; report screens deferred.
 - [x] **F136** Booking funnel (search, quote, hold, confirm). (M) Held, confirmed and cancelled from the event log; search and quote steps need tracking first.
 - [x] **F137** Staff performance (bookings, handover time). (S) Bookings and handovers per user; handover time deferred.
-- [ ] **F138** Custom dashboards: drag tiles, save per role. (L)
+- [x] **F138** Custom dashboards: drag tiles, save per role. (L)
 - [x] **F140** Benchmark against previous year with comparison toggles. (S) Revenue only, API and tests; toggle UI deferred.
 
 ### I. Integrations (141-156)
@@ -288,14 +288,14 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F157** ⭐ Installable PWA for staff with camera scan for handover. (L)
 - [x] **F158** Technician mobile view for visits and checklists. (M) `services/technician.py`, page My jobs (visits due within 7 days, open tasks, files panel).
-- [ ] **F159** Offline handover with sync on reconnect. (L)
+- [x] **F159** Offline handover with sync on reconnect. (L)
 - [x] **F160** Photo annotation for damage. (M) Pen markup on a picked photo in the Files panel, saved as a flattened PNG.
 - [x] **F161** Signature pad optimised for touch. (S) `SignaturePad.vue`: pointer events, `touch-action: none`, finger-sized strokes, high-DPI canvas; the portal contract page can sign by drawing (`signature_type` Drawn). Deferred: using it in the handover form.
 - [x] **F162** Voice notes on handover and visits. (M) Audio files accepted by `api.attachments`; recorder in the Files panel (booking Files tab). Visit rows have no attachment target yet: notes attach to the booking or task.
 - [x] **F163** Geolocation stamp on handover and return. (S) Latitude, longitude, accuracy on the handover via `checkout`/`checkin`; "Stamp my location" button on the Handovers screen, screenshot `handover-fuel-location-f224.png`.
 - [x] **F165** Mobile today view with swipe actions. (M) Page Mobile today with `SwipeRow` (right: handover, left: open booking).
-- [ ] **F166** NFC tag support for units. (M)
-- [ ] **F167** Biometric unlock for the PWA. (S)
+- [x] **F166** NFC tag support for units. (M)
+- [x] **F167** Biometric unlock for the PWA. (S)
 - [x] **F168** Low-bandwidth mode. (S) Lite switch in the staff sidebar (no logo, no animation, kept per browser, starts from the browser's data-saver setting) and `/rentals?lite=1` (or the Save-Data header) drops item photos from the public catalogue. Deferred: lighter payloads from the API.
 
 ### K. Security and compliance (169-180)
@@ -354,10 +354,10 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 ### O. Onboarding and documentation (211-218)
 
 - [x] **F211** ⭐ Guided setup wizard by business type with sample data. (M) Wizard buttons on Getting started.
-- [ ] **F212** In-app product tour and tooltips. (M)
+- [x] **F212** In-app product tour and tooltips. (M)
 - [x] **F213** Sample data reset and clear buttons. (S) `services/sample_data.py`: clear unused sample items, units and rate cards (kept if in use) and reset by business type; buttons on Getting started.
 - [x] **F214** Import wizard with column mapping and dry run. (M) _Done: Import wizard: suggested column mapping, editable, dry-run preview, then import._
-- [ ] **F215** Template gallery (hotel, car, equipment, studio). (M)
+- [x] **F215** Template gallery (hotel, car, equipment, studio). (M)
 - [x] **F216** Embedded help and docs search. (M) _Done: Help page with article search (Markdown in `frappe_rental/help`)._
 - [ ] **F217** Video walkthrough scripts and screenshots auto-generated. (S)
 - [x] **F218** Setup health check page listing missing config. (S) API `health.setup_issues`; page deferred.

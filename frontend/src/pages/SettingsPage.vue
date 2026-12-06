@@ -61,6 +61,18 @@
       <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save branding')" :loading="saving" data-testid="st-save-brand" /></div>
     </form>
 
+    <h2 class="mb-2 text-base font-semibold">{{ __('This device') }}</h2>
+    <div class="mb-6 max-w-3xl space-y-2" data-testid="st-device">
+      <p class="text-ink-gray-6">{{ __('These choices are kept on this phone or computer only.') }}</p>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button v-if="lock.enabled.value" :label="__('Turn off biometric unlock')" data-testid="st-lock-off" @click="lock.disable()" />
+        <Button v-else :label="__('Turn on biometric unlock')" :disabled="!lockOk" data-testid="st-lock-on" @click="turnOnLock" />
+        <Tip :text="__('Asks for your fingerprint or face when the app opens and after it has been out of sight for two minutes. It does not replace signing in.')" />
+        <span v-if="!lockOk" class="text-sm text-ink-gray-5">{{ __('This device has no fingerprint or face unlock, or the page is not on https.') }}</span>
+      </div>
+      <Button :label="__('Replay the tour')" data-testid="st-tour" @click="startTour" />
+    </div>
+
     <h2 class="mb-2 text-base font-semibold">{{ __('My alerts') }}</h2>
     <p v-if="!data.alerts.length" class="text-ink-gray-5" data-testid="st-no-alerts">{{ __('No alerts yet.') }}</p>
     <ul v-else class="max-w-3xl divide-y rounded border" data-testid="st-alerts">
@@ -77,8 +89,12 @@
 import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
+import Tip from '../components/Tip.vue'
 import { api } from '../lib/api'
+import { boot } from '../boot'
+import * as lock from '../lib/biolock'
 import { fmtDate } from '../lib/format'
+import { start as startTour } from '../lib/tour'
 import { __ } from '../lib/translate'
 
 const th = 'border-b px-2 py-1.5 text-start font-medium text-ink-gray-6'
@@ -89,6 +105,17 @@ const limits = ref({})
 const error = ref('')
 const message = ref('')
 const saving = ref(false)
+const lockOk = ref(false)
+async function turnOnLock() {
+  error.value = ''
+  try {
+    await lock.enable(boot.user || 'rental')
+    message.value = __('Biometric unlock is on')
+  } catch {
+    error.value = __('Could not turn on biometric unlock')
+  }
+}
+lock.supported().then((v) => (lockOk.value = v))
 
 const LABELS = {
   damage_reported: 'Damage reported',

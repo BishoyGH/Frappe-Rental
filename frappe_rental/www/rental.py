@@ -28,6 +28,7 @@ PORTAL_PATHS = (
 	"/rental/my-contracts",
 	"/rental/my-account",
 	"/rental/quote",
+	"/rental/embed",
 )
 
 

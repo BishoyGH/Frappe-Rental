@@ -27,7 +27,7 @@ def handover_state(booking) -> dict:
 		for u in frappe.get_all(
 			"Rental Unit",
 			filters={"name": ["in", list(units) or [""]]},
-			fields=["name", "unit_name", "barcode", "serial_no", "rental_item"],
+			fields=["name", "unit_name", "barcode", "nfc_tag", "serial_no", "rental_item"],
 		)
 	}
 	lines = []
@@ -39,6 +39,7 @@ def handover_state(booking) -> dict:
 				"unit_name": u.get("unit_name") or ln.rental_unit,
 				"rental_item": ln.rental_item,
 				"barcode": u.get("barcode"),
+				"nfc_tag": u.get("nfc_tag"),
 				"serial_no": u.get("serial_no"),
 				"qty": ln.qty,
 				"out": ln.rental_unit in out,

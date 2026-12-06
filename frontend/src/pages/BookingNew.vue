@@ -67,6 +67,7 @@ import LucideX from '~icons/lucide/x'
 import LinkPicker from '../components/LinkPicker.vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
+import { apiWrite } from '../lib/outbox'
 import { fmtMoney } from '../lib/format'
 import { __ } from '../lib/translate'
 
@@ -136,8 +137,9 @@ async function save(hold) {
   saving.value = hold ? 'hold' : 'draft'
   error.value = ''
   try {
-    const res = await api('booking.create', { booking: JSON.stringify(payload()), hold })
-    router.push({ name: 'BookingDetail', params: { name: res.name } })
+    const res = await apiWrite('booking.create', { booking: JSON.stringify(payload()), hold }, __('New booking'))
+    if (res.queued) error.value = __('You are offline. The booking is saved on this device and will be created when you are back online.')
+    else router.push({ name: 'BookingDetail', params: { name: res.name } })
   } catch (e) {
     error.value = e.messages?.[0] || e.message || __('Could not save the booking')
   } finally {

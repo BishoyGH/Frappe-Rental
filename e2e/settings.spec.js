@@ -28,6 +28,7 @@ test('contracts list opens', async ({ page }) => {
 test('industries page lists presets and installs one', async ({ page }) => {
   await page.goto('/rental/industries')
   await expect(page.getByTestId('page-title')).toHaveText('Industries')
+  await expect(page.getByTestId('in-card').first()).toBeVisible() // the list loads after the page title
   expect(await page.getByTestId('in-card').count()).toBeGreaterThan(50)
   await page.getByTestId('in-search').fill('camera')
   await expect(page.getByTestId('in-card').first()).toContainText('Camera Rental')
