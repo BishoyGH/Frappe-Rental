@@ -475,3 +475,37 @@ CSV file,ملف CSV
 Script snippet,مقتطف السكربت
 Iframe snippet,مقتطف الإطار
 Results,النتائج
+Items you hand over and take back.,أصناف تسلّمها للعميل وتستلمها منه.
+A service you deliver.,خدمة تقدّمها للعميل.
+Priced per {0}.,السعر لكل {0}.
+hour,ساعة
+day,يوم
+week,أسبوع
+month,شهر
+night,ليلة
+use,استخدام
+Deposit of {0}% taken at booking.,عربون {0}% وقت الحجز.
+No deposit.,بدون عربون.
+A contract is required.,لازم عقد.
+{0} extra details on each item.,{0} بيانات إضافية لكل صنف.
+A handover checklist of {0} steps.,قائمة تسليم من {0} خطوات.
+Terms and conditions made of {0} ready clauses.,شروط وأحكام جاهزة من {0} بنود.
+What you get,إيه اللي هتاخده
+Coptic,قبطي
+Hijri,هجري
+Hijri + Coptic,هجري + قبطي
+"Extra calendar beside dates: none, Hijri, Coptic or both",تقويم إضافي بجانب التاريخ: بدون أو هجري أو قبطي أو الاتنين
+Coptic and Egyptian calendar,التقويم القبطي والمصري
+"Feasts, fasts, public holidays and school terms for a year. Dates follow the Orthodox Easter rule; correct any date in Rental Settings under Calendar overrides. Add them as seasons for pricing, or block units on the chosen days.",الأعياد والأصوام والإجازات الرسمية والفصول الدراسية في السنة. التواريخ بحسب قاعدة عيد القيامة الأرثوذكسي؛ صحّح أي تاريخ من إعدادات الإيجار في تصحيحات التقويم. ضيفها مواسم للتسعير، أو اقفل الوحدات في الأيام المختارة.
+Year,السنة
+Show,عرض
+Add all as seasons,إضافة الكل كمواسم
+Block units on selected days,قفل الوحدات في الأيام المختارة
+Feast,عيد
+Fast,صوم
+Public holiday,إجازة رسمية
+School term,فصل دراسي
+corrected,معدّل
+"{0} blocks added, {1} already there, {2} bookings clash",تمت إضافة {0} قفل، و{1} موجود قبل كده، و{2} حجز متعارض
+Ready-made kinds of rental. Open What you get on a card to see what installing it creates before you choose it.,أنواع إيجار جاهزة. افتح إيه اللي هتاخده على أي كارت عشان تشوف هيتعمل إيه قبل ما تختاره.
+"Date ranges for pricing and closing days: high season, holidays, feasts, fasts and school terms.",فترات للتسعير وأيام الإقفال: الموسم العالي والإجازات والأعياد والأصوام والفصول الدراسية.

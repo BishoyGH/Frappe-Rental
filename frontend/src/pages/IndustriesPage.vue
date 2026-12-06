@@ -1,5 +1,9 @@
 <template>
-  <PageHeader :title="__('Industries')" />
+  <PageHeader
+    :title="__('Industries')"
+    icon="🏷️"
+    :hint="__('Ready-made kinds of rental. Open What you get on a card to see what installing it creates before you choose it.')"
+  />
   <div class="min-w-0 flex-1 overflow-auto px-4 py-3">
     <p class="mb-3 max-w-3xl text-ink-gray-6">
       {{ __('Pick the kinds of rental you offer. Each one sets up a rental type with its details, deposit, terms and handover checklist. Types you already have are never changed.') }}
@@ -52,6 +56,9 @@
           />
           <span class="min-w-0 flex-1">
             <span class="flex items-center gap-2">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-surface-gray-2 text-ink-gray-7" aria-hidden="true" data-testid="in-icon">
+                <component :is="presetIcon(i.icon)" class="h-5 w-5" />
+              </span>
               <span class="font-medium">{{ i.name }}</span>
               <span v-if="i.installed" class="rounded bg-green-100 px-1.5 text-xs text-green-800">{{ __('Installed') }}</span>
             </span>
@@ -63,6 +70,12 @@
             <span v-if="i.fields.length" class="mt-1 block text-xs text-ink-gray-6">{{ i.fields.join(', ') }}</span>
           </span>
         </label>
+        <details class="ms-6 mt-1 text-xs text-ink-gray-7" data-testid="in-blurb">
+          <summary class="cursor-pointer text-ink-gray-6">{{ __('What you get') }}</summary>
+          <ul class="ms-4 mt-1 list-disc">
+            <li v-for="line in i.blurb" :key="line">{{ line }}</li>
+          </ul>
+        </details>
       </li>
     </ul>
     <p v-if="!shown.length" class="text-ink-gray-5" data-testid="in-empty">{{ __('No industries match.') }}</p>
@@ -74,6 +87,7 @@ import { Button } from 'frappe-ui'
 import { computed, onMounted, ref } from 'vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
+import { presetIcon } from '../lib/presetIcons'
 import { __ } from '../lib/translate'
 
 const industries = ref([])

@@ -20,7 +20,7 @@ const STATUS_THEME = {
   Planned: 'blue',
   Done: 'green',
 }
-import { hijri } from './access'
+import { extraCalendar } from './access'
 
 // The page language (set by the server from the user's language), so dates and numbers follow it
 const lang = () => document.documentElement.lang || undefined
@@ -34,7 +34,36 @@ export function fmtDate(value, withTime = false) {
   const opts = { day: 'numeric', month: 'short' }
   if (withTime) Object.assign(opts, { year: 'numeric', hour: '2-digit', minute: '2-digit' })
   const text = d.toLocaleString(lang(), opts)
-  return hijri.value ? `${text} (${fmtHijri(d)})` : text
+  const extra = fmtExtraCalendar(d)
+  return extra ? `${text} (${extra})` : text
+}
+
+// Date in the chosen extra calendar(s): '' when none is chosen (F259). One formatter for every screen.
+export function fmtExtraCalendar(d, mode = extraCalendar.value) {
+  const parts = []
+  if (mode === 'Coptic' || mode === 'Both') parts.push(fmtCoptic(d))
+  if (mode === 'Hijri' || mode === 'Both') parts.push(fmtHijri(d))
+  return parts.filter(Boolean).join(' / ')
+}
+
+const COPTIC_MONTHS = {
+  en: ['Thout', 'Paopi', 'Hathor', 'Koiak', 'Tobi', 'Meshir', 'Paremhat', 'Paremoude', 'Pashons', 'Paoni', 'Epip', 'Mesori', 'Nasie'],
+  ar: ['توت', 'بابه', 'هاتور', 'كيهك', 'طوبه', 'أمشير', 'برمهات', 'برمودة', 'بشنس', 'بؤونة', 'أبيب', 'مسرى', 'النسيء'],
+}
+
+// Coptic (year, month 1 to 13, day) of a Date; same maths as services/calendars.py
+export function copticParts(d) {
+  const jdn = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) + 2440588
+  const c = jdn - 1825030
+  const year = Math.floor((4 * c + 1463) / 1461)
+  const doy = c - (365 * (year - 1) + Math.floor(year / 4))
+  return { year, month: Math.floor(doy / 30) + 1, day: (doy % 30) + 1 }
+}
+
+export function fmtCoptic(d) {
+  const { year, month, day } = copticParts(d)
+  const names = COPTIC_MONTHS[(lang() || 'en').startsWith('ar') ? 'ar' : 'en']
+  return `${day} ${names[month - 1]} ${year}`
 }
 
 // Islamic (Umm al-Qura) calendar date of a Date (F193); empty when the browser has no such calendar

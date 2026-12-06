@@ -78,7 +78,10 @@
   "staffing_section",
   "handovers_per_staff_per_day",
   "embed_section",
-  "embed_allowed_origins"
+  "embed_allowed_origins",
+  "calendar_section",
+  "extra_calendar",
+  "calendar_overrides"
  ],
  "fields": [
   {
@@ -540,6 +543,24 @@
    "fieldtype": "Small Text",
    "label": "Websites that may embed the booking form",
    "description": "One address per line, such as https://example.com. Leave empty to allow none. Your web server must not add its own X-Frame-Options header."
+  },
+  {
+   "fieldname": "calendar_section",
+   "fieldtype": "Section Break",
+   "label": "Calendars"
+  },
+  {
+   "fieldname": "extra_calendar",
+   "fieldtype": "Select",
+   "label": "Extra calendar",
+   "options": "\nHijri\nCoptic\nBoth",
+   "description": "Shown after the date in lists, PDFs, emails and the portal. Each person can choose their own in the app."
+  },
+  {
+   "fieldname": "calendar_overrides",
+   "fieldtype": "Small Text",
+   "label": "Calendar overrides",
+   "description": "One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates."
   }
  ],
  "issingle": 1,

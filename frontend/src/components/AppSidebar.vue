@@ -78,13 +78,12 @@
       <button
         type="button"
         class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
-        :class="hijri ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
-        :aria-pressed="hijri"
-        :title="__('Also show Hijri dates')"
-        data-testid="hijri-toggle"
-        @click="toggleHijri"
+        :class="extraCalendar ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
+        :title="__('Extra calendar beside dates: none, Hijri, Coptic or both')"
+        data-testid="calendar-toggle"
+        @click="cycleCalendar"
       >
-        {{ __('Hijri') }}
+        {{ extraCalendar ? calendarNames[extraCalendar] : __('Calendar') }}
       </button>
       <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
     </div>
@@ -110,7 +109,7 @@ import LucideUsers from '~icons/lucide/users'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
-import { highContrast, hijri, lowData, reduceMotion, toggleContrast, toggleHijri, toggleLowData, toggleMotion } from '../lib/access'
+import { cycleCalendar, extraCalendar, highContrast, lowData, reduceMotion, toggleContrast, toggleLowData, toggleMotion } from '../lib/access'
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 
@@ -134,4 +133,5 @@ const icons = {
   tag: LucideTag,
   users: LucideUsers,
 }
+const calendarNames = { Hijri: __('Hijri'), Coptic: __('Coptic'), Both: __('Hijri + Coptic') }
 </script>

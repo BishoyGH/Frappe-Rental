@@ -10,6 +10,7 @@ import json
 import frappe
 from frappe import _, scrub
 
+from frappe_rental.rental.presets import icons
 from frappe_rental.rental.presets import industries as data
 
 FLAG_FIELDS = {
@@ -80,6 +81,7 @@ def build(row: tuple) -> dict:
 		"deposit_percent": deposit,
 		"clauses": list(arch.get("clauses", [])),
 		"tags": options.get("tags", ""),
+		"icon": icons.icon_for(category, archetype, options.get("icon")),
 		"type": type_doc,
 	}
 
@@ -116,9 +118,45 @@ def catalogue(category: str | None = None, search: str | None = None) -> list[di
 				"unit_word": terms["unit"],
 				"customer_word": terms["customer"],
 				"installed": p["name"] in installed,
+				"icon": p["icon"],
+				"blurb": blurb(p),
 			}
 		)
 	return rows
+
+
+def _unit_word(unit: str) -> str:
+	words = {
+		"Hour": _("hour"),
+		"Day": _("day"),
+		"Week": _("week"),
+		"Month": _("month"),
+		"Night": _("night"),
+		"Use": _("use"),
+	}
+	return words.get(unit, unit.lower())
+
+
+def blurb(preset: dict) -> list[str]:
+	"""Short plain-language lines saying what installing this preset creates, in the user's language (F264)."""
+	t = preset["type"]
+	lines = [
+		_("Items you hand over and take back.") if t["mode"] == "Resource" else _("A service you deliver."),
+		_("Priced per {0}.").format(_unit_word(t["time_unit"])),
+	]
+	if preset["deposit_percent"]:
+		lines.append(_("Deposit of {0}% taken at booking.").format(f"{preset['deposit_percent']:g}"))
+	else:
+		lines.append(_("No deposit."))
+	if t.get("requires_contract"):
+		lines.append(_("A contract is required."))
+	if t["custom_fields"]:
+		lines.append(_("{0} extra details on each item.").format(len(t["custom_fields"])))
+	if t["handover_checklist"]:
+		lines.append(_("A handover checklist of {0} steps.").format(len(t["handover_checklist"])))
+	if preset["clauses"]:
+		lines.append(_("Terms and conditions made of {0} ready clauses.").format(len(preset["clauses"])))
+	return lines
 
 
 def categories() -> list[str]:
