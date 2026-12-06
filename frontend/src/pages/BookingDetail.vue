@@ -57,7 +57,7 @@
       <section class="min-w-0 p-4">
         <template v-if="tab === 'Overview'">
           <div class="mb-5 grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] gap-x-5 gap-y-3">
-            <Field :label="__('Customer')" :value="b.customer_name" />
+            <Field :label="terms.customer || __('Customer')" :value="b.customer_name" />
             <router-link v-if="b.customer" :to="`/customer/${b.customer}`" class="text-ink-blue-3 hover:underline" data-testid="customer-360-link">{{ __('Customer 360') }}</router-link>
             <Field :label="__('Item type')" :value="b.rental_type" />
             <Field :label="__('Location')" :value="b.location" />
@@ -66,9 +66,9 @@
             <Field v-if="b.status === 'Hold'" :label="__('Hold expires')" :value="fmtDate(b.hold_expires_on, true)" />
             <Field :label="__('Source')" :value="b.source" />
           </div>
-          <LinesTable :lines="b.lines" :charges="b.charges" />
+          <LinesTable :lines="b.lines" :charges="b.charges" :unit-word="terms.unit" />
         </template>
-        <LinesTable v-else-if="tab === 'Items'" :lines="b.lines" :charges="b.charges" />
+        <LinesTable v-else-if="tab === 'Items'" :lines="b.lines" :charges="b.charges" :unit-word="terms.unit" />
         <BillingTab v-else-if="tab === 'Billing'" :name="name" />
         <DepositDamageTab v-else-if="tab === 'Deposit & damage'" :name="name" @changed="load" />
         <PaymentPlanTab v-else-if="tab === 'Payment plan'" :name="name" />
@@ -130,6 +130,7 @@ import StayChangesTab from '../components/StayChangesTab.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
 import { fmtDate, fmtMoney, fromNow } from '../lib/format'
+import { useTerms } from '../lib/terms'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
@@ -137,6 +138,7 @@ const TABS = ['Overview', 'Items', 'Billing', 'Deposit & damage', 'Payment plan'
 const router = useRouter()
 const tab = ref('Overview')
 const b = ref(null)
+const { terms, load: loadTypeTerms } = useTerms()
 const error = ref('')
 const busy = ref('')
 
@@ -149,6 +151,7 @@ async function load() {
   error.value = ''
   try {
     b.value = await api('booking.get_detail', { name: props.name })
+    loadTypeTerms(b.value.rental_type)
   } catch (e) {
     error.value = e.messages?.[0] || e.message || __('Could not load booking')
   }
@@ -268,7 +271,7 @@ const LinkList = defineComponent({
 })
 
 const LinesTable = defineComponent({
-  props: { lines: Array, charges: Array },
+  props: { lines: Array, charges: Array, unitWord: String },
   setup: (p) => {
     const th = 'bg-surface-gray-1 px-2.5 py-1.5 text-start text-sm font-medium text-ink-gray-5 whitespace-nowrap'
     const td = 'border-b px-2.5 py-2 text-ink-gray-7 whitespace-nowrap'
@@ -277,7 +280,7 @@ const LinesTable = defineComponent({
       h('div', { class: 'overflow-x-auto' }, [
         h('h3', { class: 'mb-2 font-semibold' }, __('Items')),
         h('table', { class: 'w-full min-w-[560px] border-collapse', 'data-testid': 'lines' }, [
-          h('thead', h('tr', [__('Item'), __('Unit'), __('Qty'), __('Basis'), __('Rate'), __('Amount')].map((t, i) => h('th', { class: th + (i === 2 || i > 3 ? num : '') }, t)))),
+          h('thead', h('tr', [p.unitWord || __('Item'), __('Unit'), __('Qty'), __('Basis'), __('Rate'), __('Amount')].map((t, i) => h('th', { class: th + (i === 2 || i > 3 ? num : '') }, t)))),
           h('tbody', [
             ...p.lines.map((l) =>
               h('tr', [

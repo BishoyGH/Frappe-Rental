@@ -3,6 +3,10 @@
 ``python scripts/extract_messages.py`` prints them, one per line, as JSON-escaped text.
 ``python scripts/extract_messages.py --check ar`` exits 1 if a customer-facing string has no translation in
 ``frappe_rental/translations/ar.csv`` (customer-facing: public site, booking flow, portal, contracts).
+``--check-all ar`` (F261) covers every string of the app, staff screens, errors and emails included: it fails
+on a string that has no translation and is not in ``scripts/ar_baseline.txt``, the list of older strings still
+to translate. New strings therefore need an Arabic line in the same change. ``--update-baseline ar`` rewrites
+the baseline (run it only to shrink it after translating; a string never goes into it to dodge the check).
 """
 
 import csv
@@ -66,7 +70,32 @@ def translated(lang: str) -> set[str]:
 		return {row[0] for row in csv.reader(f) if len(row) >= 2 and row[1].strip()}
 
 
+BASELINE = ROOT / "scripts" / "ar_baseline.txt"
+
+
+def baseline() -> set[str]:
+	if not BASELINE.exists():
+		return set()
+	return {json.loads(line) for line in BASELINE.read_text(encoding="utf-8").splitlines() if line.strip()}
+
+
 if __name__ == "__main__":
+	if "--update-baseline" in sys.argv:
+		lang = sys.argv[sys.argv.index("--update-baseline") + 1]
+		todo = sorted(messages() - translated(lang))
+		BASELINE.write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in todo), encoding="utf-8")
+		print(f"{len(todo)} strings in the baseline", file=sys.stderr)
+		sys.exit(0)
+	if "--check-all" in sys.argv:
+		lang = sys.argv[sys.argv.index("--check-all") + 1]
+		missing = sorted(messages() - translated(lang) - baseline())
+		for m in missing:
+			print(json.dumps(m, ensure_ascii=False))
+		print(
+			f"{len(missing)} new strings without {lang} translation (baseline: {len(baseline())} older ones)",
+			file=sys.stderr,
+		)
+		sys.exit(1 if missing else 0)
 	if "--check" in sys.argv:
 		lang = sys.argv[sys.argv.index("--check") + 1]
 		missing = sorted(messages(only_customer=True) - translated(lang))
