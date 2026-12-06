@@ -69,6 +69,7 @@ def setup() -> None:
 	_batch_s()
 	_batch_t()
 	_batch_w()
+	_batch_x()
 	frappe.db.commit()
 
 
@@ -252,3 +253,96 @@ def _batch_w() -> None:
 		doc = make_contract(visit_frequency="Quarterly")
 		contracts.send_for_signature(doc)
 		contracts.activate(doc, "Jane")
+
+
+def _batch_x() -> None:
+	"""Timesheets (F251 to F258): a provider booking with billed hours and an allowance, one entry waiting
+	for approval and one never billed, so the time entry tabs, the Today board alert and the portal have rows."""
+	from frappe_rental.services import contracts, provider, time_entry, timesheets
+	from frappe_rental.tests.test_contracts import make_contract
+
+	if frappe.db.exists("Rental Unit", {"unit_name": "E2E Photographer"}):
+		return
+	company = frappe.db.get_single_value("Rental Settings", "default_company") or ensure_setup_complete()
+	currency = frappe.db.get_value("Company", company, "default_currency")
+	frappe.get_doc(
+		{
+			"doctype": "Rental Rate Card",
+			"card_name": "E2E Hourly",
+			"currency": currency,
+			"rates": [{"time_unit": "Hour", "rate": 60}],
+		}
+	).insert()
+	frappe.get_doc(
+		{
+			"doctype": "Rental Type",
+			"type_name": "E2E Shoot",
+			"mode": "Resource",
+			"time_unit": "Hour",
+			"requires_hold": 0,
+		}
+	).insert()
+	item = frappe.get_doc(
+		{
+			"doctype": "Rental Item",
+			"item_name": "E2E Photo shoot",
+			"rental_type": "E2E Shoot",
+			"rate_card": "E2E Hourly",
+		}
+	).insert()
+	unit = frappe.get_doc(
+		{
+			"doctype": "Rental Unit",
+			"unit_name": "E2E Photographer",
+			"rental_item": item.name,
+			"unit_type": "Provider",
+		}
+	).insert()
+	customer = frappe.db.get_value("Customer", {"customer_name": "Robin Returning"}) or CUSTOMER
+	settings = frappe.get_single("Rental Settings")
+	settings.set("timesheet_rates", [{"provider": unit.name, "hourly_rate": 70, "overtime_after_hours": 8}])
+	settings.save()
+	contract = make_contract(
+		customer=customer,
+		start_date="2028-01-01",
+		end_date="2028-12-31",
+		allocations=[{"allocation_type": "Provider time", "capacity": 4, "exclusive": 0}],
+	)
+	contracts.send_for_signature(contract)
+	contracts.activate(contract, "Jane")
+	contract.reload()
+	booking = frappe.get_doc(
+		{
+			"doctype": "Rental Booking",
+			"customer": customer,
+			"rental_type": "E2E Shoot",
+			"company": company,
+			"from_datetime": "2028-06-05 09:00:00",
+			"to_datetime": "2028-06-05 13:00:00",
+			"rental_contract": contract.name,
+			"contract_allocation": contract.allocations[0].name,
+			"lines": [{"rental_item": item.name, "rental_unit": unit.name, "qty": 1}],
+		}
+	).insert()
+	booking.submit()
+	time_entry.log(booking.name, hours=3, day="2028-06-05", note="Portraits")
+	time_entry.log(booking.name, hours=2, day="2028-06-06", note="Editing and delivery")
+	project = provider.ensure_project(booking)
+	row = {"project": project, "hours": 1.5, "is_billable": 1, "billing_hours": 1.5, "billing_rate": 70}
+	frappe.get_doc(
+		{
+			"doctype": "Timesheet",
+			"company": company,
+			"note": "Second location",
+			"rental_approval": "Pending",
+			"time_logs": [{**row, "from_time": "2028-06-07 09:00:00"}],
+		}
+	).insert()
+	old = frappe.utils.add_days(frappe.utils.nowdate(), -10)
+	stale = frappe.get_doc(
+		{"doctype": "Timesheet", "company": company, "time_logs": [{**row, "from_time": f"{old} 09:00:00"}]}
+	).insert()
+	stale.submit()
+	frappe.db.delete("Rental Billable Event", {"source_name": stale.name})
+	frappe.db.set_value("Timesheet", stale.name, "rental_billed", 0)
+	assert timesheets.unbilled()

@@ -58,6 +58,14 @@
         </div>
       </section>
 
+      <section v-if="b.hours?.length" class="mt-4" data-testid="mb-hours">
+        <h2 class="mb-2 font-semibold">{{ __('Hours worked') }}</h2>
+        <div v-for="(h, i) in b.hours" :key="i" class="flex flex-wrap justify-between gap-2 border-b py-1.5" data-testid="mb-hours-row">
+          <span>{{ fmtDate(h.event_date) }} · {{ h.provider_name || '-' }}</span>
+          <span>{{ h.hours }} {{ __('h') }} × {{ fmtMoney(h.hourly_rate, h.currency || b.currency) }} = <b>{{ fmtMoney(h.amount, h.currency || b.currency) }}</b></span>
+        </div>
+      </section>
+
       <section v-if="b.documents.length" class="mt-4">
         <h2 class="mb-2 font-semibold">{{ __('Documents') }}</h2>
         <a v-for="d in b.documents" :key="d.ref" :href="downloadUrl(d)" class="me-4 text-ink-blue-3 hover:underline" data-testid="mb-doc">{{ d.label }}</a>
@@ -142,7 +150,7 @@ import BookingMessages from '../components/BookingMessages.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import TimeRequests from '../components/TimeRequests.vue'
 import { api } from '../lib/api'
-import { fmtDate } from '../lib/format'
+import { fmtDate, fmtMoney } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })

@@ -36,6 +36,17 @@
         <div v-for="a in c.allocations" :key="a.name" class="border-b py-1.5">{{ a.rental_unit || a.rental_item }} · {{ fmtDate(a.from_date) }} → {{ fmtDate(a.to_date) }}</div>
       </section>
 
+      <section v-if="c.hour_pools?.length || c.hours?.length" class="mb-4" data-testid="mc-hours">
+        <h2 class="mb-2 font-semibold">{{ __('Hours') }}</h2>
+        <div v-for="p in c.hour_pools" :key="p.name" class="border-b py-1.5" data-testid="mc-pool">
+          {{ __('Allowance') }}: {{ p.hours_logged }} / {{ p.capacity }} {{ __('h') }} · {{ __('left') }} <b>{{ p.remaining }}</b>
+        </div>
+        <div v-for="(h, i) in c.hours" :key="i" class="flex flex-wrap justify-between gap-2 border-b py-1.5" data-testid="mc-hours-row">
+          <span>{{ fmtDate(h.event_date) }} · {{ h.provider_name || '-' }}</span>
+          <span>{{ h.hours }} {{ __('h') }} × {{ fmtMoney(h.hourly_rate, h.currency) }} = <b>{{ fmtMoney(h.amount, h.currency) }}</b></span>
+        </div>
+      </section>
+
       <section v-if="c.can_request_service || c.visits.length" class="mb-4" data-testid="mc-visits">
         <h2 class="mb-2 font-semibold">{{ __('Visits and service') }}</h2>
         <div v-for="(v, i) in c.visits" :key="i" class="flex items-center justify-between border-b py-1.5">
@@ -59,7 +70,7 @@ import { onMounted, ref } from 'vue'
 import SignaturePad from '../components/SignaturePad.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { api } from '../lib/api'
-import { fmtDate } from '../lib/format'
+import { fmtDate, fmtMoney } from '../lib/format'
 import { __ } from '../lib/translate'
 
 const props = defineProps({ name: { type: String, required: true } })
