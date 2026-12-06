@@ -417,4 +417,60 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 - [ ] **F267** Church and community presets (AC5). (M) About 85 presets for halls, equipment, trips, retreat houses, loans, memberships and subscriptions, free or donation pricing, committee approval through existing approvals, Coptic season blocks. Rentals and subscriptions only: no member records, tithes, attendance or sacrament registers.
 - [ ] **F268** Localised variants of existing presets for Egypt (AC5). (S) About 20 of the 158, with local terms and clauses in Arabic.
 
+- [ ] **F269** Meter per unit. (M) Rental Meter (unit, kind, unit of measure, start value, rollover limit); handover and API readings link to it; reading history.
+
+- [ ] **F270** Contract allowance pooled across the period. (L) Monthly, quarterly or yearly allowance per contract (per unit or pooled over all units), carry-over and expiry rule; replaces the per-booking-only count where the contract says so.
+
+- [ ] **F271** Overage billing from meters. (M) Billable Event per period for use above the allowance; tiered rates; minimum charge; invoice line shows start, end, allowance, extra.
+
+- [ ] **F272** Periodic readings and reminders. (M) Reading schedule per contract, portal and mobile entry, missed-reading alert, estimated reading flag with true-up.
+
+- [ ] **F273** Meter swap, reset and rollover. (S) Replace or reset a meter without losing history; rollover on a full dial; reading sanity checks (lower than last, jump too large) go to approval.
+
+- [ ] **F274** Meters screen and usage report. (M) Staff page and portal view with usage against allowance, near-limit alert, Meter usage script report.
+
+- [ ] **F275** Security preset and terms. (M) Preset with the official titles above, service types (fixed post, patrol, escort, event security), per-language names.
+
+- [ ] **F276** Guard register and licences. (M) Each guard with licence, training certificate, medical, expiry alerts; cannot be rostered when expired.
+
+- [ ] **F277** Posts (client sites). (M) Post per site with required headcount per shift, equipment, instructions; links to contract sites (F236).
+
+- [ ] **F278** Shift roster. (L) 8 and 12 hour patterns, rotations, weekly rest, cover for absence, replacement guard, conflict and overtime check.
+
+- [ ] **F279** Attendance and handover of post. (M) Check-in and out, late and absent flags, post log, incident entry; reuses the time entry and offline queue.
+
+- [ ] **F280** Billing per guard, per shift or per hour. (L) Rates by post and shift, night and holiday premium, overtime, billed through the timesheet path.
+
+- [ ] **F281** Minimum coverage and shortfall credit. (M) Contract promises headcount; unfilled shifts create a credit or penalty line.
+
+- [ ] **F282** Incident reports. (M) Photo, severity, client notification, portal view for the client.
+
+- [ ] **F283** Security equipment issue. (S) Radios, uniforms, torches issued to guards and returned, through handovers.
+
+- [ ] **F284** Security reports and dashboard. (M) See section E.
+
+- [ ] **F285** Cleaning preset and terms. (S) Titles above, service types, per-language names.
+
+- [ ] **F286** Cleaning crews and sites. (M) Crew with members and supervisor, site list per contract, area in square metres.
+
+- [ ] **F287** Recurring visit schedule. (M) Daily, weekly, monthly patterns per site; missed-visit alert; makes housekeeping tasks (F226 checklists) per visit.
+
+- [ ] **F288** Supplies and machines used. (M) Consumables and machine hours per visit through parts (F258) and meters (A).
+
+- [ ] **F289** Client quality score. (S) Client or staff rates each visit, score trend, complaint link to Customer issues (F086).
+
+- [ ] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs.
+
+- [ ] **F291** Report pack engine. (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
+
+- [ ] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A.
+
+- [ ] **F293** Packs for the biggest existing niches. (L) Vehicles, equipment, halls and events, housing and stays, tools; about 5 reports and 4 KPI cards each.
+
+- [ ] **F294** Pack for each remaining preset group. (L) Generic pack by archetype so every installed preset has at least utilisation, revenue, overdue and customer reports.
+
+- [ ] **F295** Arabic strings and icons for the packs (S) through F261 and F264.
+
+- [ ] **F296** Screens and e2e spec per group (S).
+
 > F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.
