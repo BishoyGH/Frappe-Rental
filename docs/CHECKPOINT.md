@@ -16,6 +16,7 @@ Last updated 2026-12-04 (batch R: F013, F053, F054, F196 and screens for F233, F
 - **Batch Z, field and offline (8):** F108, F159, F166, F167, F079, F212, F215, F138. F108 then F159 (offline handover reuses the retry queue). F138 is the large one; put it last and cut scope if needed.
 - **Batch AA, platform and performance (8):** F148, F149, F208, F181, F184, F183, F185, F178. F149 before F208 (contract tests use the OpenAPI spec); F148 feeds F149. F183 is large: needs a migration patch and a test on both versions.
 - **Batch AB, quality and polish (9):** F191, F195, F197, F202, F203, F205, F206, F217, F180. Mostly tests, audits and tooling; F180 and F203 add CI jobs, so keep them optional or scheduled to protect CI time. F217 last (screens come from the finished app).
+- **Batch AC, Egypt market, Arabic and calendars (F259 to F268, approved 2026-12-06; spec in `docs/EGYPT_PRESETS.md`):** order AC1 F259, F260; AC2 F261, F262; AC3 F263, F264 (icons and plain explanations for every category and preset); AC4 F265, F266 (data batches); AC5 F267, F268. Roughly 5 to 6 threads after Y, Z, AA, AB. Numerals both, switchable in Settings; churches only through rentals and subscriptions.
 
 Rules: fresh thread per batch, one at a time; docs-only commits skip CI; status post after every 5 finished threads; screenshots into `/mnt/project-files/screens/` for every new screen. Carry-over from the deferred list above can ride along with the batch that touches the same area.
 
