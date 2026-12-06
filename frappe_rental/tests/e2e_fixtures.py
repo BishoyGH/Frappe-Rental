@@ -304,7 +304,7 @@ def _batch_x() -> None:
 	settings.save()
 	contract = make_contract(
 		customer=customer,
-		start_date="2028-01-01",
+		start_date="2020-01-01",  # oldest, so other specs that open the first listed contract still get theirs
 		end_date="2028-12-31",
 		allocations=[{"allocation_type": "Provider time", "capacity": 4, "exclusive": 0}],
 	)

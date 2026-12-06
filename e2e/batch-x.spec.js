@@ -74,7 +74,7 @@ test('customer sees the hours worked on a booking and a contract', async ({ brow
   await expect(page.getByTestId('mb-hours-row').first()).toBeVisible()
   await shot(page, 'my-booking-hours-f257')
   await page.goto('/rental/my-contracts')
-  await page.locator('a[href*="/rental/my-contracts/"]').first().click()
+  await page.locator('a[href*="/rental/my-contracts/"]').last().click() // the oldest: ours
   await expect(page.getByTestId('mc-pool')).toBeVisible()
   await shot(page, 'my-contract-hours-f257')
   await context.close()
