@@ -361,7 +361,7 @@ Carpet Washing|تنظيف سجاد|su
 Water Tank Cleaning|تنظيف خزانات|su|Visit
 Guarding Service|حراسة|sh|Guard
 Security Service|أمن|sh|Guard
-CCTV Camera Rental|تصوير مراقبة|lm|Camera
+CCTV Cameras for Lease|تصوير مراقبة|lm|Camera
 Internet Subscription|إنترنت واشتراك|sb|Plan
 Bottled Water Subscription|اشتراك مياه معبأة|sb|Plan
 Gas Cylinder Subscription|اشتراك غاز|sb|Plan
