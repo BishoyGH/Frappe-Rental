@@ -23,6 +23,9 @@ CATEGORY_ICONS = {
 	"Spaces": "door-open",
 	"Sports and Outdoor": "trophy",
 	"Vehicles": "car",
+	"Tourism": "ship",
+	"Education and Kids": "landmark",
+	"Community": "hand-helping",
 }
 
 ARCHETYPE_ICONS = {

@@ -1415,3 +1415,21 @@ INDUSTRIES = [
 ]
 
 TERMS = ("unit", "customer", "period")
+
+
+def _egypt():
+	"""Egypt market presets (F265 to F267): one data row each, see `egypt.py`."""
+	from frappe_rental.rental.presets import egypt
+
+	taken = {egypt.key(r[0]) for r in INDUSTRIES}
+	out = []
+	for en, _ar, category, archetype, unit in egypt.rows(taken):
+		dunit, customer = egypt.DEFAULT_WORDS[archetype]
+		options = {"unit": unit or dunit, "customer": customer}
+		if category == "Community":
+			options["deposit"] = 0  # free or donation based, no deposit by default
+		out.append(_i(en, category, archetype, "", **options))
+	return out
+
+
+INDUSTRIES += _egypt()
