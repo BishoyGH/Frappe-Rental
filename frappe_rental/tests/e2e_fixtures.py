@@ -73,6 +73,7 @@ def setup() -> None:
 	_batch_y()
 	_batch_aa()
 	_meters()
+	_guarding()
 	frappe.db.commit()
 
 
@@ -541,3 +542,49 @@ def _meters() -> None:
 	metering.record(booking.name, unit, 1000, "API", add_days(now, -1))
 	metering.record(booking.name, unit, 1130, "API", now)
 	metering.record(booking.name, unit, 900, "API", now)  # lower than the last one: waits for review
+
+
+def _guarding() -> None:
+	"""Security guarding (F275 to F283): three guards (one with an expired medical), a post with a roster for today,
+	and an incident shared with the customer of the metered contract."""
+	from frappe.utils import add_days, nowdate
+
+	from frappe_rental.services import guarding
+
+	if frappe.db.exists("Rental Post", {"post_name": "E2E Tower"}):
+		return
+	customer = frappe.db.get_value("Customer", {"customer_name": "Robin Returning"}) or CUSTOMER
+	contract = frappe.db.get_value("Rental Contract", {"customer": customer, "allowance_period": "Monthly"})
+	far = add_days(nowdate(), 365)
+	for name, medical in (
+		("E2E Guard Amal", far),
+		("E2E Guard Basem", far),
+		("E2E Guard Cairo", add_days(nowdate(), -3)),
+	):
+		frappe.get_doc(
+			{
+				"doctype": "Rental Guard",
+				"guard_name": name,
+				"licence_no": "LIC-" + name[-4:],
+				"licence_expiry": far,
+				"training_expiry": far,
+				"medical_expiry": medical,
+			}
+		).insert()
+	post = frappe.get_doc(
+		{
+			"doctype": "Rental Post",
+			"post_name": "E2E Tower",
+			"customer": customer,
+			"contract": contract,
+			"day_headcount": 2,
+			"night_headcount": 1,
+			"instructions": "Main gate and car park. Log every visitor.",
+		}
+	).insert()
+	guarding.generate(post.name, nowdate(), 1)
+	guarding.issue_equipment(
+		frappe.db.get_value("Rental Guard", {"guard_name": "E2E Guard Amal"}), "Radio", 1, "R-1"
+	)
+	incident = guarding.report_incident(post.name, "Car park barrier forced open at night", "High")
+	guarding.share_with_client(incident)

@@ -53,6 +53,9 @@ EVENTS = (
 	"booking_message_received",
 	"meter_near_limit",
 	"meter_reading_missed",
+	"guard_licence_expiring",
+	"guard_absent",
+	"incident_reported",
 )
 
 

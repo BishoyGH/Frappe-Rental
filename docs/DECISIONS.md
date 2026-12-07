@@ -148,3 +148,9 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 - Storybook builds with its own Vite config (no frappe proxy or build output), with the prop-table generator removed because it fails on frappe-ui's ListView.
 - A placeholder counts as a name for text and date fields in the accessibility lint, but never for selects.
 - Dev container and ZAP workflow were written without being able to run Docker in the sandbox; first CI or local run is the check.
+
+## Security guarding rules (F275 to F283, 2026-12-07)
+- A guard is rostered only while Active with licence, training certificate and medical certificate all valid on the shift date (Law 86/2015: trained and medically fit). Missing dates count as invalid.
+- Roster limits are constants in `services/guarding.py`: 8 hours rest between shifts of one guard, one rest day in any seven days. Weekly hours above 48 are shown as overtime and not blocked, because overtime is lawful when paid. Change the constants once the executive regulations are confirmed.
+- A replacement is a new shift linked to the absent guard; the original shift is kept as Absent so attendance and billing see both.
+- An incident is visible to the client only after staff share it (`client_notified`).

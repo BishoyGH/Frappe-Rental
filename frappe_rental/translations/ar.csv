@@ -817,3 +817,106 @@ Meter readings,قراءات العدادات
 "Read the meters on this visit. Hours are billed from the time entry and extra use from the readings, never both.","اقرأ العدادات في هذه الزيارة. تُحاسب الساعات من تسجيل الوقت والاستهلاك الزائد من القراءات، ولا يُحاسب الاثنان معاً."
 Meter {0} is not on a live booking of this contract,العداد {0} ليس على حجز قائم في هذا العقد
 With time entry,مع تسجيل وقت
+A shift that was worked cannot be cancelled,لا يمكن إلغاء وردية تم العمل فيها
+A {0} hour post has no {1} shift,موقع الحراسة {0} ساعة ليس فيه وردية {1}
+Add guard,إضافة فرد حراسة
+Add post,إضافة موقع
+Assign,تعيين
+Build roster,عمل الجدول
+Certificates ending soon,شهادات قاربت على الانتهاء
+Check in,تسجيل حضور
+Check in before checking out,سجّل الحضور قبل الانصراف
+Check out,تسجيل انصراف
+Checked in,تم تسجيل الحضور
+Checked out,تم تسجيل الانصراف
+Choose a different guard,اختر فرد حراسة آخر
+Choose a guard,اختر فرد حراسة
+Choose a post,اختر موقعًا
+Choose between 1 and 62 days,اختر من يوم واحد إلى 62 يومًا
+Day,نهاري
+Equipment,العهدة
+Equipment issued,تم تسليم العهدة
+Equipment returned,تم استلام العهدة
+"Fill a post for several days at once. Guards with a valid licence are taken in turn, nobody works two shifts at the same time or seven days running. Run it again any time: only empty slots are added.",املأ جدول موقع لعدة أيام مرة واحدة. بيتم اختيار أفراد الحراسة اللي ترخيصهم ساري بالدور، ومفيش حد بيشتغل وردية على وردية ولا سبعة أيام ورا بعض. تقدر تعيد التشغيل في أي وقت: بيتضاف الخانات الفاضية بس.
+Guard added,تمت إضافة فرد الحراسة
+Guard certificate expiring: {0},شهادة فرد حراسة قاربت على الانتهاء: {0}
+Guard changed,تم تغيير فرد الحراسة
+Guard did not check in: shift {0},فرد الحراسة لم يسجل حضوره: الوردية {0}
+Guard not found,فرد الحراسة غير موجود
+Guarding,الحراسة
+Guards,أفراد الحراسة
+Guards per day shift,عدد الأفراد في الوردية النهارية
+Guards per night shift,عدد الأفراد في الوردية الليلية
+Incident reported,تم تسجيل الحادث
+Incidents,الحوادث
+It cannot come back before it was issued,لا يمكن إرجاعها قبل تاريخ تسليمها
+Licence,الترخيص
+Licence expires,انتهاء الترخيص
+Lost,مفقودة
+Medical fitness,اللياقة الطبية
+Medical fitness expires,انتهاء اللياقة الطبية
+No incidents.,لا توجد حوادث.
+No posts yet. Add one in the Posts tab.,لا توجد مواقع بعد. أضف موقعًا من تبويب المواقع.
+Nobody yet,لم يُعيَّن أحد
+Only an active guard can be issued equipment,لا تُسلَّم العهدة إلا لفرد حراسة ساري
+Overtime this week,ساعات إضافية هذا الأسبوع
+Post,الموقع
+Post added,تمت إضافة الموقع
+Post instructions,تعليمات الموقع
+Post log,سجل الموقع
+Posts,المواقع
+Quantity must be at least 1,الكمية لا تقل عن 1
+"Radio, uniform, torch",جهاز لاسلكي، زي، كشاف
+Replace,استبدال
+Report,تسجيل
+Roster,الجدول
+Rotate guards,تدوير الأفراد
+Say what happened,اكتب ما حدث
+"Security guarding: who stands at which post, shift by shift. Add your guards with their licence dates, add the posts you guard, then build the roster. Check-in works offline and is sent when the phone is back online.",حراسة المنشآت: مين واقف في أي موقع وفي أي وردية. أضف أفراد الحراسة بتواريخ تراخيصهم، وأضف المواقع اللي بتحرسها، وبعدين اعمل الجدول. تسجيل الحضور بيشتغل من غير إنترنت وبيتبعت أول ما الموبايل يرجع أونلاين.
+Security incident reported: {0},تم تسجيل حادث أمني: {0}
+Security incidents,الحوادث الأمنية
+Serial number,الرقم المسلسل
+Severity,الخطورة
+Share with client,مشاركة مع العميل
+Shared with the client,تمت المشاركة مع العميل
+Shift length (hours),مدة الوردية (ساعات)
+Short by,عجز
+The contract belongs to another customer,العقد يخص عميلًا آخر
+The guard is {0},حالة فرد الحراسة: {0}
+The number of guards cannot be negative,عدد الأفراد لا يمكن أن يكون سالبًا
+The post has no customer to share this with,الموقع ليس له عميل للمشاركة معه
+The post is closed,الموقع مغلق
+The shift belongs to another post,الوردية تخص موقعًا آخر
+This shift has no guard to check in,لا يوجد فرد حراسة لتسجيل حضوره في هذه الوردية
+This shift is already {0},هذه الوردية حالتها بالفعل {0}
+Too early. Check in from {0} minutes before the shift.,الوقت مبكر. سجّل الحضور قبل الوردية بـ {0} دقيقة.
+Training certificate,شهادة التدريب
+Training certificate expires,انتهاء شهادة التدريب
+Unknown condition,حالة غير معروفة
+Unknown severity,درجة خطورة غير معروفة
+What happened,ماذا حدث
+covering,بديل عن
+hour shifts,ساعة للوردية
+hours,ساعات
+min late,دقيقة تأخير
+shifts added,وردية تمت إضافتها
+still need a guard,ما زالت تحتاج فرد حراسة
+{0} cannot be rostered: {1},{0} لا يمكن وضعه في الجدول: {1}
+{0} expired on {1},{0} انتهى في {1}
+{0} has no date,{0} بدون تاريخ
+"{0} is on shift {1} at that time or has less than {2} hours of rest",{0} في الوردية {1} في نفس الوقت أو راحته أقل من {2} ساعات
+{0} still holds equipment. Take it back first.,{0} ما زال معه عهدة. استلمها أولًا.
+{0} would have no rest day in the week of {1},{0} لن يكون له يوم راحة في الأسبوع الذي يبدأ {1}
+{0} {1} is already issued,{0} {1} مُسلَّم بالفعل
+Absent,غائب
+Evening,مسائي
+Night,ليلي
+Left,ترك العمل
+Guard,فرد حراسة
+Shift leader,قائد وردية
+Supervisor,مشرف أمن
+Low,منخفضة
+Medium,متوسطة
+High,عالية
+Critical,حرجة
+Photo,صورة
