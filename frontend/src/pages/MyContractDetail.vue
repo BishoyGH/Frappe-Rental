@@ -47,6 +47,27 @@
         </div>
       </section>
 
+      <section v-if="c.meters" class="mb-4" data-testid="mc-meters">
+        <h2 class="mb-2 font-semibold">{{ __('Meter use') }}</h2>
+        <div v-if="c.meters.usage" class="mb-2" data-testid="mc-usage">
+          <div class="flex justify-between text-sm">
+            <span>{{ fmtDate(c.meters.usage.start) }} → {{ fmtDate(c.meters.usage.end) }}</span>
+            <span>{{ c.meters.usage.used }} / {{ c.meters.usage.allowance }} {{ c.meters.usage.meter_unit }}</span>
+          </div>
+          <div class="mt-1 h-2 overflow-hidden rounded bg-surface-gray-2" role="progressbar" :aria-valuenow="c.meters.usage.percent" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-2" :class="c.meters.usage.near_limit ? 'bg-red-500' : 'bg-green-600'" :style="{ width: Math.min(c.meters.usage.percent, 100) + '%' }" />
+          </div>
+          <p v-if="c.meters.usage.extra > 0" class="mt-1 text-sm text-red-700" data-testid="mc-extra">{{ __('Above the allowance by') }} {{ c.meters.usage.extra }} {{ c.meters.usage.meter_unit }}</p>
+          <p v-else-if="c.meters.usage.near_limit" class="mt-1 text-sm text-red-700">{{ __('You are close to your allowance.') }}</p>
+        </div>
+        <div v-for="m in c.meters.meters" :key="m.name" class="flex flex-wrap items-end gap-2 border-b py-1.5" data-testid="mc-meter">
+          <span class="flex-1">{{ m.meter_label || m.name }} · {{ m.rental_unit }}<span class="block text-sm text-ink-gray-5">{{ __('Last reading') }}: {{ m.last_reading ?? '-' }} {{ m.meter_unit }}</span></span>
+          <FormControl v-model="readings[m.name]" type="number" :placeholder="__('New reading')" data-testid="mc-reading" />
+          <Button :label="__('Send reading')" :loading="busy" data-testid="mc-send-reading" @click="sendReading(m)" />
+        </div>
+        <p v-if="c.meters.reading_frequency" class="mt-1 text-sm text-ink-gray-5">{{ __('Please send a reading') }} {{ __(c.meters.reading_frequency).toLowerCase() }}.</p>
+      </section>
+
       <section v-if="c.can_request_service || c.visits.length" class="mb-4" data-testid="mc-visits">
         <h2 class="mb-2 font-semibold">{{ __('Visits and service') }}</h2>
         <div v-for="(v, i) in c.visits" :key="i" class="flex items-center justify-between border-b py-1.5">
@@ -98,6 +119,18 @@ async function run(fn, done) {
   } finally {
     busy.value = false
   }
+}
+const readings = ref({})
+const sendReading = async (m) => {
+  let pending = false
+  await run(async () => {
+    if (readings.value[m.name] === undefined || readings.value[m.name] === '') throw new Error(__('Enter the meter reading'))
+    const r = await api('metering.my_add_reading', { contract: props.name, meter: m.name, reading: readings.value[m.name] })
+    pending = r.review_status === 'Pending'
+    readings.value[m.name] = ''
+    await load()
+  }, __('Thank you. Your reading is recorded.'))
+  if (pending) message.value = __('Thank you. We will check this reading before it counts.')
 }
 const load = async () => (c.value = await api('contract.my_contract', { name: props.name }))
 const sign = () =>

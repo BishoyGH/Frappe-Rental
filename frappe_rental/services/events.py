@@ -51,6 +51,8 @@ EVENTS = (
 	"time_request_made",
 	"time_request_decided",
 	"booking_message_received",
+	"meter_near_limit",
+	"meter_reading_missed",
 )
 
 

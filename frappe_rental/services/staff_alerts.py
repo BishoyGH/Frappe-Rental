@@ -19,6 +19,8 @@ ALERT_EVENTS = (
 	"contract_notice",
 	"unit_document_expiring",
 	"issue_reported",
+	"meter_near_limit",
+	"meter_reading_missed",
 )
 
 REFERENCES = (
@@ -45,6 +47,9 @@ DEFAULT_RULES = (
 	("unit_document_expiring", "Rental Agent"),
 	("issue_reported", "Rental Manager"),
 	("issue_reported", "Rental Agent"),
+	("meter_near_limit", "Rental Manager"),
+	("meter_reading_missed", "Rental Manager"),
+	("meter_reading_missed", "Rental Agent"),
 )
 
 
@@ -59,6 +64,8 @@ def subject(event: str, log) -> str:
 		"contract_notice": _("Contract notice period started: {0}"),
 		"unit_document_expiring": _("Unit document expiring: {0}"),
 		"issue_reported": _("Issue reported by a customer: {0}"),
+		"meter_near_limit": _("Contract {0} is near its meter allowance"),
+		"meter_reading_missed": _("Meter reading overdue on contract {0}"),
 	}[event].format(ref)
 
 

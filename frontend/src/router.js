@@ -41,6 +41,7 @@ const built = {
   TimeRequests: () => import('./pages/TimeRequestsPage.vue'),
   StaffLoad: () => import('./pages/StaffLoadPage.vue'),
   RateRules: () => import('./pages/RateRulesPage.vue'),
+  Meters: () => import('./pages/MetersPage.vue'),
   SpareParts: () => import('./pages/SparePartsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
   DemandPricing: () => import('./pages/DemandPricingPage.vue'),

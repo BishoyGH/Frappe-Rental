@@ -48,6 +48,12 @@ MATRIX = {
 		"Rental Manager": "rwc",
 		"Rental Agent": "r",
 	},
+	"Rental Meter": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
 	"Rental Meter Reading": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
