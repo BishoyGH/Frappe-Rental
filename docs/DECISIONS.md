@@ -86,7 +86,7 @@ Deposits move by **Journal Entry**, not Payment Entry. A Payment Entry for a Cus
 - Endpoints stay whitelisted methods under `frappe_rental.api.*` (PLAN section 8); the OpenAPI file documents them by hand, since Frappe does not generate one.
 - Idempotency keys live in Redis for 24 hours, scoped by user, method and key; a reused key with other arguments returns 409. No new doctype: a lost key only means a retry runs again.
 - Rate limits use `frappe.rate_limiter.rate_limit` (same signature on v15 and v16), 60 create calls per minute per IP.
-- Payments go through ERPNext Payment Request (`compat.erpnext.make_payment_request`); the gateway's callback is handled by ERPNext and the gateway app, so there is no rental callback endpoint.
+- Payments go through ERPNext Payment Request (`compat.erpnext.make_payment_request`); ERPNext completes it, so there is no rental callback endpoint.
 
 ## T35: customer booking flow runs ERPNext side effects as Administrator
 Customers (Website Users) have no desk permissions on Rental Booking, Sales Order or Contract, and ERPNext
@@ -97,13 +97,10 @@ user afterwards. Guest sign-up refuses an email that already has an account, so 
 else by typing their address. The flow lives in the staff SPA bundle as public routes rather than a second
 bundle, to keep one build.
 
-## T36: online payments through hosted checkout and signed webhooks
-Payments use the provider's hosted checkout page (Stripe Checkout first), so card data never reaches the
-site. Each attempt is a Rental Payment row with the provider session id (unique). Only a verified webhook
-marks a row Paid and posts accounting: deposits through `deposits.collect`, balances as an ERPNext Payment
-Entry against the booking's invoice. Paid is final, so replays and late duplicates post nothing. Retrying
-after a failure creates a new attempt. ERPNext's own Payment Request path (`api.payment.create_request`)
-stays for sites that already use a payment gateway app.
+## T36: payments
+Deposits and balances are recorded by staff (deposits through `deposits.collect`, balances as an ERPNext
+Payment Entry against the booking's invoice). ERPNext's own Payment Request path (`api.payment.create_request`)
+is available for requesting a payment.
 
 ## Timesheets (batch X, F251 to F258)
 - Draw-down pool: submitted Timesheet hours on a contract's rental project take from the live Provider-time allocation (the booking's own row first), tracked in `Rental Contract Allocation.hours_logged`. It is separate from `capacity_used`, which call-off bookings fill with booked hours, so a visit is not counted twice and the manager sees booked and worked hours apart. Overage hours are billed through the rate rules.
@@ -140,7 +137,7 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 - Fuzzy search (F184) keeps its index in worker memory (rebuilt at most every 30 s per DocType) and returns names only; results are re-read through `get_list`, so permissions apply.
 - Archive (F183): a booking moves only if nothing outside the allowed Rental records links to it, found from DocType metadata, so ERPNext links (invoices, orders, projects) keep it live. Deferred: archiving together with invoices. Naming series counters are kept after a delete so numbers are never reused and restore cannot clash.
 - Perf budget (F185) runs in its own workflow (weekly, manual, or label `perf`) to protect CI minutes; limits are about 5 times the local numbers at 50,000 busy rows.
-- Secrets (F178): the helper never reads or returns secret values; it records when a Password field is saved with a new value and reports age. Rotating a gateway key at the gateway is the user's step.
+- Secrets (F178): the helper never reads or returns secret values; it records when a Password field is saved with a new value and reports age.
 
 ## 2026-12-06: batch AB tooling choices
 - Property tests use Hypothesis as a test-only dependency installed by CI and the local bench script, not listed in `pyproject.toml` (it is not a runtime need); the module skips itself when missing.
@@ -160,9 +157,9 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 The owner asked for the best choices for the app. These are the defaults; each can be changed later without redesign.
 
 1. **Launch scope**: the generic engine (D1). Acceptance presets in order: Device, Apartment, Photographer (service), then Maintenance contract, Hotel room, Storage.
-2. **Deposits**: liability account with manual or one-click refund in v1 (D5). Gateway pre-authorisation holds are an optional adapter in a later phase.
+2. **Deposits**: liability account with manual or one-click refund in v1 (D5).
 3. **Frontend**: Frappe UI (Vue 3 + `frappe-ui`) for staff app and customer booking flow (D2). Public item pages are also rendered server-side by Frappe website routes for SEO and speed, then hand over to the Vue booking flow. Desk stays for setup doctypes.
-4. **Market**: market-neutral. Multi-currency, per-type tax templates, i18n and RTL (Arabic ready), per-location timezone. Payments go through ERPNext Payment Request and Payment Gateway, so any gateway works; adapters built in order: Stripe, then a regional gateway chosen by the first customer (for example Paymob in Egypt). No country-specific logic in core.
+4. **Market**: market-neutral. Multi-currency, per-type tax templates, i18n and RTL (Arabic ready), per-location timezone. Payments go through ERPNext Payment Request. No country-specific logic in core.
 5. **Multi-company and branches**: supported in the data model from day one (`company` on every transaction, Location belongs to a Company, User Permissions by Location and Company). The UI defaults to a single company so small users see no extra fields.
 6. **Distribution**: built as a reusable product, not a one-off. Licence GPL-3.0 (matches Frappe and ERPNext, allows Marketplace listing). No hard-coded business names, accounts or item types; install creates editable defaults.
 

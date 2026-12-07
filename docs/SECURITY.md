@@ -4,7 +4,7 @@ Checked at the end of phase 3. Re-run before each release (T56 goes deeper).
 
 ## Guests
 
-Only six methods allow guests, and each is rate limited per IP: `checkout.extras`, `checkout.start`, `public.items`, `public.quote`, `public.calendar` and the payment webhook (`payment.stripe_webhook`, which verifies an HMAC signature with a 5 minute window). `tests/test_security.py` fails if another guest method appears or one loses its limit.
+Only five methods allow guests, and each is rate limited per IP: `checkout.extras`, `checkout.start`, `public.items`, `public.quote` and `public.calendar`. `tests/test_security.py` fails if another guest method appears or one loses its limit.
 
 ## Customers
 
@@ -24,7 +24,7 @@ Guest endpoints as above. Customer writes (`portal.change`, `portal.cancel`, sig
 
 ## Data and secrets
 
-Stripe keys are Password fields (encrypted). No secrets in the repository. SQL uses parameters. The only f-strings in SQL are doctype table names taken from constants. `ignore_permissions=True` is used in 65 places, each with a comment saying why and covered by an ownership test.
+Stored keys are Password fields (encrypted). No secrets in the repository. SQL uses parameters. The only f-strings in SQL are doctype table names taken from constants. `ignore_permissions=True` is used in 65 places, each with a comment saying why and covered by an ownership test.
 
 ## Dependencies
 
@@ -61,7 +61,6 @@ Guest endpoints (each must be rate limited; `tests/test_security.py` fails on a 
 | `public.items`, `public.quote`, `public.calendar` | Filter injection, huge page sizes, unpublished items, hidden prices. |
 | `quote.view_by_token`, `quote.respond_by_token` | Guess or reuse tokens, accept twice, accept an expired quote. |
 | `contract.verify_signed` | Wrong code, wrong contract, upload a different file, hammer the endpoint. |
-| `payment.stripe_webhook`, `payment.tap_webhook` | Missing or stale signature, replayed event, paid twice, amount that differs from the invoice. |
 | `ical.feed` | Feed token for another unit or customer, token after revoke. |
 | `health.check` | Reveals no versions, hostnames or paths. |
 | `v1.openapi_spec`, `v1.catalogue`, `v1.availability`, `v1.bookings`, `v1.booking`, `v1.create_booking`, `v1.usage` | Missing, revoked or expired API key, key scope too small, key of another customer, rate limit, replayed idempotency key with different data. |

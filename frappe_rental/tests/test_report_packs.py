@@ -9,11 +9,13 @@ from frappe_rental.services import industry_presets, report_packs
 from frappe_rental.tests.test_guarding import guard, post
 from frappe_rental.tests.test_staff_alerts import staff_user
 
-TODAY = nowdate()
+TODAY = nowdate()  # refreshed in setUp: at import time the site timezone is not set yet
 
 
 class TestReportPacks(FrappeTestCase):
 	def setUp(self):
+		global TODAY
+		TODAY = nowdate()
 		frappe.set_user("Administrator")
 		for dt in ("Rental Incident", "Rental Shift", "Rental Post", "Rental Guard"):
 			frappe.db.delete(dt)

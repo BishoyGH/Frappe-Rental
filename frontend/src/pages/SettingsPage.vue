@@ -44,11 +44,8 @@
       <Button variant="solid" :label="__('Save')" :loading="saving" data-testid="st-save" @click="save" />
     </div>
 
-    <h2 class="mb-2 text-base font-semibold">{{ __('Message limits and escalation') }}</h2>
+    <h2 class="mb-2 text-base font-semibold">{{ __('Alert escalation') }}</h2>
     <form class="mb-6 grid max-w-3xl grid-cols-2 gap-3" data-testid="st-limits" @submit.prevent="saveLimits">
-      <FormControl v-model="limits.quiet_hours_start" type="time" :label="__('Quiet hours start')" :disabled="!data.can_edit" data-testid="st-quiet-start" />
-      <FormControl v-model="limits.quiet_hours_end" type="time" :label="__('Quiet hours end')" :disabled="!data.can_edit" data-testid="st-quiet-end" />
-      <FormControl v-model="limits.outbound_limit_per_hour" type="number" :label="__('Messages per customer per hour (0 = no limit)')" :disabled="!data.can_edit" data-testid="st-cap" />
       <FormControl v-model="limits.escalate_after_hours" type="number" :label="__('Escalate unread alerts after (hours, 0 = off)')" :disabled="!data.can_edit" data-testid="st-escalate" />
       <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save limits')" :loading="saving" data-testid="st-save-limits" /></div>
     </form>

@@ -98,17 +98,9 @@ class TestStaffAlerts(FrappeTestCase):
 	def test_save_limits(self):
 		old = api.get()["limits"]
 		try:
-			out = api.save_limits("22:00:00", "07:00:00", 3, 12)
-			self.assertEqual(out["outbound_limit_per_hour"], 3)
+			self.assertEqual(api.save_limits(12)["escalate_after_hours"], 12)
 			self.assertEqual(api.get()["limits"]["escalate_after_hours"], 12)
 			with self.assertRaises(frappe.ValidationError):
-				api.save_limits("22:00:00", None, 0, 0)
-			with self.assertRaises(frappe.ValidationError):
-				api.save_limits(None, None, -1, 0)
+				api.save_limits(-1)
 		finally:
-			api.save_limits(
-				str(old["quiet_hours_start"] or "") or None,
-				str(old["quiet_hours_end"] or "") or None,
-				old["outbound_limit_per_hour"] or 0,
-				old["escalate_after_hours"] or 0,
-			)
+			api.save_limits(old["escalate_after_hours"] or 0)

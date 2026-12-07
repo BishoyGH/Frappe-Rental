@@ -34,7 +34,6 @@ CUSTOMER = (
 	"frappe_rental/services/checkout.py",
 	"frappe_rental/services/portal.py",
 	"frappe_rental/services/public_site.py",
-	"frappe_rental/services/payments.py",
 	"frappe_rental/services/esign.py",
 	"frappe_rental/services/contract_verify.py",
 	"frappe_rental/services/inbound_email.py",

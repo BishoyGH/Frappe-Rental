@@ -1,7 +1,7 @@
 """Per-customer language on notifications and documents (F199).
 
 ERPNext's Customer has a ``language`` field. ``using`` switches ``frappe.local.lang`` to it while a rental event
-is recorded and dispatched, so Notification templates, WhatsApp and staff messages rendered in that window use the
+is recorded and dispatched, so Notification templates and staff messages rendered in that window use the
 customer's language through ``_()``. It falls back to the site language when the customer has none, or the
 language is disabled, and always restores the previous language.
 """

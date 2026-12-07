@@ -47,7 +47,7 @@ ERPNext must be installed on the site first. To create dev benches see `docs/DEV
 - Rate cards (unit, season, weekday, customer group), editor with season grid, seasons and holiday import.
 - Promo codes, last-minute and early-bird rules, length-of-stay discounts, packages, corporate rate agreements.
 - Dynamic pricing by occupancy, demand suggestions, price simulator, bulk price update with preview, price change log with rollback.
-- Surcharges, tourist tax, tax rules per location and customer, rounding rules, multi-currency quotes with a locked rate.
+- Extra charges, tourist tax, tax rules per location and customer, rounding rules, multi-currency quotes with a locked rate.
 
 ### Contracts
 - Clause library with versions and comparison, terms templates, structured contracts with lifecycle and snapshots.
@@ -72,7 +72,7 @@ ERPNext must be installed on the site first. To create dev benches see `docs/DEV
 - Forecast, RevPAR and ADR, cohorts, channels, cancellations, damage cost, heatmap, price vs demand, margin, deposit ageing, tax summary, funnel.
 
 ### Notifications and integrations
-- Email notifications with an editable template editor, quiet hours, preferences, escalation, digests and a notification log.
+- Email notifications with an editable template editor, preferences, escalation, digests and a notification log.
 - Public REST API v1 with scoped keys, usage metering, OpenAPI spec and a TypeScript client, secrets rotation reminders, signed outgoing webhooks with delivery log, rule engine for automations, calendar invites (ICS).
 
 ### Security, quality and operations

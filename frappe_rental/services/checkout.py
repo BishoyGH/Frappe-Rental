@@ -370,20 +370,3 @@ def finish(name: str) -> dict:
 	with _as_system():  # the customer's own held booking (own_booking above)
 		doc.submit()
 	return summary(name)
-
-
-def payment(name: str, purpose: str = "Deposit", invoice: str | None = None) -> dict:
-	"""A hosted payment page for the customer's own booking (deposit while held, balance once invoiced)."""
-	from frappe_rental.services import payments
-
-	doc = own_booking(name)
-	item = doc.lines[0].rental_item if doc.lines else None
-	success, cancel = payments.urls(doc.name, item)
-	if invoice:
-		from frappe_rental.services import portal
-
-		with _as_system():
-			own = {i["name"] for i in portal.booking_invoices(doc)}
-		if invoice not in own:
-			frappe.throw(_("Invoice not found"), frappe.DoesNotExistError)
-	return payments.start(doc, purpose, success, cancel, invoice)

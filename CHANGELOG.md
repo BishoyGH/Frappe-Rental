@@ -15,7 +15,7 @@ First stable release. Runs unchanged on Frappe and ERPNext v15 and v16.
 - ERPNext link: Sales Invoices, Payment Entries and deposit journal entries; invoicing for bookings, contracts and schedules.
 - Contracts: terms templates and clauses, e-signature with email code, countersign and signed PDF, billing plans, allocations and call-off, visits with service levels, amendments, renewal.
 - Staff app (Vue): bookings, calendar, availability, contracts, handovers, setup screens, settings with staff alerts.
-- Customer site: public rentals pages, booking flow with guest checkout, online payment through Stripe with a signed webhook, My bookings and My contracts.
+- Customer site: public rentals pages, booking flow with guest checkout, My bookings and My contracts.
 - Staff alerts: in-app alerts by role for damage, SLA breaches, overdue returns and housekeeping, with optional email; rules in Rental Settings.
 - Security: guest endpoints allowlisted and rate limited, state changes POST only, fuzz tests, dependency audit and secrets scan in CI.
 - Arabic translation and right-to-left layout.

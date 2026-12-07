@@ -1,7 +1,7 @@
 """Guest messages around a stay: pre-arrival (F116) and review request (F115), both from a daily job.
 
 Each fires its event once per booking through ``events.emit``, so running the job twice, or several days in a
-row, never sends a second message. Email, WhatsApp and staff rules attach to the events like any other.
+row, never sends a second message. Email and staff rules attach to the events like any other.
 """
 
 import frappe

@@ -30,8 +30,6 @@ GUEST = {
 	"contract.verify_signed": "public signature verification by code",
 	"health.check": "uptime probe, returns no data",
 	"ical.feed": "calendar subscription, secret feed token",
-	"payment.stripe_webhook": "payment provider webhook, signature verified",
-	"payment.tap_webhook": "payment provider webhook, signature verified",
 	"public.items": "public catalogue of published items",
 	"public.quote": "public price quote for published items",
 	"public.calendar": "public availability of published items",

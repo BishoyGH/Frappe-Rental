@@ -40,11 +40,11 @@ another calls every operation and checks the answer against its schema.
 
 ## Secrets rotation
 
-**API access** also lists every stored secret (payment gateway keys in Rental Settings, webhook signing secrets,
+**API access** also lists every stored secret (keys in Rental Settings, webhook signing secrets,
 API keys) with the date it was last changed. Saving a new value in Rental Settings records the change. Secrets
 older than *Remind to rotate secrets after (days)* (default 180, 0 = off) are marked red and Rental Admins get a
-reminder once a week. Webhook secrets and API keys can be replaced from the page; a gateway key is replaced in the
-gateway's dashboard and pasted into Rental Settings.
+reminder once a week. Webhook secrets and API keys can be replaced from the page.
+
 
 ## Performance and archive
 

@@ -80,7 +80,6 @@ class TestPortal(FrappeTestCase):
 			lambda: api.cancel(a),
 			lambda: api.change(a, "2027-06-05 10:00", "2027-06-05 12:00"),
 			lambda: api.download(a, "invoice", "SINV-0001"),
-			lambda: checkout.payment(a),
 		):
 			with self.assertRaises(frappe.DoesNotExistError):
 				call()

@@ -136,12 +136,6 @@ def detail(name: str) -> dict:
 	with checkout._as_system():
 		summary = checkout.booking_summary(doc)
 		invoices = booking_invoices(doc)
-		payments = frappe.get_all(
-			"Rental Payment",
-			filters={"rental_booking": name},
-			fields=["name", "purpose", "status", "amount", "currency", "paid_on", "creation"],
-			order_by="creation desc",
-		)
 		documents = _documents(doc, invoices)
 		plan = _payment_plan(name)
 		hours = timesheets.hours_lines([name])
@@ -152,7 +146,6 @@ def detail(name: str) -> dict:
 		"review": review,
 		"can_review": doc.docstatus == 1 and doc.status in REVIEWABLE and not review,
 		"invoices": invoices,
-		"payments": payments,
 		"payment_plan": plan,
 		"hours": hours,
 		"documents": documents,

@@ -69,11 +69,3 @@ def sign(name: str, signer_name: str, signature: str, otp: str | None = None) ->
 def finish(name: str) -> dict:
 	require_signed_in()
 	return checkout.finish(name)
-
-
-@frappe.whitelist(methods=["POST"])
-@rate_limit(limit=20, seconds=60)
-def pay(name: str, purpose: str = "Deposit", invoice: str | None = None) -> dict:
-	"""Where to pay the customer's own booking: the deposit while held, the balance once invoiced."""
-	require_signed_in()
-	return checkout.payment(name, purpose, invoice)

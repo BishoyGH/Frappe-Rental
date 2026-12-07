@@ -13,7 +13,7 @@ A **Rental Billing Plan** (child of Booking or Contract, defaulted from the Item
 | `alignment` | Rental anniversary, Calendar period start (1st of month/quarter), Specific day of month |
 | `proration` | None, Daily pro-rata for partial first/last period, Full first period |
 | `amount_basis` | Rate x elapsed units (default), Fixed amount per period, Percent of total (milestones), Metered usage |
-| `payment_terms` | ERPNext Payment Terms Template, auto-collect via saved gateway token (optional) |
+| `payment_terms` | ERPNext Payment Terms Template |
 | `invoice_grouping` | One invoice per booking, per contract, or one consolidated invoice per customer per period |
 | `end_behaviour` | Stop at end date, Auto-renew, Continue until closed (open-ended) |
 

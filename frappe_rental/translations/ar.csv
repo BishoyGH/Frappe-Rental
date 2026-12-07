@@ -60,10 +60,6 @@ Nothing matches. Try other dates or filters.,لا توجد نتائج. جرّب 
 Online payment is not set up. Contact us to pay.,الدفع الإلكتروني غير مفعّل. تواصل معنا للدفع.
 Only a held booking can be changed. Cancel and book again instead.,يمكن تغيير الحجز المؤقت فقط. ألغِ الحجز واحجز من جديد.
 Paid,مدفوع
-Pay deposit,ادفع العربون
-Pay {0},ادفع {0}
-Payment provider error: {0},خطأ من مزود الدفع: {0}
-Payment was cancelled. You can try again.,تم إلغاء الدفع. يمكنك المحاولة مرة أخرى.
 Phone,الهاتف
 Quantity,الكمية
 Rentals,الإيجارات
@@ -85,10 +81,8 @@ Signed contract {0},العقد الموقّع {0}
 Signed on,تاريخ التوقيع
 Signing code from your email,رمز التوقيع من بريدك الإلكتروني
 Something went wrong,حدث خطأ ما
-Stripe is not configured in Rental Settings,لم يتم إعداد Stripe في إعدادات التأجير
 Tax,الضريبة
 Terms,الشروط
-Thank you. We will confirm your payment shortly.,شكراً لك. سنؤكد دفعتك قريباً.
 Thank you. Your signature is recorded.,شكراً لك. تم تسجيل توقيعك.
 The customer has not signed yet,لم يوقّع العميل بعد
 The signing code is wrong,رمز التوقيع غير صحيح
@@ -102,10 +96,8 @@ To,إلى
 Total,الإجمالي
 Type,النوع
 Type your full name to sign,اكتب اسمك الكامل للتوقيع
-Unknown payment provider,مزود دفع غير معروف
 Unknown payment purpose,غرض دفع غير معروف
 Visits and service,الزيارات والخدمة
-We have not received the payment confirmation yet. Refresh in a minute.,لم نستلم تأكيد الدفع بعد. حدّث الصفحة بعد دقيقة.
 We hold this booking until {0}.,نحتفظ بهذا الحجز حتى {0}.
 We keep {0} under the cancellation policy.,نحتفظ بمبلغ {0} وفق سياسة الإلغاء.
 Webhook signature is too old,توقيع الويب هوك قديم جداً
@@ -351,7 +343,6 @@ Add Rental Units,إضافة وحدات تأجير
 Create your first Booking,إنشاء أول حجز
 Set up a Staff Alert,إعداد تنبيه للموظفين
 Create a Contract,إنشاء عقد
-Tap is not configured in Rental Settings,لم يتم إعداد Tap في إعدادات التأجير
 Rental {0},تأجير {0}
 Arrivals today,وصول اليوم
 Departures today,مغادرة اليوم
@@ -618,7 +609,6 @@ Scan with camera,مسح بالكاميرا
 Search on {0} is not allowed,البحث في {0} غير مسموح
 Send,إرسال
 Send request,إرسال الطلب
-"Set both quiet hours times, or leave both empty",حدد وقتي ساعات الهدوء معًا أو اتركهما فارغين
 "Settle by Deposit, Invoice or Write-off",التسوية بالعربون أو بالفاتورة أو بالإعدام
 Share %,النسبة %
 Share percent,نسبة الحصة
@@ -1259,3 +1249,6 @@ Pricing,التسعير
 Catalog,الكتالوج
 Setup,الإعداد
 Log in to continue,سجّل الدخول للمتابعة
+Alert escalation,تصعيد التنبيهات
+Due {0},المستحق {0}
+Our staff will take the deposit and confirm your booking.,سيستلم فريقنا العربون ويؤكد حجزك.

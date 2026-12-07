@@ -3,6 +3,8 @@
 DDL (custom field columns) commits, so the test cleans up by reinstalling.
 """
 
+from unittest import mock
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -13,6 +15,13 @@ from frappe_rental.services.setup import ROLES
 
 
 class TestUninstall(FrappeTestCase):
+	def setUp(self):
+		# Frappe v16 validates Vue-component fields against the built assets, which a test bench may lack.
+		# `create=True` keeps this a no-op on v15, which has no such lookup.
+		patcher = mock.patch("frappe.utils.island.get_ui_islands", return_value=[], create=True)
+		patcher.start()
+		self.addCleanup(patcher.stop)
+
 	def tearDown(self):
 		after_install()
 		frappe.reload_doc("rental", "workspace", "rental", force=True)
