@@ -118,6 +118,7 @@ scheduler_events = {
 		"frappe_rental.services.meter_periods.run",
 		"frappe_rental.services.meter_periods.remind",
 		"frappe_rental.services.guarding.licence_alerts",
+		"frappe_rental.services.guard_billing.run",
 		"frappe_rental.services.scheduled_reports.run_due",
 		"frappe_rental.services.secret_rotation.remind",
 		"frappe_rental.services.api_keys.purge_usage",
