@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import analytics, maintenance_costs
+from frappe_rental.services import analytics, contract_profit, maintenance_costs
 
 
 def _need(doctype: str) -> None:
@@ -116,3 +116,12 @@ def maintenance_cost(from_date: str, to_date: str, unit: str | None = None) -> d
 		"by_unit": maintenance_costs.by_unit(from_date, to_date),
 		"by_month": maintenance_costs.by_month(from_date, to_date, unit),
 	}
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def contract_profitability(from_date: str, to_date: str, contract: str | None = None) -> dict | list:
+	"""F333: one contract with its monthly trend, or every contract with activity, worst margin first."""
+	_need("Rental Contract")
+	if contract:
+		return contract_profit.report(contract, from_date, to_date)
+	return contract_profit.overview(from_date, to_date)

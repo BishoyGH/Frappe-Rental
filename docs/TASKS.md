@@ -532,7 +532,7 @@ C. Quality and hardening
 - [x] **F330** Demo data seeder that does not break the test suite (isolated site or cleanup). (M) Done 2026-12-07: `scripts/demo-site.sh` and `cloud-bench.sh demo` seed `demo<major>.localhost`; dev-up uses it; `rental-demo` warns on test sites.
 
 D. Product features
-- [ ] **F331** Portal renewals: customer asks to renew from the contract page; staff approve. (M)
-- [ ] **F332** Portal meter submissions with photo. (S)
-- [ ] **F333** Profitability per contract: revenue, parts and wages, trend. (L)
-- [ ] **F334** Staff bulk edit and approve queue. (M)
+- [x] **F331** Portal renewals: customer asks to renew from the contract page; staff approve. (M) Done 2026-12-07: `Rental Renewal Request`, `services/renewal_requests.py`, button on the customer contract page, approve creates the next term via `renewal.renew`; events `renewal_requested` and `renewal_decided`.
+- [x] **F332** Portal meter submissions with photo. (S) Done 2026-12-07: optional JPG/PNG photo on the portal reading, kept as a private file (`photo` field on the reading), linked on the Meters review list and the Review queue.
+- [x] **F333** Profitability per contract: revenue, parts and wages, trend. (L) Done 2026-12-07: `services/contract_profit.py`, page Contract profit (monthly trend). Parts are visit parts and cleaning supplies; wages are guard shifts (payroll Timesheet costing, else hours at the guard's rate). Deferred: wages of non-guard time entries.
+- [x] **F334** Staff bulk edit and approve queue. (M) Done 2026-12-07: Review queue page gathers amendments, renewal requests, flagged meter readings and approvals; bulk approve or reject (per item, failures listed) and bulk edit of the renewal term.

@@ -112,3 +112,6 @@ Statement PDF and portal screen (F039), late-fee escalation (F040), repeat contr
 F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook). Timesheet batch F251 to F258 is done (batch X).
 
 - Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.
+
+## Batch F331 to F334 (portal renewals, meter photo, contract profit, review queue)
+Services `renewal_requests.py`, `contract_profit.py`, `review_queue.py`; DocType Rental Renewal Request; `photo` field on Rental Meter Reading (private File via `attachments`). Pages Review queue and Contract profit; the customer contract page has a Renew section and a photo input per meter. E2E: `quality-queue.spec.js`. A renewal approved from the queue creates the next term through `renewal.renew` (it inherits the signature, status Active).

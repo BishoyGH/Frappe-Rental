@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-26 00:00:00.000000",
+ "modified": "2026-12-07 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "owner": "Administrator",
@@ -28,7 +28,8 @@
   "review_status",
   "review_reason",
   "rental_timesheet",
-  "source_visit"
+  "source_visit",
+  "photo"
  ],
  "fields": [
   {
@@ -141,6 +142,13 @@
    "fieldtype": "Data",
    "label": "Visit",
    "read_only": 1
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Data",
+   "label": "Photo of the meter",
+   "read_only": 1,
+   "description": "Private file the customer or reader attached"
   }
  ],
  "autoname": "hash",

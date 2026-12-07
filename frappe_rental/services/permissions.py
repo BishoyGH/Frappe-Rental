@@ -239,6 +239,12 @@ MATRIX = {
 		"Rental Agent": "rw",
 		"Rental Accountant": "r",
 	},
+	"Rental Renewal Request": {
+		"Rental Admin": "rwc",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rw",
+		"Rental Accountant": "r",
+	},
 	"Rental Amendment Request": {
 		"Rental Admin": "rwc",
 		"Rental Manager": "rwc",

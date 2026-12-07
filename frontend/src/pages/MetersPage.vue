@@ -92,7 +92,7 @@
       <p class="mb-2 text-ink-gray-5">{{ __('These readings went down, or jumped more than expected. They do not count until a manager accepts them.') }}</p>
       <p v-if="loaded && !queue.length" class="text-ink-gray-5" data-testid="mt-review-empty">{{ __('Nothing waits for review.') }}</p>
       <div v-for="r in queue" :key="r.name" class="flex flex-wrap items-center gap-3 border-b py-2" data-testid="mt-review-row">
-        <span class="flex-1">{{ r.rental_unit }} · <b>{{ r.reading }}</b> {{ r.meter_unit }} · {{ fmtDate(r.read_on, true) }}<span class="block text-sm text-red-700">{{ r.review_reason }}</span></span>
+        <span class="flex-1">{{ r.rental_unit }} · <b>{{ r.reading }}</b> {{ r.meter_unit }} · {{ fmtDate(r.read_on, true) }}<span class="block text-sm text-red-700">{{ r.review_reason }}</span><a v-if="r.photo" :href="r.photo" target="_blank" rel="noopener" class="text-sm text-ink-blue-3 hover:underline" data-testid="mt-photo">{{ __('Photo of the meter') }}</a></span>
         <Button :label="__('Accept')" variant="solid" data-testid="mt-accept" @click="decide(r, 1)" />
         <Button :label="__('Reject')" data-testid="mt-reject" @click="decide(r, 0)" />
       </div>

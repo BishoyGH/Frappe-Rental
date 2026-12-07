@@ -167,6 +167,15 @@ def my_contract(name: str) -> dict:
 	return contract_views.my_detail(name)
 
 
+@frappe.whitelist(methods=["POST"])
+def my_request_renewal(name: str, term_months: int | None = None, note: str | None = None) -> dict:
+	"""A customer asks to renew one of their running contracts (F331). Staff approve in the review queue."""
+	from frappe_rental.services import contract_views, renewal_requests
+
+	_signed_in()
+	return renewal_requests.request(contract_views.customer_contract(name), term_months, note)
+
+
 @frappe.whitelist(methods=["GET", "POST"])
 def summary(name: str) -> dict:
 	"""Plain-language summary for the signed-in customer or staff (F249)."""

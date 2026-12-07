@@ -123,6 +123,7 @@ def history(meter: str) -> list[dict]:
 			"rolled_over",
 			"review_status",
 			"review_reason",
+			"photo",
 			"rental_booking",
 			"rental_timesheet",
 			"source_visit",
@@ -165,7 +166,13 @@ def bill_period(contract: str, on: str) -> str | None:
 
 
 @frappe.whitelist(methods=["POST"])
-def my_add_reading(contract: str, meter: str, reading: float) -> dict:
+def my_add_reading(
+	contract: str,
+	meter: str,
+	reading: float,
+	photo_name: str | None = None,
+	photo_data: str | None = None,
+) -> dict:
 	"""A customer sends a reading for a meter on their contract (portal)."""
 	doc = contract_views.customer_contract(contract)
 	m = frappe.db.get_value("Rental Meter", meter, ["rental_unit", "status"], as_dict=True)
@@ -178,5 +185,5 @@ def my_add_reading(contract: str, meter: str, reading: float) -> dict:
 	if not booking or m.status != "Active":
 		frappe.throw(_("Meter not found"), frappe.DoesNotExistError)
 	# the customer may not hold desk rights; ownership of the contract and unit was checked above
-	name = metering.record_for_customer(booking[0][0], m.rental_unit, reading, meter)
+	name = metering.record_for_customer(booking[0][0], m.rental_unit, reading, meter, photo_name, photo_data)
 	return {"name": name, "review_status": frappe.db.get_value("Rental Meter Reading", name, "review_status")}

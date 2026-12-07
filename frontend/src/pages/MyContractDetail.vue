@@ -36,6 +36,18 @@
         <div v-for="a in c.allocations" :key="a.name" class="border-b py-1.5">{{ a.rental_unit || a.rental_item }} · {{ fmtDate(a.from_date) }} → {{ fmtDate(a.to_date) }}</div>
       </section>
 
+      <section v-if="c.can_request_renewal || c.renewal_requests?.length" class="mb-4" data-testid="mc-renewal">
+        <h2 class="mb-2 font-semibold">{{ __('Renew this contract') }}</h2>
+        <div v-if="c.can_request_renewal" class="flex flex-wrap items-end gap-2">
+          <FormControl v-model="renewTerm" type="number" :label="__('Months (optional)')" data-testid="mc-renew-term" />
+          <FormControl v-model="renewNote" type="text" :label="__('Note (optional)')" data-testid="mc-renew-note" />
+          <Button variant="solid" :label="__('Ask to renew')" :loading="busy" data-testid="mc-renew" @click="askRenew" />
+        </div>
+        <div v-for="r in c.renewal_requests" :key="r.name" class="border-b py-1.5" data-testid="mc-renewal-row">
+          {{ fmtDate(r.creation) }} · <b>{{ __(r.status) }}</b><span v-if="r.decision_note" class="text-ink-gray-5"> · {{ r.decision_note }}</span>
+        </div>
+      </section>
+
       <section v-if="c.hour_pools?.length || c.hours?.length" class="mb-4" data-testid="mc-hours">
         <h2 class="mb-2 font-semibold">{{ __('Hours') }}</h2>
         <div v-for="p in c.hour_pools" :key="p.name" class="border-b py-1.5" data-testid="mc-pool">
@@ -63,6 +75,9 @@
         <div v-for="m in c.meters.meters" :key="m.name" class="flex flex-wrap items-end gap-2 border-b py-1.5" data-testid="mc-meter">
           <span class="flex-1">{{ m.meter_label || m.name }} · {{ m.rental_unit }}<span class="block text-sm text-ink-gray-5">{{ __('Last reading') }}: {{ m.last_reading ?? '-' }} {{ m.meter_unit }}</span></span>
           <FormControl v-model="readings[m.name]" type="number" :placeholder="__('New reading')" data-testid="mc-reading" />
+          <label class="text-sm text-ink-gray-6">{{ __('Photo of the meter') }}
+            <input type="file" accept="image/jpeg,image/png" class="block text-sm" data-testid="mc-reading-photo" @change="pickPhoto(m, $event)" />
+          </label>
           <Button :label="__('Send reading')" :loading="busy" data-testid="mc-send-reading" @click="sendReading(m)" />
         </div>
         <p v-if="c.meters.reading_frequency" class="mt-1 text-sm text-ink-gray-5">{{ __('Please send a reading') }} {{ __(c.meters.reading_frequency).toLowerCase() }}.</p>
@@ -142,13 +157,29 @@ async function run(fn, done) {
   }
 }
 const readings = ref({})
+const photos = ref({})
+const renewTerm = ref('')
+const renewNote = ref('')
+const askRenew = () =>
+  run(async () => {
+    await api('contract.my_request_renewal', { name: props.name, term_months: renewTerm.value || undefined, note: renewNote.value || undefined })
+    await load()
+  }, __('Thank you. We will answer your renewal request soon.'))
+const pickPhoto = (m, e) => {
+  const f = e.target.files?.[0]
+  if (!f) return delete photos.value[m.name]
+  const r = new FileReader()
+  r.onload = () => (photos.value[m.name] = { name: f.name, data: r.result })
+  r.readAsDataURL(f)
+}
 const sendReading = async (m) => {
   let pending = false
   await run(async () => {
     if (readings.value[m.name] === undefined || readings.value[m.name] === '') throw new Error(__('Enter the meter reading'))
-    const r = await api('metering.my_add_reading', { contract: props.name, meter: m.name, reading: readings.value[m.name] })
+    const r = await api('metering.my_add_reading', { contract: props.name, meter: m.name, reading: readings.value[m.name], photo_name: photos.value[m.name]?.name, photo_data: photos.value[m.name]?.data })
     pending = r.review_status === 'Pending'
     readings.value[m.name] = ''
+    delete photos.value[m.name]
     await load()
   }, __('Thank you. Your reading is recorded.'))
   if (pending) message.value = __('Thank you. We will check this reading before it counts.')

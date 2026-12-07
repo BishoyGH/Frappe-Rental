@@ -24,6 +24,7 @@ Business events are recorded as **Rental Event Log** rows. The unique `event_key
 | `contract_milestone` | daily job (F235): a contract milestone is due within its reminder window | Rental Contract |
 | `approval_requested`, `approval_decided` | a refund, discount or write-off approval is asked for or decided (F175) | Rental Approval Request |
 | `time_request_made`, `time_request_decided` | a customer asks for early check-in or late check-out; staff decide (F005) | Rental Time Request |
+| `renewal_requested`, `renewal_decided` | a customer asks to renew a contract from the portal; staff decide (F331) | Rental Renewal Request |
 | `booking_message_received` | a customer writes on a booking thread (F080) | Rental Booking Message |
 
 ## Outgoing webhooks (F146, F147)

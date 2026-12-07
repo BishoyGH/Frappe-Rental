@@ -251,6 +251,26 @@ class TestMeters(FrappeTestCase):
 		self.assertEqual([x["name"] for x in view["meters"]], [m])
 		self.assertEqual(view["usage"]["allowance"], 100)
 
+	def test_portal_reading_keeps_a_private_photo_and_refuses_other_files(self):
+		import base64
+
+		c = self.contract(allowance_period="Monthly")
+		booking, unit = self.book(rental_contract=c.name)
+		m = self.meter(unit)
+		png = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"0" * 40).decode()
+		with self.assertRaises(frappe.ValidationError):
+			metering.record_for_customer(
+				booking.name, unit, 5, m, "a.pdf", "data:application/pdf;base64,AAAA"
+			)
+		name = metering.record_for_customer(booking.name, unit, 5, m, "meter.png", png)
+		url = frappe.db.get_value("Rental Meter Reading", name, "photo")
+		self.assertTrue(url)
+		file = frappe.get_doc("File", {"file_url": url})
+		self.assertEqual((file.is_private, file.attached_to_name), (1, name))
+		self.assertEqual(api.history(m)[0]["photo"], url)
+		plain = metering.record_for_customer(booking.name, unit, 6, m)
+		self.assertFalse(frappe.db.get_value("Rental Meter Reading", plain, "photo"))
+
 	def test_usage_report_rows(self):
 		from frappe_rental.rental.report.rental_meter_usage import rental_meter_usage as rep
 

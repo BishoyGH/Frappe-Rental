@@ -58,6 +58,8 @@ EVENTS = (
 	"incident_reported",
 	"cleaning_visit_missed",
 	"cleaning_low_score",
+	"renewal_requested",
+	"renewal_decided",
 )
 
 
