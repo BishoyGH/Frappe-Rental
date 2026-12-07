@@ -59,8 +59,11 @@ html[dir=rtl] .cover .shot{transform:rotate(2.5deg)}
 .cover .inside span{white-space:nowrap;margin-inline-end:3.2mm;display:inline-block}
 
 /* chapter pages */
-.chapter{break-before:page}
-.chapter:first-of-type{break-before:auto}
+.chapter{break-before:auto}
+.banner{break-after:avoid;margin-top:7mm}
+.chapter:first-of-type .banner{margin-top:0}
+h2.step{font-size:13pt;color:var(--ink);margin:6mm 0 2.5mm;padding-bottom:1.2mm;border-bottom:.5mm solid var(--sky);break-after:avoid;font-weight:800}
+h3,.tok{break-after:avoid}
 .banner{display:flex;align-items:center;gap:4.5mm;background:var(--band);color:#fff;border-radius:3mm;padding:4mm 5mm;margin-bottom:5mm}
 .banner .num{flex:none;width:12mm;height:12mm;border-radius:50%;background:var(--accent);color:#0b1220;font-weight:800;font-size:15pt;display:grid;place-items:center}
 .banner h2{margin:0;font-size:17pt;line-height:1.2;color:#fff;font-weight:800}

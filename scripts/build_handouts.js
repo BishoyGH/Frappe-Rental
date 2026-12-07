@@ -45,6 +45,18 @@ function html(doc, lang, theme, pages) {
 :root{--foot-left:"${t(doc.footer).replace(/"/g, '')}";--foot-right:${footRight}}</style></head><body>${cover}${toc}${(doc.pre || []).map((b) => c.render(b)).join('')}${body}</body></html>`
 }
 
+// Markdown twin of every PDF; figures are copied next to it (out/figures/)
+function writeMarkdown(doc, lang, dest) {
+  const c = make(lang, figures, path.join(HANDOUTS, 'figures'))
+  const { t } = c
+  const dir = path.join(path.dirname(dest), 'figures')
+  fs.mkdirSync(dir, { recursive: true })
+  for (const f of fs.readdirSync(path.join(HANDOUTS, 'figures'))) if (f.endsWith('.en.png')) fs.copyFileSync(path.join(HANDOUTS, 'figures', f), path.join(dir, f))
+  const toc = doc.chapters.map((ch, n) => `${n + 1}. ${t(ch.title)}`).join('\n')
+  const body = `# ${t(doc.title).replace(/<\/?em>/g, '')}\n\n${t(doc.subtitle)}\n\n**${t(doc.badge)}**\n\n${c.label('Contents', 'المحتويات')}\n\n${toc}\n\n` + doc.chapters.map((ch, n) => c.mdChapter(ch, n + 1)).join('\n\n')
+  fs.writeFileSync(dest, lang === 'ar' ? `<div dir="rtl" lang="ar">\n\n${body}\n\n</div>\n` : body + '\n')
+}
+
 async function pdf(browser, file, dest, lang) {
   const page = await browser.newPage()
   await page.goto('file://' + file)
@@ -80,6 +92,7 @@ function pageOf(dest, ids) {
       fs.writeFileSync(file, html(doc, lang, theme, first.pages)) // second pass: the contents page now has numbers
       await pdf(browser, file, dest, lang)
       const second = pageOf(dest, doc.chapters.map((c) => c.id))
+      writeMarkdown(doc, lang, dest.replace(/\.pdf$/, '.md'))
       console.log(`${path.relative(ROOT, dest)}: ${second.count} pages${JSON.stringify(first.pages) === JSON.stringify(second.pages) ? '' : ' (contents numbers moved, run again)'}`)
     }
   }

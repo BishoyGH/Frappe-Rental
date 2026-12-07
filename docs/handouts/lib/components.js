@@ -47,18 +47,39 @@ function make(lang, figures, figDir) {
     return blocks[b.t](b)
   }
 
-  // a chapter is one page (blocks) or several (pages: [{title, blocks}]); each page gets its own banner
+  // a chapter starts with a banner; its parts (pages: [{title, blocks}]) follow as headed sections that flow on,
+  // so pages fill up instead of ending early (Bishoy, 2026-12-07: quality and dense pages, not page count)
   const chapter = (c, n, level) => {
     const pages = c.pages || [{ title: c.title, blocks: c.blocks }]
-    return pages
-      .map((p, k) => {
-        const kicker = pages.length > 1 ? `${i(c.kicker || '')} · ${label('page', 'صفحة')} ${k + 1}/${pages.length}` : i(c.kicker || '')
-        return `<section class="chapter"${k === 0 ? ` id="${c.id}"` : ''}>${k === 0 ? `<span class="tok">⟦${c.id}⟧</span>` : ''}<div class="banner"><div class="num">${n}</div><div><div class="kicker">${kicker}</div><h2>${i(p.title)}</h2></div><span class="lvl">${i(level)}</span></div>${p.blocks.map(render).join('')}</section>`
-      })
-      .join('')
+    const first = pages[0]
+    const rest = pages.slice(1)
+    return `<section class="chapter" id="${c.id}"><span class="tok">⟦${c.id}⟧</span><div class="banner"><div class="num">${n}</div><div><div class="kicker">${i(c.kicker || '')}</div><h2>${i(c.title)}</h2></div><span class="lvl">${i(level)}</span></div>${pages.length > 1 ? `<h2 class="step">${i(first.title)}</h2>` : ''}${first.blocks.map(render).join('')}${rest.map((p) => `<h2 class="step">${i(p.title)}</h2>${p.blocks.map(render).join('')}`).join('')}</section>`
   }
 
-  return { t, i, render, chapter, label }
+  // the same content as Markdown (F306): figures link to figures/<id>.en.png next to the file
+  const md = (b) => {
+    const m = (v) => t(v).replace(/\n/g, ' ')
+    switch (b.t) {
+      case 'p': return m(b.text) + '\n'
+      case 'h': return `#### ${m(b.text)}\n`
+      case 'ul': return b.items.map((x) => `- ${m(x)}`).join('\n') + '\n'
+      case 'steps': return b.items.map((x, n) => `${n + 1}. ${x.title ? `**${m(x.title)}** ` : ''}${m(x.text || '')}`).join('\n') + '\n'
+      case 'fig': { const meta = figures[b.id]; return `![${m(meta.caption)}](figures/${b.id}.en.png)\n\n*${m(meta.caption)}*\n` }
+      case 'tip': case 'warn': case 'check': case 'note': return `> **${b.title ? m(b.title) : { tip: label('Tip', 'نصيحة'), warn: label('Careful', 'انتبه'), check: label('Check yourself', 'اختبر نفسك'), note: label('Good to know', 'من المفيد أن تعرف') }[b.t]}.** ${m(b.text)}\n`
+      case 'example': return `> **${b.title ? m(b.title) : label('Worked example', 'مثال محلول')}**\n` + (Array.isArray(b.lines) ? b.lines.map((l) => `> - ${m(l)}`).join('\n') : `> ${m(b.text)}`) + '\n'
+      case 'table': return (b.title ? `**${m(b.title)}**\n\n` : '') + `| ${b.head.map(m).join(' | ')} |\n|${b.head.map(() => '---').join('|')}|\n` + b.rows.map((r) => `| ${r.map(m).join(' | ')} |`).join('\n') + '\n'
+      case 'checklist': return b.items.map((x) => `- [ ] ${m(x)}`).join('\n') + '\n'
+      case 'two': return b.cols.map((col) => col.map(md).join('\n')).join('\n')
+      case 'gloss': return b.terms.map(([w, d]) => `- **${m(w)}**: ${m(d)}`).join('\n') + '\n'
+      default: return ''
+    }
+  }
+  const mdChapter = (c, n) => {
+    const pages = c.pages || [{ title: c.title, blocks: c.blocks }]
+    return `## ${n}. ${t(c.title)}\n\n` + pages.map((p, k) => (pages.length > 1 ? `### ${t(p.title)}\n\n` : '') + p.blocks.map(md).join('\n')).join('\n')
+  }
+
+  return { t, i, render, chapter, label, md, mdChapter }
 }
 
 module.exports = { make, esc, inline }
