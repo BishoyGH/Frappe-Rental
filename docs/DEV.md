@@ -56,6 +56,8 @@ The built files are not committed. Guests are redirected to `/login`; users need
 
 ## Demo data and acceptance scenarios
 
+Demo data and `run-tests` must not share a site: demo rows make timesheet and block tests fail. `scripts/demo-site.sh [15|16]` creates `demo<major>.localhost` (with `allow_tests` off) and seeds it; `rental-demo` warns when run on a site that allows tests. In the cloud sandbox `scripts/cloud-bench.sh demo 16` does the same, and `scripts/cloud-bench.sh shots 16` also builds the frontend, serves the demo site and runs `e2e/quality-smoke.spec.js` (F328), which opens every sidebar screen from `frontend/src/nav.js`, fails on page errors or 5xx API calls and writes `e2e/screens/smoke-<screen>-<major>.png`.
+
 ```
 bench --site <site> rental-demo [--with-bookings] [--basic]   # every preset; --basic = Device and Apartment only
 bench --site <site> rental-seed <small|hotel|equipment|load> [--count N]   # seed profiles (F204); load defaults to 100000 bookings and takes hours
@@ -90,7 +92,7 @@ v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing tar
 
 ## One command setup (F205)
 
-`scripts/dev-up.sh [15|16]` takes a fresh checkout to a running site: it installs the bench CLI if missing, runs `bench-setup.sh`, loads demo data, builds the frontend and prints how to start. Safe to run again. Needs MariaDB and Redis reachable (see the prerequisites above).
+`scripts/dev-up.sh [15|16]` takes a fresh checkout to a running site: it installs the bench CLI if missing, runs `bench-setup.sh`, loads demo data on its own site `demo<major>.localhost` (never the test site, F330), builds the frontend and prints how to start. Safe to run again. Needs MariaDB and Redis reachable (see the prerequisites above).
 
 In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontainer/docker-compose.yml` starts MariaDB and two Redis services, with image tags taken from `ci/versions.yml` by `scripts/devcontainer_env.py` (written to the git-ignored `.devcontainer/.env`), then `postCreateCommand` runs `scripts/dev-up.sh`. Set `DEV_MAJOR=15` on the host to build against v15. The container setup was not run in the cloud sandbox (no Docker there); the scripts are covered by `test_dev_scripts`.
 

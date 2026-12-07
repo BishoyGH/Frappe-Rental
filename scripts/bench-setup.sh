@@ -17,8 +17,12 @@ v() { python3 "$ROOT/scripts/_versions.py" "$MAJOR" "$1"; }
 PY="$(v python)"; NODE="$(v node)"; FB="$(v frappe_branch)"; EB="$(v erpnext_branch)"
 
 [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh" && nvm install "$NODE" && nvm use "$NODE"
+PYBIN="python$PY"
+if ! command -v "$PYBIN" >/dev/null && command -v uv >/dev/null; then   # dev container and fresh machines: uv fetches the version
+  uv python install "$PY" >/dev/null && PYBIN="$(uv python find "$PY")"
+fi
 if [ ! -d "$BENCH_DIR" ]; then
-  bench init "$BENCH_DIR" --frappe-branch "$FB" --python "python$PY" --skip-redis-config-generation $SKIP
+  bench init "$BENCH_DIR" --frappe-branch "$FB" --python "$PYBIN" --skip-redis-config-generation $SKIP
 fi
 cd "$BENCH_DIR"
 # Redis endpoints (override with REDIS_CACHE / REDIS_QUEUE)
@@ -38,5 +42,6 @@ if [ -f "$ROOT/pyproject.toml" ]; then
   bench --site "$SITE" migrate
 fi
 bench --site "$SITE" set-config developer_mode 1
-bench --site "$SITE" set-config allow_tests true
+# NO_TESTS=1 (demo sites): leave allow_tests off, so run-tests and the demo data never share a site
+[ "${NO_TESTS:-0}" = 1 ] || bench --site "$SITE" set-config allow_tests true
 echo "Bench v$MAJOR ready at $BENCH_DIR, site $SITE"
