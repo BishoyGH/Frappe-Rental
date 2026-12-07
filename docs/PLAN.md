@@ -273,6 +273,6 @@ Suggested team: 1-2 Frappe developers, 1 part-time front-end/portal developer, 1
 1. **Launch verticals**: which two rental types first (recommended: Device and Apartment, then Photographer)?
 2. **Deposits**: liability account with manual refund.
 3. **Portal**: Frappe website pages (recommended) or a separate Vue frontend?
-4. **Market**: country, currency, tax regime and payment provider.
+4. **Market**: country, currency and tax regime.
 5. **Multi-company or branches** from day one, or a single company first?
 6. **Distribution**: private app for one business, or a marketplace product (affects multi-tenancy polish)?
