@@ -1,14 +1,13 @@
-"""Outgoing webhooks: signed payloads, delivery log, retry (F146, F147)."""
+"""Outgoing webhooks on the native Frappe Webhook (F146, F147, A009)."""
 
 import json
-import time
 from unittest.mock import MagicMock, patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import webhooks as api
-from frappe_rental.services import events, webhooks
+from frappe_rental.services import events, secret_rotation, webhooks
 from frappe_rental.tests.test_contract_views import active
 
 URL = "https://hooks.example.com/rental"
@@ -16,86 +15,90 @@ URL = "https://hooks.example.com/rental"
 
 def make_hook(**kw):
 	return frappe.get_doc(
-		{"doctype": "Rental Webhook", "title": "T Hook", "url": URL, "secret": "s3cret", **kw}
+		{
+			"doctype": "Webhook",
+			"__newname": webhooks.new_name(),
+			"webhook_doctype": "Rental Event Log",
+			"webhook_docevent": "after_insert",
+			"request_url": URL,
+			"webhook_secret": "s3cret",
+			**kw,
+		}
 	).insert()
 
 
 def reply(code):
-	return MagicMock(status_code=code)
+	m = MagicMock(status_code=code, text="")
+	m.raise_for_status.side_effect = None if code < 400 else Exception(f"HTTP {code}")
+	return m
 
 
 class TestWebhooks(FrappeTestCase):
 	def setUp(self):
+		self.tag = frappe.generate_hash(length=6)
 		frappe.set_user("Administrator")
-		frappe.db.delete("Rental Webhook Delivery")
-		frappe.db.delete("Rental Webhook")
-
-	def test_signature_roundtrip_and_replay(self):
-		stamp = int(time.time())
-		sig = webhooks.sign("k", stamp, "{}")
-		self.assertTrue(webhooks.verify("k", stamp, "{}", sig))
-		self.assertFalse(webhooks.verify("other", stamp, "{}", sig))
-		self.assertFalse(webhooks.verify("k", stamp, "{ }", sig))
-		old = stamp - 3600
-		self.assertFalse(webhooks.verify("k", old, "{}", webhooks.sign("k", old, "{}")))
+		frappe.db.delete("Webhook Request Log")
+		frappe.db.delete("Webhook", {"webhook_doctype": "Rental Event Log"})
 
 	def test_url_and_event_names_are_validated(self):
 		for bad in (
-			{"url": "http://example.com/x"},
-			{"url": "https://localhost/x"},
-			{"events": "no_such_event"},
+			{"request_url": "http://example.com/x"},
+			{"request_url": "https://localhost/x"},
+			{"rental_events": "no_such_event"},
 		):
 			with self.assertRaises(frappe.ValidationError):
 				make_hook(**bad)
 
-	def test_event_delivers_signed_once_and_filters(self):
-		make_hook(events="sla_breached")
-		doc = active(sla_response_hours=1, sla_resolution_hours=2)
-		with patch.object(webhooks, "_post", return_value=reply(200)) as post:
-			events.emit("sla_breached", doc, key="wh1")
-			events.emit("sla_breached", doc, key="wh1")  # fires once
-			events.emit("overdue", doc, key="wh2")  # not subscribed
-		post.assert_called_once()
-		url, body, headers = post.call_args.args
-		self.assertEqual(url, URL)
-		self.assertEqual(headers["X-Rental-Event"], "sla_breached")
-		self.assertTrue(
-			webhooks.verify("s3cret", headers["X-Rental-Timestamp"], body, headers["X-Rental-Signature"])
-		)
-		data = json.loads(body)
-		self.assertEqual((data["event"], data["data"]["name"]), ("sla_breached", doc.name))
-		row = api.delivery_list()[0]
-		self.assertEqual((row["status"], row["attempts"], row["response_code"]), ("Delivered", 1, 200))
+	def test_hook_is_configured_from_the_event_list(self):
+		hook = make_hook(rental_events="sla_breached, overdue")
+		self.assertEqual(hook.webhook_docevent, "after_insert")
+		self.assertEqual(hook.condition, 'doc.event in ["sla_breached", "overdue"]')
+		self.assertEqual(hook.enable_security, 1)
+		self.assertEqual(make_hook().condition, "")  # empty list = every event
+		self.assertEqual(make_hook(webhook_secret=None).enable_security, 0)
 
-	def test_failure_is_logged_and_retried(self):
+	def test_event_posts_signed_body_once_and_filters(self):
+		make_hook(rental_events="sla_breached")
+		doc = active(sla_response_hours=1, sla_resolution_hours=2)
+		with patch("requests.request", return_value=reply(200)) as post:
+			events.emit("sla_breached", doc, key=f"wh1{self.tag}")
+			events.emit("sla_breached", doc, key=f"wh1{self.tag}")  # fires once
+			events.emit("overdue", doc, key=f"wh2{self.tag}")  # not subscribed
+			frappe.db.commit()  # Frappe sends webhooks after the commit
+		post.assert_called_once()
+		kwargs = post.call_args.kwargs
+		self.assertEqual(kwargs["url"], URL)
+		self.assertIn("X-Frappe-Webhook-Signature", kwargs["headers"])
+		data = json.loads(kwargs["data"])
+		self.assertEqual((data["event"], data["data"]["name"]), ("sla_breached", doc.name))
+		self.assertEqual(api.delivery_list()[0]["status"], "Delivered")
+
+	def test_failure_is_logged_and_does_not_break_the_action(self):
 		make_hook()
 		doc = active(sla_response_hours=1, sla_resolution_hours=2)
-		with patch.object(webhooks, "_post", return_value=reply(500)):
-			events.emit("sla_breached", doc, key="wh3")  # the action itself is not broken
-		row = api.delivery_list(status="Failed")[0]
-		self.assertEqual((row["attempts"], row["error"]), (1, "HTTP 500"))
-		with patch.object(webhooks, "_post", side_effect=OSError("down")):
-			self.assertEqual(api.retry_delivery(row["name"])["status"], "Failed")
-		with patch.object(webhooks, "_post", return_value=reply(204)) as post:
-			self.assertEqual(webhooks.retry_failed(), 1)
-		self.assertEqual(post.call_args.args[2]["X-Rental-Delivery"], row["name"])  # same id on every try
-		self.assertEqual(frappe.db.get_value("Rental Webhook Delivery", row["name"], "attempts"), 3)
-		with self.assertRaises(frappe.ValidationError):  # only failed ones retry
-			api.retry_delivery(row["name"])
+		with patch("requests.request", return_value=reply(500)), patch("frappe.integrations.doctype.webhook.webhook.sleep"):
+			events.emit("sla_breached", doc, key=f"wh3{self.tag}")
+			frappe.db.commit()  # Frappe sends webhooks after the commit
+		rows = api.delivery_list(status="Failed")
+		self.assertTrue(rows)
+		self.assertEqual(rows[0]["event"], "sla_breached")
+		self.assertEqual(api.delivery_list(status="Delivered"), [])
 
-	def test_attempts_are_capped_ping_and_permissions(self):
-		hook = make_hook()
-		with patch.object(webhooks, "_post", return_value=reply(200)):
-			self.assertEqual(api.ping_webhook(hook.name)["status"], "Delivered")
-		frappe.db.set_value(
-			"Rental Webhook Delivery",
-			{"rental_webhook": hook.name},
-			{"status": "Failed", "attempts": webhooks.MAX_ATTEMPTS},
-		)
-		with patch.object(webhooks, "_post") as post:
-			self.assertEqual(webhooks.retry_failed(), 0)
-		post.assert_not_called()
+	def test_endpoints_secret_rotation_and_permissions(self):
+		out = api.save_webhook(URL, "overdue", "k")
+		self.assertEqual([e["events"] for e in api.webhook_list()["endpoints"]], ["overdue"])
+		self.assertEqual(api.set_webhook_enabled(out["name"], 0)["enabled"], 0)
 		self.assertIn("booking_confirmed", [c["event"] for c in api.webhook_list()["catalogue"]])
+		new = secret_rotation.rotate_webhook_secret(out["name"])["secret"]
+		self.assertEqual(
+			frappe.utils.password.get_decrypted_password("Webhook", out["name"], "webhook_secret"), new
+		)
+		other = frappe.get_doc(
+			{"doctype": "Webhook", "__newname": "T other", "webhook_doctype": "ToDo", "webhook_docevent": "after_insert", "request_url": URL}
+		).insert()
+		with self.assertRaises(frappe.PermissionError):  # a webhook that is not ours is left alone
+			secret_rotation.rotate_webhook_secret(other.name)
+		other.delete()
 		frappe.set_user("Guest")
 		with self.assertRaises(frappe.PermissionError):
 			api.webhook_list()

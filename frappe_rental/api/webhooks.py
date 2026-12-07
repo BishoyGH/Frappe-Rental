@@ -1,4 +1,4 @@
-"""Outgoing webhooks: endpoints, event catalogue, delivery log and retry (F146, F147)."""
+"""Outgoing webhooks on the native Frappe Webhook: endpoints, event catalogue and delivery log (F146, F147, A009)."""
 
 import frappe
 
@@ -19,21 +19,9 @@ def delivery_list(webhook: str | None = None, status: str | None = None) -> list
 
 
 @frappe.whitelist(methods=["POST"])
-def retry_delivery(name: str) -> dict:
+def save_webhook(url: str, events: str | None = None, secret: str | None = None) -> dict:
 	require_staff()
-	return webhooks.retry(name)
-
-
-@frappe.whitelist(methods=["POST"])
-def ping_webhook(name: str) -> dict:
-	require_staff()
-	return webhooks.ping(name)
-
-
-@frappe.whitelist(methods=["POST"])
-def save_webhook(title: str, url: str, events: str | None = None, secret: str | None = None) -> dict:
-	require_staff()
-	return webhooks.create(title, url, events, secret)
+	return webhooks.create(url, events, secret)
 
 
 @frappe.whitelist(methods=["POST"])

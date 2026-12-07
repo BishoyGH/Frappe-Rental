@@ -164,7 +164,7 @@ def _contract() -> None:
 
 def _batch_s() -> None:
 	"""A confirmed booking with a time request and a message, an approval request and a failed webhook (batch S)."""
-	if frappe.db.exists("Rental Webhook", {"title": "E2E Zapier"}):
+	if frappe.db.exists("Webhook", {"request_url": "https://hooks.zapier.com/hooks/catch/1/e2e/"}):
 		return
 	from frappe_rental.services import approvals, booking_messages
 
@@ -201,21 +201,22 @@ def _batch_s() -> None:
 	approvals.request("Refund", 450, "Guest left early because of a plumbing fault")
 	hook = frappe.get_doc(
 		{
-			"doctype": "Rental Webhook",
-			"title": "E2E Zapier",
-			"url": "https://hooks.zapier.com/hooks/catch/1/e2e/",
-			"secret": "e2e",
+			"doctype": "Webhook",
+			"__newname": "E2E Zapier",
+			"webhook_doctype": "Rental Event Log",
+			"webhook_docevent": "after_insert",
+			"request_url": "https://hooks.zapier.com/hooks/catch/1/e2e/",
+			"webhook_secret": "e2e",
 		}
 	).insert()
 	row = frappe.get_doc(
 		{
-			"doctype": "Rental Webhook Delivery",
-			"rental_webhook": hook.name,
-			"event": "booking_confirmed",
-			"status": "Failed",
-			"attempts": 1,
+			"doctype": "Webhook Request Log",
+			"webhook": hook.name,
+			"reference_doctype": "Rental Event Log",
+			"reference_document": frappe.db.get_value("Rental Event Log", {}, "name"),
+			"url": hook.request_url,
 			"error": "HTTP 500",
-			"payload": "{}",
 		}
 	)
 	row.flags.ignore_permissions = True  # fixture: a failed delivery to show in the log

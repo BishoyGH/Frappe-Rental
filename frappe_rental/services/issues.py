@@ -1,4 +1,8 @@
-"""Portal: report an issue during the rental, with a photo (F086).
+"""Portal: report an issue during the rental, with a photo (F086), on the native ERPNext Issue (A011).
+
+Issue gets two custom fields (Rental Booking, Rental Unit) and one for the photo URL; the description, status,
+resolution and customer are Issue's own. ``open_issue`` is the one way we create an Issue (the cleaning module uses
+it for complaints too).
 
 A signed-in customer reports a problem on a booking that is Confirmed or Checked Out. The photo (JPG, PNG or
 PDF up to 5 MB, optional) is a private File. Reporting raises the `issue_reported` event, so staff get an
@@ -10,9 +14,27 @@ from frappe import _
 
 from frappe_rental.services import checkout, events, self_checkin
 
-DOCTYPE = "Rental Issue"
+DOCTYPE = "Issue"
+OPEN = ("Open", "Replied", "On Hold")
+DONE = ("Resolved", "Closed")
 REPORTABLE = ("Confirmed", "Checked Out")
 MAX_OPEN = 10
+
+
+def open_issue(subject: str, description: str, customer: str | None = None, **fields):
+	"""Create a native Issue. The caller has already checked who may raise it."""
+	doc = frappe.get_doc(
+		{
+			"doctype": DOCTYPE,
+			"subject": (subject or description)[:140],
+			"description": description[:1000],
+			"customer": customer,
+			**fields,
+		}
+	)
+	doc.flags.ignore_permissions = True  # opened by a permission-checked action (portal report or rating)
+	doc.insert()
+	return doc
 
 
 def report(booking_name: str, description: str, photo: str | None = None) -> dict:
@@ -22,21 +44,19 @@ def report(booking_name: str, description: str, photo: str | None = None) -> dic
 	description = (description or "").strip()
 	if len(description) < 5:
 		frappe.throw(_("Describe the problem"))
-	if frappe.db.count(DOCTYPE, {"rental_booking": booking.name, "status": "Open"}) >= MAX_OPEN:
+	if frappe.db.count(DOCTYPE, {"rental_booking": booking.name, "status": ["in", OPEN]}) >= MAX_OPEN:
 		frappe.throw(_("This booking already has {0} open issues").format(MAX_OPEN))
 	decoded = self_checkin._decode(photo) if photo else None
 	with checkout._as_system():  # the booking is the session user's own (own_booking above)
-		doc = frappe.get_doc(
-			{
-				"doctype": DOCTYPE,
-				"rental_booking": booking.name,
-				"customer": booking.customer,
-				"rental_unit": next((ln.rental_unit for ln in booking.lines if ln.rental_unit), None),
-				"reported_by": frappe.session.user,
-				"description": description[:1000],
-				"status": "Open",
-			}
-		).insert()
+		doc = open_issue(
+			description,
+			description,
+			booking.customer,
+			rental_booking=booking.name,
+			rental_unit=next((ln.rental_unit for ln in booking.lines if ln.rental_unit), None),
+			raised_by=frappe.session.user,
+			via_customer_portal=1,
+		)
 		if decoded:
 			content, ext = decoded
 			file = frappe.get_doc(
@@ -49,7 +69,7 @@ def report(booking_name: str, description: str, photo: str | None = None) -> dic
 					"content": content,
 				}
 			).insert()
-			doc.db_set("photo", file.file_url)
+			doc.db_set("rental_photo", file.file_url)
 		events.emit("issue_reported", doc)
 	return {"name": doc.name, "status": "Open"}
 
@@ -59,7 +79,7 @@ def mine(booking_name: str) -> list[dict]:
 	return frappe.get_all(
 		DOCTYPE,
 		filters={"rental_booking": booking.name},
-		fields=["name", "description", "status", "resolution", "creation"],
+		fields=["name", "description", "status", "resolution_details as resolution", "creation"],
 		order_by="creation desc",
 	)
 
@@ -67,7 +87,7 @@ def mine(booking_name: str) -> list[dict]:
 def listing(status: str = "Open") -> list[dict]:
 	return frappe.get_list(
 		DOCTYPE,
-		filters={"status": status},
+		filters={"status": ["in", OPEN if status == "Open" else DONE]},
 		fields=[
 			"name",
 			"rental_booking",
@@ -75,7 +95,7 @@ def listing(status: str = "Open") -> list[dict]:
 			"rental_unit",
 			"description",
 			"status",
-			"photo",
+			"rental_photo as photo",
 			"creation",
 		],
 		order_by="creation asc",
@@ -85,8 +105,8 @@ def listing(status: str = "Open") -> list[dict]:
 
 def resolve(name: str, resolution: str | None = None) -> str:
 	doc = frappe.get_doc(DOCTYPE, name)
-	if doc.status != "Resolved":
+	if doc.status not in DONE:
 		doc.status = "Resolved"
-		doc.resolution = resolution
+		doc.resolution_details = resolution
 		doc.save()
 	return "Resolved"

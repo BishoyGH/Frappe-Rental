@@ -276,18 +276,13 @@ def _customer_issue(visit) -> str | None:
 	"""Open an ERPNext Issue for the customer when a visit is a complaint (once)."""
 	if visit.issue or not visit.customer:
 		return visit.issue
-	issue = frappe.get_doc(
-		{
-			"doctype": "Issue",
-			"subject": _("Cleaning complaint, visit {0}").format(visit.name),
-			"customer": visit.customer,
-			"description": _("Score {0} of 5 at {1} on {2}. {3}").format(
-				visit.score, visit.site, visit.visit_date, visit.score_note or ""
-			),
-		}
+	from frappe_rental.services import issues
+
+	issue = issues.open_issue(
+		_("Cleaning complaint, visit {0}").format(visit.name),
+		_("Score {0} of 5 at {1} on {2}. {3}").format(visit.score, visit.site, visit.visit_date, visit.score_note or ""),
+		visit.customer,
 	)
-	issue.flags.ignore_permissions = True  # opened from a permission-checked rating
-	issue.insert()
 	visit.db_set("issue", issue.name, update_modified=False)
 	return issue.name
 

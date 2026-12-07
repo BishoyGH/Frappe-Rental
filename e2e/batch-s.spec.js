@@ -8,7 +8,7 @@ test('webhooks page lists endpoints, catalogue and the delivery log', async ({ p
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/rental/webhooks')
-  await expect(page.getByTestId('wh-row').first()).toContainText('E2E Zapier')
+  await expect(page.getByTestId('wh-row').first()).toContainText('hooks.zapier.com')
   await expect(page.getByTestId('wh-delivery').filter({ hasText: 'Failed' }).first()).toContainText('Failed')
   await page.getByTestId('wh-catalogue').locator('summary').click()
   await expect(page.getByTestId('wh-error')).toHaveCount(0)

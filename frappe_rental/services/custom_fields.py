@@ -35,6 +35,30 @@ def _line_fields(after):
 
 
 CUSTOM_FIELDS = {
+	"Issue": [
+		_link("rental_booking", "Rental Booking", "Rental Booking", "customer", in_standard_filter=1),
+		_link("rental_unit", "Rental Unit", "Rental Unit", "rental_booking"),
+		{
+			"fieldname": "rental_photo",
+			"label": "Photo",
+			"fieldtype": "Data",
+			"insert_after": "rental_unit",
+			"read_only": 1,
+			"no_copy": 1,
+			"module": "Rental",
+		},
+	],
+	"Webhook": [
+		{
+			"fieldname": "rental_events",
+			"label": "Rental events",
+			"fieldtype": "Small Text",
+			"insert_after": "webhook_docevent",
+			"depends_on": "eval:doc.webhook_doctype=='Rental Event Log'",
+			"description": "Comma separated rental event names. Empty means every event. Used for Rental Event Log webhooks.",
+			"module": "Rental",
+		}
+	],
 	"Sales Order": [
 		_link("rental_booking", "Rental Booking", "Rental Booking", "customer_name", in_standard_filter=1)
 	],

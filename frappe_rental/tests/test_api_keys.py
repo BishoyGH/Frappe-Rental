@@ -229,18 +229,20 @@ class TestSecretRotation(FrappeTestCase):
 	def test_webhook_secret_rotation_returns_a_new_secret_once(self):
 		hook = frappe.get_doc(
 			{
-				"doctype": "Rental Webhook",
-				"title": "T rot",
-				"url": "https://hooks.example.com/x",
-				"secret": "old",
+				"doctype": "Webhook",
+				"__newname": "T rot",
+				"webhook_doctype": "Rental Event Log",
+				"webhook_docevent": "after_insert",
+				"request_url": "https://hooks.example.com/x",
+				"webhook_secret": "old",
 			}
 		).insert()
 		out = secret_rotation.rotate_webhook_secret(hook.name)
 		self.assertGreaterEqual(len(out["secret"]), 32)
 		self.assertEqual(
-			frappe.utils.password.get_decrypted_password("Rental Webhook", hook.name, "secret"), out["secret"]
+			frappe.utils.password.get_decrypted_password("Webhook", hook.name, "webhook_secret"), out["secret"]
 		)
-		frappe.delete_doc("Rental Webhook", hook.name, force=True)
+		frappe.delete_doc("Webhook", hook.name, force=True)
 
 	def test_mark_rotated_rejects_unknown_fields(self):
 		with self.assertRaises(frappe.ValidationError):

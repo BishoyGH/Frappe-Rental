@@ -7,10 +7,11 @@ def after_migrate():
 
 
 def after_install(only_if_changed: bool = False):
-	from frappe_rental.services import custom_fields, events, machines, onboarding, print_layouts
+	from frappe_rental.services import custom_fields, events, machines, native_perms, onboarding, print_layouts
 
 	custom_fields.install(only_if_changed=only_if_changed)
 	create_defaults()
+	native_perms.install()
 	events.install_notifications()
 	print_layouts.install()
 	onboarding.sync()

@@ -95,9 +95,13 @@ def status() -> list[dict]:
 			continue
 		since = _last(f["fieldname"])
 		out.append({"kind": "Settings", "id": f["fieldname"], "label": f["label"], "since": since})
-	for row in frappe.get_all("Rental Webhook", fields=["name", "title", "modified", "creation"]):
+	for row in frappe.get_all(
+		"Webhook",
+		filters={"webhook_doctype": "Rental Event Log"},
+		fields=["name", "request_url", "modified", "creation"],
+	):
 		out.append(
-			{"kind": "Webhook", "id": row.name, "label": row.title, "since": row.modified or row.creation}
+			{"kind": "Webhook", "id": row.name, "label": row.request_url, "since": row.modified or row.creation}
 		)
 	for row in frappe.get_all(
 		"Rental API Key", fields=["name", "title", "rotated_on", "creation"], filters={"enabled": 1}
@@ -114,9 +118,11 @@ def status() -> list[dict]:
 def rotate_webhook_secret(name: str) -> dict:
 	"""New signing secret for a webhook. Returned once: give it to the receiver."""
 	api_keys.check_permission()
-	doc = frappe.get_doc("Rental Webhook", name)
+	doc = frappe.get_doc("Webhook", name)
+	if doc.webhook_doctype != "Rental Event Log":
+		frappe.throw(_("Not a rental webhook"), frappe.PermissionError)
 	secret = secrets.token_urlsafe(32)
-	doc.secret = secret
+	doc.webhook_secret = secret
 	doc.save()
 	return {"name": name, "secret": secret}
 

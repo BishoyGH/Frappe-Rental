@@ -11,6 +11,8 @@ before_uninstall = "frappe_rental.services.uninstall.before_uninstall"
 after_migrate = ["frappe_rental.install.after_migrate"]
 
 doc_events = {
+	"Webhook": {"validate": "frappe_rental.services.webhooks.validate"},
+	"Auto Email Report": {"validate": "frappe_rental.services.scheduled_reports.validate"},
 	**{
 		dt: {"after_insert": "frappe_rental.services.onboarding.on_insert"}
 		for dt in (
@@ -122,7 +124,6 @@ scheduler_events = {
 		"frappe_rental.services.guard_billing.run",
 		"frappe_rental.services.cleaning.run",
 		"frappe_rental.services.cleaning.bill_month",
-		"frappe_rental.services.scheduled_reports.run_due",
 		"frappe_rental.services.secret_rotation.remind",
 		"frappe_rental.services.api_keys.purge_usage",
 		"frappe_rental.services.booking_archive.run_due",
@@ -135,7 +136,6 @@ scheduler_events = {
 		"frappe_rental.services.housekeeping.check_overdue",
 		"frappe_rental.services.ical.sync_all",
 		"frappe_rental.services.staff_alerts.escalate_unread",
-		"frappe_rental.services.webhooks.retry_failed",
 	],
 }
 
