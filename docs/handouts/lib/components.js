@@ -15,8 +15,8 @@ function make(lang, figures, figDir) {
   const fig = (id, size) => {
     const meta = figures[id]
     if (!meta) throw new Error(`figure "${id}" is not in figures.json`)
-    const file = [`${id}.${lang}.png`, `${id}.en.png`].find((f) => fs.existsSync(path.join(figDir, f)))
-    if (!file) throw new Error(`figure image for "${id}" is missing: run scripts/handout_shots.js`)
+    const file = `${id}.en.png` // the English UI in every language
+    if (!fs.existsSync(path.join(figDir, file))) throw new Error(`figure image for "${id}" is missing: run scripts/handout_shots.js`)
     figNo += 1
     return `<figure><div class="frame ${size ? 'fig-' + size : ''}"><div class="bar"><i></i><i></i><i></i></div><img src="../figures/${file}"></div><figcaption><b>${label('Figure', 'الشكل')} ${figNo}.</b> ${i(meta.caption)}</figcaption></figure>`
   }
@@ -47,8 +47,16 @@ function make(lang, figures, figDir) {
     return blocks[b.t](b)
   }
 
-  const chapter = (c, n, level) =>
-    `<section class="chapter" id="${c.id}"><span class="tok">⟦${c.id}⟧</span><div class="banner"><div class="num">${n}</div><div><div class="kicker">${i(c.kicker || '')}</div><h2>${i(c.title)}</h2></div><span class="lvl">${i(level)}</span></div>${c.blocks.map(render).join('')}</section>`
+  // a chapter is one page (blocks) or several (pages: [{title, blocks}]); each page gets its own banner
+  const chapter = (c, n, level) => {
+    const pages = c.pages || [{ title: c.title, blocks: c.blocks }]
+    return pages
+      .map((p, k) => {
+        const kicker = pages.length > 1 ? `${i(c.kicker || '')} · ${label('page', 'صفحة')} ${k + 1}/${pages.length}` : i(c.kicker || '')
+        return `<section class="chapter"${k === 0 ? ` id="${c.id}"` : ''}>${k === 0 ? `<span class="tok">⟦${c.id}⟧</span>` : ''}<div class="banner"><div class="num">${n}</div><div><div class="kicker">${kicker}</div><h2>${i(p.title)}</h2></div><span class="lvl">${i(level)}</span></div>${p.blocks.map(render).join('')}</section>`
+      })
+      .join('')
+  }
 
   return { t, i, render, chapter, label }
 }

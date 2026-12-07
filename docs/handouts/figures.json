@@ -3,8 +3,8 @@
   "id": "dashboard",
   "route": "/rental/dashboard",
   "caption": [
-   "The Dashboard is the first screen after you sign in.",
-   "لوحة المعلومات هي أول شاشة تراها بعد تسجيل الدخول."
+   "The Dashboard: four tiles and four boxes.",
+   "لوحة المعلومات: أربعة مربعات وأربعة صناديق."
   ],
   "size": [
    1280,
@@ -12,15 +12,191 @@
   ]
  },
  {
-  "id": "getting-started",
-  "route": "/rental/getting-started",
+  "id": "dash-tiles",
+  "route": "/rental/dashboard",
   "caption": [
-   "Getting started lists the setup steps and ticks them off.",
-   "شاشة «البدء» تعرض خطوات الإعداد وتضع علامة على ما أنجزته."
+   "The four tiles count today's work.",
+   "المربعات الأربعة تحسب عمل اليوم."
   ],
   "size": [
    1280,
    700
+  ],
+  "focus": [
+   {
+    "text": "Active bookings"
+   },
+   {
+    "text": "Checked out"
+   },
+   {
+    "text": "Overdue"
+   },
+   {
+    "text": "Revenue this month"
+   }
+  ]
+ },
+ {
+  "id": "dash-boxes",
+  "route": "/rental/dashboard",
+  "caption": [
+   "The four boxes list the actual bookings.",
+   "الصناديق الأربعة تسرد الحجوزات الفعلية."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Arrivals today"
+   },
+   {
+    "text": "Departures today"
+   },
+   {
+    "text": "In use"
+   },
+   {
+    "text": "Overdue returns"
+   }
+  ]
+ },
+ {
+  "id": "dash-customise",
+  "route": "/rental/dashboard",
+  "caption": [
+   "Customise lets you hide boxes.",
+   "Customise يتيح إخفاء الصناديق."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Customise"
+   }
+  ]
+ },
+ {
+  "id": "side-top",
+  "route": "/rental/dashboard",
+  "caption": [
+   "The top of the sidebar.",
+   "أعلى الشريط الجانبي."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Dashboard"
+   },
+   {
+    "text": "Getting started"
+   },
+   {
+    "text": "Bookings"
+   },
+   {
+    "text": "Calendar"
+   },
+   {
+    "text": "Availability"
+   },
+   {
+    "text": "Handovers"
+   }
+  ]
+ },
+ {
+  "id": "side-bottom",
+  "route": "/rental/dashboard",
+  "caption": [
+   "Help and Settings sit at the bottom of the sidebar.",
+   "Help وSettings في أسفل الشريط الجانبي."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "view": "Settings"
+   }
+  ],
+  "focus": [
+   {
+    "text": "Help"
+   },
+   {
+    "text": "Settings"
+   }
+  ]
+ },
+ {
+  "id": "trail",
+  "route": "/rental/bookings",
+  "caption": [
+   "The trail at the top shows where you are.",
+   "المسار في الأعلى يوضح مكانك."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Rental"
+   },
+   {
+    "text": "Bookings"
+   }
+  ],
+  "pad": 140
+ },
+ {
+  "id": "book-filters",
+  "route": "/rental/bookings",
+  "caption": [
+   "Search, filters and sort on every list.",
+   "البحث والمرشحات والفرز في كل قائمة."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "ph": "Search ID or customer"
+   },
+   {
+    "text": "Status: any"
+   },
+   {
+    "text": "Sort: created"
+   }
+  ],
+  "pad": 100
+ },
+ {
+  "id": "book-status-filter",
+  "route": "/rental/bookings",
+  "caption": [
+   "Filter the Status to Hold.",
+   "صفِّ Status إلى Hold."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Status: any"
+   }
   ]
  },
  {
@@ -36,11 +212,11 @@
   ]
  },
  {
-  "id": "booking-new",
-  "route": "/rental/bookings/new",
+  "id": "getting-started",
+  "route": "/rental/getting-started",
   "caption": [
-   "A new booking form.",
-   "نموذج حجز جديد."
+   "Getting started ticks off the setup steps.",
+   "Getting started يشطب خطوات الإعداد."
   ],
   "size": [
    1280,
@@ -48,31 +224,25 @@
   ]
  },
  {
-  "id": "calendar",
-  "route": "/rental/calendar",
+  "id": "gs-quick",
+  "route": "/rental/getting-started",
   "caption": [
-   "The Calendar shows every unit and every booking.",
-   "التقويم يعرض كل وحدة وكل حجز."
+   "Quick start installs ready-made types and a sample item.",
+   "Quick start يثبّت أنواعاً جاهزة وعنصراً تجريبياً."
   ],
   "size": [
    1280,
    700
-  ]
- },
- {
-  "id": "availability",
-  "route": "/rental/availability",
-  "caption": [
-   "Availability finds what is free for your dates.",
-   "شاشة «التوفر» تبحث عما هو متاح في تواريخك."
   ],
-  "size": [
-   1280,
-   700
-  ]
+  "focus": [
+   {
+    "text": "Quick start by business type"
+   }
+  ],
+  "pad": 200
  },
  {
-  "id": "items",
+  "id": "items-list",
   "route": "/rental/items",
   "caption": [
    "The Items list.",
@@ -84,7 +254,7 @@
   ]
  },
  {
-  "id": "units",
+  "id": "units-list",
   "route": "/rental/units",
   "caption": [
    "The Units list.",
@@ -96,7 +266,144 @@
   ]
  },
  {
-  "id": "customers",
+  "id": "items-new-btn",
+  "route": "/rental/items",
+  "caption": [
+   "Press New on the Items list.",
+   "اضغط New في قائمة Items."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "New"
+   }
+  ]
+ },
+ {
+  "id": "items-new-fields",
+  "route": "/rental/items",
+  "caption": [
+   "Name and Item type.",
+   "الاسم ونوع العنصر."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('New')"
+   }
+  ],
+  "focus": [
+   {
+    "label": "Name"
+   },
+   {
+    "label": "Item type"
+   }
+  ]
+ },
+ {
+  "id": "items-new-price",
+  "route": "/rental/items",
+  "caption": [
+   "Location and Rate card.",
+   "الموقع وبطاقة الأسعار."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('New')"
+   }
+  ],
+  "focus": [
+   {
+    "label": "Location"
+   },
+   {
+    "label": "Rate card"
+   }
+  ]
+ },
+ {
+  "id": "items-new-save",
+  "route": "/rental/items",
+  "caption": [
+   "Show on website and Save.",
+   "Show on website وSave."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('New')"
+   }
+  ],
+  "focus": [
+   {
+    "text": "Show on website"
+   },
+   {
+    "text": "Save"
+   }
+  ]
+ },
+ {
+  "id": "units-new-btn",
+  "route": "/rental/units",
+  "caption": [
+   "Press New on the Units list.",
+   "اضغط New في قائمة Units."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "New"
+   }
+  ]
+ },
+ {
+  "id": "units-new-fields",
+  "route": "/rental/units",
+  "caption": [
+   "Name, Item and Location of a unit.",
+   "اسم الوحدة وعنصرها وموقعها."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('New')"
+   }
+  ],
+  "focus": [
+   {
+    "label": "Name"
+   },
+   {
+    "label": "Item"
+   },
+   {
+    "label": "Location"
+   }
+  ]
+ },
+ {
+  "id": "cust-list",
   "route": "/rental/customers",
   "caption": [
    "The Customers list.",
@@ -108,11 +415,59 @@
   ]
  },
  {
-  "id": "handovers",
-  "route": "/rental/handovers",
+  "id": "cust-search",
+  "route": "/rental/customers",
   "caption": [
-   "Handovers: hand out and take back.",
-   "التسليم والاسترجاع."
+   "Search before you add.",
+   "ابحث قبل أن تضيف."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "ph": "Search"
+   }
+  ]
+ },
+ {
+  "id": "cust-new-fields",
+  "route": "/rental/customers",
+  "caption": [
+   "The New Customer form.",
+   "نموذج عميل جديد."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('New')"
+   }
+  ],
+  "focus": [
+   {
+    "label": "Name"
+   },
+   {
+    "label": "Type"
+   },
+   {
+    "label": "Group"
+   },
+   {
+    "label": "Territory"
+   }
+  ]
+ },
+ {
+  "id": "rates",
+  "route": "/rental/rate-cards",
+  "caption": [
+   "Rate cards hold the prices.",
+   "بطاقات الأسعار تحتفظ بالأسعار."
   ],
   "size": [
    1280,
@@ -120,11 +475,11 @@
   ]
  },
  {
-  "id": "help",
-  "route": "/rental/help",
+  "id": "avail",
+  "route": "/rental/availability",
   "caption": [
-   "The Help page.",
-   "صفحة المساعدة."
+   "Availability finds what is free for your dates.",
+   "Availability يبحث عما هو متاح في تواريخك."
   ],
   "size": [
    1280,
@@ -132,47 +487,203 @@
   ]
  },
  {
-  "id": "settings",
-  "route": "/rental/settings",
+  "id": "avail-dates",
+  "route": "/rental/availability",
   "caption": [
-   "Settings.",
-   "الإعدادات."
+   "From and To.",
+   "From وTo."
   ],
   "size": [
    1280,
    700
+  ],
+  "focus": [
+   {
+    "label": "From"
+   },
+   {
+    "label": "To"
+   }
   ]
  },
  {
-  "id": "today-board",
-  "route": "/rental/today-board",
+  "id": "avail-filters",
+  "route": "/rental/availability",
   "caption": [
-   "Today board.",
-   "لوحة اليوم."
+   "Type, Location and Qty narrow the search.",
+   "Type وLocation وQty تضيّق البحث."
   ],
   "size": [
    1280,
    700
+  ],
+  "focus": [
+   {
+    "label": "Type"
+   },
+   {
+    "label": "Location"
+   },
+   {
+    "label": "Qty"
+   }
   ]
  },
  {
-  "id": "billing-calendar",
-  "route": "/rental/billing-calendar",
+  "id": "avail-results",
+  "route": "/rental/availability",
   "caption": [
-   "Billing calendar.",
-   "تقويم الفواتير."
+   "Free units with their price.",
+   "وحدات متاحة مع سعرها."
   ],
   "size": [
    1280,
    700
+  ],
+  "steps": [
+   {
+    "click": "button:has-text('Search')"
+   },
+   {
+    "wait": 900
+   }
   ]
  },
  {
-  "id": "booking-new-filled",
+  "id": "book-create-btn",
+  "route": "/rental/bookings",
+  "caption": [
+   "Press Create to open the New booking form.",
+   "اضغط Create لفتح نموذج New booking."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Create"
+   }
+  ]
+ },
+ {
+  "id": "book-new-customer",
   "route": "/rental/bookings/new",
   "caption": [
-   "A booking filled in: the price appears on the right.",
-   "حجز تمت تعبئته: يظهر السعر على اليمين."
+   "Choose the customer.",
+   "اختر العميل."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "pick": [
+     "customer",
+     "Sara"
+    ]
+   }
+  ],
+  "focus": [
+   {
+    "sel": "[data-testid=customer]"
+   }
+  ]
+ },
+ {
+  "id": "book-new-dates",
+  "route": "/rental/bookings/new",
+  "caption": [
+   "Item type and dates.",
+   "نوع العنصر والتواريخ."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "choose": [
+     "rental-type",
+     "Device"
+    ]
+   },
+   {
+    "type": [
+     "from",
+     "{+14d 10:00}"
+    ]
+   },
+   {
+    "type": [
+     "to",
+     "{+16d 10:00}"
+    ]
+   }
+  ],
+  "focus": [
+   {
+    "sel": "[data-testid=rental-type]"
+   },
+   {
+    "sel": "[data-testid=from]"
+   },
+   {
+    "sel": "[data-testid=to]"
+   }
+  ]
+ },
+ {
+  "id": "book-new-item",
+  "route": "/rental/bookings/new",
+  "caption": [
+   "Choose the item; leave Unit empty.",
+   "اختر العنصر واترك Unit فارغاً."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "steps": [
+   {
+    "choose": [
+     "rental-type",
+     "Device"
+    ]
+   },
+   {
+    "pick": [
+     "customer",
+     "Sara"
+    ]
+   },
+   {
+    "pick": [
+     "line-item",
+     "Epson"
+    ]
+   }
+  ],
+  "focus": [
+   {
+    "sel": "[data-testid=line-item]"
+   },
+   {
+    "sel": "[data-testid=line-unit]"
+   }
+  ]
+ },
+ {
+  "id": "book-new-price",
+  "route": "/rental/bookings/new",
+  "caption": [
+   "The price appears on the right.",
+   "يظهر السعر على اليمين."
+  ],
+  "size": [
+   1280,
+   700
   ],
   "steps": [
    {
@@ -206,16 +717,65 @@
     ]
    },
    {
-    "wait": 800
+    "wait": 900
    }
+  ],
+  "focus": [
+   {
+    "sel": "[data-testid=quote]"
+   }
+  ],
+  "pad": 140
+ },
+ {
+  "id": "book-new-filled",
+  "route": "/rental/bookings/new",
+  "caption": [
+   "A booking filled in: the price appears on the right.",
+   "حجز تمت تعبئته: يظهر السعر على اليمين."
   ],
   "size": [
    1280,
    700
+  ],
+  "steps": [
+   {
+    "choose": [
+     "rental-type",
+     "Device"
+    ]
+   },
+   {
+    "pick": [
+     "customer",
+     "Sara"
+    ]
+   },
+   {
+    "pick": [
+     "line-item",
+     "Epson"
+    ]
+   },
+   {
+    "type": [
+     "from",
+     "{+14d 10:00}"
+    ]
+   },
+   {
+    "type": [
+     "to",
+     "{+16d 10:00}"
+    ]
+   },
+   {
+    "wait": 900
+   }
   ]
  },
  {
-  "id": "booking-detail",
+  "id": "bd-full",
   "route": "/rental/bookings/{booking:Omar Khaled}",
   "caption": [
    "A confirmed booking.",
@@ -227,62 +787,210 @@
   ]
  },
  {
-  "id": "booking-detail-hold",
+  "id": "bd-hold",
   "route": "/rental/bookings/{booking:Mona Adel}",
   "caption": [
-   "A booking on hold: confirm it or let the hold run out.",
-   "حجز مؤقت: أكّده أو دعه ينتهي."
+   "A booking on hold.",
+   "حجز مؤقت."
   ],
   "size": [
    1280,
    700
+  ],
+  "focus": [
+   {
+    "text": "Hold",
+    "nth": 0
+   },
+   {
+    "text": "Hold expires"
+   }
   ]
  },
  {
-  "id": "items-new",
-  "route": "/rental/items",
+  "id": "bd-confirm",
+  "route": "/rental/bookings/{booking:Mona Adel}",
   "caption": [
-   "The New item form.",
-   "نموذج عنصر جديد."
+   "Confirm turns a hold into a final booking.",
+   "Confirm يحوّل الحجز المؤقت إلى نهائي."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Confirm"
+   }
+  ]
+ },
+ {
+  "id": "bd-release",
+  "route": "/rental/bookings/{booking:Mona Adel}",
+  "caption": [
+   "Release hold frees the unit.",
+   "Release hold يحرّر الوحدة."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Release hold"
+   }
+  ]
+ },
+ {
+  "id": "bd-cancel",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "Cancel stops a confirmed booking.",
+   "Cancel يوقف حجزاً مؤكداً."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Cancel"
+   }
+  ]
+ },
+ {
+  "id": "bd-top",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "The buttons at the top of a booking.",
+   "الأزرار في أعلى الحجز."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Print"
+   },
+   {
+    "text": "Book again"
+   },
+   {
+    "text": "Save as template"
+   },
+   {
+    "text": "Cancel"
+   },
+   {
+    "text": "Create invoice"
+   }
+  ],
+  "pad": 60
+ },
+ {
+  "id": "bd-tabs",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "The tabs of a booking.",
+   "تبويبات الحجز."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Overview"
+   },
+   {
+    "text": "Items"
+   },
+   {
+    "text": "Billing"
+   },
+   {
+    "text": "Deposit & damage"
+   },
+   {
+    "text": "Handover"
+   }
+  ],
+  "pad": 60
+ },
+ {
+  "id": "bd-summary",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "Summary, Deposit, Linked and Activity.",
+   "Summary وDeposit وLinked وActivity."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Summary"
+   },
+   {
+    "text": "Deposit"
+   },
+   {
+    "text": "Linked"
+   },
+   {
+    "text": "Activity"
+   }
+  ],
+  "pad": 60
+ },
+ {
+  "id": "bd-deposit-tab",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "The Deposit & damage tab.",
+   "تبويب Deposit & damage."
+  ],
+  "size": [
+   1280,
+   700
   ],
   "steps": [
    {
-    "click": "[data-testid=new], button:has-text('New'), button:has-text('جديد')"
+    "click": "text=Deposit & damage"
    }
   ],
-  "size": [
-   1280,
-   700
-  ]
- },
- {
-  "id": "units-new",
-  "route": "/rental/units",
-  "caption": [
-   "The New unit form.",
-   "نموذج وحدة جديدة."
-  ],
-  "steps": [
+  "focus": [
    {
-    "click": "button:has-text('New'), button:has-text('جديد')"
+    "text": "Deposit & damage"
    }
+  ],
+  "pad": 200
+ },
+ {
+  "id": "bd-invoice-btn",
+  "route": "/rental/bookings/{booking:Omar Khaled}",
+  "caption": [
+   "Create invoice makes the bill.",
+   "Create invoice يُنشئ الفاتورة."
   ],
   "size": [
    1280,
    700
-  ]
- },
- {
-  "id": "customers-new",
-  "route": "/rental/customers",
-  "caption": [
-   "The New customer form.",
-   "نموذج عميل جديد."
   ],
-  "steps": [
+  "focus": [
    {
-    "click": "button:has-text('New'), button:has-text('جديد')"
+    "text": "Create invoice"
    }
+  ]
+ },
+ {
+  "id": "cal",
+  "route": "/rental/calendar",
+  "caption": [
+   "The Calendar shows every unit and every booking.",
+   "التقويم يعرض كل وحدة وكل حجز."
   ],
   "size": [
    1280,
@@ -290,11 +998,211 @@
   ]
  },
  {
-  "id": "rate-cards",
-  "route": "/rental/rate-cards",
+  "id": "cal-views",
+  "route": "/rental/calendar",
   "caption": [
-   "Rate cards hold the prices.",
-   "بطاقات الأسعار تحتفظ بالأسعار."
+   "Week, 2 weeks, Month and Today.",
+   "Week وWeeks 2 وMonth وToday."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Today"
+   },
+   {
+    "text": "Week"
+   },
+   {
+    "text": "2 weeks"
+   },
+   {
+    "text": "Month"
+   }
+  ]
+ },
+ {
+  "id": "cal-legend",
+  "route": "/rental/calendar",
+  "caption": [
+   "The colours: Draft, Hold, Confirmed, Returned, Blocked.",
+   "الألوان: Draft وHold وConfirmed وReturned وBlocked."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Draft"
+   },
+   {
+    "text": "Hold"
+   },
+   {
+    "text": "Confirmed"
+   },
+   {
+    "text": "Returned"
+   },
+   {
+    "text": "Blocked"
+   }
+  ],
+  "pad": 100
+ },
+ {
+  "id": "cal-new",
+  "route": "/rental/calendar",
+  "caption": [
+   "New booking from the calendar.",
+   "New booking من التقويم."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "New booking"
+   }
+  ]
+ },
+ {
+  "id": "cal-filters",
+  "route": "/rental/calendar",
+  "caption": [
+   "Location, Type and Group by location.",
+   "Location وType وGroup by location."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Group by location"
+   }
+  ],
+  "pad": 250
+ },
+ {
+  "id": "hand",
+  "route": "/rental/handovers",
+  "caption": [
+   "Handovers: hand out and take back.",
+   "التسليم والاسترجاع."
+  ],
+  "size": [
+   1280,
+   700
+  ]
+ },
+ {
+  "id": "hand-find",
+  "route": "/rental/handovers",
+  "caption": [
+   "Find a booking by number or barcode.",
+   "اعثر على حجز برقمه أو باركوده."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Find"
+   }
+  ],
+  "pad": 200
+ },
+ {
+  "id": "hand-back",
+  "route": "/rental/handovers",
+  "caption": [
+   "The To take back column.",
+   "عمود To take back."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "To hand out"
+   },
+   {
+    "text": "To take back"
+   }
+  ]
+ },
+ {
+  "id": "today",
+  "route": "/rental/today-board",
+  "caption": [
+   "The Today board.",
+   "لوحة اليوم."
+  ],
+  "size": [
+   1280,
+   700
+  ]
+ },
+ {
+  "id": "help",
+  "route": "/rental/help",
+  "caption": [
+   "The Help page.",
+   "صفحة المساعدة."
+  ],
+  "size": [
+   1280,
+   700
+  ]
+ },
+ {
+  "id": "help-search",
+  "route": "/rental/help",
+  "caption": [
+   "Search the guides.",
+   "ابحث في الأدلة."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "ph": "Search help"
+   }
+  ],
+  "pad": 200
+ },
+ {
+  "id": "help-tour",
+  "route": "/rental/help",
+  "caption": [
+   "Replay the tour.",
+   "أعد الجولة."
+  ],
+  "size": [
+   1280,
+   700
+  ],
+  "focus": [
+   {
+    "text": "Replay the tour"
+   }
+  ]
+ },
+ {
+  "id": "settings",
+  "route": "/rental/settings",
+  "caption": [
+   "Settings: who is alerted about what.",
+   "الإعدادات: من يُنبَّه إلى ماذا."
   ],
   "size": [
    1280,

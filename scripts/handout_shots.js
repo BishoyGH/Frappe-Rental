@@ -2,9 +2,9 @@
 // Takes the handout figures from the running app (F307): one PNG per figure and language in docs/handouts/figures/.
 //   scripts/cloud-bench.sh handouts 16                         # clean Nile Rentals site on :8000
 //   node scripts/handout_shots.js [--base http://127.0.0.1:8000] [--lang en|ar] [--only id,id]
-// docs/handouts/figures.json lists id, route, caption and optional: steps (click, fill, wait, press), marks (numbered
-// badges over elements), clip (CSS selector to crop to), size [w,h]. Arabic runs switch the Administrator's language
-// to Arabic for the run and back afterwards. Re-run any time the UI changes; `--only` redoes single figures.
+// docs/handouts/figures.json lists id, route, caption and optional: steps (click, fill, pick, choose, type, wait), focus
+// (elements to number and crop around: {text} {sel} {ph} {label}; pad), marks, clip, size [w,h]. All handouts use the
+// English UI; `--lang ar` switches the Administrator to Arabic for the run and back. Re-run any time the UI changes; `--only` redoes single figures.
 const fs = require('fs')
 const path = require('path')
 const { chromium } = require('playwright')
@@ -12,7 +12,7 @@ const { chromium } = require('playwright')
 const args = process.argv.slice(2)
 const opt = (name, dflt) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : dflt)
 const base = opt('base', 'http://127.0.0.1:8000')
-const langs = opt('lang') ? [opt('lang')] : ['en', 'ar']
+const langs = [opt('lang', 'en')] // handouts always show the English UI (Bishoy, 2026-12-07); --lang ar stays for experiments
 const only = opt('only') ? opt('only').split(',') : null
 const user = process.env.ADMIN_USER || 'Administrator'
 const password = process.env.ADMIN_PASSWORD || 'admin'
@@ -51,6 +51,48 @@ async function resolve(page, route) {
   const rows = (await res.json()).message || []
   if (!rows.length) throw new Error(`no booking for ${m[1]}`)
   return route.replace(m[0], rows[0].name)
+}
+
+// focus: number the elements, return their union box so the figure can be cropped around them
+async function focusBox(page, focus, pad = 80) {
+  const box = await page.evaluate((focus) => {
+    const find = (m) => {
+      if (m.sel) return document.querySelector(m.sel)
+      if (m.ph) return document.querySelector(`[placeholder="${m.ph}"]`)
+      if (m.label) {
+        const ls = [...document.querySelectorAll('label,span,div,p')].filter((e) => e.offsetParent !== null && e.children.length < 2 && /^[^\n]{1,40}$/.test(e.textContent.trim()) && e.textContent.trim().replace(/\s*\*$/, '') === m.label)
+        const l = ls[m.nth || 0]
+        return l && (l.closest('label') || l.parentElement)
+      }
+      const els = [...document.querySelectorAll('button,a,label,th,td,h1,h2,h3,span,div,li,b')].filter((e) => e.children.length < 3 && e.offsetParent !== null)
+      const exact = els.filter((e) => e.textContent.trim() === m.text)
+      const all = exact.length ? exact : els.filter((e) => e.textContent.trim().startsWith(m.text) && e.textContent.trim().length < m.text.length + 12)
+      return all[m.nth || 0] || null
+    }
+    let x1 = 1e9, y1 = 1e9, x2 = 0, y2 = 0
+    focus.forEach((m, n) => {
+      const el = find(m)
+      if (!el) throw new Error(`focus target not found: ${JSON.stringify(m)}`)
+      const r = el.getBoundingClientRect()
+      x1 = Math.min(x1, r.left); y1 = Math.min(y1, r.top); x2 = Math.max(x2, r.right); y2 = Math.max(y2, r.bottom)
+      const o = document.createElement('div')
+      o.style.cssText = `position:fixed;z-index:99998;left:${r.left - 3}px;top:${r.top - 3}px;width:${r.width + 6}px;height:${r.height + 6}px;border:2px solid #0ea5e9;border-radius:6px;pointer-events:none`
+      document.body.appendChild(o)
+      if (focus.length > 1 || m.badge) {
+        const d = document.createElement('div')
+        d.textContent = String(n + 1)
+        d.style.cssText = `position:fixed;z-index:99999;left:${r.left - 12}px;top:${r.top - 12}px;width:22px;height:22px;border-radius:50%;background:#0ea5e9;color:#0b1220;font:800 12px/22px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #fff,0 2px 6px rgba(0,0,0,.4)`
+        document.body.appendChild(d)
+      }
+    })
+    return { x1, y1, x2, y2, w: window.innerWidth, h: window.innerHeight }
+  }, focus)
+  const minW = 1040, minH = 400
+  let w = Math.max(minW, box.x2 - box.x1 + pad * 2), h = Math.max(minH, box.y2 - box.y1 + pad * 1.6 + 30)
+  let x = (box.x1 + box.x2) / 2 - w / 2, y = (box.y1 + box.y2) / 2 - h / 2
+  w = Math.min(w, box.w); h = Math.min(h, box.h)
+  x = Math.max(0, Math.min(x, box.w - w)); y = Math.max(0, Math.min(y, box.h - h))
+  return { x, y, width: w, height: h }
 }
 
 const badge = (page, marks) =>
@@ -92,14 +134,17 @@ async function shoot(browser, lang) {
         else if (s.select) await page.locator(s.select[0]).first().selectOption(s.select[1])
         else if (s.press) await page.keyboard.press(s.press)
         else if (s.goto) await page.goto(s.goto)
+        else if (s.view) await page.getByText(s.view, { exact: true }).first().scrollIntoViewIfNeeded()
         else if (s.wait) await page.waitForTimeout(s.wait)
         else if (s.waitFor) await page.locator(s.waitFor).first().waitFor()
         await page.waitForLoadState('networkidle')
       }
       await page.waitForTimeout(250)
+      const clip = f.focus ? await focusBox(page, f.focus, f.pad) : null
       if (f.marks) await badge(page, f.marks.map((m) => ({ ...m, texts: [].concat(m.text || []) })))
       const file = path.join(dir, `${f.id}.${lang}.png`)
-      if (f.clip) await page.locator(f.clip).first().screenshot({ path: file })
+      if (clip) await page.screenshot({ path: file, clip })
+      else if (f.clip) await page.locator(f.clip).first().screenshot({ path: file })
       else await page.screenshot({ path: file })
       console.log(`${lang} ${f.id}`)
     }
