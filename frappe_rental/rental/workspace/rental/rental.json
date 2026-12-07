@@ -827,9 +827,64 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Post Billing",
+   "link_count": 0,
+   "link_to": "Rental Post Billing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Crew",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Crew",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Site",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Site",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Visit",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Visit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Billing",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Billing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-07 02:30:00.000000",
+ "modified": "2026-12-07 04:30:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",
