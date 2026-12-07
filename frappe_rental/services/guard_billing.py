@@ -20,7 +20,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, flt, get_first_day, get_last_day, getdate, nowdate
 
-from frappe_rental.services import billable_events, guarding
+from frappe_rental.services import billable_events, guarding, isolate
 
 OVERTIME_WEEKLY_HOURS = guarding.OVERTIME_WEEKLY_HOURS
 WORKED = ("Done",)
@@ -238,8 +238,8 @@ def run(today=None) -> int:
 	):
 		if frappe.db.exists("Rental Post Billing", {"post": p, "period_start": start}):
 			continue
-		bill(p, start, end, today)
-		done += 1
+		ok, _r = isolate.call(f"guard billing {p}", bill, p, start, end, today)
+		done += 1 if ok else 0
 	return done
 
 

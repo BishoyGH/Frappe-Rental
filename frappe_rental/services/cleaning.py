@@ -20,7 +20,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, cint, flt, get_first_day, get_last_day, getdate, nowdate
 
-from frappe_rental.services import billable_events, events
+from frappe_rental.services import billable_events, events, isolate
 
 PLAN_AHEAD_DAYS = 14
 MAX_PLAN_DAYS = 92
@@ -157,7 +157,8 @@ def run(today=None) -> dict:
 	missed = mark_missed(today)
 	made = 0
 	for site in frappe.get_all("Rental Cleaning Site", filters={"status": "Active"}, pluck="name"):
-		made += plan(site, today, PLAN_AHEAD_DAYS)["created"]
+		ok, r = isolate.call(f"cleaning plan {site}", plan, site, today, PLAN_AHEAD_DAYS)
+		made += r["created"] if ok else 0
 	return {"missed": missed, "planned": made}
 
 
@@ -373,8 +374,8 @@ def bill_month(today=None) -> int:
 	):
 		if frappe.db.exists("Rental Cleaning Billing", {"site": s, "period_start": start}):
 			continue
-		bill(s, start, end, today)
-		done += 1
+		ok, _r = isolate.call(f"cleaning billing {s}", bill, s, start, end, today)
+		done += 1 if ok else 0
 	return done
 
 

@@ -16,7 +16,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, date_diff, flt, getdate, nowdate
 
-from frappe_rental.services import billable_events, events, line_text, metering
+from frappe_rental.services import billable_events, events, isolate, line_text, metering
 
 PERIOD_MONTHS = {"Monthly": 1, "Quarterly": 3, "Yearly": 12}
 FREQUENCY_DAYS = {"Weekly": 7, "Monthly": 31, "Quarterly": 92}
@@ -275,21 +275,30 @@ def run(today=None) -> dict:
 	today = getdate(today or nowdate())
 	billed = warned = 0
 	for name in contracts_with_periods():
-		doc = frappe.get_doc("Rental Contract", name)
-		months = PERIOD_MONTHS[doc.allowance_period]
-		idx = period_index(doc.start_date, months, today)
-		for i in (idx - 1, idx - 2):
-			if i >= 0 and bill_period(name, bounds(doc.start_date, months, i)[0]):
-				billed += 1
-		cur = report(name, today)
-		if cur["near_limit"] and events.emit(
-			"meter_near_limit",
-			doc,
-			key=str(cur["start"]),
-			extra={"used": cur["used"], "allowance": cur["allowance"]},
-		):
-			warned += 1
+		ok, r = isolate.call(f"meter periods {name}", _run_contract, name, today)
+		if ok:
+			billed += r[0]
+			warned += r[1]
 	return {"billed": billed, "warned": warned}
+
+
+def _run_contract(name: str, today) -> tuple[int, int]:
+	doc = frappe.get_doc("Rental Contract", name)
+	months = PERIOD_MONTHS[doc.allowance_period]
+	idx = period_index(doc.start_date, months, today)
+	billed = warned = 0
+	for i in (idx - 1, idx - 2):
+		if i >= 0 and bill_period(name, bounds(doc.start_date, months, i)[0]):
+			billed += 1
+	cur = report(name, today)
+	if cur["near_limit"] and events.emit(
+		"meter_near_limit",
+		doc,
+		key=str(cur["start"]),
+		extra={"used": cur["used"], "allowance": cur["allowance"]},
+	):
+		warned += 1
+	return billed, warned
 
 
 def missed_readings(today=None) -> list[dict]:
