@@ -1218,3 +1218,38 @@ Unknown report pack: {0},حزمة تقارير غير معروفة: {0}
 "What an hour of work costs is set per contract, provider or rental type.",تُحدَّد تكلفة ساعة العمل لكل عقد أو مزوّد أو نوع تأجير.
 {0} is paid {1} a shift or hour instead of {2},{0} يُحاسَب بـ {1} للوردية أو الساعة بدلًا من {2}
 {0} shift at {1},وردية {0} في {1}
+Approve selected,اعتماد المحدد
+Ask to renew,طلب التجديد
+Contract profit,ربحية العقود
+Decide at most {0} requests at once,يمكن البتّ في {0} طلبًا كحد أقصى دفعة واحدة
+Edit at most {0} requests at once,يمكن تعديل {0} طلبًا كحد أقصى دفعة واحدة
+Everything,الكل
+Everything waiting for a manager in one place. Tick several and approve or reject them together.,كل ما ينتظر المدير في مكان واحد. حدّد عدة طلبات واعتمدها أو ارفضها معًا.
+Month by month,شهرًا بشهر
+Months (optional),عدد الأشهر (اختياري)
+Nothing is waiting for review.,لا شيء بانتظار المراجعة.
+Only a manager can decide on a renewal request,المدير وحده يبتّ في طلب التجديد
+Only a manager can edit renewal requests,المدير وحده يعدّل طلبات التجديد
+Only a running contract can be renewed,لا يُجدَّد إلا العقد السارٍ
+Photo of the meter,صورة العدّاد
+Pick at least one request,اختر طلبًا واحدًا على الأقل
+Reject selected,رفض المحدد
+Renew for the usual term,تجديد للمدة المعتادة
+Renew for {0} months,تجديد لمدة {0} أشهر
+Renew this contract,جدّد هذا العقد
+Renewal term for selected (months),مدة التجديد للمحدد (بالأشهر)
+Review queue,قائمة المراجعة
+Say why the requests are rejected,اذكر سبب رفض الطلبات
+Send the photo as a JPG or PNG picture,أرسل الصورة بصيغة JPG أو PNG
+Set term,تحديد المدة
+Thank you. We will answer your renewal request soon.,شكرًا لك. سنردّ على طلب التجديد قريبًا.
+This contract is already renewed,هذا العقد مُجدَّد بالفعل
+Unknown kind of request,نوع طلب غير معروف
+"What each contract earned, less the parts and the wages it used. Revenue is invoiced; parts are stock issued and cleaning supplies; wages are guard shifts worked.",ما حققه كل عقد بعد خصم قطع الغيار والأجور التي استهلكها. الإيراد هو المفوتر؛ والقطع هي المخزون المصروف ومستلزمات التنظيف؛ والأجور هي ورديات الحراسة المنفذة.
+{0} decided,تم البتّ في {0}
+{0} updated,تم تحديث {0}
+"{0}: reading {1} {2} ({3})",{0}: قراءة {1} {2} ({3})
+Contract change,تعديل عقد
+Renewal,تجديد
+Meter reading,قراءة عدّاد
+Refund or discount,استرداد أو خصم

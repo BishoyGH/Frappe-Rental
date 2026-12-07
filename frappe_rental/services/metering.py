@@ -150,8 +150,14 @@ def record(
 	return doc.name
 
 
-def record_for_customer(booking: str, unit: str, reading, meter: str) -> str:
-	"""A customer's own reading from the portal. The caller has checked the contract belongs to them."""
+def record_for_customer(
+	booking: str, unit: str, reading, meter: str, photo_name: str | None = None, photo_data: str | None = None
+) -> str:
+	"""A customer's own reading from the portal. The caller has checked the contract belongs to them.
+
+	F332: an optional photo of the meter (JPG or PNG data URL) is kept as a private file on the reading."""
+	if photo_data and not str(photo_data).startswith(("data:image/jpeg", "data:image/png")):
+		frappe.throw(_("Send the photo as a JPG or PNG picture"))
 	doc = frappe.get_doc(
 		{
 			"doctype": DOCTYPE,
@@ -165,6 +171,11 @@ def record_for_customer(booking: str, unit: str, reading, meter: str) -> str:
 	)
 	doc.flags.ignore_permissions = True  # a portal customer has no desk rights; ownership checked by the API
 	doc.insert()
+	if photo_data:
+		from frappe_rental.services import attachments
+
+		file = attachments.add(doc, photo_name or "meter", photo_data)
+		doc.db_set("photo", file["file_url"], update_modified=False)
 	return doc.name
 
 
@@ -449,6 +460,7 @@ def review_queue() -> list[dict]:
 			"meter_unit",
 			"read_on",
 			"review_reason",
+			"photo",
 		],
 		order_by="read_on desc",
 		limit=200,

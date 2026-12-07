@@ -48,6 +48,8 @@ export const sections = [
       { label: 'Price changes', route: 'PriceHistory', icon: 'badge-dollar-sign' },
       { label: 'Price simulator', route: 'PriceSimulator', icon: 'badge-dollar-sign' },
       { label: 'Margin per unit', route: 'Margin', icon: 'layout-dashboard' },
+      { label: 'Contract profit', route: 'ContractProfit', icon: 'layout-dashboard' },
+      { label: 'Review queue', route: 'ReviewQueue', icon: 'file-text' },
       { label: 'Price vs demand', route: 'PriceDemand', icon: 'layout-dashboard' },
       { label: 'Activity feed', route: 'ActivityFeed', icon: 'layout-dashboard' },
       { label: 'Unit expiry', route: 'UnitExpiry', icon: 'calendar-range' },

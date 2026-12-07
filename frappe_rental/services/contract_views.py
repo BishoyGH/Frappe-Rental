@@ -9,7 +9,15 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from frappe_rental.services import checkout, cleaning, esign, guarding, meter_periods, timesheets
+from frappe_rental.services import (
+	checkout,
+	cleaning,
+	esign,
+	guarding,
+	meter_periods,
+	renewal_requests,
+	timesheets,
+)
 
 LIST_FIELDS = [
 	"name",
@@ -271,6 +279,8 @@ def my_detail(name: str) -> dict:
 		"awaiting_signature": doc.status == "Awaiting Signature" and not doc.signed_on,
 		"signed": bool(doc.signed_on),
 		"can_request_service": doc.status in ("Active", "Suspended", "Ending"),
+		"can_request_renewal": renewal_requests.can_request(doc),
+		"renewal_requests": renewal_requests.for_contract(doc.name),
 		"allocations": allocations,
 		"visits": [
 			{k: v[k] for k in ("planned_date", "visit_type", "status", "completed_on", "notes")}

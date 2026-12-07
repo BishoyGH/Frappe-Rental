@@ -24,7 +24,13 @@ TYPES = {
 	"audio/mp4": "m4a",
 	"audio/mpeg": "mp3",
 }
-DOCTYPES = ("Rental Booking", "Rental Handover", "Rental Damage Report", "Rental Housekeeping Task")
+DOCTYPES = (
+	"Rental Booking",
+	"Rental Handover",
+	"Rental Damage Report",
+	"Rental Housekeeping Task",
+	"Rental Meter Reading",
+)
 
 
 def _safe_name(name: str, ext: str) -> str:
