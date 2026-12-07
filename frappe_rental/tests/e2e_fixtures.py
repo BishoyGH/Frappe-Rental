@@ -74,6 +74,7 @@ def setup() -> None:
 	_batch_aa()
 	_meters()
 	_guarding()
+	_cleaning()
 	frappe.db.commit()
 
 
@@ -588,3 +589,68 @@ def _guarding() -> None:
 	)
 	incident = guarding.report_incident(post.name, "Car park barrier forced open at night", "High")
 	guarding.share_with_client(incident)
+
+
+def _cleaning() -> None:
+	"""Guard billing (F280, F281) and cleaning (F285 to F290): a rated post with a worked shift last month, a crew, a
+	site with a visit today, a finished and scored visit, and a missed one, on the metered contract."""
+	from frappe.utils import add_days, add_months, get_first_day, nowdate
+
+	from frappe_rental.services import cleaning, guarding
+
+	if frappe.db.exists("Rental Cleaning Site", {"site_name": "E2E Office Block"}):
+		return
+	customer = frappe.db.get_value("Customer", {"customer_name": "Robin Returning"}) or CUSTOMER
+	contract = frappe.db.get_value("Rental Contract", {"customer": customer, "allowance_period": "Monthly"})
+	post = frappe.db.get_value("Rental Post", {"post_name": "E2E Tower"})
+	if post:
+		frappe.db.set_value(
+			"Rental Post",
+			post,
+			{
+				"rate": 500,
+				"night_premium_percent": 25,
+				"overtime_premium_percent": 50,
+				"shortfall_credit_percent": 100,
+			},
+		)
+		last = get_first_day(add_months(nowdate(), -1))
+		guard = frappe.db.get_value("Rental Guard", {"guard_name": "E2E Guard Amal"})
+		name = guarding.add_shift(post, add_days(last, 3), "Day", guard)
+		frappe.db.set_value("Rental Shift", name, "status", "Done")
+	crew = frappe.get_doc(
+		{
+			"doctype": "Rental Cleaning Crew",
+			"crew_name": "E2E Crew One",
+			"supervisor": "Sami",
+			"members": [{"member_name": "Ali"}, {"member_name": "Huda"}],
+		}
+	).insert()
+	site = frappe.get_doc(
+		{
+			"doctype": "Rental Cleaning Site",
+			"site_name": "E2E Office Block",
+			"customer": customer,
+			"contract": contract,
+			"crew": crew.name,
+			"area_sqm": 320,
+			"frequency": "Daily",
+			"checklist": "Lobby and stairs\nWindows\nBathrooms",
+			"billing_basis": "Per square metre",
+			"rate": 4,
+			"extra_visit_rate": 150,
+			"deep_clean_rate": 600,
+		}
+	).insert()
+	today = nowdate()
+	cleaning.add_visit(site.name, today)
+	done = cleaning.add_visit(site.name, add_days(today, -3))
+	cleaning.complete(
+		done, 3, None, ["Lobby and stairs"], [{"item_name": "Soap", "quantity": 4, "unit_cost": 5}]
+	)
+	cleaning.score(done, 4, "Good work")
+	bad = cleaning.add_visit(site.name, add_days(today, -2))
+	cleaning.complete(bad, 2)
+	cleaning.score(bad, 2, "Bathrooms missed")
+	missed = cleaning.add_visit(site.name, add_days(today, -1))
+	frappe.db.set_value("Rental Cleaning Visit", missed, "status", "Missed")

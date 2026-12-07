@@ -109,14 +109,47 @@
         <FormControl v-model="np.day_headcount" type="number" :label="__('Guards per day shift')" data-testid="gd-p-day" />
         <FormControl v-model="np.night_headcount" type="number" :label="__('Guards per night shift')" data-testid="gd-p-night" />
         <FormControl v-model="np.instructions" :label="__('Post instructions')" />
+        <FormControl v-model="np.billing_basis" type="select" :label="__('Billing basis')" :options="[{ label: __('Per shift'), value: 'Per shift' }, { label: __('Per hour'), value: 'Per hour' }]" data-testid="gd-p-basis" />
+        <FormControl v-model="np.rate" type="number" :label="__('Rate')" data-testid="gd-p-rate" />
+        <FormControl v-model="np.night_premium_percent" type="number" :label="__('Night premium %')" data-testid="gd-p-night-pct" />
+        <FormControl v-model="np.overtime_premium_percent" type="number" :label="__('Overtime premium %')" />
+        <FormControl v-model="np.shortfall_credit_percent" type="number" :label="__('Shortfall credit %')" data-testid="gd-p-short" />
         <Button :label="__('Add post')" variant="solid" :loading="busy" data-testid="gd-p-save" @click="addPost" />
       </div>
       <table v-if="posts.length" class="w-full max-w-5xl border-collapse">
-        <thead><tr><th v-for="h in ['Post', 'Customer', 'Contract', 'Shift', 'Guards (day / night)']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+        <thead><tr><th v-for="h in ['Post', 'Customer', 'Contract', 'Shift', 'Guards (day / night)', 'Rate']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
         <tbody>
           <tr v-for="p in posts" :key="p.name" data-testid="gd-post-row">
             <td :class="td">{{ p.post_name }}</td><td :class="td">{{ p.customer || '-' }}</td><td :class="td">{{ p.contract || '-' }}</td>
-            <td :class="td">{{ p.shift_hours }} {{ __('hours') }}</td><td :class="td">{{ p.day_headcount }} / {{ p.night_headcount }}</td>
+            <td :class="td">{{ p.shift_hours }} {{ __('hours') }}</td><td :class="td">{{ p.day_headcount }} / {{ p.night_headcount }}</td><td :class="td">{{ p.rate ? p.rate + ' ' + __(p.billing_basis) : '-' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Billing -->
+    <section v-if="tab === 'billing'" data-testid="gd-billing">
+      <p class="mb-2 text-ink-gray-5">{{ __('Worked shifts are billed per finished month, once, on the contract of the post. Night and holiday premium and overtime are added. Every place the post promised but nobody filled is taken off as a shortfall credit.') }}</p>
+      <div class="mb-3 flex flex-wrap items-end gap-2 rounded border p-3">
+        <FormControl v-model="bill.post" type="select" :label="__('Post')" :options="postOptions" data-testid="gd-b-post" />
+        <FormControl v-model="bill.start" type="date" :label="__('From')" data-testid="gd-b-start" />
+        <FormControl v-model="bill.end" type="date" :label="__('To')" data-testid="gd-b-end" />
+        <Button :label="__('Preview')" :loading="busy" data-testid="gd-b-preview" @click="previewBill" />
+        <Button :label="__('Bill this period')" variant="solid" :loading="busy" data-testid="gd-b-go" @click="billPeriod" />
+      </div>
+      <div v-if="preview" class="mb-3 max-w-xl rounded border p-3" data-testid="gd-b-result">
+        <div class="flex justify-between"><span>{{ preview.shifts }} {{ __('shifts worked') }}</span><b>{{ preview.base }}</b></div>
+        <div class="flex justify-between"><span>{{ __('Night and holiday premium') }}</span><b>{{ preview.premium }}</b></div>
+        <div class="flex justify-between"><span>{{ __('Overtime') }}</span><b>{{ preview.overtime }}</b></div>
+        <div class="flex justify-between text-red-700"><span>{{ __('Shortfall credit') }} ({{ preview.shortfall_shifts }} {{ __('unfilled shifts') }})</span><b>-{{ preview.credit }}</b></div>
+        <div class="mt-1 flex justify-between border-t pt-1 text-lg"><span>{{ __('Net to bill') }}</span><b data-testid="gd-b-net">{{ preview.net }}</b></div>
+      </div>
+      <table v-if="history.length" class="w-full max-w-5xl border-collapse" data-testid="gd-b-history">
+        <thead><tr><th v-for="h in ['From', 'To', 'Shifts', 'Premium', 'Overtime', 'Shortfall credit', 'Net to bill']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+        <tbody>
+          <tr v-for="h in history" :key="h.name">
+            <td :class="td">{{ fmtDate(h.period_start) }}</td><td :class="td">{{ fmtDate(h.period_end) }}</td><td :class="td">{{ h.shifts_billed }}</td>
+            <td :class="td">{{ h.premium_amount }}</td><td :class="td">{{ h.overtime_amount }}</td><td :class="td">{{ h.shortfall_credit }}</td><td :class="td">{{ h.net_amount }}</td>
           </tr>
         </tbody>
       </table>
@@ -160,6 +193,7 @@ const tabs = [
   { id: 'roster', label: __('Roster') },
   { id: 'guards', label: __('Guards') },
   { id: 'posts', label: __('Posts') },
+  { id: 'billing', label: __('Billing') },
   { id: 'incidents', label: __('Incidents') },
 ]
 const roles = ['Guard', 'Shift leader', 'Supervisor'].map((r) => ({ label: __(r), value: r }))
@@ -180,7 +214,10 @@ const logs = reactive({})
 const cover = reactive({})
 const gen = reactive({ post: '', start: '', days: 7, rotate: true })
 const ng = reactive({ guard_name: '', role_title: 'Guard', licence_expiry: '', training_expiry: '', medical_expiry: '' })
-const np = reactive({ post_name: '', contract: '', shift_hours: '12', day_headcount: 1, night_headcount: 1, instructions: '' })
+const np = reactive({ post_name: '', contract: '', shift_hours: '12', day_headcount: 1, night_headcount: 1, instructions: '', billing_basis: 'Per shift', rate: 0, night_premium_percent: 0, overtime_premium_percent: 0, shortfall_credit_percent: 100 })
+const bill = reactive({ post: '', start: '', end: '' })
+const preview = ref(null)
+const history = ref([])
 const ni = reactive({ post: '', severity: 'Low', description: '', photo: '' })
 const eq = reactive({ item: '', serial_no: '' })
 
@@ -253,5 +290,23 @@ const report = () => run(async () => {
   ni.description = ''
   ni.photo = ''
 }, __('Incident reported'))
-onMounted(() => run(async () => {}))
+async function previewBill() {
+  error.value = ''
+  try {
+    preview.value = await api('guarding.billing_preview', { post: bill.post, start: bill.start, end: bill.end })
+    history.value = await api('guarding.billing_history', { post: bill.post })
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message
+  }
+}
+const billPeriod = () => run(async () => {
+  await api('guarding.bill_period', { post: bill.post, start: bill.start, end: bill.end })
+  await previewBill()
+}, __('Period billed'))
+onMounted(() => run(async () => {
+  const d = new Date()
+  const iso = (x) => new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+  bill.start = iso(new Date(d.getFullYear(), d.getMonth() - 1, 1))
+  bill.end = iso(new Date(d.getFullYear(), d.getMonth(), 0))
+}))
 </script>

@@ -1,0 +1,181 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 04:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-07 04:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Rental Cleaning Visit",
+ "field_order": [
+  "site",
+  "visit_date",
+  "kind",
+  "status",
+  "crew",
+  "customer",
+  "hours",
+  "checklist",
+  "checklist_done",
+  "notes",
+  "uses",
+  "supplies_cost",
+  "score",
+  "score_note",
+  "scored_by",
+  "complaint"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Rental Cleaning Site",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "visit_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Scheduled\nExtra\nDeep clean",
+   "default": "Scheduled"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planned\nDone\nMissed\nCancelled",
+   "default": "Planned",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "crew",
+   "fieldtype": "Link",
+   "label": "Crew",
+   "options": "Rental Cleaning Crew"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1
+  },
+  {
+   "fieldname": "hours",
+   "fieldtype": "Float",
+   "label": "Hours worked"
+  },
+  {
+   "fieldname": "checklist",
+   "fieldtype": "Small Text",
+   "label": "Checklist"
+  },
+  {
+   "fieldname": "checklist_done",
+   "fieldtype": "Small Text",
+   "label": "Done"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "uses",
+   "fieldtype": "Table",
+   "label": "Supplies and machines",
+   "options": "Rental Cleaning Visit Use"
+  },
+  {
+   "fieldname": "supplies_cost",
+   "fieldtype": "Currency",
+   "label": "Supplies and machine cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Int",
+   "label": "Quality score (1 to 5)"
+  },
+  {
+   "fieldname": "score_note",
+   "fieldtype": "Small Text",
+   "label": "Score note"
+  },
+  {
+   "fieldname": "scored_by",
+   "fieldtype": "Data",
+   "label": "Scored by"
+  },
+  {
+   "fieldname": "complaint",
+   "fieldtype": "Check",
+   "label": "Complaint"
+  }
+ ],
+ "autoname": "format:CLV-{#####}",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "title_field": "site"
+}

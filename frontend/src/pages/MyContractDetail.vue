@@ -77,6 +77,18 @@
         </div>
       </section>
 
+      <section v-if="c.cleaning && c.cleaning.length" class="mb-4" data-testid="mc-cleaning">
+        <h2 class="mb-2 font-semibold">{{ __('Cleaning visits') }}</h2>
+        <div v-for="site in c.cleaning" :key="site.name" class="mb-2" data-testid="mc-clean-site">
+          <div class="font-medium">{{ site.site_name }}<span v-if="site.area_sqm" class="ms-2 text-sm text-ink-gray-5">{{ site.area_sqm }} m2</span></div>
+          <div v-for="v in site.visits" :key="v.name" class="flex items-center gap-2 border-b py-1" data-testid="mc-clean-visit">
+            <span class="flex-1">{{ fmtDate(v.visit_date) }} · {{ __(v.kind) }}</span>
+            <span :class="v.status === 'Missed' ? 'text-red-700' : 'text-green-700'">{{ __(v.status) }}</span>
+            <span v-if="v.score">{{ v.score }} / 5</span>
+          </div>
+        </div>
+      </section>
+
       <section v-if="c.can_request_service || c.visits.length" class="mb-4" data-testid="mc-visits">
         <h2 class="mb-2 font-semibold">{{ __('Visits and service') }}</h2>
         <div v-for="(v, i) in c.visits" :key="i" class="flex items-center justify-between border-b py-1.5">
