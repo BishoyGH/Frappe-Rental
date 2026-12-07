@@ -1,0 +1,124 @@
+{
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Guarding</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Guards\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Guard\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Guard Equipment\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Post\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Post Billing\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Guarding\", \"col\": 12}}]",
+ "creation": "2026-12-07 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "shield",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rental Guarding",
+ "modified": "2026-12-07 22:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Guarding",
+ "name": "Rental Guarding",
+ "number_cards": [
+  {
+   "label": "Active Guards",
+   "number_card_name": "Active Guards"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Rental Admin"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Rental Agent"
+  },
+  {
+   "role": "Rental Accountant"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 34.0,
+ "shortcuts": [
+  {
+   "label": "Rental Guard",
+   "link_to": "Rental Guard",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Guard Equipment",
+   "link_to": "Rental Guard Equipment",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Post",
+   "link_to": "Rental Post",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Post Billing",
+   "link_to": "Rental Post Billing",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rental Guarding",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Guarding",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Guard",
+   "link_count": 0,
+   "link_to": "Rental Guard",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Guard Equipment",
+   "link_count": 0,
+   "link_to": "Rental Guard Equipment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Post",
+   "link_count": 0,
+   "link_to": "Rental Post",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Post Billing",
+   "link_count": 0,
+   "link_to": "Rental Post Billing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ]
+}

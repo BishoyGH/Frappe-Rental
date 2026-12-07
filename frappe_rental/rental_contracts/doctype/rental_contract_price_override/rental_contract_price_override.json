@@ -1,0 +1,23 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["rental_item", "time_unit", "rate"],
+ "fields": [
+  {"fieldname": "rental_item", "fieldtype": "Link", "label": "Rental Item", "options": "Rental Item", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "time_unit", "fieldtype": "Select", "label": "Time unit", "options": "\nMinute\nHour\nDay\nWeek\nMonth\nYear\nUse", "in_list_view": 1, "description": "Leave empty to apply to any billing unit."},
+  {"fieldname": "rate", "fieldtype": "Currency", "label": "Contract rate", "reqd": 1, "in_list_view": 1}
+ ],
+ "links": [],
+ "modified": "2026-12-03 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Contracts",
+ "name": "Rental Contract Price Override",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

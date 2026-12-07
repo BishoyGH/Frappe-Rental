@@ -28,7 +28,9 @@ class TestUninstall(FrappeTestCase):
 
 	def tearDown(self):
 		after_install()
-		frappe.reload_doc("rental", "workspace", "rental", force=True)
+		for module in uninstall.MODULES:
+			scrubbed = frappe.scrub(module)
+			frappe.reload_doc(scrubbed, "workspace", scrubbed, force=True)
 		frappe.db.commit()
 
 	def test_remove_all_then_reinstall(self):
@@ -46,7 +48,8 @@ class TestUninstall(FrappeTestCase):
 			self.assertFalse(frappe.db.exists("Role", role))
 		self.assertFalse(frappe.db.exists("Print Format", "Rental Booking Confirmation"))
 		self.assertFalse(frappe.db.exists("Notification", "Rental: booking confirmed"))
-		self.assertFalse(frappe.db.exists("Workspace", uninstall.WORKSPACE))
+		for workspace in uninstall.MODULES:
+			self.assertFalse(frappe.db.exists("Workspace", workspace))
 
 		# Second run is a no-op.
 		again = uninstall.remove_all()

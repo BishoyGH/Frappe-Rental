@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "provider",
+  "rental_type",
+  "rental_contract",
+  "hourly_rate",
+  "overtime_after_hours",
+  "overtime_multiplier",
+  "minimum_hours",
+  "visit_fee",
+  "visit_included_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider",
+   "fieldtype": "Link",
+   "label": "Provider",
+   "options": "Rental Unit",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rental_type",
+   "fieldtype": "Link",
+   "label": "Rental Type",
+   "options": "Rental Type",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rental_contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Rental Contract",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hourly_rate",
+   "fieldtype": "Currency",
+   "label": "Hourly rate",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "overtime_after_hours",
+   "fieldtype": "Float",
+   "label": "Overtime after (hours)",
+   "description": "Hours above this on one Timesheet are billed at the overtime multiplier. 0 means no overtime."
+  },
+  {
+   "fieldname": "overtime_multiplier",
+   "fieldtype": "Float",
+   "label": "Overtime multiplier",
+   "default": "1.5"
+  },
+  {
+   "fieldname": "minimum_hours",
+   "fieldtype": "Float",
+   "label": "Minimum charge (hours)",
+   "description": "Billed hours are rounded up to this."
+  },
+  {
+   "fieldname": "visit_fee",
+   "fieldtype": "Currency",
+   "label": "Per-visit fee",
+   "description": "A flat fee per Timesheet, in place of hourly billing for the included hours."
+  },
+  {
+   "fieldname": "visit_included_hours",
+   "fieldtype": "Float",
+   "label": "Included hours per visit",
+   "description": "Hours above this are billed at the hourly rate."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Billing",
+ "name": "Rental Timesheet Rate",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1
+}

@@ -198,3 +198,6 @@ Frappe v15 and ERPNext v15; Python 3.11; MariaDB 10.6; Redis. Developer tooling:
 | 6 Hardening and release | 36-40 | Performance, security review, docs, demo data, Marketplace packaging, v1.0 |
 
 Phases 0-3 give a sellable MVP (about 22 weeks) with one or two developers; the Frappe UI app adds roughly 4 weeks compared with desk-only.
+
+## Module split (A019)
+The app has 8 modules: Rental (booking, items, units, rates, locations), Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup. Each has a workspace with shortcuts and a card per DocType; the list lives in `services/modules.py` and `modules.txt` (tested to match). Reports, print formats and custom fields on ERPNext DocTypes stay in the `Rental` module. `docs/PLAN.md` paths under `rental/doctype` now follow the module folders.

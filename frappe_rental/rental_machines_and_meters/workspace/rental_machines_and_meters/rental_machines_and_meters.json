@@ -1,0 +1,124 @@
+{
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Machines and Meters</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Meters\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Brand\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Meter\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Meter Reading\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Part Preset\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Machines and Meters\", \"col\": 12}}]",
+ "creation": "2026-12-07 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "printer",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rental Machines and Meters",
+ "modified": "2026-12-07 22:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Machines and Meters",
+ "name": "Rental Machines and Meters",
+ "number_cards": [
+  {
+   "label": "Active Meters",
+   "number_card_name": "Active Meters"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Rental Admin"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Rental Agent"
+  },
+  {
+   "role": "Rental Accountant"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 36.0,
+ "shortcuts": [
+  {
+   "label": "Rental Brand",
+   "link_to": "Rental Brand",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Meter",
+   "link_to": "Rental Meter",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Meter Reading",
+   "link_to": "Rental Meter Reading",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Part Preset",
+   "link_to": "Rental Part Preset",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rental Machines and Meters",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Machines and Meters",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Brand",
+   "link_count": 0,
+   "link_to": "Rental Brand",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Meter",
+   "link_count": 0,
+   "link_to": "Rental Meter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Meter Reading",
+   "link_count": 0,
+   "link_to": "Rental Meter Reading",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Part Preset",
+   "link_count": 0,
+   "link_to": "Rental Part Preset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ]
+}

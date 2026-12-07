@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "rental_booking",
+  "booking_line",
+  "kind",
+  "effective",
+  "from_unit",
+  "to_unit",
+  "from_item",
+  "to_item",
+  "amount",
+  "billable_event",
+  "credit_entry",
+  "reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "rental_booking",
+   "fieldtype": "Link",
+   "label": "Rental Booking",
+   "options": "Rental Booking",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "booking_line",
+   "fieldtype": "Data",
+   "label": "Booking line"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Move\nSwap",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "effective",
+   "fieldtype": "Datetime",
+   "label": "Effective",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_unit",
+   "fieldtype": "Link",
+   "label": "From unit",
+   "options": "Rental Unit"
+  },
+  {
+   "fieldname": "to_unit",
+   "fieldtype": "Link",
+   "label": "To unit",
+   "options": "Rental Unit"
+  },
+  {
+   "fieldname": "from_item",
+   "fieldtype": "Link",
+   "label": "From item",
+   "options": "Rental Item"
+  },
+  {
+   "fieldname": "to_item",
+   "fieldtype": "Link",
+   "label": "To item",
+   "options": "Rental Item"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Charge (credit if negative)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "billable_event",
+   "fieldtype": "Link",
+   "label": "Billable event",
+   "options": "Rental Billable Event",
+   "read_only": 1
+  },
+  {
+   "fieldname": "credit_entry",
+   "fieldtype": "Link",
+   "label": "Credit entry",
+   "options": "Rental Credit Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Operations",
+ "name": "Rental Stay Change",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "report": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:RSC-{#####}"
+}

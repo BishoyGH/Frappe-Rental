@@ -35,7 +35,7 @@ Phase 2: extend native (each task: bench-check the native feature on v15 and v16
 - [x] **A018** Reason log. (S) `DECISIONS.md` gets one line per own DocType that stays (booking, unit, contract, rate card, handover, meter, guard, shift, gift card and the rest) saying why native cannot do it.
 
 Phase 3: modules
-- [ ] **A019** Split the single `Rental` module into about 8 (Rental, Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup): `modules.txt`, each DocType's `module`, one workspace per module with shortcuts and number cards, custom fields `module` value. Align with the SPA sidebar groups. Tests on both versions.
+- [x] **A019** Split the single `Rental` module into about 8 (Rental, Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup): `modules.txt`, each DocType's `module`, one workspace per module with shortcuts and number cards, custom fields `module` value. Align with the SPA sidebar groups. Tests on both versions.
 
 Phase 4: Desk fit
 - [ ] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source).
