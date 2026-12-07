@@ -43,7 +43,9 @@ class TestWebhooks(FrappeTestCase):
 	def setUp(self):
 		self.tag = frappe.generate_hash(length=6)
 		frappe.set_user("Administrator")
-		frappe.local._webhook_queue = None  # a rolled-back test can leave it filled, and Frappe then never flushes
+		frappe.local._webhook_queue = (
+			None  # a rolled-back test can leave it filled, and Frappe then never flushes
+		)
 		frappe.db.delete("Webhook Request Log")
 		frappe.db.delete("Webhook", {"webhook_doctype": "Rental Event Log"})
 
