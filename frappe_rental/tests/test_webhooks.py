@@ -49,6 +49,12 @@ class TestWebhooks(FrappeTestCase):
 		frappe.db.delete("Webhook Request Log")
 		frappe.db.delete("Webhook", {"webhook_doctype": "Rental Event Log"})
 
+	def tearDown(self):
+		frappe.set_user("Administrator")
+		frappe.db.delete("Webhook Request Log")
+		frappe.db.delete("Webhook", {"webhook_doctype": "Rental Event Log"})
+		frappe.db.commit()  # the tests committed to send webhooks; leave no endpoint behind
+
 	def test_url_and_event_names_are_validated(self):
 		for bad in (
 			{"request_url": "http://example.com/x"},
