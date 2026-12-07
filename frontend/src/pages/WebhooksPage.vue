@@ -103,56 +103,5 @@ const add = () =>
     form.url = form.events = form.secret = ''
   }, __('Endpoint added'))
 const toggle = (e) => run(() => api('webhooks.set_webhook_enabled', { name: e.name, enabled: e.enabled ? 0 : 1 }))
-onMounted, reactive, ref } from 'vue'
-import PageHeader from '../components/PageHeader.vue'
-import { api } from '../lib/api'
-import { fmtDate } from '../lib/format'
-import { __ } from '../lib/translate'
-
-const th = 'bg-surface-gray-1 px-2.5 py-1.5 text-start text-sm font-medium text-ink-gray-5'
-const td = 'border-b px-2.5 py-2 text-ink-gray-7'
-const endpoints = ref([])
-const catalogue = ref([])
-const deliveries = ref([])
-const status = ref('')
-const statuses = [{ label: __('All'), value: '' }, ...['Delivered', 'Failed'].map((v) => ({ label: __(v), value: v }))]
-const form = reactive({ url: '', events: '', secret: '' })
-const loaded = ref(false)
-const error = ref('')
-const message = ref('')
-const errText = (e) => e.messages?.[0] || e.message || __('Something went wrong')
-
-async function loadDeliveries() {
-  deliveries.value = await api('webhooks.delivery_list', { status: status.value || undefined })
-}
-async function load() {
-  const out = await api('webhooks.webhook_list')
-  endpoints.value = out.endpoints
-  catalogue.value = out.catalogue
-  await loadDeliveries()
-  loaded.value = true
-}
-async function run(fn, done) {
-  error.value = message.value = ''
-  try {
-    await fn()
-    await load()
-    if (done) message.value = done
-  } catch (e) {
-    error.value = errText(e)
-  }
-}
-const add = () =>
-  run(async () => {
-    await api('webhooks.save_webhook', { url: form.url, events: form.events || undefined, secret: form.secret || undefined })
-    form.url = form.events = form.secret = ''
-  }, __('Endpoint added'))
-const toggle = (e) => run(() => api('webhooks.set_webhook_enabled', { name: e.name, enabled: e.enabled ? 0 : 1 }))
-const ping = (e) =>
-  run(async () => {
-    const out = await api('webhooks.ping_webhook', { name: e.name })
-    message.value = out.status === 'Delivered' ? __('Test delivered') : __('Test failed. See the delivery log.')
-  })
-const retry = (d) => run(() => api('webhooks.retry_delivery', { name: d.name }))
 onMounted(() => load().catch((e) => (error.value = errText(e))))
 </script>

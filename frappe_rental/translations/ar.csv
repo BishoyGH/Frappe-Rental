@@ -1252,3 +1252,10 @@ Log in to continue,سجّل الدخول للمتابعة
 Alert escalation,تصعيد التنبيهات
 Due {0},المستحق {0}
 Our staff will take the deposit and confirm your booking.,سيستلم فريقنا العربون ويؤكد حجزك.
+"A report schedule can only run as yourself","لا يمكن تشغيل جدولة التقرير إلا باسمك"
+"Add a title","أضف عنوانًا"
+"Frequency must be Daily, Weekly or Monthly","يجب أن يكون التكرار يوميًا أو أسبوعيًا أو شهريًا"
+"Not a rental report schedule","ليست جدولة تقرير إيجار"
+"Not a rental webhook","ليس ويب هوك إيجار"
+"Send rental events to Zapier, n8n or your own system. Each delivery is signed: check the X-Frappe-Webhook-Signature header (base64 HMAC-SHA256 of the body) with your secret.","أرسل أحداث الإيجار إلى Zapier أو n8n أو نظامك. كل تسليم موقّع: تحقق من ترويسة X-Frappe-Webhook-Signature (‏HMAC-SHA256 بصيغة base64 لجسم الطلب) باستخدام سرّك."
+"Unknown report format","صيغة تقرير غير معروفة"
