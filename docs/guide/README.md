@@ -9,7 +9,7 @@ to an apartment, a photographer's hour or a yearly maintenance plan.
 | [Roles](roles.md) | anyone using the app day to day (manager, front desk, accountant, provider, customer) |
 | [Accounting](accounting.md) | an accountant or the person who signs off the chart of accounts |
 | [API](api.md) | integrating a website, kiosk or device |
-| [Supported versions](supported-versions.md) | choosing Frappe and ERPNext versions |
+| [Compatibility](../COMPATIBILITY.md) | choosing Frappe and ERPNext versions |
 | [Upgrade notes](upgrade.md) | upgrading the app or moving from v15 to v16 |
 
 Words used throughout:
