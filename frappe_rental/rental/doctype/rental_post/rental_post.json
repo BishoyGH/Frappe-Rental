@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-12-07 02:00:00.000000",
+ "modified": "2026-12-07 04:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "owner": "Administrator",
@@ -26,7 +26,16 @@
   "night_headcount",
   "address",
   "equipment",
-  "instructions"
+  "instructions",
+  "billing_section",
+  "billing_basis",
+  "rate",
+  "night_rate",
+  "night_premium_percent",
+  "holiday_premium_percent",
+  "holiday_list",
+  "overtime_premium_percent",
+  "shortfall_credit_percent"
  ],
  "fields": [
   {
@@ -97,6 +106,55 @@
    "fieldname": "instructions",
    "fieldtype": "Small Text",
    "label": "Post instructions"
+  },
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "billing_basis",
+   "fieldtype": "Select",
+   "label": "Billing basis",
+   "options": "Per shift\nPer hour",
+   "default": "Per shift"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate (day and evening)"
+  },
+  {
+   "fieldname": "night_rate",
+   "fieldtype": "Currency",
+   "label": "Night rate (leave empty to use the premium)"
+  },
+  {
+   "fieldname": "night_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Night premium %"
+  },
+  {
+   "fieldname": "holiday_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Holiday premium %"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday list",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "overtime_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Overtime premium % (hours above 48 a week)"
+  },
+  {
+   "fieldname": "shortfall_credit_percent",
+   "fieldtype": "Percent",
+   "label": "Shortfall credit % (of the rate of an unfilled shift)",
+   "default": "100"
   }
  ],
  "permissions": [

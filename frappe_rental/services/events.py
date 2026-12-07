@@ -56,6 +56,8 @@ EVENTS = (
 	"guard_licence_expiring",
 	"guard_absent",
 	"incident_reported",
+	"cleaning_visit_missed",
+	"cleaning_low_score",
 )
 
 

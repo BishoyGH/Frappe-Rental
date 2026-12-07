@@ -108,6 +108,7 @@ import LucideBox from '~icons/lucide/box'
 import LucideCalendar from '~icons/lucide/calendar'
 import LucideClock from '~icons/lucide/clock'
 import LucideShield from '~icons/lucide/shield'
+import LucideSparkles from '~icons/lucide/sparkles'
 import LucideCalendarRange from '~icons/lucide/calendar-range'
 import LucideFileText from '~icons/lucide/file-text'
 import LucideLayers from '~icons/lucide/layers'
@@ -136,6 +137,7 @@ const icons = {
   calendar: LucideCalendar,
   clock: LucideClock,
   shield: LucideShield,
+  sparkles: LucideSparkles,
   'calendar-range': LucideCalendarRange,
   'file-text': LucideFileText,
   layers: LucideLayers,

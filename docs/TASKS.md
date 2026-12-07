@@ -439,9 +439,9 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F279** Attendance and handover of post. (M) Check-in and out, late and absent flags, post log, incident entry; reuses the time entry and offline queue. Done: check in and out (phone time kept when queued offline, repeat-safe), late minutes, hourly `mark_absent` with `guard_absent` alert, post log on check-out. Deferred: guard hours into a Timesheet (billing comes with F280).
 
-- [ ] **F280** Billing per guard, per shift or per hour. (L) Rates by post and shift, night and holiday premium, overtime, billed through the timesheet path.
+- [x] **F280** Billing per guard, per shift or per hour. (L) Rates by post and shift, night and holiday premium, overtime, billed through the timesheet path. Done: post fields (billing basis per shift or per hour, rate, night rate or night premium, holiday list and premium, overtime premium); `services/guard_billing.py` bills a finished month once per post (`Rental Post Billing`) as one Billable Event on the contract, daily `run` bills last month. Overtime is counted per guard per calendar week at that post. Billing tab with preview. Screen: `guarding-billing-f280`. Deferred: a per-guard rate override; hours into a native Timesheet.
 
-- [ ] **F281** Minimum coverage and shortfall credit. (M) Contract promises headcount; unfilled shifts create a credit or penalty line.
+- [x] **F281** Minimum coverage and shortfall credit. (M) Contract promises headcount; unfilled shifts create a credit or penalty line. Done: the post's day and night headcount is the promise; every unfilled place before today takes `shortfall_credit_percent` of that shift's rate off the bill (shown as a line, never a negative event; a credit above the charge queues nothing).
 
 - [x] **F282** Incident reports. (M) Photo, severity, client notification, portal view for the client. Done: `Rental Incident` (photo, severity, post, guard), `incident_reported` alert, share with the client (`client_notified`), customer sees shared incidents on their contract page. Deferred: email to the client on share.
 
@@ -449,17 +449,17 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [ ] **F284** Security reports and dashboard. (M) See section E.
 
-- [ ] **F285** Cleaning preset and terms. (S) Titles above, service types, per-language names.
+- [x] **F285** Cleaning preset and terms. (S) Titles above, service types, per-language names. Done: three presets in Services (Recurring Site Cleaning, Deep Cleaning Service, Post-Construction Cleaning) with Arabic names and clauses (schedule and supplies, quality and complaints). Titles are market terms.
 
-- [ ] **F286** Cleaning crews and sites. (M) Crew with members and supervisor, site list per contract, area in square metres.
+- [x] **F286** Cleaning crews and sites. (M) Crew with members and supervisor, site list per contract, area in square metres. Done: `Rental Cleaning Crew` (supervisor, members), `Rental Cleaning Site` (customer, contract, crew, area in square metres, checklist). Screens: `cleaning-sites-f286`, `cleaning-crews-f286`.
 
-- [ ] **F287** Recurring visit schedule. (M) Daily, weekly, monthly patterns per site; missed-visit alert; makes housekeeping tasks (F226 checklists) per visit.
+- [x] **F287** Recurring visit schedule. (M) Daily, weekly, monthly patterns per site; missed-visit alert; makes housekeeping tasks (F226 checklists) per visit. Done: Daily, Weekly (named weekdays) and Monthly patterns, `cleaning.plan` (safe to repeat), daily `cleaning.run` plans 14 days ahead and marks earlier Planned visits Missed with a `cleaning_visit_missed` alert; the site checklist is copied into each visit. Screen: `cleaning-today-f287`. Deferred: F226 housekeeping tasks per visit (they need a unit).
 
-- [ ] **F288** Supplies and machines used. (M) Consumables and machine hours per visit through parts (F258) and meters (A).
+- [x] **F288** Supplies and machines used. (M) Consumables and machine hours per visit through parts (F258) and meters (A). Done: supplies and machine hours per visit (`Rental Cleaning Visit Use`) with cost, totalled on the visit and used in the margin. Deferred: issuing stock through parts (F258) and reading machine meters.
 
-- [ ] **F289** Client quality score. (S) Client or staff rates each visit, score trend, complaint link to Customer issues (F086).
+- [x] **F289** Client quality score. (S) Client or staff rates each visit, score trend, complaint link to Customer issues (F086). Done: score 1 to 5 on a finished visit, score by month and site (Quality tab), a score of 2 or less is a complaint with a `cleaning_low_score` alert, the customer sees visits and scores on the contract page. Screens: `cleaning-quality-f289`, `my-contract-cleaning-f289`. Deferred: link to Customer issues (F086, which need a booking).
 
-- [ ] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs.
+- [x] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs. Done: per site (monthly rate), per square metre, per hour; extra visits and deep cleans at their own rate; a finished month is billed once per site as one Billable Event (`Rental Cleaning Billing`), margin before wages in the preview. Screen: `cleaning-billing-f290`.
 
 - [ ] **F291** Report pack engine (after F263, which adds preset uninstall and update). (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
 

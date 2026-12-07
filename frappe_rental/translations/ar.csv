@@ -1002,3 +1002,93 @@ Term (months),المدة (بالشهور)
 Indexation (%),نسبة الزيادة (%)
 For machines,للماكينات
 Models,الموديلات
+", night and holiday premium {0}",، علاوة الليل والعطلات {0}
+", overtime {0}",، عمل إضافي {0}
+", shortfall credit -{0} for {1} unfilled shifts",، خصم النقص -{0} عن {1} ورديات غير مغطاة
+"A finished month is billed once on the contract of the site: the monthly rate, the rate per square metre, or the hours worked, plus extra visits and deep cleans.",يُحاسَب الشهر المنتهي مرة واحدة على عقد الموقع: السعر الشهري أو سعر المتر المربع أو ساعات العمل، مضافًا إليها الزيارات الإضافية والتنظيف العميق.
+Add crew,إضافة طاقم
+Add site,إضافة موقع
+Area (square metres),المساحة (متر مربع)
+Bill this period,حاسب هذه الفترة
+Billing,الفوترة
+Billing basis,أساس الفوترة
+Billing per square metre needs the area of the site,الفوترة بالمتر المربع تحتاج إلى مساحة الموقع
+Checklist (one line per task),قائمة المهام (سطر لكل مهمة)
+Choose a crew,اختر طاقمًا
+Choose a day of the month from 1 to 31,اختر يومًا من الشهر من 1 إلى 31
+Choose a site,اختر موقعًا
+Choose between 1 and {0} days,اختر من 1 إلى {0} يومًا
+Cleaning,النظافة
+Cleaning visit missed: {0},زيارة نظافة فائتة: {0}
+Cleaning visits,زيارات النظافة
+"Cleaning visits for your clients. Add a crew, add each site with its area, visit pattern and rate, then plan the visits. Finish a visit with the hours and supplies used, ask the client to score it, and bill the month.",زيارات النظافة لعملائك. أضف طاقمًا، ثم أضف كل موقع بمساحته ونمط زياراته وسعره، ثم خطط الزيارات. أنهِ الزيارة بالساعات والمواد المستخدمة، واطلب من العميل تقييمها، ثم حاسب الشهر.
+"Cleaning {0}, {1} to {2}: {3}",نظافة {0}، من {1} إلى {2}: {3}
+Crew,الطاقم
+Crew added,تمت إضافة الطاقم
+Crew name,اسم الطاقم
+Crews,الطواقم
+Day of month,يوم الشهر
+Deep clean,تنظيف عميق
+Deep cleans,عمليات التنظيف العميق
+Extra visit,زيارة إضافية
+Extra visits,الزيارات الإضافية
+Finish visit,إنهاء الزيارة
+"Guarding {0}, {1} to {2}: {3} shifts {4}",حراسة {0}، من {1} إلى {2}: {3} ورديات {4}
+Hours cannot be negative,لا يمكن أن تكون الساعات سالبة
+Link the post to a contract before billing it,اربط النقطة بعقد قبل محاسبتها
+Link the site to a contract before billing it,اربط الموقع بعقد قبل محاسبته
+Low cleaning score: {0},تقييم نظافة منخفض: {0}
+Low scores,تقييمات منخفضة
+Margin before wages,الهامش قبل الأجور
+Members (separate with commas),الأعضاء (افصل بينهم بفاصلة)
+Missed visits,زيارات فائتة
+Monthly rate,السعر الشهري
+"Name the weekdays of the visits, for example Mon,Wed","حدد أيام الزيارات، مثل Mon,Wed"
+Net to bill,الصافي للمحاسبة
+Night and holiday premium,علاوة الليل والعطلات
+Night premium %,علاوة الليل %
+No visits on this day. Plan visits in the Sites tab.,لا توجد زيارات في هذا اليوم. خطط الزيارات من تبويب المواقع.
+No visits yet.,لا توجد زيارات بعد.
+Only a finished period can be billed,لا تُحاسَب إلا فترة منتهية
+Only a finished visit can be scored,لا يُقيَّم إلا زيارة منتهية
+Overtime,عمل إضافي
+Overtime premium %,علاوة العمل الإضافي %
+"Overtime {0}, week of {1}: {2} hours",عمل إضافي {0}، أسبوع {1}: {2} ساعات
+Per hour,بالساعة
+Per shift,بالوردية
+Period billed,تمت محاسبة الفترة
+Plan 14 days,خطط 14 يومًا
+Quality,الجودة
+Quality score,تقييم الجودة
+Quantity cannot be negative,لا يمكن أن تكون الكمية سالبة
+Quantity or hours,الكمية أو الساعات
+Regular,المعتاد
+Save score,حفظ التقييم
+Score saved,تم حفظ التقييم
+Set the rate of the post first,حدد سعر النقطة أولًا
+Shortfall credit,خصم النقص
+Shortfall credit %,خصم النقص %
+Site,الموقع
+Site added,تمت إضافة الموقع
+Sites,المواقع
+"Soap, scrubber",صابون، ماكينة تنظيف
+Supplies and machines,المواد والماكينات
+Supply or machine,مادة أو ماكينة
+The area cannot be negative,لا يمكن أن تكون المساحة سالبة
+The score is from 1 to 5,التقييم من 1 إلى 5
+The site cannot end before it starts,لا يمكن أن ينتهي الموقع قبل أن يبدأ
+The site is closed,الموقع مغلق
+This visit was cancelled,تم إلغاء هذه الزيارة
+Unfilled shifts: {0},ورديات غير مغطاة: {0}
+Unit cost,تكلفة الوحدة
+Unknown visit kind,نوع زيارة غير معروف
+Visit finished,تم إنهاء الزيارة
+Weekdays,أيام الأسبوع
+"Worked shifts are billed per finished month, once, on the contract of the post. Night and holiday premium and overtime are added. Every place the post promised but nobody filled is taken off as a shortfall credit.",تُحاسَب الورديات المنفذة عن كل شهر منتهٍ مرة واحدة على عقد النقطة، مع إضافة علاوة الليل والعطلات والعمل الإضافي. وكل مكان وعدت به النقطة ولم يشغله أحد يُخصم كخصم نقص.
+shifts worked,ورديات منفذة
+unfilled shifts,ورديات غير مغطاة
+visits planned,زيارات مخططة
+{0} deep cleans,{0} عمليات تنظيف عميق
+{0} extra visits,{0} زيارات إضافية
+{0} hours at {1},{0} ساعات بسعر {1}
+{0} m2 at {1},{0} م² بسعر {1}

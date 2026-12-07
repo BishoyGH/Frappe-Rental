@@ -6,7 +6,7 @@ Checks permissions and input, then calls ``services/guarding.py``.
 import frappe
 from frappe import _
 
-from frappe_rental.services import contract_views, guarding
+from frappe_rental.services import contract_views, guard_billing, guarding
 from frappe_rental.services.idempotency import idempotent
 
 GUARD_FIELDS = [
@@ -34,6 +34,14 @@ POST_FIELDS = [
 	"address",
 	"equipment",
 	"instructions",
+	"billing_basis",
+	"rate",
+	"night_rate",
+	"night_premium_percent",
+	"holiday_premium_percent",
+	"holiday_list",
+	"overtime_premium_percent",
+	"shortfall_credit_percent",
 ]
 GUARD_EDIT = {f for f in GUARD_FIELDS if f != "name"} | {"notes"}
 POST_EDIT = {f for f in POST_FIELDS if f != "name"}
@@ -226,3 +234,28 @@ def return_equipment(name: str, condition: str = "Good") -> str:
 	if condition not in ("Good", "Worn", "Damaged", "Lost"):
 		frappe.throw(_("Unknown condition"))
 	return guarding.return_equipment(name, condition)
+
+
+# ---- billing and shortfall credit (F280, F281)
+@frappe.whitelist(methods=["GET", "POST"])
+def billing_preview(post: str, start: str, end: str) -> dict:
+	"""What a period would cost, without billing it."""
+	_can("Rental Post", "read", post)
+	_can("Rental Post Billing")
+	return guard_billing.compute(post, start, end)
+
+
+@frappe.whitelist(methods=["POST"])
+@idempotent
+def bill_period(post: str, start: str, end: str) -> dict:
+	"""Bill a finished period of a post (safe to repeat)."""
+	_can("Rental Post", "write", post)
+	_can("Rental Post Billing", "create")
+	return guard_billing.bill(post, start, end)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def billing_history(post: str) -> list[dict]:
+	_can("Rental Post", "read", post)
+	_can("Rental Post Billing")
+	return guard_billing.periods(post)

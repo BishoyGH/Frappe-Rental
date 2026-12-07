@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 04:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-07 04:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Rental Cleaning Billing",
+ "field_order": [
+  "site",
+  "period_start",
+  "period_end",
+  "contract",
+  "regular_amount",
+  "extra_amount",
+  "deep_amount",
+  "net_amount",
+  "billable_event",
+  "lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Rental Cleaning Site",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Rental Contract"
+  },
+  {
+   "fieldname": "regular_amount",
+   "fieldtype": "Currency",
+   "label": "Regular"
+  },
+  {
+   "fieldname": "extra_amount",
+   "fieldtype": "Currency",
+   "label": "Extra visits"
+  },
+  {
+   "fieldname": "deep_amount",
+   "fieldtype": "Currency",
+   "label": "Deep cleans"
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "Net to bill",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "billable_event",
+   "fieldtype": "Link",
+   "label": "Billable event",
+   "options": "Rental Billable Event",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Long Text",
+   "label": "Detail"
+  }
+ ],
+ "autoname": "format:CLB-{#####}",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "title_field": "site"
+}

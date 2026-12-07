@@ -24,6 +24,8 @@ ALERT_EVENTS = (
 	"guard_licence_expiring",
 	"guard_absent",
 	"incident_reported",
+	"cleaning_visit_missed",
+	"cleaning_low_score",
 )
 
 REFERENCES = (
@@ -33,6 +35,7 @@ REFERENCES = (
 	"Rental Booking",
 	"Rental Unit",
 	"Rental Issue",
+	"Rental Cleaning Visit",
 )
 
 DEFAULT_RULES = (
@@ -58,6 +61,9 @@ DEFAULT_RULES = (
 	("guard_absent", "Rental Agent"),
 	("incident_reported", "Rental Manager"),
 	("incident_reported", "Rental Agent"),
+	("cleaning_visit_missed", "Rental Manager"),
+	("cleaning_visit_missed", "Rental Agent"),
+	("cleaning_low_score", "Rental Manager"),
 )
 
 
@@ -77,6 +83,8 @@ def subject(event: str, log) -> str:
 		"guard_licence_expiring": _("Guard certificate expiring: {0}"),
 		"guard_absent": _("Guard did not check in: shift {0}"),
 		"incident_reported": _("Security incident reported: {0}"),
+		"cleaning_visit_missed": _("Cleaning visit missed: {0}"),
+		"cleaning_low_score": _("Low cleaning score: {0}"),
 	}[event].format(ref)
 
 
