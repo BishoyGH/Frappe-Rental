@@ -509,4 +509,30 @@ PDF tutorial handouts, docs-only and tooling-only (no app code). Decisions (Bish
 - [ ] **F319** Sample review. (S) Bishoy reviews one finished handout per level before the rest are built.
 - [ ] **F320** Handout index and README link. (S) List of all handouts in the README.
 
-Order: F306 to F308, F319 after the first Level 1 draft, then levels, niches, Arabic, library. Suggested threads: tooling plus Level 1 and 2; Levels 3 and 4; copiers; security; churches; Arabic and library.
+Order: build the Follow-up batch (F321 to F338) FIRST (Bishoy, 2026-12-07), then F306 to F308, F319 after the first Level 1 draft, then levels, niches, Arabic, library. Suggested threads: tooling plus Level 1 and 2; Levels 3 and 4; copiers; security; churches; Arabic and library.
+
+## Follow-up batch (F321 to F338, 2026-12-07), build before the handouts
+
+Deferred items, a month-boundary fix, hardening and product features. Approved by Bishoy 2026-12-07 ("execute them first"). The handout theme is Midnight (see Handouts batch); the app UI keeps the Frappe UI look.
+
+A. Finish deferred items
+- [ ] **F321** Guard hours into a native Timesheet. (M) Attendance hours write ERPNext Timesheets (employee matched from the guard); payroll hours replace shifts worked in the guarding billing report.
+- [ ] **F322** Per-guard rate override. (S) Rate on the guard used by guard billing, shown on the preview.
+- [ ] **F323** Settings screen for desk-only options. (M) Report pack chooser, `archive_after_days`, timesheet hourly rate rules, in the Settings page.
+- [ ] **F324** Parts list on the booking page and logging time against a contract without picking a booking. (M)
+- [ ] **F325** Cleaning supplies as stock through parts (F258), complaints linked to Customer issues, housekeeping tasks per visit. (M)
+- [ ] **F326** Email to the client when an incident is shared; archive bookings that already have invoices. (M)
+
+B. Guard overtime across month boundaries
+- [ ] **F327** Carry the calendar week across the month cut so overtime is neither lost nor counted twice; bill the split week once. (M) Tests for week spanning two months and for a re-run.
+
+C. Quality and hardening
+- [ ] **F328** Playwright smoke run of every screen with refreshed screenshots in `screens/`. (L)
+- [ ] **F329** First run and fix of the ZAP workflow and the dev container. (M)
+- [ ] **F330** Demo data seeder that does not break the test suite (isolated site or cleanup). (M)
+
+D. Product features
+- [ ] **F331** Portal renewals: customer asks to renew from the contract page; staff approve. (M)
+- [ ] **F332** Portal meter submissions with photo. (S)
+- [ ] **F333** Profitability per contract: revenue, parts and wages, trend. (L)
+- [ ] **F334** Staff bulk edit and approve queue. (M)
