@@ -48,7 +48,11 @@
   "salvage_value",
   "column_break_life",
   "sold_on",
-  "resale_value"
+  "resale_value",
+  "machine_section",
+  "print_type",
+  "brand",
+  "model_name"
  ],
  "fields": [
   {
@@ -327,6 +331,30 @@
    "label": "Commission (%)",
    "description": "Kept by the business from this provider's bookings in payouts",
    "depends_on": "eval:doc.unit_type=='Provider'"
+  },
+  {
+   "fieldname": "machine_section",
+   "fieldtype": "Section Break",
+   "label": "Machine"
+  },
+  {
+   "fieldname": "print_type",
+   "fieldtype": "Select",
+   "label": "Print type",
+   "options": "\nMono\nColour",
+   "description": "Black and white or colour machines; a contract can price them differently",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "label": "Brand",
+   "options": "Rental Brand"
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "label": "Model"
   }
  ],
  "links": [],

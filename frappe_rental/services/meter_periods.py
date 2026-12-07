@@ -16,15 +16,27 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, date_diff, flt, getdate, nowdate
 
-from frappe_rental.services import billable_events, events, metering
+from frappe_rental.services import billable_events, events, line_text, metering
 
 PERIOD_MONTHS = {"Monthly": 1, "Quarterly": 3, "Yearly": 12}
 FREQUENCY_DAYS = {"Weekly": 7, "Monthly": 31, "Quarterly": 92}
 MAX_LOOKBACK = 60
 
 
+def unit_terms(doc) -> dict:
+	"""F298: units whose allocation carries its own allowance or over-use rate, as {unit: (allowance, rate)}.
+	A blank value falls back to the contract's own."""
+	out = {}
+	for a in doc.get("allocations") or []:
+		if a.rental_unit and (flt(a.included_allowance) > 0 or flt(a.overage_rate) > 0):
+			out[a.rental_unit] = (flt(a.included_allowance) or None, flt(a.overage_rate) or None)
+	return out
+
+
 def uses_periods(doc) -> bool:
-	return (doc.get("allowance_period") or "Per booking") in PERIOD_MONTHS and flt(doc.included_allowance) > 0
+	if (doc.get("allowance_period") or "Per booking") not in PERIOD_MONTHS:
+		return False
+	return flt(doc.included_allowance) > 0 or any(a[0] for a in unit_terms(doc).values())
 
 
 def period_index(start, months: int, on) -> int:
@@ -122,22 +134,42 @@ def report(contract: str, on=None) -> dict:
 		return out, detail
 
 	carry, lasts = bool(doc.carry_over), int(doc.carry_expiry_periods or 0)
-	units = sorted({p[0][3] for p in srs.values()}) if per_unit_scope else [None]
-	allowance = extra = used = lo = hi = 0.0
+	terms = unit_terms(doc)
+	price_each = bool(terms) or (per_unit_scope and (doc.get("invoice_layout") or "Standard") != "Standard")
+	units = sorted({p[0][3] for p in srs.values()}) if (per_unit_scope or terms) else [None]
+	tiers = doc.get("overage_tiers") or []
+	allowance = extra = used = lo = hi = priced = 0.0
 	by_unit = []
 	for unit in units or [None]:
 		series_, d = uses(unit)
-		a, x = _roll(flt(doc.included_allowance), series_, carry, lasts)
+		own_allowance, own_rate = terms.get(unit, (None, None))
+		base = own_allowance or flt(doc.included_allowance)
+		rate = own_rate or flt(doc.overage_rate)
+		a, x = _roll(base, series_, carry, lasts)
 		allowance += a
 		extra += x
 		used += series_[-1]
 		lo += d["from"]
 		hi += d["to"]
 		if unit:
-			by_unit.append({"unit": unit, "used": flt(series_[-1], 3), "allowance": a, "extra": x})
-	if per_unit_scope and not units:
+			cost = _price(x, [] if own_rate else tiers, rate, doc.minimum_charge) if price_each else 0.0
+			priced += cost
+			by_unit.append(
+				{
+					"unit": unit,
+					"used": flt(series_[-1], 3),
+					"allowance": a,
+					"extra": x,
+					"rate": rate,
+					"amount": cost,
+					"from_reading": flt(d["from"], 3),
+					"to_reading": flt(d["to"], 3),
+					"meter_unit": doc.allowance_unit,
+				}
+			)
+	if (per_unit_scope or terms) and not units:
 		allowance = flt(doc.included_allowance)
-	amount = _price(extra, doc.get("overage_tiers") or [], doc.overage_rate, doc.minimum_charge)
+	amount = priced if price_each else _price(extra, tiers, doc.overage_rate, doc.minimum_charge)
 	percent = flt(used / allowance * 100, 1) if allowance else 0.0
 	return {
 		"contract": contract,
@@ -156,61 +188,85 @@ def report(contract: str, on=None) -> dict:
 		"from_reading": flt(lo, 3),
 		"to_reading": flt(hi, 3),
 		"amount": amount,
+		"rate": flt(doc.overage_rate),
+		"price_each": price_each,
 		"units": by_unit,
 	}
 
 
-def _description(r: dict) -> str:
-	return _("Meter use {0} to {1}: {2} to {3} {4}, allowance {5}, extra {6}").format(
+def _description(contract: str, r: dict, unit: str | None = None, row: dict | None = None) -> str:
+	"""The line text of an over-use charge: the contract's, type's or Settings' template, else the built-in wording."""
+	row = row or r
+	doc = frappe.get_doc("Rental Contract", contract)
+	template = line_text.template_for("overage", contract, doc.rental_type)
+	if template:
+		ctx = line_text.overage_context(
+			doc, {**row, "start": r["start"], "end": r["end"], "meter_unit": r["meter_unit"]}, unit
+		)
+		return line_text.render(template, ctx)[:600]
+	text = _("Meter use {0} to {1}: {2} to {3} {4}, allowance {5}, extra {6}").format(
 		r["start"],
 		r["end"],
-		r["from_reading"],
-		r["to_reading"],
+		row["from_reading"],
+		row["to_reading"],
 		r["meter_unit"] or "",
-		r["allowance"],
-		r["extra"],
-	)[:140]
-
-
-def bill_period(contract: str, on) -> str | None:
-	"""Queue the overage of the period containing ``on``. Safe to run twice (see the module note)."""
-	r = report(contract, on)
-	if r["amount"] <= 0:
-		return None
-	existing = frappe.get_all(
-		billable_events.DOCTYPE,
-		filters={"rental_contract": contract, "event_type": "Overage", "event_date": r["end"]},
-		fields=["name", "amount", "status"],
+		row["allowance"],
+		row["extra"],
 	)
+	return (f"{unit}: {text}" if unit else text)[:140]
+
+
+def _queue(contract: str, end, unit: str | None, amount: float, description: str) -> str | None:
+	"""Queue one over-use charge for a finished period, or fix it up. Safe to run twice (see the module note)."""
+	filters = {"rental_contract": contract, "event_type": "Overage", "event_date": end}
+	if unit:
+		filters["rental_unit"] = unit
+	else:
+		filters["rental_unit"] = ["is", "not set"]
+	existing = frappe.get_all(billable_events.DOCTYPE, filters=filters, fields=["name", "amount", "status"])
 	if not existing:
 		return billable_events.add(
-			None, "Overage", r["amount"], _description(r), event_date=r["end"], contract=contract
+			None, "Overage", amount, description, event_date=end, contract=contract, rental_unit=unit
 		)
 	billed = sum(flt(e.amount) for e in existing)
 	if len(existing) == 1 and existing[0].status == "Pending":
-		if abs(billed - r["amount"]) > 0.005:
+		if abs(billed - amount) > 0.005:
 			frappe.db.set_value(
-				billable_events.DOCTYPE,
-				existing[0].name,
-				{"amount": r["amount"], "description": _description(r)},
+				billable_events.DOCTYPE, existing[0].name, {"amount": amount, "description": description}
 			)
 		return existing[0].name
-	if r["amount"] - billed > 0.005:
+	if amount - billed > 0.005:
 		return billable_events.add(
-			None, "Overage", r["amount"] - billed, _description(r), event_date=r["end"], contract=contract
+			None, "Overage", amount - billed, description, event_date=end, contract=contract, rental_unit=unit
 		)
 	return existing[0].name
 
 
+def bill_period(contract: str, on) -> str | None:
+	"""Queue the over-use of the period containing ``on``: one charge for the contract, or one per machine when
+	machines are priced on their own or the contract invoices per machine. Returns the first charge."""
+	r = report(contract, on)
+	if r["amount"] <= 0:
+		return None
+	if r["price_each"]:
+		made = [
+			_queue(contract, r["end"], u["unit"], u["amount"], _description(contract, r, u["unit"], u))
+			for u in r["units"]
+			if u["amount"] > 0
+		]
+		return made[0] if made else None
+	return _queue(contract, r["end"], None, r["amount"], _description(contract, r))
+
+
 def contracts_with_periods() -> list[str]:
 	return [
-		r.name
-		for r in frappe.get_all(
+		name
+		for name in frappe.get_all(
 			"Rental Contract",
 			filters={"status": ["in", ["Active", "Ending"]], "allowance_period": ["in", list(PERIOD_MONTHS)]},
-			fields=["name", "included_allowance"],
+			pluck="name",
 		)
-		if flt(r.included_allowance) > 0
+		if uses_periods(frappe.get_doc("Rental Contract", name))
 	]
 
 

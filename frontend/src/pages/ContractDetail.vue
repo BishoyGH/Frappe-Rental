@@ -8,7 +8,7 @@
 
   <nav class="flex gap-4 border-b px-4" data-testid="tabs">
     <button
-      v-for="t in TABS"
+      v-for="t in tabs"
       :key="t"
       class="py-2"
       :class="tab === t ? 'font-medium text-ink-gray-9 shadow-[inset_0_-2px_0_theme(colors.gray.900)]' : 'text-ink-gray-5'"
@@ -26,6 +26,30 @@
         </template>
       </div>
 
+      <div v-else-if="tab === 'Renewal'" class="max-w-3xl" data-testid="ct-renewal">
+        <p class="mb-3 text-ink-gray-6">{{ __('Preview the next term and set the new prices for each machine before you renew. Rent follows the indexation; allowance and over-use rates stay as they are unless you change them.') }}</p>
+        <div class="mb-3 flex flex-wrap items-end gap-2">
+          <FormControl v-model="ren.term" type="number" :label="__('Term (months)')" data-testid="ren-term" />
+          <FormControl v-model="ren.pct" type="number" :label="__('Indexation (%)')" data-testid="ren-pct" />
+          <Button :label="__('Preview')" :loading="busy" data-testid="ren-preview" @click="previewRenewal" />
+        </div>
+        <table v-if="renView" class="mb-3 w-full border-collapse" data-testid="ren-table">
+          <thead><tr><th v-for="h in ['Change', 'Current', 'Proposed']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+          <tbody>
+            <tr v-for="(r, i) in renView.changes" :key="i" data-testid="ren-row">
+              <td :class="td">{{ r.label }}</td>
+              <td :class="td">{{ r.current }}</td>
+              <td :class="td">
+                <input v-if="r.row" v-model.number="renEdits[r.row + '|' + r.field]" type="number" min="0" step="any" class="w-28 rounded border-gray-300 py-1 text-sm" :aria-label="r.label" data-testid="ren-input" />
+                <span v-else>{{ r.proposed }}</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <p v-if="renView?.already_renewed" class="mb-2 text-ink-gray-6" data-testid="ren-done">{{ __('Already renewed as {0}.', [renView.already_renewed]) }}</p>
+        <Button v-if="renView && !renView.already_renewed" variant="solid" :label="__('Renew with these prices')" :loading="busy" data-testid="ren-go" @click="renewNow" />
+      </div>
+
       <div v-else-if="tab === 'Terms'" data-testid="ct-terms">
         <p v-if="c.terms.template" class="mb-2 text-sm text-ink-gray-5">{{ c.terms.template }} · v{{ c.terms.version || 1 }}</p>
         <div v-if="c.terms.html" class="prose max-w-3xl" v-html="c.terms.html" />
@@ -35,17 +59,21 @@
       </div>
 
       <table v-else-if="tab === 'Allocations'" class="w-full min-w-[640px] border-collapse" data-testid="ct-allocations">
-        <thead><tr><th v-for="h in ['Type', 'Item / unit', 'From', 'To', 'Qty / capacity', 'Status']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+        <thead><tr><th v-for="h in ['Type', 'Item / unit', 'Print type', 'From', 'To', 'Qty / capacity', 'Rent', 'Allowance', 'Over-use rate', 'Status']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
         <tbody>
           <tr v-for="a in c.allocations" :key="a.name">
             <td :class="td">{{ a.allocation_type }}</td>
             <td :class="td">{{ a.rental_unit || a.rental_item }}</td>
+            <td :class="td">{{ a.print_type ? __(a.print_type) : '–' }}</td>
             <td :class="td">{{ fmtDate(a.from_date) }}</td>
             <td :class="td">{{ fmtDate(a.to_date) }}</td>
             <td :class="td">{{ a.capacity ? `${a.capacity_used || 0} / ${a.capacity}` : a.qty }}</td>
+            <td :class="td" data-testid="ct-alloc-rent">{{ a.rate_override || '–' }}</td>
+            <td :class="td" data-testid="ct-alloc-allowance">{{ a.included_allowance || '–' }}</td>
+            <td :class="td" data-testid="ct-alloc-rate">{{ a.overage_rate || '–' }}</td>
             <td :class="td">{{ a.status }}</td>
           </tr>
-          <tr v-if="!c.allocations.length"><td colspan="6" :class="td + ' text-ink-gray-5'">{{ __('Nothing allocated.') }}</td></tr>
+          <tr v-if="!c.allocations.length"><td colspan="10" :class="td + ' text-ink-gray-5'">{{ __('Nothing allocated.') }}</td></tr>
         </tbody>
       </table>
 
@@ -161,6 +189,7 @@ const props = defineProps({ name: { type: String, required: true } })
 const TABS = ['Overview', 'Terms', 'Allocations', 'Billing', 'Milestones', 'Service levels', 'Sites', 'Escalation', 'Bookings and visits']
 const th = 'bg-surface-gray-1 px-2.5 py-1.5 text-start text-sm font-medium text-ink-gray-5'
 const td = 'border-b px-2.5 py-2 text-ink-gray-7'
+const tabs = computed(() => (c.value?.actions?.renew ? [...TABS, 'Renewal'] : TABS))
 const tab = ref('Overview')
 const c = ref(null)
 const busy = ref(false)
@@ -179,6 +208,10 @@ const overview = computed(() => {
     ['Early termination fee', x.early_termination_fee ? `${x.early_termination_fee} ${x.currency || ''}` : '–'],
     ['Indexation', x.indexation_percent ? `${x.indexation_percent}% / ${x.price_lock_months || 12} ${__('months')}` : '–'],
     ['Included allowance', x.included_allowance ? `${x.included_allowance} ${x.allowance_unit || ''}` : '–'],
+    ['Over-use rate', x.overage_rate ? `${x.overage_rate} ${x.currency || ''}` : '–'],
+    ['Invoice layout', x.invoice_layout && x.invoice_layout !== 'Standard' ? __(x.invoice_layout) : __('Standard')],
+    ['Rent Item', x.rent_item || '–'],
+    ['Over-use Item', x.overage_item || '–'],
     ['Service levels', x.sla_response_hours ? `${x.sla_response_hours} h / ${x.sla_resolution_hours || '–'} h` : '–'],
     ['Visits', x.visit_frequency || '–'],
     ['Signed', x.signed_on ? `${x.signed_by}, ${fmtDate(x.signed_on, true)}` : '–'],
@@ -231,6 +264,45 @@ async function applyEsc() {
     const r = await api('contract_ops.escalate_rent', { name: props.name, percent: esc.value.percent, effective_date: esc.value.date })
     escMsg.value = r.applied === false ? __('This increase was already applied.') : __('Increase applied.')
     escPreview.value = null
+    await load()
+  } catch (e) {
+    error.value = errText(e)
+  } finally {
+    busy.value = false
+  }
+}
+const ren = ref({ term: null, pct: null })
+const renView = ref(null)
+const renEdits = ref({})
+function renPrices() {
+  const out = {}
+  for (const [key, value] of Object.entries(renEdits.value)) {
+    if (value === '' || value === null) continue
+    const [row, field] = key.split('|')
+    ;(out[row] ||= {})[field] = value
+  }
+  return JSON.stringify(out)
+}
+async function previewRenewal() {
+  busy.value = true
+  error.value = ''
+  try {
+    renView.value = await api('contract.renewal_preview', { name: props.name, term_months: ren.value.term || null, indexation_percent: ren.value.pct === null || ren.value.pct === '' ? null : ren.value.pct, prices: renPrices() })
+    const next = {}
+    for (const r of renView.value.changes) if (r.row) next[r.row + '|' + r.field] = r.proposed
+    renEdits.value = next
+  } catch (e) {
+    error.value = errText(e)
+  } finally {
+    busy.value = false
+  }
+}
+async function renewNow() {
+  busy.value = true
+  error.value = ''
+  try {
+    const r = await api('contract.renew_now', { name: props.name, term_months: ren.value.term || null, indexation_percent: ren.value.pct === null || ren.value.pct === '' ? null : ren.value.pct, prices: renPrices() })
+    renView.value = { ...renView.value, already_renewed: r.renewal }
     await load()
   } catch (e) {
     error.value = errText(e)

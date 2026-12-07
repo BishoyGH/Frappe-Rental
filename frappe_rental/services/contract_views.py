@@ -129,8 +129,13 @@ def _allocations(doc) -> list[dict]:
 				"capacity_used",
 				"exclusive",
 				"status",
+				"rate_override",
+				"included_allowance",
+				"overage_rate",
+				"site",
 			)
 		}
+		| {"print_type": a.rental_unit and frappe.db.get_value("Rental Unit", a.rental_unit, "print_type")}
 		for a in doc.get("allocations") or []
 	]
 
@@ -164,6 +169,11 @@ def _overview(doc) -> dict:
 		"terminated_on",
 		"termination_reason",
 		"renewal_of",
+		"invoice_layout",
+		"rent_item",
+		"overage_item",
+		"rent_line_template",
+		"overage_line_template",
 	)
 	out = {f: doc.get(f) for f in fields}
 	out["customer_name"] = frappe.db.get_value("Customer", doc.customer, "customer_name") or doc.customer
@@ -204,6 +214,9 @@ def detail(name: str) -> dict:
 		"actions": {
 			"send_for_signature": can_write and doc.status in ("Draft", "In Review"),
 			"countersign": can_write and doc.status == "Awaiting Signature" and bool(doc.signed_on),
+			"renew": can_write
+			and doc.status in ("Active", "Ending")
+			and not frappe.db.exists("Rental Contract", {"renewal_of": doc.name}),
 		},
 	}
 

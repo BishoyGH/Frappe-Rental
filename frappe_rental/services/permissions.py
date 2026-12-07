@@ -197,6 +197,18 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
+	"Rental Brand": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
+	"Rental Part Preset": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 	"Rental Charge": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "r",

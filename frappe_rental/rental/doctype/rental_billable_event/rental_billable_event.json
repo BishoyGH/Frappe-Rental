@@ -21,7 +21,8 @@
   "source_name",
   "hours",
   "hourly_rate",
-  "provider"
+  "provider",
+  "rental_unit"
  ],
  "fields": [
   {
@@ -51,7 +52,7 @@
   },
   {
    "fieldname": "description",
-   "fieldtype": "Data",
+   "fieldtype": "Small Text",
    "label": "Description"
   },
   {
@@ -146,6 +147,12 @@
    "fieldtype": "Data",
    "label": "Provider",
    "read_only": 1
+  },
+  {
+   "fieldname": "rental_unit",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "Rental Unit"
   }
  ],
  "links": [],

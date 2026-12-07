@@ -15,7 +15,7 @@ from frappe import _
 from frappe.utils import flt, getdate, nowdate
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services import events
+from frappe_rental.services import events, line_text
 from frappe_rental.services.rental_item import _item_group, _stock_uom, income_account
 
 
@@ -137,17 +137,24 @@ def reverse(booking) -> None:
 		so.cancel()
 
 
-def _item_rows(booking) -> list[dict]:
+def _item_rows(booking, period=None) -> list[dict]:
+	"""Rent lines of the booking. A line text template (F301) writes the description, with ``period`` (from, to)
+	for a period invoice; a mapped rent Item (F300) replaces the rental item's own Item."""
 	rows = []
+	template = line_text.template_for("rent", booking.get("rental_contract"), booking.rental_type)
+	mapped = line_text.item_for("rent", booking.get("rental_contract"), booking.rental_type)
 	for line in booking.lines:
-		item_code = frappe.db.get_value("Rental Item", line.rental_item, "item_code")
+		item_code = mapped or frappe.db.get_value("Rental Item", line.rental_item, "item_code")
 		if not item_code:
 			frappe.throw(_("Row {0}: {1} has no ERPNext Item").format(line.idx, line.rental_item))
-		period = f"{flt(line.qty):g} x {flt(line.units):g} {line.time_unit or ''}".strip()
+		span = f"{flt(line.qty):g} x {flt(line.units):g} {line.time_unit or ''}".strip()
+		description = f"{line.rental_item} {line.rental_unit or ''} ({span})"
+		if template:
+			description = line_text.render(template, line_text.rent_context(booking, line, *(period or ())))
 		rows.append(
 			{
 				"item_code": item_code,
-				"description": f"{line.rental_item} {line.rental_unit or ''} ({period})",
+				"description": description,
 				"qty": 1,
 				"rate": flt(line.amount),
 				"rental_unit": line.rental_unit,

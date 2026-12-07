@@ -45,6 +45,7 @@ const built = {
   Guarding: () => import('./pages/GuardingPage.vue'),
   Cleaning: () => import('./pages/CleaningPage.vue'),
   SpareParts: () => import('./pages/SparePartsPage.vue'),
+  Machines: () => import('./pages/MachinesPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
   DemandPricing: () => import('./pages/DemandPricingPage.vue'),
   Seasons: () => import('./pages/SeasonsPage.vue'),

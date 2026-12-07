@@ -116,20 +116,34 @@ def detail(name: str) -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def renewal_preview(
-	name: str, term_months: int | None = None, indexation_percent: float | None = None
+	name: str,
+	term_months: int | None = None,
+	indexation_percent: float | None = None,
+	prices: str | dict | None = None,
 ) -> dict:
-	"""Staff: the current and proposed next term side by side. Changes nothing."""
+	"""Staff: the current and proposed next term side by side. Changes nothing. ``prices`` tries new prices."""
 	from frappe_rental.services import renewal
 
-	return renewal.preview(_contract(name, staff=True), term_months, indexation_percent)
+	return renewal.preview(
+		_contract(name, staff=True), term_months, indexation_percent, frappe.parse_json(prices)
+	)
 
 
 @frappe.whitelist(methods=["POST"])
-def renew_now(name: str, term_months: int | None = None, indexation_percent: float | None = None) -> dict:
-	"""Staff: accept the proposal and create the next term (idempotent)."""
+def renew_now(
+	name: str,
+	term_months: int | None = None,
+	indexation_percent: float | None = None,
+	prices: str | dict | None = None,
+) -> dict:
+	"""Staff: accept the proposal and create the next term (idempotent). ``prices`` sets new per-machine prices."""
 	from frappe_rental.services import renewal
 
-	return {"renewal": renewal.renew(_contract(name, staff=True), term_months, indexation_percent)}
+	return {
+		"renewal": renewal.renew(
+			_contract(name, staff=True), term_months, indexation_percent, frappe.parse_json(prices)
+		)
+	}
 
 
 def _signed_in() -> None:

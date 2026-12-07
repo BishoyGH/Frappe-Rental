@@ -50,7 +50,12 @@
   "print_section",
   "booking_print_format",
   "handover_print_format",
-  "contract_print_format"
+  "contract_print_format",
+  "line_mapping_section",
+  "rent_item",
+  "overage_item",
+  "rent_line_template",
+  "overage_line_template"
  ],
  "fields": [
   {
@@ -336,6 +341,37 @@
    "fieldtype": "Link",
    "label": "Contract print format",
    "options": "Print Format"
+  },
+  {
+   "fieldname": "line_mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice mapping and line text"
+  },
+  {
+   "fieldname": "rent_item",
+   "fieldtype": "Link",
+   "label": "Rent Item",
+   "options": "Item",
+   "description": "ERPNext Item on rent lines; empty uses the rental item's own Item"
+  },
+  {
+   "fieldname": "overage_item",
+   "fieldtype": "Link",
+   "label": "Over-use Item",
+   "options": "Item",
+   "description": "ERPNext Item on over-use lines (extra copies, km, hours)"
+  },
+  {
+   "fieldname": "rent_line_template",
+   "fieldtype": "Small Text",
+   "label": "Rent line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "overage_line_template",
+   "fieldtype": "Small Text",
+   "label": "Over-use line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
   }
  ],
  "links": [],

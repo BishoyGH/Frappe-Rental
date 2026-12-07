@@ -81,7 +81,13 @@
   "terminated_on",
   "termination_reason",
   "amendments_section",
-  "amendments"
+  "amendments",
+  "invoicing_section",
+  "invoice_layout",
+  "rent_item",
+  "overage_item",
+  "rent_line_template",
+  "overage_line_template"
  ],
  "fields": [
   {
@@ -603,6 +609,45 @@
    "label": "Verification code",
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "invoicing_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice layout and mapping"
+  },
+  {
+   "fieldname": "invoice_layout",
+   "fieldtype": "Select",
+   "label": "Invoice layout",
+   "options": "Standard\nPer machine\nRent and over copies separate\nCombined",
+   "default": "Standard",
+   "description": "Per machine: one rent invoice and one over-use invoice for each machine. Separate: one rent invoice and one over-use invoice for the whole contract. Combined: one invoice with rent and over-use, a row per machine. Over-use is always billed after the period."
+  },
+  {
+   "fieldname": "rent_item",
+   "fieldtype": "Link",
+   "label": "Rent Item",
+   "options": "Item",
+   "description": "ERPNext Item on rent lines; empty uses the rental item's own Item"
+  },
+  {
+   "fieldname": "overage_item",
+   "fieldtype": "Link",
+   "label": "Over-use Item",
+   "options": "Item",
+   "description": "ERPNext Item on over-use lines (extra copies, km, hours)"
+  },
+  {
+   "fieldname": "rent_line_template",
+   "fieldtype": "Small Text",
+   "label": "Rent line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "overage_line_template",
+   "fieldtype": "Small Text",
+   "label": "Over-use line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
   }
  ],
  "links": [],

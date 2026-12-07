@@ -473,4 +473,18 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [ ] **F296** Screens and e2e spec per group (S).
 
+## Machines and pricing batch (F297 to F305, 2026-12-07)
+
+Printer and copier rental plus invoicing choices that apply to every rental and subscription. Decisions (Bishoy, 2026-12-07): a machine is Colour or Mono and has one meter; each machine on a contract has its own rent, allowance and over-use rate; over-use is always billed after the period and lives on the invoice, never on the Sales Order; rent is billed in advance or in arrears by the billing plan; how invoices are grouped is a setting on each contract.
+
+- [x] **F297** Machine print type. (S) `print_type` (Mono, Colour) on Rental Unit, filled from the model; shown on the contract allocations.
+- [x] **F298** Price per machine inside one contract. (M) Allocation rows carry rent (`rate_override`), `included_allowance` and `overage_rate`; a colour and a mono machine sit on one contract with different prices. Over-use is priced per machine when any row has its own terms; the minimum charge then applies per machine.
+- [x] **F299** Invoice layout per contract. (L) `invoice_layout`: Standard, Per machine (one rent invoice and one over-use invoice for each machine), Rent and over copies separate (one invoice for rent, one for over-use), Combined (one invoice with a row per machine for rent and over-use). Over-use is billed only after its period ends. Rent timing stays in the billing plan (In advance or In arrears).
+- [x] **F300** Item mapping. (S) `rent_item` and `overage_item` on the contract, then on the Rental Type; empty keeps the Item of the rental item or the event type.
+- [x] **F301** Line text builder. (M) Templates with placeholders for rent lines (Sales Order and invoices) and over-use lines, in Rental Settings, per Rental Type and per contract, with live preview and a list of placeholders (Machines page, Invoice line text).
+- [x] **F302** New prices at renewal. (M) Renewal preview lists rent, allowance and over-use rate per machine, editable; `renew_now` takes `prices`; the renewal records the change as a comment. Renewal tab on the contract screen.
+- [x] **F303** Brand and model catalogue. (S) `Rental Brand` with models (Kyocera, Xerox, Canon, HP, Ricoh, Sharp, Konica Minolta, Brother, Epson and more), loaded once, your own brands and models can be added; Arabic names.
+- [x] **F304** Spare part presets with Item mapping. (M) `Rental Part Preset` (toners by colour, drum, fuser, rollers, belt, waste box, maintenance kit), mapped to an ERPNext Item or made with one click; `parts_for_unit` suggests the parts that fit a machine.
+- [x] **F305** Screens, Arabic strings, docs. (S) Machines page (brands, parts, line text), Renewal tab, allocation columns; docs/MACHINES.md.
+
 > F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.
