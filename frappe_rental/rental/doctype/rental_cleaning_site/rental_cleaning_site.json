@@ -17,6 +17,8 @@
   "customer",
   "contract",
   "crew",
+  "rental_unit",
+  "warehouse",
   "area_sqm",
   "service_type",
   "status",
@@ -150,6 +152,20 @@
    "fieldname": "deep_clean_rate",
    "fieldtype": "Currency",
    "label": "Deep clean (one-off)"
+  },
+  {
+   "fieldname": "rental_unit",
+   "fieldtype": "Link",
+   "label": "Rental unit",
+   "options": "Rental Unit",
+   "description": "When set, every finished visit leaves a Done housekeeping task on this unit."
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "label": "Supplies warehouse",
+   "options": "Warehouse",
+   "description": "Stock items used on a visit are issued from here."
   }
  ],
  "autoname": "format:SITE-{#####}",

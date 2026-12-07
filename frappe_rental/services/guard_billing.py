@@ -8,7 +8,11 @@ Rules in short:
   check-in and check-out (the planned shift length when a time is missing).
 - Shifts that start on a day of the post's holiday list add ``holiday_premium_percent``.
 - Overtime: in one calendar week (Monday to Sunday) a guard's hours at this post above ``OVERTIME_WEEKLY_HOURS``
-  add ``overtime_premium_percent`` of the hourly equivalent of the rate on the extra hours.
+  add ``overtime_premium_percent`` of the hourly equivalent of the rate on the extra hours. The week runs on
+  across the period cut (F327): hours before the period count towards the limit, and each extra hour is billed in
+  the period of the shift that went over, so a week split by a month end is billed once.
+- A guard with a ``rate`` of their own (F322) is billed at it in place of the post's rate; the preview says so.
+- Worked hours come from the guard's payroll Timesheet when the shift has one (F321), else the check-in and out times.
 - Minimum coverage: the post's day and night headcount is the promise. Each day of the period, every required
   place that no worked shift filled is a shortfall; it takes ``shortfall_credit_percent`` of the rate of that shift
   off the bill. Only days before today count, and only from the day the post was created.
@@ -33,11 +37,14 @@ def validate_billing(doc) -> None:
 	doc.contract = doc.contract or frappe.db.get_value("Rental Post", doc.post, "contract")
 
 
-def _unit_rate(post, shift_type: str) -> float:
-	"""Rate of one shift (Per shift) or one hour (Per hour), with the night premium when it applies."""
-	rate = flt(post.rate)
+def _unit_rate(post, shift_type: str, base=None) -> float:
+	"""Rate of one shift (Per shift) or one hour (Per hour), with the night premium when it applies.
+
+	``base`` is the guard's own rate (F322); it replaces the post's rate and night rate for that guard.
+	"""
+	rate = flt(post.rate) if base is None else flt(base)
 	if shift_type == "Night":
-		if flt(post.night_rate):
+		if base is None and flt(post.night_rate):
 			return flt(post.night_rate)
 		return rate * (1 + flt(post.night_premium_percent) / 100)
 	return rate
@@ -57,6 +64,11 @@ def _holidays(post, start, end) -> set:
 
 
 def _hours(shift) -> float:
+	"""Hours of a worked shift: the payroll Timesheet when one is linked (F321), else the attendance times."""
+	if shift.get("timesheet"):
+		logged = frappe.db.get_value("Timesheet", shift.timesheet, ["docstatus", "total_hours"], as_dict=True)
+		if logged and logged.docstatus == 1 and flt(logged.total_hours) > 0:
+			return flt(logged.total_hours)
 	if shift.check_in and shift.check_out:
 		secs = (
 			frappe.utils.get_datetime(shift.check_out) - frappe.utils.get_datetime(shift.check_in)
@@ -75,6 +87,8 @@ def compute(post: str, start, end, today=None) -> dict:
 	per_hour = doc.billing_basis == "Per hour"
 	hours_in_shift = frappe.utils.cint(doc.shift_hours or 12)
 	holidays = _holidays(doc, start, end)
+	fields = ["name", "guard", "shift_date", "shift_type", "starts_at", "ends_at", "check_in", "check_out"]
+	fields.append("timesheet")
 	shifts = frappe.get_all(
 		"Rental Shift",
 		filters={
@@ -83,16 +97,49 @@ def compute(post: str, start, end, today=None) -> dict:
 			"status": ["in", list(WORKED)],
 			"guard": ["is", "set"],
 		},
-		fields=["name", "guard", "shift_date", "shift_type", "starts_at", "ends_at", "check_in", "check_out"],
+		fields=fields,
 		order_by="shift_date, starts_at",
 	)
+	# F327: the calendar week runs on across the period cut, so the hours before ``start`` count towards the
+	# 48 hour limit. Each shift carries its own share of the extra hours, so a split week bills once.
+	carried: dict = {}
+	first_monday = add_days(start, -start.weekday())
+	if first_monday < start:
+		for c in frappe.get_all(
+			"Rental Shift",
+			filters={
+				"post": post,
+				"shift_date": ["between", [first_monday, add_days(start, -1)]],
+				"status": ["in", list(WORKED)],
+				"guard": ["is", "set"],
+			},
+			fields=fields,
+		):
+			key = (c.guard, first_monday)
+			carried[key] = carried.get(key, 0) + _hours(c)
 	base = premium = 0.0
-	week_hours: dict = {}
+	extra_hours_by_week: dict = {}
+	guard_rates = {
+		g: flt(r)
+		for g, r in frappe.get_all(
+			"Rental Guard",
+			filters={"name": ["in", list({s.guard for s in shifts})]},
+			as_list=True,
+			fields=["name", "rate"],
+		)
+		if flt(r)
+	}
 	lines = []
+	for g, r in sorted(guard_rates.items()):
+		lines.append(
+			_("{0} is paid {1} a shift or hour instead of {2}").format(g, flt(r, 2), flt(doc.rate, 2))
+		)
+	running = dict(carried)
 	for s in shifts:
 		hours = _hours(s)
-		plain = flt(doc.rate)
-		unit = _unit_rate(doc, s.shift_type)
+		own = guard_rates.get(s.guard)
+		plain = flt(doc.rate) if own is None else own
+		unit = _unit_rate(doc, s.shift_type, own)
 		amount = unit * (hours if per_hour else 1)
 		flat = plain * (hours if per_hour else 1)
 		base += flat
@@ -102,14 +149,19 @@ def compute(post: str, start, end, today=None) -> dict:
 		premium += extra
 		day = getdate(s.shift_date)
 		week = add_days(day, -day.weekday())
-		week_hours[(s.guard, week)] = week_hours.get((s.guard, week), 0) + hours
+		before = running.get((s.guard, week), 0)
+		after = before + hours
+		running[(s.guard, week)] = after
+		extra = max(after - OVERTIME_WEEKLY_HOURS, 0) - max(before - OVERTIME_WEEKLY_HOURS, 0)
+		if extra > 0:
+			hourly = plain if per_hour else plain / hours_in_shift
+			extra_hours_by_week.setdefault((s.guard, week), [0.0, 0.0])
+			extra_hours_by_week[(s.guard, week)][0] += extra
+			extra_hours_by_week[(s.guard, week)][1] += extra * hourly
 	overtime = 0.0
-	for (guard, week), hours in sorted(week_hours.items(), key=lambda x: str(x[0][1])):
-		extra_hours = hours - OVERTIME_WEEKLY_HOURS
-		if extra_hours > 0 and flt(doc.overtime_premium_percent):
-			hourly = flt(doc.rate) if per_hour else flt(doc.rate) / hours_in_shift
-			amount = extra_hours * hourly * flt(doc.overtime_premium_percent) / 100
-			overtime += amount
+	for (guard, week), (extra_hours, cost) in sorted(extra_hours_by_week.items(), key=lambda x: str(x[0][1])):
+		if flt(doc.overtime_premium_percent):
+			overtime += cost * flt(doc.overtime_premium_percent) / 100
 			lines.append(_("Overtime {0}, week of {1}: {2} hours").format(guard, week, round(extra_hours, 1)))
 	short_n, credit = shortfall(doc, start, end, today)
 	if short_n:

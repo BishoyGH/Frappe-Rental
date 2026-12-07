@@ -14,7 +14,17 @@ Rules in short:
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, add_to_date, cint, date_diff, get_datetime, getdate, now_datetime, nowdate
+from frappe.utils import (
+	add_days,
+	add_to_date,
+	cint,
+	date_diff,
+	flt,
+	get_datetime,
+	getdate,
+	now_datetime,
+	nowdate,
+)
 
 from frappe_rental.services import events
 
@@ -334,7 +344,55 @@ def check_out(shift: str, when=None, log: str | None = None) -> dict:
 		doc.post_log = ((doc.post_log or "") + "\n" + log).strip()
 	doc.status = "Done"
 	doc.save()
+	log_hours(doc.name)
 	return {"status": "Done"}
+
+
+def log_hours(shift: str) -> str | None:
+	"""Write the attendance hours of a finished shift to the guard's native Timesheet (F321).
+
+	Needs an Employee on the guard. Safe to run twice: a shift keeps the Timesheet it made. Returns its name.
+	"""
+	doc = frappe.get_doc("Rental Shift", shift)
+	if doc.timesheet:
+		return doc.timesheet
+	if doc.status != "Done" or not (doc.guard and doc.check_in and doc.check_out):
+		return None
+	employee = frappe.db.get_value("Rental Guard", doc.guard, "employee")
+	if not employee:
+		return None
+	start, end = get_datetime(doc.check_in), get_datetime(doc.check_out)
+	if end <= start:
+		return None
+	post = frappe.db.get_value("Rental Post", doc.post, ["post_name", "customer", "contract"], as_dict=True)
+	company = (
+		frappe.db.get_value("Rental Contract", post.contract, "company") if post.contract else None
+	) or frappe.db.get_single_value("Rental Settings", "default_company")
+	from frappe_rental.services import time_entry
+
+	ts = frappe.get_doc(
+		{
+			"doctype": "Timesheet",
+			"company": company,
+			"employee": employee,
+			"customer": post.customer,
+			"note": _("Guarding {0}, shift {1}").format(post.post_name, doc.name),
+			"time_logs": [
+				{
+					"activity_type": time_entry.activity_type(),
+					"from_time": start,
+					"to_time": end,
+					"hours": flt((end - start).total_seconds() / 3600, 3),
+					"description": _("{0} shift at {1}").format(_(doc.shift_type), post.post_name),
+				}
+			],
+		}
+	)
+	ts.flags.ignore_permissions = True  # system record of attendance the guard already made
+	ts.insert()
+	ts.submit()
+	frappe.db.set_value("Rental Shift", shift, "timesheet", ts.name, update_modified=False)
+	return ts.name
 
 
 def mark_absent() -> int:
@@ -457,10 +515,40 @@ def share_with_client(incident: str) -> dict:
 	doc = frappe.get_doc("Rental Incident", incident)
 	if not doc.customer:
 		frappe.throw(_("The post has no customer to share this with"))
-	if not doc.client_notified:
+	first = not doc.client_notified
+	if first:
 		doc.client_notified = 1
 		doc.save()
-	return {"client_notified": 1, "notified_on": doc.notified_on}
+	emailed = _email_client(doc) if first else False  # sharing twice does not send twice
+	return {"client_notified": 1, "notified_on": doc.notified_on, "emailed": emailed}
+
+
+def _email_client(doc) -> bool:
+	"""Tell the client by email that an incident at their post was shared with them (F326)."""
+	from frappe_rental.services import customer_language, rtl
+
+	email = frappe.db.get_value("Customer", doc.customer, "email_id")
+	if not email:
+		return False
+	post = frappe.db.get_value("Rental Post", doc.post, "post_name") or doc.post
+	try:
+		with customer_language.using(doc.customer) as lang:
+			rtl.mail(
+				[email],
+				_("Incident at {0}").format(post),
+				"<p>"
+				+ frappe.utils.escape_html(
+					_("An incident at {0} on {1} was shared with you.").format(post, doc.occurred_at)
+				)
+				+ "</p><p>"
+				+ frappe.utils.escape_html(doc.description or "")
+				+ "</p>",
+				lang,
+				now=False,
+			)
+		return True
+	except frappe.OutgoingEmailError:  # no outgoing account yet: the incident is still shared in the portal
+		return False
 
 
 def close_incident(incident: str) -> None:

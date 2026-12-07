@@ -46,6 +46,24 @@ def add(
 	return doc.name
 
 
+def issue_stock(company: str, rows: list[dict], remarks: str):
+	"""Take stock out with one submitted Material Issue Stock Entry (shared with cleaning supplies, F325)."""
+	entry = frappe.get_doc(
+		{
+			"doctype": "Stock Entry",
+			"stock_entry_type": "Material Issue",
+			"purpose": "Material Issue",
+			"company": company,
+			"remarks": remarks,
+			"items": rows,
+		}
+	)
+	entry.flags.ignore_permissions = True  # issued by a permission-checked visit action
+	entry.insert()
+	entry.submit()
+	return entry
+
+
 def issue(name: str) -> dict:
 	"""Issue the stock and queue the charge. Safe to run twice."""
 	part = frappe.get_doc(DOCTYPE, name)
@@ -62,19 +80,11 @@ def issue(name: str) -> dict:
 	)
 	if not warehouse:
 		frappe.throw(_("Choose the warehouse for {0}").format(part.item_code))
-	entry = frappe.get_doc(
-		{
-			"doctype": "Stock Entry",
-			"stock_entry_type": "Material Issue",
-			"purpose": "Material Issue",
-			"company": booking.company,
-			"remarks": _("Parts used on {0}").format(part.rental_booking),
-			"items": [{"item_code": part.item_code, "qty": part.qty, "s_warehouse": warehouse}],
-		}
+	entry = issue_stock(
+		booking.company,
+		[{"item_code": part.item_code, "qty": part.qty, "s_warehouse": warehouse}],
+		_("Parts used on {0}").format(part.rental_booking),
 	)
-	entry.flags.ignore_permissions = True  # issued by a permission-checked visit action
-	entry.insert()
-	entry.submit()
 	event = None
 	amount = flt(part.qty) * flt(part.rate or _rate(part.item_code))
 	if amount > 0:

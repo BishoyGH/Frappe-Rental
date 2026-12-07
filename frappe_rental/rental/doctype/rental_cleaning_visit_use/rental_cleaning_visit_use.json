@@ -15,6 +15,7 @@
  "field_order": [
   "kind",
   "item_name",
+  "item_code",
   "quantity",
   "unit_cost",
   "cost"
@@ -54,6 +55,13 @@
    "label": "Cost",
    "read_only": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Stock item",
+   "options": "Item",
+   "description": "Optional. A stock item is issued from the warehouse when the visit is finished."
   }
  ],
  "istable": 1

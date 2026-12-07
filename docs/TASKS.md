@@ -516,15 +516,15 @@ Order: build the Follow-up batch (F321 to F338) FIRST (Bishoy, 2026-12-07), then
 Deferred items, a month-boundary fix, hardening and product features. Approved by Bishoy 2026-12-07 ("execute them first"). The handout theme is Midnight (see Handouts batch); the app UI keeps the Frappe UI look.
 
 A. Finish deferred items
-- [ ] **F321** Guard hours into a native Timesheet. (M) Attendance hours write ERPNext Timesheets (employee matched from the guard); payroll hours replace shifts worked in the guarding billing report.
-- [ ] **F322** Per-guard rate override. (S) Rate on the guard used by guard billing, shown on the preview.
-- [ ] **F323** Settings screen for desk-only options. (M) Report pack chooser, `archive_after_days`, timesheet hourly rate rules, in the Settings page.
-- [ ] **F324** Parts list on the booking page and logging time against a contract without picking a booking. (M)
-- [ ] **F325** Cleaning supplies as stock through parts (F258), complaints linked to Customer issues, housekeeping tasks per visit. (M)
-- [ ] **F326** Email to the client when an incident is shared; archive bookings that already have invoices. (M)
+- [x] **F321** Guard hours into a native Timesheet. (M) Attendance hours write ERPNext Timesheets (employee matched from the guard); payroll hours replace shifts worked in the guarding billing report. Done 2026-12-07: Rental Guard `employee`, Rental Shift `timesheet`; `guarding.log_hours` on check-out, billing reads payroll hours.
+- [x] **F322** Per-guard rate override. (S) Rate on the guard used by guard billing, shown on the preview. Done 2026-12-07: Rental Guard `rate`; preview lists each override.
+- [x] **F323** Settings screen for desk-only options. (M) Report pack chooser, `archive_after_days`, timesheet hourly rate rules, in the Settings page. Done 2026-12-07: Settings section, `api/desk_options.py`, Rental Settings `report_packs_off` and `archive_with_invoices`; rate rules page linked.
+- [x] **F324** Parts list on the booking page and logging time against a contract without picking a booking. (M) Already built in batch Y (Parts tab on the booking, hours on a contract); verified, nothing left.
+- [x] **F325** Cleaning supplies as stock through parts (F258), complaints linked to Customer issues, housekeeping tasks per visit. (M) Done 2026-12-07: stock item on supply lines issued by `visit_parts.issue_stock`, low score opens an ERPNext Issue, site `rental_unit` gets a Done housekeeping task per visit.
+- [x] **F326** Email to the client when an incident is shared; archive bookings that already have invoices. (M) Done 2026-12-07: email to the client on first share; `archive_with_invoices` archives bookings with settled invoices and orders (they stay in place).
 
 B. Guard overtime across month boundaries
-- [ ] **F327** Carry the calendar week across the month cut so overtime is neither lost nor counted twice; bill the split week once. (M) Tests for week spanning two months and for a re-run.
+- [x] **F327** Carry the calendar week across the month cut so overtime is neither lost nor counted twice; bill the split week once. (M) Tests for week spanning two months and for a re-run. Done 2026-12-07: weekly hours carry across the period cut; extra hours bill in the period of the shift that went over.
 
 C. Quality and hardening
 - [ ] **F328** Playwright smoke run of every screen with refreshed screenshots in `screens/`. (L)
