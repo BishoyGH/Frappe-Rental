@@ -19,7 +19,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, flt, getdate, nowdate
 
-from frappe_rental.services import allocations, billable_events, contracts, events
+from frappe_rental.services import allocations, billable_events, contracts, events, isolate
 from frappe_rental.services.handover import units_out
 
 RUNNING = ("Active", "Ending")
@@ -34,21 +34,25 @@ def run(today=None) -> dict:
 		pluck="name",
 		order_by="end_date",
 	):
-		doc = frappe.get_doc("Rental Contract", name)
-		end = getdate(doc.end_date)
-		if today > end:
-			if doc.auto_renew:
-				done["renewed"].append(renew(doc))
-			else:
-				_end(doc)
-				done["ended"].append(name)
-			continue
-		if doc.notice_period_days and today >= add_days(end, -doc.notice_period_days):
-			if events.emit("contract_notice", doc, key=str(end)):
-				done["notice"].append(name)
-			if not doc.auto_renew and doc.status == "Active":
-				contracts.transition(doc, "Ending")
+		isolate.call(f"renewal {name}", _run_one, name, today, done)
 	return done
+
+
+def _run_one(name: str, today, done: dict) -> None:
+	doc = frappe.get_doc("Rental Contract", name)
+	end = getdate(doc.end_date)
+	if today > end:
+		if doc.auto_renew:
+			done["renewed"].append(renew(doc))
+		else:
+			_end(doc)
+			done["ended"].append(name)
+		return
+	if doc.notice_period_days and today >= add_days(end, -doc.notice_period_days):
+		if events.emit("contract_notice", doc, key=str(end)):
+			done["notice"].append(name)
+		if not doc.auto_renew and doc.status == "Active":
+			contracts.transition(doc, "Ending")
 
 
 def _end(doc) -> None:
