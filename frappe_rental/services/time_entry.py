@@ -56,6 +56,11 @@ def my_bookings() -> list[dict]:
 	return rows
 
 
+def activity_type() -> str:
+	"""The Activity Type of rental work, made on first use (also used for guard Timesheets, F321)."""
+	return _activity_type()
+
+
 def _activity_type() -> str:
 	if not frappe.db.exists("Activity Type", ACTIVITY):
 		frappe.get_doc({"doctype": "Activity Type", "activity_type": ACTIVITY}).insert(

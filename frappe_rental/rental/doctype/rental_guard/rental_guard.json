@@ -20,6 +20,8 @@
   "role_title",
   "status",
   "phone",
+  "employee",
+  "rate",
   "licence_no",
   "licence_expiry",
   "training_cert_no",
@@ -87,6 +89,19 @@
    "fieldname": "notes",
    "fieldtype": "Small Text",
    "label": "Notes"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "description": "Hours worked are written to this employee's Timesheet."
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Own rate",
+   "description": "Billed in place of the post's rate for this guard's shifts. Empty uses the post's rate."
   }
  ],
  "permissions": [

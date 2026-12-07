@@ -5,6 +5,10 @@ Cancelled, No Show) that ended that many days ago out of the live tables and int
 row per booking holding a JSON copy of the booking and of its Rental records (handovers, deposits, payments,
 messages and so on, see ``WITH_BOOKING``). The live tables stay small, so lists, search and reports stay fast.
 
+Invoices (F326): with Rental Settings ``archive_with_invoices`` on, a booking whose Sales Invoices are all paid
+or cancelled and whose Sales Orders are completed, closed or cancelled is archived too. Those records stay where
+they are (they are accounting records) and their names are kept in the archive row under ``kept``.
+
 A booking is archived only when nothing else depends on it: any record that links to it and is not in
 ``WITH_BOOKING`` (an invoice, sales order, project, contract visit, cash entry, loyalty entry, referral, quote,
 a later amendment...) keeps it live. Links are found from the DocType metadata, so a DocType added later blocks
@@ -44,6 +48,20 @@ WITH_BOOKING = (
 	"Rental Waitlist Entry",
 )
 ROLES = {"Rental Admin", "System Manager"}
+INVOICE_KINDS = {
+	# DocType -> field and the values that mean it is settled
+	"Sales Invoice": ("status", ("Paid", "Cancelled", "Return", "Credit Note Issued")),
+	"Sales Order": ("status", ("Completed", "Closed", "Cancelled")),
+}
+
+
+def with_invoices_on() -> bool:
+	return bool(cint(frappe.db.get_single_value("Rental Settings", "archive_with_invoices")))
+
+
+def _settled(doctype: str, names: list[str]) -> bool:
+	field, done = INVOICE_KINDS[doctype]
+	return all(v in done for v in frappe.get_all(doctype, filters={"name": ["in", names]}, pluck=field))
 
 
 def check_permission() -> None:
@@ -64,9 +82,23 @@ def link_fields() -> list[tuple[str, str]]:
 	return sorted({(r.parent, r.fieldname) for r in rows if r.parent != BOOKING or r.fieldname != "name"})
 
 
+def kept_records(name: str) -> dict[str, list[str]]:
+	"""Settled invoices and orders that stay in place while their booking is archived (setting on)."""
+	out: dict[str, list[str]] = {}
+	if not with_invoices_on():
+		return out
+	for doctype, field in link_fields():
+		if doctype in INVOICE_KINDS and frappe.db.exists("DocType", doctype):
+			names = frappe.get_all(doctype, filters={field: name}, pluck="name")
+			if names and _settled(doctype, names):
+				out.setdefault(doctype, []).extend(names)
+	return out
+
+
 def dependents(name: str) -> tuple[dict[str, list[str]], list[str]]:
 	"""(records archived with the booking by DocType, DocTypes that block archiving)."""
 	with_booking, blockers = {}, []
+	kept = kept_records(name)
 	for doctype, field in link_fields():
 		if doctype == BOOKING:
 			if frappe.db.exists(BOOKING, {field: name}):  # amended_from
@@ -79,6 +111,8 @@ def dependents(name: str) -> tuple[dict[str, list[str]], list[str]]:
 			continue
 		if doctype in WITH_BOOKING:
 			with_booking.setdefault(doctype, []).extend(names)
+		elif doctype in kept and set(names) <= set(kept[doctype]):
+			continue
 		else:
 			blockers.append(doctype)
 	return with_booking, sorted(set(blockers))
@@ -124,6 +158,7 @@ def archive_booking(name: str) -> str:
 		payload = {
 			"booking": doc.as_dict(convert_dates_to_str=True),
 			"records": {dt: [_copy(dt, n) for n in names] for dt, names in with_booking.items()},
+			"kept": kept_records(name),
 		}
 		frappe.get_doc(
 			{

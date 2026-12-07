@@ -61,6 +61,29 @@
       <div v-if="data.can_edit" class="col-span-2"><Button type="submit" variant="solid" :label="__('Save branding')" :loading="saving" data-testid="st-save-brand" /></div>
     </form>
 
+    <h2 class="mb-2 text-base font-semibold">{{ __('Reports, archive and hourly rates') }}</h2>
+    <form class="mb-6 max-w-3xl space-y-3" data-testid="st-options" @submit.prevent="saveOptions">
+      <p class="text-ink-gray-6">{{ __('Choose which report packs show on the Business reports page. The core pack is always on.') }}</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-1" data-testid="st-packs">
+        <label v-for="p in options.packs" :key="p.key" class="flex items-center gap-1.5">
+          <input v-model="p.on" type="checkbox" :disabled="!data.can_edit || p.core" :data-testid="`st-pack-${p.key}`" />
+          <span>{{ p.icon }} {{ p.label }}</span>
+        </label>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <FormControl v-model="options.archive_after_days" type="number" :label="__('Archive finished bookings after (days, 0 = off)')" :disabled="!data.can_edit" data-testid="st-archive-days" />
+        <label class="flex items-end gap-1.5 pb-1.5">
+          <input v-model="options.archive_with_invoices" type="checkbox" :true-value="1" :false-value="0" :disabled="!data.can_edit" data-testid="st-archive-invoices" />
+          <span>{{ __('Archive bookings that have paid invoices too') }}</span>
+        </label>
+      </div>
+      <p class="text-ink-gray-6">
+        {{ __('What an hour of work costs is set per contract, provider or rental type.') }}
+        <router-link :to="{ name: 'RateRules' }" class="text-ink-blue-3 hover:underline" data-testid="st-rate-rules">{{ __('Open rate rules') }}</router-link>
+      </p>
+      <Button v-if="data.can_edit" type="submit" variant="solid" :label="__('Save options')" :loading="saving" data-testid="st-save-options" />
+    </form>
+
     <h2 class="mb-2 text-base font-semibold">{{ __('This device') }}</h2>
     <div class="mb-6 max-w-3xl space-y-2" data-testid="st-device">
       <p class="text-ink-gray-6">{{ __('These choices are kept on this phone or computer only.') }}</p>
@@ -129,10 +152,12 @@ const LABELS = {
 const eventLabel = (e) => __(LABELS[e] || e)
 
 const brandForm = ref({ name: '', logo: '', color: '' })
+const options = ref({ packs: [], archive_after_days: 0, archive_with_invoices: 0 })
 
 async function load() {
   // fetch both first and assign together: the brand form must not be overwritten after the person starts typing
-  const [d, b] = await Promise.all([api('alerts.get'), api('branding.get_brand')])
+  const [d, b, o] = await Promise.all([api('alerts.get'), api('branding.get_brand'), api('desk_options.get')])
+  options.value = o
   brandForm.value = { name: b.name === 'Rental' ? '' : b.name, logo: b.logo || '', color: b.color || '' }
   rules.value = d.rules.map((r) => ({ ...r }))
   limits.value = { ...d.limits }
@@ -143,6 +168,23 @@ async function saveLimits() {
   error.value = message.value = ''
   try {
     await api('alerts.save_limits', { ...limits.value })
+    message.value = __('Saved')
+  } catch (e) {
+    error.value = e.messages?.[0] || e.message
+  } finally {
+    saving.value = false
+  }
+}
+async function saveOptions() {
+  saving.value = true
+  error.value = message.value = ''
+  try {
+    const o = options.value
+    options.value = await api('desk_options.save', {
+      archive_after_days: o.archive_after_days || 0,
+      archive_with_invoices: o.archive_with_invoices ? 1 : 0,
+      packs_off: JSON.stringify(o.packs.filter((p) => !p.on).map((p) => p.key)),
+    })
     message.value = __('Saved')
   } catch (e) {
     error.value = e.messages?.[0] || e.message

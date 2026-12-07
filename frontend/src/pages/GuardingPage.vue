@@ -67,10 +67,12 @@
         <FormControl v-model="ng.licence_expiry" type="date" :label="__('Licence expires')" data-testid="gd-g-licence" />
         <FormControl v-model="ng.training_expiry" type="date" :label="__('Training certificate expires')" data-testid="gd-g-training" />
         <FormControl v-model="ng.medical_expiry" type="date" :label="__('Medical fitness expires')" data-testid="gd-g-medical" />
+        <FormControl v-model="ng.rate" type="number" :label="__('Own rate (empty = the post rate)')" data-testid="gd-g-rate" />
+        <FormControl v-model="ng.employee" :label="__('Employee ID (hours go to a Timesheet)')" data-testid="gd-g-employee" />
         <Button :label="__('Add guard')" variant="solid" :loading="busy" data-testid="gd-g-save" @click="addGuard" />
       </div>
       <table v-if="guards.length" class="w-full max-w-5xl border-collapse">
-        <thead><tr><th v-for="h in ['Guard', 'Licence', 'Training', 'Medical', 'Equipment', '']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
+        <thead><tr><th v-for="h in ['Guard', 'Licence', 'Training', 'Medical', 'Own rate', 'Equipment', '']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
         <tbody>
           <template v-for="g in guards" :key="g.name">
             <tr data-testid="gd-guard-row">
@@ -78,11 +80,12 @@
               <td :class="td">{{ g.licence_expiry ? fmtDate(g.licence_expiry) : '-' }}</td>
               <td :class="td">{{ g.training_expiry ? fmtDate(g.training_expiry) : '-' }}</td>
               <td :class="td">{{ g.medical_expiry ? fmtDate(g.medical_expiry) : '-' }}</td>
+              <td :class="td" data-testid="gd-g-rate-cell">{{ g.rate || '-' }}</td>
               <td :class="td">{{ g.equipment.map((e) => e.item_name).join(', ') || '-' }}</td>
               <td :class="td"><Button :label="open === g.name ? __('Close') : __('Equipment')" size="sm" data-testid="gd-equip-open" @click="open = open === g.name ? '' : g.name" /></td>
             </tr>
             <tr v-if="open === g.name" data-testid="gd-equip">
-              <td colspan="6" class="border-b bg-surface-gray-1 px-2.5 py-3">
+              <td colspan="7" class="border-b bg-surface-gray-1 px-2.5 py-3">
                 <div v-for="e in g.equipment" :key="e.name" class="flex flex-wrap items-center gap-2 py-1">
                   <span class="flex-1">{{ e.item_name }} × {{ e.quantity }} <span v-if="e.serial_no" class="text-ink-gray-5">#{{ e.serial_no }}</span> · {{ fmtDate(e.issued_on) }}</span>
                   <Button :label="__('Returned')" size="sm" data-testid="gd-equip-return" @click="giveBack(e)" />
@@ -213,7 +216,7 @@ const message = ref('')
 const logs = reactive({})
 const cover = reactive({})
 const gen = reactive({ post: '', start: '', days: 7, rotate: true })
-const ng = reactive({ guard_name: '', role_title: 'Guard', licence_expiry: '', training_expiry: '', medical_expiry: '' })
+const ng = reactive({ guard_name: '', role_title: 'Guard', licence_expiry: '', training_expiry: '', medical_expiry: '', rate: '', employee: '' })
 const np = reactive({ post_name: '', contract: '', shift_hours: '12', day_headcount: 1, night_headcount: 1, instructions: '', billing_basis: 'Per shift', rate: 0, night_premium_percent: 0, overtime_premium_percent: 0, shortfall_credit_percent: 100 })
 const bill = reactive({ post: '', start: '', end: '' })
 const preview = ref(null)
@@ -261,7 +264,7 @@ const generate = () => run(async () => {
   message.value = `${r.created} ${__('shifts added')}` + (r.unfilled ? `, ${r.unfilled} ${__('still need a guard')}` : '')
 })
 const addGuard = () => run(async () => {
-  await api('guarding.save_guard', { values: { ...ng } })
+  await api('guarding.save_guard', { values: { ...ng, rate: ng.rate || 0, employee: ng.employee || null } })
   ng.guard_name = ''
 }, __('Guard added'))
 const addPost = () => run(async () => {

@@ -146,11 +146,22 @@ def _special_on(pack: str) -> bool:
 	return bool(frappe.db.count(spec["data"]))
 
 
+def turned_off() -> set[str]:
+	"""Packs a manager hid in Settings (F323). The core pack cannot be hidden."""
+	raw = frappe.db.get_single_value("Rental Settings", "report_packs_off") or ""
+	return {p.strip() for p in raw.replace(",", "\n").splitlines() if p.strip()} - {"core"}
+
+
+def all_packs() -> list[str]:
+	return ["core", *SPECIAL, *GROUPS]
+
+
 def enabled_packs() -> list[str]:
 	out = ["core"]
 	out += [p for p in SPECIAL if _special_on(p)]
 	out += [g for g in GROUPS if group_types(g)]
-	return out
+	off = turned_off()
+	return [p for p in out if p not in off]
 
 
 def pack_info(pack: str) -> dict:

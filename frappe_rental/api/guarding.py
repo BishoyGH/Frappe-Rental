@@ -20,6 +20,8 @@ GUARD_FIELDS = [
 	"training_cert_no",
 	"training_expiry",
 	"medical_expiry",
+	"employee",
+	"rate",
 ]
 POST_FIELDS = [
 	"name",

@@ -9,6 +9,10 @@ Rules in short:
   daily ``run`` plans ``PLAN_AHEAD_DAYS`` ahead, and marks Planned visits of earlier days Missed with an alert.
 - A visit lists supplies and machine hours with their cost; the cost totals on the visit and feeds the margin.
 - The client or staff rate a visit 1 to 5. A score of ``LOW_SCORE`` or less is flagged as a complaint with an alert.
+- F325: a supply line may name a stock item. Finishing the visit issues those items from the site's warehouse (or
+  the item's default) through one Stock Entry (``visit_parts.issue_stock``) and prices a line from the item's cost
+  when none is typed. A low score also opens a Ticket in ERPNext Issue for the customer (kept on the visit), and a
+  site with a rental unit gets a Done housekeeping task for each finished visit.
 - Billing per finished month, once per site (``Rental Cleaning Billing``), as one Billable Event on the contract:
   Per site is one flat monthly rate; Per square metre is rate times area per month; Per hour is rate times the
   hours of Done visits. Extra visits and deep-clean visits are one-off charges at their own rate.
@@ -177,6 +181,7 @@ def complete(
 		frappe.throw(_("This visit was cancelled"))
 	if flt(hours) < 0:
 		frappe.throw(_("Hours cannot be negative"))
+	site_warehouse = frappe.db.get_value("Rental Cleaning Site", doc.site, "warehouse")
 	doc.status = "Done"
 	doc.hours = flt(hours)
 	if notes:
@@ -190,11 +195,101 @@ def complete(
 				"kind": u.get("kind") if u.get("kind") in ("Supply", "Machine") else "Supply",
 				"item_name": u.get("item_name"),
 				"quantity": flt(u.get("quantity") or 1),
-				"unit_cost": flt(u.get("unit_cost")),
+				"unit_cost": flt(u.get("unit_cost")) or _item_cost(u.get("item_code"), site_warehouse),
+				"item_code": u.get("item_code") or None,
 			},
 		)
 	doc.save()
+	_issue_supplies(doc)
+	_housekeeping_task(doc)
 	return {"status": "Done", "supplies_cost": doc.supplies_cost}
+
+
+def _item_cost(item_code, warehouse=None) -> float:
+	"""What one unit of a stock item costs: its valuation in the warehouse, else the item's own rates."""
+	if not item_code:
+		return 0.0
+	if warehouse:
+		rate = frappe.db.get_value("Bin", {"item_code": item_code, "warehouse": warehouse}, "valuation_rate")
+		if flt(rate):
+			return flt(rate)
+	vals = frappe.db.get_value("Item", item_code, ["valuation_rate", "standard_rate"], as_dict=True) or {}
+	return flt(vals.get("valuation_rate") or vals.get("standard_rate"))
+
+
+def _company(site) -> str | None:
+	return (
+		frappe.db.get_value("Rental Contract", site.contract, "company") if site.contract else None
+	) or frappe.db.get_single_value("Rental Settings", "default_company")
+
+
+def _issue_supplies(visit) -> str | None:
+	"""Take the stock items of a finished visit out of the warehouse. Safe to run twice."""
+	if visit.stock_entry:
+		return visit.stock_entry
+	from frappe_rental.services import visit_parts
+
+	site = frappe.get_doc("Rental Cleaning Site", visit.site)
+	company = _company(site)
+	rows = []
+	for u in visit.uses:
+		if not (u.item_code and flt(u.quantity) > 0):
+			continue
+		if not frappe.db.get_value("Item", u.item_code, "is_stock_item"):
+			continue
+		warehouse = site.warehouse or frappe.db.get_value(
+			"Item Default", {"parent": u.item_code, "company": company}, "default_warehouse"
+		)
+		if not warehouse:
+			frappe.throw(_("Choose the supplies warehouse of {0} for {1}").format(site.name, u.item_code))
+		rows.append({"item_code": u.item_code, "qty": flt(u.quantity), "s_warehouse": warehouse})
+	if not rows:
+		return None
+	entry = visit_parts.issue_stock(company, rows, _("Cleaning supplies, visit {0}").format(visit.name))
+	visit.db_set("stock_entry", entry.name, update_modified=False)
+	return entry.name
+
+
+def _housekeeping_task(visit) -> str | None:
+	"""A Done housekeeping task on the site's unit for this visit (once)."""
+	site_unit = frappe.db.get_value("Rental Cleaning Site", visit.site, "rental_unit")
+	if visit.housekeeping_task or not site_unit:
+		return visit.housekeeping_task
+	task = frappe.get_doc(
+		{
+			"doctype": "Rental Housekeeping Task",
+			"rental_unit": site_unit,
+			"task_type": "Cleaning",
+			"status": "Open",
+			"notes": _("Cleaning visit {0}").format(visit.name),
+		}
+	)
+	task.flags.ignore_permissions = True  # a record of work the crew just did
+	task.insert()
+	task.status = "Done"
+	task.save()
+	visit.db_set("housekeeping_task", task.name, update_modified=False)
+	return task.name
+
+
+def _customer_issue(visit) -> str | None:
+	"""Open an ERPNext Issue for the customer when a visit is a complaint (once)."""
+	if visit.issue or not visit.customer:
+		return visit.issue
+	issue = frappe.get_doc(
+		{
+			"doctype": "Issue",
+			"subject": _("Cleaning complaint, visit {0}").format(visit.name),
+			"customer": visit.customer,
+			"description": _("Score {0} of 5 at {1} on {2}. {3}").format(
+				visit.score, visit.site, visit.visit_date, visit.score_note or ""
+			),
+		}
+	)
+	issue.flags.ignore_permissions = True  # opened from a permission-checked rating
+	issue.insert()
+	visit.db_set("issue", issue.name, update_modified=False)
+	return issue.name
 
 
 def score(visit: str, value: int, note: str | None = None, by: str | None = None) -> dict:
@@ -206,6 +301,7 @@ def score(visit: str, value: int, note: str | None = None, by: str | None = None
 	doc.score, doc.score_note, doc.scored_by = value, note, by or frappe.session.user
 	doc.save()
 	if doc.complaint:
+		_customer_issue(doc)
 		events.emit("cleaning_low_score", doc)
 	return {"score": value, "complaint": cint(doc.complaint)}
 

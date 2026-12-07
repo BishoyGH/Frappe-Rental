@@ -33,6 +33,7 @@
         <div v-if="v.status === 'Planned' || v.status === 'Missed'" class="mt-1 flex flex-wrap items-end gap-2">
           <FormControl v-model="work[v.name].hours" type="number" :label="__('Hours worked')" data-testid="cl-hours" />
           <FormControl v-model="work[v.name].item" :label="__('Supply or machine')" :placeholder="__('Soap, scrubber')" data-testid="cl-item" />
+          <FormControl v-model="work[v.name].stock" :label="__('Stock item (optional)')" :placeholder="__('Item code')" data-testid="cl-stock" />
           <FormControl v-model="work[v.name].quantity" type="number" :label="__('Quantity or hours')" />
           <FormControl v-model="work[v.name].unit_cost" type="number" :label="__('Unit cost')" />
           <Button :label="__('Finish visit')" variant="solid" data-testid="cl-finish" @click="finish(v)" />
@@ -185,7 +186,7 @@ async function load() {
     api('cleaning.quality'),
   ])
   day.value = overview.value.day
-  for (const v of overview.value.today) work[v.name] ||= { hours: 0, item: '', quantity: 1, unit_cost: 0, score: '', note: '' }
+  for (const v of overview.value.today) work[v.name] ||= { hours: 0, item: '', stock: '', quantity: 1, unit_cost: 0, score: '', note: '' }
   loaded.value = true
 }
 async function run(fn, done) {
@@ -204,7 +205,7 @@ async function run(fn, done) {
 }
 const finish = (v) => {
   const w = work[v.name]
-  const uses = w.item ? [{ item_name: w.item, quantity: w.quantity, unit_cost: w.unit_cost }] : []
+  const uses = w.item ? [{ item_name: w.item, item_code: w.stock || null, quantity: w.quantity, unit_cost: w.unit_cost }] : []
   return run(() => api('cleaning.complete_visit', { visit: v.name, hours: w.hours, uses }), __('Visit finished'))
 }
 const rate = (v) => run(() => api('cleaning.score_visit', { visit: v.name, score: work[v.name].score, note: work[v.name].note }), __('Score saved'))

@@ -28,7 +28,10 @@
   "score",
   "score_note",
   "scored_by",
-  "complaint"
+  "complaint",
+  "issue",
+  "stock_entry",
+  "housekeeping_task"
  ],
  "fields": [
   {
@@ -128,6 +131,30 @@
    "fieldname": "complaint",
    "fieldtype": "Check",
    "label": "Complaint"
+  },
+  {
+   "fieldname": "issue",
+   "fieldtype": "Link",
+   "label": "Customer issue",
+   "options": "Issue",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock entry",
+   "options": "Stock Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "housekeeping_task",
+   "fieldtype": "Link",
+   "label": "Housekeeping task",
+   "options": "Rental Housekeeping Task",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "autoname": "format:CLV-{#####}",

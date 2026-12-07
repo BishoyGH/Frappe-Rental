@@ -62,6 +62,8 @@
   "privacy_section",
   "id_retention_days",
   "archive_after_days",
+  "archive_with_invoices",
+  "report_packs_off",
   "secret_max_age_days",
   "staff_ip_allowlist",
   "anomaly_section",
@@ -589,6 +591,19 @@
    "fieldtype": "Small Text",
    "label": "Over-use line text",
    "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "archive_with_invoices",
+   "fieldtype": "Check",
+   "label": "Archive bookings that have paid invoices",
+   "default": "0",
+   "description": "Settled invoices and orders stay where they are; their names are kept in the archive row."
+  },
+  {
+   "fieldname": "report_packs_off",
+   "fieldtype": "Small Text",
+   "label": "Report packs turned off",
+   "description": "Keys of report packs to hide (one per line or comma separated), for example guarding or halls. The core pack cannot be turned off."
   }
  ],
  "issingle": 1,

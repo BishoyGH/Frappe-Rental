@@ -1197,3 +1197,24 @@ The start date must not be after the end date,يجب ألا يكون تاريخ 
 This pack is not switched on for your industries,هذه الحزمة غير مفعّلة لأنشطتك
 This report is not switched on for your industries,هذا التقرير غير مفعّل لأنشطتك
 Unknown report {0},تقرير غير معروف {0}
+An incident at {0} on {1} was shared with you.,تمت مشاركة حادثة في {0} بتاريخ {1} معك.
+Archive bookings that have paid invoices too,أرشفة الحجوزات التي لها فواتير مدفوعة أيضًا
+"Archive finished bookings after (days, 0 = off)",أرشفة الحجوزات المنتهية بعد (أيام، 0 = متوقف)
+Choose the supplies warehouse of {0} for {1},اختر مخزن المستلزمات للموقع {0} للصنف {1}
+Choose which report packs show on the Business reports page. The core pack is always on.,اختر حزم التقارير التي تظهر في صفحة تقارير الأعمال. الحزمة الأساسية مفعّلة دائمًا.
+"Cleaning complaint, visit {0}",شكوى نظافة، الزيارة {0}
+"Cleaning supplies, visit {0}",مستلزمات النظافة، الزيارة {0}
+Cleaning visit {0},زيارة نظافة {0}
+Employee ID (hours go to a Timesheet),رقم الموظف (تُسجَّل الساعات في سجل الوقت)
+"Guarding {0}, shift {1}",حراسة {0}، الوردية {1}
+Incident at {0},حادثة في {0}
+Open rate rules,فتح قواعد الأسعار
+Own rate (empty = the post rate),سعره الخاص (فارغ = سعر الموقع)
+"Reports, archive and hourly rates",التقارير والأرشيف وأسعار الساعة
+Save options,حفظ الخيارات
+Score {0} of 5 at {1} on {2}. {3},التقييم {0} من 5 في {1} بتاريخ {2}. {3}
+Stock item (optional),صنف مخزني (اختياري)
+Unknown report pack: {0},حزمة تقارير غير معروفة: {0}
+"What an hour of work costs is set per contract, provider or rental type.",تُحدَّد تكلفة ساعة العمل لكل عقد أو مزوّد أو نوع تأجير.
+{0} is paid {1} a shift or hour instead of {2},{0} يُحاسَب بـ {1} للوردية أو الساعة بدلًا من {2}
+{0} shift at {1},وردية {0} في {1}
