@@ -63,7 +63,7 @@ Module `Rental`. Submittable docs use Frappe Workflow where noted.
 
 **Rental Deposit Rule** (percent or fixed; refundable; held in a liability account).
 
-**Rental Settings** (single): default accounts (deposit liability, rental income), default price list, grace period for late return, late fee rate, hold expiry minutes (default 15), auto-invoice toggle, portal toggles, payment gateway, timezone.
+**Rental Settings** (single): default accounts (deposit liability, rental income), default price list, grace period for late return, late fee rate, hold expiry minutes (default 15), auto-invoice toggle, portal toggles, timezone.
 
 ### 3.2 Transactions
 **Rental Quotation** (optional; becomes Booking; can link ERPNext Quotation).
@@ -121,7 +121,6 @@ Rounding modes: per started unit, pro-rata, or minimum charge. Pricing is a pure
 ### 4.4 Deposits
 - Required amount from Deposit Rule; collected as an ERPNext Payment Entry against the Customer into a **deposit liability account** (not income).
 - Held until return inspection. Release: refund Payment Entry, or Journal Entry converting part to income (damage, late fee) and refunding the rest.
-- Gateway pre-authorisation holds (Stripe) as an option in phase 3.
 
 ### 4.5 Recurring billing
 - Rental Contract creates an ERPNext **Subscription** for evergreen and monthly rentals (storage, apartments, maintenance plans).
@@ -187,8 +186,8 @@ Built with Frappe website routes, Web Forms and a light JS layer (keeps installa
 - `/book`: select -> extras -> details -> sign contract -> pay deposit -> confirmation.
 - `/my-bookings`, `/my-bookings/<id>`: status, documents, pay balance, request change, cancel (shows refund preview), download invoice and contract.
 - `/my-contracts`: renewals, upcoming visits, request service.
-- Guest checkout creates Customer and User on payment. Payments via Payment Request and any ERPNext gateway (Stripe, PayPal, Razorpay).
-- Email/SMS/WhatsApp notifications via Notification doctype; reminders by scheduler.
+- Guest checkout creates Customer and User on payment. Payments via Payment Request.
+- Email notifications via Notification doctype; reminders by scheduler.
 - i18n and RTL ready (all strings `_()`), per-location timezone handling.
 
 ## 8. REST API (whitelisted methods, token auth)
@@ -200,7 +199,7 @@ Base: `/api/method/frappe_rental.api.<module>.<fn>`; standard `/api/resource/Ren
 - `POST booking.create_hold`, `booking.confirm`, `booking.modify`, `booking.cancel` (`preview=1` for refund calculation)
 - `POST booking.checkout`, `booking.checkin`
 - `GET booking.get`, `booking.list_mine`
-- `POST payment.create_request`; webhook `payment.gateway_callback`
+- `POST payment.create_request`
 - `GET contract.get`, `POST contract.sign`
 - Outbound events via Frappe Webhook doctype: `booking.confirmed`, `booking.cancelled`, `handover.completed`.
 - Idempotency key on create calls; rate limiting on public endpoints (`frappe.rate_limiter`).
@@ -272,7 +271,7 @@ Suggested team: 1-2 Frappe developers, 1 part-time front-end/portal developer, 1
 ## 12. Decisions needed from the owner
 
 1. **Launch verticals**: which two rental types first (recommended: Device and Apartment, then Photographer)?
-2. **Deposits**: liability account with manual refund (simple) or gateway pre-authorisation (phase 3+)?
+2. **Deposits**: liability account with manual refund.
 3. **Portal**: Frappe website pages (recommended) or a separate Vue frontend?
 4. **Market**: country, currency, tax regime and payment provider.
 5. **Multi-company or branches** from day one, or a single company first?

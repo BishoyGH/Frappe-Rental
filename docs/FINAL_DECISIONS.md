@@ -3,9 +3,9 @@
 The owner asked for the best choices for the app. These are the defaults; each can be changed later without redesign.
 
 1. **Launch scope**: the generic engine (D1). Acceptance presets in order: Device, Apartment, Photographer (service), then Maintenance contract, Hotel room, Storage.
-2. **Deposits**: liability account with manual or one-click refund in v1 (D5). Gateway pre-authorisation holds are an optional adapter in a later phase.
+2. **Deposits**: liability account with manual or one-click refund in v1 (D5). 
 3. **Frontend**: Frappe UI (Vue 3 + `frappe-ui`) for staff app and customer booking flow (D2). Public item pages are also rendered server-side by Frappe website routes for SEO and speed, then hand over to the Vue booking flow. Desk stays for setup doctypes.
-4. **Market**: market-neutral. Multi-currency, per-type tax templates, i18n and RTL (Arabic ready), per-location timezone. Payments go through ERPNext Payment Request and Payment Gateway, so any gateway works; adapters built in order: Stripe, then a regional gateway chosen by the first customer (for example Paymob in Egypt). No country-specific logic in core.
+4. **Market**: market-neutral. Multi-currency, per-type tax templates, i18n and RTL (Arabic ready), per-location timezone. Payments go through ERPNext Payment Request. No country-specific logic in core.
 5. **Multi-company and branches**: supported in the data model from day one (`company` on every transaction, Location belongs to a Company, User Permissions by Location and Company). The UI defaults to a single company so small users see no extra fields.
 6. **Distribution**: built as a reusable product, not a one-off. Licence GPL-3.0 (matches Frappe and ERPNext, allows Marketplace listing). No hard-coded business names, accounts or item types; install creates editable defaults.
 

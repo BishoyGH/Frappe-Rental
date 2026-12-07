@@ -1,5 +1,6 @@
 """Per-customer language while rental events are sent (F199)."""
 
+from contextlib import contextmanager
 from unittest import mock
 
 import frappe
@@ -36,10 +37,16 @@ class TestCustomerLanguage(FrappeTestCase):
 		frappe.db.set_value("Customer", customer, "language", "ar")
 		frappe.db.set_value("Language", "ar", "enabled", 1)
 		seen = {}
+		real_using = customer_language.using
+
+		@contextmanager
+		def spy(cust):
+			with real_using(cust):
+				seen["lang"] = frappe.local.lang  # the language the event log row is inserted in
+				yield
+
 		with (
-			mock.patch(
-				"frappe_rental.services.whatsapp.dispatch", lambda log: seen.update(lang=frappe.local.lang)
-			),
+			mock.patch("frappe_rental.services.customer_language.using", spy),
 			mock.patch(
 				"frappe_rental.services.staff_alerts.dispatch",
 				lambda log: seen.update(staff=frappe.local.lang),

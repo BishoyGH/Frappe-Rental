@@ -16,7 +16,7 @@ Niche pack B, security guarding (F275 to F279, F282, F283, 2026-12-07): `service
 ## Where things are
 - Work lands on `main` in batches: one draft PR per batch (about 8 features), one commit per feature (`F###: summary`), `docs/TASKS.md` ticked in the same commit. Threads run one at a time in a queue.
 - Test locally first: `scripts/cloud-bench.sh test 16|15 --module ...`, `lint`; CI on v15 and v16 stays the authority.
-- Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F121 (quiet hours, `services/outbound.py`), F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
+- Progress: run `grep -c "\[x\] \*\*F" docs/TASKS.md`. Latest batch landed F122 (`services/notification_log.py`), F187 (`@idempotent` on creating POSTs, guard in `test_idempotent_posts.py`) and F235 (`services/milestones.py`). F239 was skipped: contract price overrides need a hook in booking pricing first.
 - Rewards batch (F019, F027, F028, F043, F059, F072, F083) added credit, gift card, loyalty, referral, payment plan, quote and review DocTypes with services and APIs. Their screens now exist: staff Quotes, Gift cards and Reviews pages, a Payment plan tab on the booking, credit/points/referral on the customer page; portal `/rental/my-account` and a review form on a returned booking. Customer-facing ledger writes use `ignore_permissions` inside the service (the API checks ownership); `test_rewards_portal` runs them as a portal user. Credit auto-apply, the quote accept link and the portal payment plan were finished in the follow-up batch (below).
 - Not yet done: screenshots of new screens into `/mnt/project-files/screens/`, README "Try it locally" refresh.
 
@@ -106,10 +106,10 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 - One e2e test (`settings alert rules show the defaults`) failed once on v15 and passed on re-run: treat as flaky, re-run before changing code.
 
 ## Deferred follow-ups (UI or provider work noted in TASKS.md)
-Statement PDF and portal screen (F039), late-fee escalation (F040), repeat controls in the booking form (F001), saved report definitions (F123), side-by-side renewal and e-sign (F231), usage-based maintenance (F219), OTA connector (F141), fee and set-field automation actions (F241), "who viewed" audit (F169), card hold check-in UI (F055), portal self check-in screen (F069), source filter UI (F010), book-again button (F004), bulk-price screen (F033), no-show fee (F018), SMS provider (F058), preferences and favourites screens (F106, F107), attachments widget (F104), portal documents screen (F085), billing calendar screen (F048), template buttons (F003).
+Statement PDF and portal screen (F039), late-fee escalation (F040), repeat controls in the booking form (F001), saved report definitions (F123), side-by-side renewal and e-sign (F231), usage-based maintenance (F219), OTA connector (F141), fee and set-field automation actions (F241), "who viewed" audit (F169), portal self check-in screen (F069), source filter UI (F010), book-again button (F004), bulk-price screen (F033), no-show fee (F018), preferences and favourites screens (F106, F107), attachments widget (F104), portal documents screen (F085), billing calendar screen (F048), template buttons (F003).
 
 ## Good next picks (small, backend first)
-F031, F036 (both need a guest count on the booking), F049, F050, F068, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook). Timesheet batch F251 to F258 is done (batch X).
+F031, F036 (both need a guest count on the booking), F049, F050, F071, F073, F076, F081, F084, F092, F093, F103, F125 to F140 (reports), F179, F186, F189, F199, F218, F239 (needs pricing hook). Timesheet batch F251 to F258 is done (batch X).
 
 - Workspace JSON: bump its `modified` when adding a DocType link, or `migrate` does not re-sync it.
 

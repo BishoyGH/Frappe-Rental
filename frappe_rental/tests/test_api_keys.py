@@ -170,16 +170,17 @@ class TestSecretRotation(FrappeTestCase):
 		frappe.db.delete("Rental Secret Rotation")
 
 	def test_saving_a_new_secret_records_a_rotation_and_nothing_else_does(self):
-		field = secret_rotation._fields()[0]["fieldname"]
-		settings = frappe.get_single("Rental Settings")
-		settings.set(field, "new-secret-value")
-		settings.save()
-		rows = frappe.get_all("Rental Secret Rotation", filters={"field": field}, fields=["rotated_by"])
-		self.assertEqual(len(rows), 1)
+		fields = [{"fieldname": "some_key", "label": "Some key"}]
+		with patch.object(secret_rotation, "_fields", return_value=fields):
+			for value, expected in (("new-secret-value", 1), ("********", 1)):  # a masked value is no change
+				doc = frappe._dict(some_key=value, flags=frappe._dict())
+				secret_rotation.settings_validate(doc)
+				secret_rotation.settings_on_update(doc)
+				rows = frappe.get_all(
+					"Rental Secret Rotation", filters={"field": "some_key"}, fields=["rotated_by"]
+				)
+				self.assertEqual(len(rows), expected)
 		self.assertEqual(rows[0].rotated_by, "Administrator")
-		frappe.get_single("Rental Settings").save()  # value masked: not a rotation
-		self.assertEqual(frappe.db.count("Rental Secret Rotation", {"field": field}), 1)
-		frappe.db.set_single_value("Rental Settings", field, "")
 
 	def test_status_flags_old_secrets_and_never_shows_values(self):
 		made = api_keys.create("T old", "Administrator", "bookings:read")
@@ -244,6 +245,6 @@ class TestSecretRotation(FrappeTestCase):
 	def test_mark_rotated_rejects_unknown_fields(self):
 		with self.assertRaises(frappe.ValidationError):
 			secret_rotation.mark_rotated("nope")
-		field = secret_rotation._fields()[0]["fieldname"]
-		secret_rotation.mark_rotated(field, "done in the dashboard")
-		self.assertEqual(frappe.db.count("Rental Secret Rotation", {"field": field}), 1)
+		with patch.object(secret_rotation, "_fields", return_value=[{"fieldname": "some_key", "label": "K"}]):
+			secret_rotation.mark_rotated("some_key", "done in the dashboard")
+		self.assertEqual(frappe.db.count("Rental Secret Rotation", {"field": "some_key"}), 1)

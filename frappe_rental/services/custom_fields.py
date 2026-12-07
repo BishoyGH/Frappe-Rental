@@ -116,26 +116,11 @@ CUSTOM_FIELDS = {
 			"module": "Rental",
 		},
 		{
-			"fieldname": "rental_whatsapp_number",
-			"label": "WhatsApp Number",
-			"description": "International format, e.g. +201001234567",
-			"fieldtype": "Data",
-			"insert_after": "rental_consolidate_invoices",
-			"module": "Rental",
-		},
-		{
-			"fieldname": "rental_whatsapp_opt_in",
-			"label": "Agreed to WhatsApp Messages",
-			"fieldtype": "Check",
-			"insert_after": "rental_whatsapp_number",
-			"module": "Rental",
-		},
-		{
 			"fieldname": "rental_notify_language",
 			"label": "Message Language",
 			"description": "Overrides the template language for this customer, e.g. ar or en",
 			"fieldtype": "Data",
-			"insert_after": "rental_whatsapp_opt_in",
+			"insert_after": "rental_consolidate_invoices",
 			"module": "Rental",
 		},
 		{
