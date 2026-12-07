@@ -99,3 +99,38 @@ In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontain
 ## Storybook (F206)
 
 `cd frontend && yarn storybook` opens the shared components (page header, status badge, tip, swipe row, signature pad, offline banner, undo toast) at http://localhost:6006, with toolbar switches for right-to-left and the high-contrast theme. `yarn build-storybook` writes a static copy to `frontend/storybook-static` (git-ignored); the CI lint job runs it so a broken story fails the build. Add a `Name.stories.js` next to a component to add one. The stories are not part of the app bundle. The prop-table generator is switched off because it fails on frappe-ui's ListView.
+
+## Releasing (T60)
+
+1. All tasks ticked in `docs/TASKS.md`, CI green on v15 and v16, `python scripts/extract_messages.py --check ar` clean.
+2. Set `__version__` in `frappe_rental/__init__.py` and add a heading for it in `CHANGELOG.md` (`tests/test_release.py` checks both).
+3. Upgrade check: on a bench with the previous tag installed, `git checkout <new>`, `bench --site <site> migrate`, then run the test suite. Every migrate re-runs `install.after_install`, which is idempotent and covered by a test. There are no data patches: schema changes are DocType JSON only.
+4. Packaging: `cd frontend && yarn install --frozen-lockfile && yarn build` produces `public/frontend` and `www/rental.html` (both git-ignored build output), so Marketplace and Frappe Cloud builds must run `bench build --app frappe_rental` or the frontend build before packaging. Check `pyproject.toml` bounds against `ci/versions.yml`.
+5. Tag `v1.0.0` on main (`git tag -a v1.0.0 -m "v1.0.0"` and push the tag). Earlier tags `v0.1.0` (phase 3) and `v0.2.0` (phase 4) are only added if wanted for history.
+6. Next major: keep the next-major CI job as allowed-to-fail until its tests pass, then promote it to the matrix in `ci/versions.yml`.
+
+## Working in several threads
+- Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
+- Branch from the PR branch head, push small commits to it, or push to your own `claude/...` branch and let the main thread merge. Always `git fetch && git merge` before pushing; never force-push.
+- Conflicts to expect: `docs/TASKS.md` (tick lines), `frappe_rental/services/permissions.py` MATRIX, `rental/workspace/rental/rental.json`, `translations/ar.csv`, `api/booking.py` imports. Resolve by keeping both sides.
+
+## Run tests locally first
+Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench.sh test <15|16> --module <module>` and `lint` before every push. Details in CLAUDE.md, section "Local test bench in the cloud sandbox".
+
+## Loop for each feature
+1. Implement in `services/`, thin API in `api/`, DocType JSON for schema. User-facing strings in `_()`.
+2. Add a test. Add the new strings to `frappe_rental/translations/ar.csv`.
+3. `scripts/cloud-bench.sh test 16 --module ...` (and 15), then `ruff check --fix . && ruff format .` (run both, check the output before committing), then `python scripts/extract_messages.py --check ar`.
+4. Tick the id in `docs/TASKS.md` with a short note on what is deferred.
+5. Commit with the two trailers (Co-Authored-By and Claude-Session), push, then read CI: `gh api repos/BishoyGH/Frappe-Rental/commits/<sha>/check-runs`; job logs via `gh api repos/BishoyGH/Frappe-Rental/actions/jobs/<id>/logs`; re-run with `POST .../actions/runs/<id>/rerun-failed-jobs`.
+
+## Gotchas learned
+- `FrappeTestCase` rolls back per class, not per test: use unique dates and names, and clean up rules or records a test creates (a stray booking on 2026-08 broke a list-order test).
+- Test classes that reuse other fixtures need the helper methods copied the way `test_consolidated.py` does (`_tax_template`, `make_fixtures`, `monthly_booking`).
+- `test_security`: every whitelisted method names its HTTP methods; verb-prefixed names (cancel, change, sign, finish, start, save, mark_read, install_presets, request) are POST-only; guests need a rate limit and an entry in `GUEST_METHODS`.
+- `scripts/cloud-bench.sh test` takes one `--module` per call. In the cloud sandbox `apt` hangs on plain http: switch `/etc/apt/sources.list.d/ubuntu.sources` to `https://` before `setup`.
+- A new DocType needs: a row in the permissions MATRIX that matches its JSON, a link in the Rental workspace JSON.
+- Rental Event Log `event` is a Select: add new event names to its options.
+- v16 rejects SQL function strings in `get_list` fields.
+- Rental Type has a minimum duration; the T18 test type needs 1 day.
+- One e2e test (`settings alert rules show the defaults`) failed once on v15 and passed on re-run: treat as flaky, re-run before changing code.

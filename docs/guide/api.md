@@ -2,7 +2,7 @@
 
 All endpoints are whitelisted methods under `frappe_rental.api.*`, called as
 `/api/method/frappe_rental.api.<module>.<method>` with a Frappe API key or session. The full reference, with
-parameters and responses, is [`docs/api/openapi.yaml`](../api/openapi.yaml).
+parameters and responses, is [`docs/openapi.json`](../openapi.json) (generated from the v1 code).
 
 - Every method checks permissions; customers only see their own bookings and contracts.
 - Create, check-out, check-in and payment calls accept an `Idempotency-Key` header (kept 24 hours); retrying
