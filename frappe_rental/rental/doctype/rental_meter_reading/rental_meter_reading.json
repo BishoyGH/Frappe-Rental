@@ -20,7 +20,15 @@
   "column_break_1",
   "read_on",
   "source",
-  "rental_handover"
+  "rental_handover",
+  "meter",
+  "estimated",
+  "is_reset",
+  "rolled_over",
+  "review_status",
+  "review_reason",
+  "rental_timesheet",
+  "source_visit"
  ],
  "fields": [
   {
@@ -79,6 +87,59 @@
    "fieldtype": "Link",
    "label": "Handover",
    "options": "Rental Handover",
+   "read_only": 1
+  },
+  {
+   "fieldname": "meter",
+   "fieldtype": "Link",
+   "label": "Meter",
+   "options": "Rental Meter",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "estimated",
+   "fieldtype": "Check",
+   "label": "Estimated",
+   "description": "Replaced by the true reading when one arrives"
+  },
+  {
+   "fieldname": "is_reset",
+   "fieldtype": "Check",
+   "label": "Meter reset",
+   "description": "The meter was set back here; use before this point is not counted"
+  },
+  {
+   "fieldname": "rolled_over",
+   "fieldtype": "Check",
+   "label": "Dial rolled over",
+   "read_only": 1
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "label": "Review",
+   "options": "\nPending\nApproved\nRejected",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "review_reason",
+   "fieldtype": "Data",
+   "label": "Why it needs a look",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rental_timesheet",
+   "fieldtype": "Link",
+   "label": "Timesheet",
+   "options": "Timesheet",
+   "read_only": 1,
+   "description": "The time entry logged with this reading (hours are billed from it, use from the reading)"
+  },
+  {
+   "fieldname": "source_visit",
+   "fieldtype": "Data",
+   "label": "Visit",
    "read_only": 1
   }
  ],

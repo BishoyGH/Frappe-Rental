@@ -33,6 +33,14 @@
   "included_allowance",
   "allowance_unit",
   "overage_rate",
+  "allowance_period",
+  "allowance_scope",
+  "carry_over",
+  "carry_expiry_periods",
+  "alert_percent",
+  "minimum_charge",
+  "reading_frequency",
+  "overage_tiers",
   "responsibility_section",
   "insurance_required",
   "damage_liability_cap",
@@ -253,6 +261,60 @@
    "fieldtype": "Currency",
    "label": "Overage rate",
    "options": "currency"
+  },
+  {
+   "fieldname": "allowance_period",
+   "fieldtype": "Select",
+   "label": "Allowance period",
+   "options": "Per booking\nMonthly\nQuarterly\nYearly",
+   "default": "Per booking",
+   "description": "Per booking counts each booking alone. The others count all use under this contract over the period."
+  },
+  {
+   "fieldname": "allowance_scope",
+   "fieldtype": "Select",
+   "label": "Allowance applies",
+   "options": "Pooled over all units\nPer unit",
+   "default": "Pooled over all units"
+  },
+  {
+   "fieldname": "carry_over",
+   "fieldtype": "Check",
+   "label": "Carry unused allowance forward"
+  },
+  {
+   "fieldname": "carry_expiry_periods",
+   "fieldtype": "Int",
+   "label": "Carried allowance lasts (periods)",
+   "default": "1",
+   "depends_on": "carry_over"
+  },
+  {
+   "fieldname": "alert_percent",
+   "fieldtype": "Percent",
+   "label": "Warn staff at",
+   "default": "80",
+   "description": "Percent of the allowance used"
+  },
+  {
+   "fieldname": "minimum_charge",
+   "fieldtype": "Currency",
+   "label": "Minimum overage charge",
+   "options": "currency",
+   "description": "Charged when there is any use above the allowance"
+  },
+  {
+   "fieldname": "reading_frequency",
+   "fieldtype": "Select",
+   "label": "Readings due",
+   "options": "\nWeekly\nMonthly\nQuarterly"
+  },
+  {
+   "fieldname": "overage_tiers",
+   "fieldtype": "Table",
+   "label": "Overage tiers",
+   "options": "Rental Overage Tier",
+   "description": "Different rates for the first and later extra units. Empty uses the overage rate."
   },
   {
    "fieldname": "responsibility_section",

@@ -23,7 +23,7 @@ INDEXES = {
 	# calendars, lists, reports
 	"Rental Booking": [["from_datetime", "to_datetime"], ["customer", "docstatus"], ["status"]],
 	"Rental Booking Line": [["rental_unit", "parent"]],
-	"Rental Meter Reading": [["rental_booking", "rental_unit", "read_on"]],
+	"Rental Meter Reading": [["rental_booking", "rental_unit", "read_on"], ["meter", "read_on"]],
 	"Rental Housekeeping Task": [["status", "due_by"], ["rental_unit", "status"]],
 	"Rental Contract Visit": [["status", "planned_date"]],
 }

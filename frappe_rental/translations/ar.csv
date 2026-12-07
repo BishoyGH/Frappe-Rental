@@ -726,3 +726,94 @@ or,أو
 It has rental items,عليه قطع للتأجير
 Other records use it,سجلات أخرى تستخدمه
 Unknown industry preset: {0},قالب مجال غير معروف: {0}
+A meter with readings cannot be deleted. Retire it instead.,لا يمكن حذف عداد له قراءات. أوقف استخدامه بدلاً من ذلك.
+Above the allowance by,أعلى من الحد المسموح بـ
+Add meter,إضافة عداد
+Add reading,إضافة قراءة
+Contract {0} is near its meter allowance,العقد {0} قريب من حد استهلاك العداد
+Enter the last reading before the reset,أدخل آخر قراءة قبل إعادة الضبط
+Enter the meter reading,أدخل قراءة العداد
+Estimate,تقدير
+Estimated,تقديرية
+Estimated reading added,تمت إضافة قراءة تقديرية
+"Jumped {0}, more than the {1} allowed",قفزت القراءة {0} وهو أكثر من المسموح {1}
+Kind,النوع
+Largest believable jump,أكبر زيادة مقبولة
+Last reading,آخر قراءة
+Lower than the last reading ({0}),أقل من آخر قراءة ({0})
+Meter added,تمت إضافة العداد
+Meter not found,العداد غير موجود
+Meter of {0},عداد {0}
+Meter reading overdue on contract {0},قراءة العداد متأخرة في العقد {0}
+Meter replaced. History is kept.,تم استبدال العداد. السجل محفوظ.
+Meter reset. Earlier use is kept.,تمت إعادة ضبط العداد. الاستهلاك السابق محفوظ.
+Meter use,استهلاك العداد
+"Meter use {0} to {1}: {2} to {3} {4}, allowance {5}, extra {6}",استهلاك العداد من {0} إلى {1}: من {2} إلى {3} {4}، المسموح {5}، الزيادة {6}
+Meter {0} belongs to another unit,العداد {0} تابع لوحدة أخرى
+Meter {0} is already replaced or retired,العداد {0} تم استبداله أو إيقافه بالفعل
+Meter {0} is no longer in use,العداد {0} لم يعد مستخدماً
+Meters,العدادات
+Meter,عداد
+"Meters count how much a unit is used: hours run, km, pages, kWh. Add a meter to a unit, then take readings at hand-over or here. Usage above the contract allowance is billed as extra.",العدادات تقيس مقدار استخدام الوحدة: ساعات التشغيل أو الكيلومترات أو الصفحات أو الكيلوواط. أضف عداداً للوحدة ثم سجّل القراءات عند التسليم أو هنا. الاستهلاك الأعلى من حد العقد يُحاسب كزيادة.
+New reading,قراءة جديدة
+New value after swap or reset,القيمة الجديدة بعد الاستبدال أو إعادة الضبط
+No contract counts its allowance over a period yet. Set an allowance period on a contract to see its use here.,لا يوجد عقد يحسب حده على فترة بعد. حدّد فترة للحد في العقد لترى استهلاكه هنا.
+No meters yet.,لا توجد عدادات بعد.
+Nothing waits for review.,لا شيء ينتظر المراجعة.
+Only a manager can decide on a flagged reading,المدير وحده يقرر في القراءة المعلّمة
+Please send a reading,من فضلك أرسل قراءة
+Reading,القراءة
+Reading accepted,تم قبول القراءة
+Reading rejected,تم رفض القراءة
+Reading saved,تم حفظ القراءة
+Readings overdue,قراءات متأخرة
+Replace meter,استبدال العداد
+Replaced by,استُبدل بـ
+Rollover,دورة كاملة
+Rollover limit,حد الدورة
+"Saved. It waits in ""To review"" before it counts.","تم الحفظ. تنتظر في ""للمراجعة"" قبل أن تُحتسب."
+Send reading,إرسال القراءة
+Start value,قيمة البداية
+Thank you. We will check this reading before it counts.,شكراً لك. سنراجع هذه القراءة قبل احتسابها.
+Thank you. Your reading is recorded.,شكراً لك. تم تسجيل قراءتك.
+The start value is above the rollover limit,قيمة البداية أعلى من حد الدورة
+"These readings went down, or jumped more than expected. They do not count until a manager accepts them.",هذه القراءات نقصت أو زادت أكثر من المتوقع. لا تُحتسب حتى يقبلها المدير.
+This contract counts its allowance per booking,هذا العقد يحسب الحد لكل حجز
+This reading is not waiting for review,هذه القراءة لا تنتظر المراجعة
+To review,للمراجعة
+Two readings are needed to estimate,يلزم قراءتان للتقدير
+Unit of measure,وحدة القياس
+You are close to your allowance.,أنت قريب من الحد المسموح.
+days ago,يوم مضى
+estimated,تقديرية
+last reading,آخر قراءة
+{0} already has an active {1} meter. Replace it instead.,{0} لديها عداد {1} يعمل بالفعل. استبدله بدلاً من ذلك.
+Period,الفترة
+Used,المستخدم
+Extra,الزيادة
+To bill,للمحاسبة
+Open,فتح
+Accept,قبول
+Reject,رفض
+Usage,الاستهلاك
+Distance,المسافة
+Pages,الصفحات
+Energy,الطاقة
+Water,المياه
+Count,العدد
+Other,أخرى
+Replaced,مستبدل
+Retired,متوقف
+Approved,مقبولة
+Pending,قيد المراجعة
+Rejected,مرفوضة
+Weekly,أسبوعياً
+Monthly,شهرياً
+Quarterly,ربع سنوياً
+Reset,إعادة ضبط
+From reading,من قراءة
+To reading,إلى قراءة
+Meter readings,قراءات العدادات
+"Read the meters on this visit. Hours are billed from the time entry and extra use from the readings, never both.","اقرأ العدادات في هذه الزيارة. تُحاسب الساعات من تسجيل الوقت والاستهلاك الزائد من القراءات، ولا يُحاسب الاثنان معاً."
+Meter {0} is not on a live booking of this contract,العداد {0} ليس على حجز قائم في هذا العقد
+With time entry,مع تسجيل وقت

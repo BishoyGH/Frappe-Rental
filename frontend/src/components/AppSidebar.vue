@@ -106,6 +106,7 @@ import { brand } from '../lib/brand'
 import LucideBadgeDollarSign from '~icons/lucide/badge-dollar-sign'
 import LucideBox from '~icons/lucide/box'
 import LucideCalendar from '~icons/lucide/calendar'
+import LucideClock from '~icons/lucide/clock'
 import LucideCalendarRange from '~icons/lucide/calendar-range'
 import LucideFileText from '~icons/lucide/file-text'
 import LucideLayers from '~icons/lucide/layers'
@@ -132,6 +133,7 @@ const icons = {
   'badge-dollar-sign': LucideBadgeDollarSign,
   box: LucideBox,
   calendar: LucideCalendar,
+  clock: LucideClock,
   'calendar-range': LucideCalendarRange,
   'file-text': LucideFileText,
   layers: LucideLayers,

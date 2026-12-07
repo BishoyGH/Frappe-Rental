@@ -39,11 +39,31 @@ def log_time(
 	note: str | None = None,
 	parts: list | str | None = None,
 	contract: str | None = None,
+	readings: list | str | None = None,
+	visit: str | None = None,
 ) -> dict:
 	_signed_in()
 	if isinstance(parts, str):
 		parts = frappe.parse_json(parts)
-	return time_entry.log(booking or None, hours=hours, day=day, note=note, parts=parts, contract=contract)
+	if isinstance(readings, str):
+		readings = frappe.parse_json(readings)
+	return time_entry.log(
+		booking or None,
+		hours=hours,
+		day=day,
+		note=note,
+		parts=parts,
+		contract=contract,
+		readings=readings,
+		visit=visit,
+	)
+
+
+@frappe.whitelist(methods=["GET", "POST"])
+def booking_meters(booking: str | None = None, contract: str | None = None) -> list[dict]:
+	"""Meters the technician can read while logging time on this booking or contract."""
+	_signed_in()
+	return time_entry.meters_for(booking or None, contract or None)
 
 
 @frappe.whitelist(methods=["GET", "POST"])

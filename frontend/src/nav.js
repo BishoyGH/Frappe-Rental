@@ -58,6 +58,7 @@ export const sections = [
       { label: 'Customer issues', route: 'Issues', icon: 'file-text' },
       { label: 'Time requests', route: 'TimeRequests', icon: 'calendar-range' },
       { label: 'Rate rules', route: 'RateRules', icon: 'badge-dollar-sign' },
+      { label: 'Meters', route: 'Meters', icon: 'clock' },
       { label: 'Spare parts', route: 'SpareParts', icon: 'box' },
       { label: 'Approvals', route: 'Approvals', icon: 'badge-dollar-sign' },
       { label: 'Pricing rules', route: 'PricingRules', icon: 'tag' },

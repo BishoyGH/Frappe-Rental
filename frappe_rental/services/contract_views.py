@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from frappe_rental.services import checkout, esign, timesheets
+from frappe_rental.services import checkout, esign, meter_periods, timesheets
 
 LIST_FIELDS = [
 	"name",
@@ -187,6 +187,7 @@ def detail(name: str) -> dict:
 		"allocations": _allocations(doc),
 		"billing": {"plan": _plan(doc), "bookings": _bookings(doc)},
 		"hour_pools": timesheets.balance(doc.name),
+		"meters": meter_periods.portal_view(doc.name),
 		"visits": _visits(doc),
 		"milestones": [
 			{"title": m.title, "due_date": m.due_date, "done": m.done, "reminder_days": m.reminder_days}
@@ -243,7 +244,9 @@ def my_detail(name: str) -> dict:
 			contract=doc.name,
 		)
 		pools = timesheets.balance(doc.name)
+		meters = meter_periods.portal_view(doc.name)
 	return {
+		"meters": meters,
 		"hours": hours,
 		"hour_pools": pools,
 		"name": doc.name,

@@ -115,6 +115,8 @@ scheduler_events = {
 		"frappe_rental.services.payment_plans.mark_overdue",
 		"frappe_rental.services.quotes.expire",
 		"frappe_rental.services.anomalies.run",
+		"frappe_rental.services.meter_periods.run",
+		"frappe_rental.services.meter_periods.remind",
 		"frappe_rental.services.scheduled_reports.run_due",
 		"frappe_rental.services.secret_rotation.remind",
 		"frappe_rental.services.api_keys.purge_usage",

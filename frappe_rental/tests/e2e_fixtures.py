@@ -72,6 +72,7 @@ def setup() -> None:
 	_batch_x()
 	_batch_y()
 	_batch_aa()
+	_meters()
 	frappe.db.commit()
 
 
@@ -495,3 +496,48 @@ def _batch_aa() -> None:
 	for name in made:
 		availability.release("Rental Booking", name)
 	booking_archive.archive_booking(made[0])
+
+
+def _meters() -> None:
+	"""Meters (F269 to F274): a contract with a monthly allowance, one meter over its limit and a reading to review."""
+	from frappe.utils import add_days, now_datetime
+
+	from frappe_rental.services import contracts, lifecycle, metering
+	from frappe_rental.tests.test_contracts import make_contract
+
+	customer = frappe.db.get_value("Customer", {"customer_name": "Robin Returning"}) or CUSTOMER
+	if frappe.db.exists("Rental Contract", {"customer": customer, "allowance_period": "Monthly"}):
+		return
+	doc = make_contract(
+		customer=customer,
+		start_date="2025-06-01",  # sorts between the other two on the portal list
+		end_date="2099-12-31",
+		included_allowance=100,
+		allowance_unit="Hours",
+		overage_rate=2,
+		allowance_period="Monthly",
+		reading_frequency="Weekly",
+		overage_tiers=[{"from_qty": 0, "rate": 2}, {"from_qty": 50, "rate": 3}],
+	)
+	contracts.send_for_signature(doc)
+	contracts.activate(doc, "Jane")
+	item = frappe.db.get_value("Rental Item", {"item_name": KIT})
+	unit = frappe.db.get_value("Rental Unit", {"unit_name": "E2E KIT-09"})
+	booking = frappe.get_doc(
+		{
+			"doctype": "Rental Booking",
+			"customer": customer,
+			"rental_type": KIT_TYPE,
+			"rental_contract": doc.name,
+			"from_datetime": "2027-01-10 10:00:00",
+			"to_datetime": "2027-01-12 10:00:00",
+			"lines": [{"rental_item": item, "rental_unit": unit}],
+		}
+	).insert()
+	lifecycle.place_hold(booking)
+	booking.submit()
+	metering.create_meter(unit, "Hours", "h", 0, 0, 0, "E2E press hours")
+	now = now_datetime()
+	metering.record(booking.name, unit, 1000, "API", add_days(now, -1))
+	metering.record(booking.name, unit, 1130, "API", now)
+	metering.record(booking.name, unit, 900, "API", now)  # lower than the last one: waits for review
