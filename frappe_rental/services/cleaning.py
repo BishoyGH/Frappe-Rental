@@ -280,7 +280,9 @@ def _customer_issue(visit) -> str | None:
 
 	issue = issues.open_issue(
 		_("Cleaning complaint, visit {0}").format(visit.name),
-		_("Score {0} of 5 at {1} on {2}. {3}").format(visit.score, visit.site, visit.visit_date, visit.score_note or ""),
+		_("Score {0} of 5 at {1} on {2}. {3}").format(
+			visit.score, visit.site, visit.visit_date, visit.score_note or ""
+		),
 		visit.customer,
 	)
 	visit.db_set("issue", issue.name, update_modified=False)

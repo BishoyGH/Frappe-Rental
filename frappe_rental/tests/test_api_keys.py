@@ -240,7 +240,8 @@ class TestSecretRotation(FrappeTestCase):
 		out = secret_rotation.rotate_webhook_secret(hook.name)
 		self.assertGreaterEqual(len(out["secret"]), 32)
 		self.assertEqual(
-			frappe.utils.password.get_decrypted_password("Webhook", hook.name, "webhook_secret"), out["secret"]
+			frappe.utils.password.get_decrypted_password("Webhook", hook.name, "webhook_secret"),
+			out["secret"],
 		)
 		frappe.delete_doc("Webhook", hook.name, force=True)
 

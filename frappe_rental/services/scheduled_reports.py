@@ -13,8 +13,6 @@ import frappe
 from frappe import _
 from frappe.utils import validate_email_address
 
-from frappe_rental.services import report_builder
-
 DOCTYPE = "Auto Email Report"
 REPORT = "Rental Builder Report"
 USER_KEY = "_user"

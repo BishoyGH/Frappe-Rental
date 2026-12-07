@@ -33,6 +33,12 @@ def reply(code):
 	return m
 
 
+def run_inline(method, **kwargs):
+	"""Frappe v15 queues webhook jobs even in tests; run them here so both versions behave the same."""
+	if method.endswith("enqueue_webhook"):
+		frappe.get_attr(method)(kwargs["doc"], kwargs["webhook"])
+
+
 class TestWebhooks(FrappeTestCase):
 	def setUp(self):
 		self.tag = frappe.generate_hash(length=6)
@@ -60,7 +66,10 @@ class TestWebhooks(FrappeTestCase):
 	def test_event_posts_signed_body_once_and_filters(self):
 		make_hook(rental_events="sla_breached")
 		doc = active(sla_response_hours=1, sla_resolution_hours=2)
-		with patch("requests.request", return_value=reply(200)) as post:
+		with (
+			patch("requests.request", return_value=reply(200)) as post,
+			patch("frappe.enqueue", side_effect=run_inline),
+		):
 			events.emit("sla_breached", doc, key=f"wh1{self.tag}")
 			events.emit("sla_breached", doc, key=f"wh1{self.tag}")  # fires once
 			events.emit("overdue", doc, key=f"wh2{self.tag}")  # not subscribed
@@ -76,7 +85,11 @@ class TestWebhooks(FrappeTestCase):
 	def test_failure_is_logged_and_does_not_break_the_action(self):
 		make_hook()
 		doc = active(sla_response_hours=1, sla_resolution_hours=2)
-		with patch("requests.request", return_value=reply(500)), patch("frappe.integrations.doctype.webhook.webhook.sleep"):
+		with (
+			patch("requests.request", return_value=reply(500)),
+			patch("frappe.integrations.doctype.webhook.webhook.sleep"),
+			patch("frappe.enqueue", side_effect=run_inline),
+		):
 			events.emit("sla_breached", doc, key=f"wh3{self.tag}")
 			frappe.db.commit()  # Frappe sends webhooks after the commit
 		rows = api.delivery_list(status="Failed")
@@ -94,7 +107,13 @@ class TestWebhooks(FrappeTestCase):
 			frappe.utils.password.get_decrypted_password("Webhook", out["name"], "webhook_secret"), new
 		)
 		other = frappe.get_doc(
-			{"doctype": "Webhook", "__newname": "T other", "webhook_doctype": "ToDo", "webhook_docevent": "after_insert", "request_url": URL}
+			{
+				"doctype": "Webhook",
+				"__newname": "T other",
+				"webhook_doctype": "ToDo",
+				"webhook_docevent": "after_insert",
+				"request_url": URL,
+			}
 		).insert()
 		with self.assertRaises(frappe.PermissionError):  # a webhook that is not ours is left alone
 			secret_rotation.rotate_webhook_secret(other.name)

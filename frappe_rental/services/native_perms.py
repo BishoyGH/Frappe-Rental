@@ -11,8 +11,18 @@ from frappe.permissions import add_permission, update_permission_property
 from frappe_rental.services.permissions import PERMS
 
 GRANTS: dict[str, dict[str, str]] = {
-	"Auto Email Report": {"Rental Admin": "rwcd", "Rental Manager": "rwc", "Rental Agent": "r", "Rental Accountant": "r"},
-	"Issue": {"Rental Admin": "rwcd", "Rental Manager": "rwc", "Rental Agent": "rwc", "Rental Accountant": "r"},
+	"Auto Email Report": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
+	"Issue": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
 	"Webhook": {"Rental Admin": "rwcd"},
 	"Webhook Request Log": {"Rental Admin": "r"},
 }

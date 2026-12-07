@@ -101,7 +101,12 @@ def status() -> list[dict]:
 		fields=["name", "request_url", "modified", "creation"],
 	):
 		out.append(
-			{"kind": "Webhook", "id": row.name, "label": row.request_url, "since": row.modified or row.creation}
+			{
+				"kind": "Webhook",
+				"id": row.name,
+				"label": row.request_url,
+				"since": row.modified or row.creation,
+			}
 		)
 	for row in frappe.get_all(
 		"Rental API Key", fields=["name", "title", "rotated_on", "creation"], filters={"enabled": 1}

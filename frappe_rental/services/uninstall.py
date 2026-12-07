@@ -17,7 +17,14 @@ WORKSPACE = "Rental"
 
 
 def remove_all() -> dict:
-	removed = {"custom_fields": 0, "print_formats": 0, "notifications": 0, "roles": 0, "workspaces": 0, "permissions": 0}
+	removed = {
+		"custom_fields": 0,
+		"print_formats": 0,
+		"notifications": 0,
+		"roles": 0,
+		"workspaces": 0,
+		"permissions": 0,
+	}
 	for doctype, fields in CUSTOM_FIELDS.items():
 		for f in fields:
 			name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": f["fieldname"]})

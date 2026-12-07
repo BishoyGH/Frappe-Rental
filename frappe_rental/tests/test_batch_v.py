@@ -121,7 +121,7 @@ class TestBatchV(FrappeTestCase):
 		kwargs = mail.call_args.kwargs
 		self.assertEqual(kwargs["recipients"], ["a@example.com", "b@example.com"])
 		self.assertEqual(kwargs["attachments"][0]["fname"], out["file"])
-		self.assertIn("\"Name\",\"Status\"", kwargs["attachments"][0]["fcontent"])
+		self.assertIn('"Name","Status"', kwargs["attachments"][0]["fcontent"])
 		self.assertTrue(out["file"].endswith(".csv"))
 		listed = {r["name"]: r for r in sched_api.list_schedules()["rows"]}
 		self.assertEqual(listed[name]["title"], f"V132 {self.tag}")
