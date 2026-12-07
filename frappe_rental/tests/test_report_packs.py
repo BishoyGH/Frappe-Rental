@@ -93,6 +93,18 @@ class TestReportPacks(FrappeTestCase):
 		self.assertEqual(values["guarding.filled_today"], "0 / 2")
 		self.assertGreaterEqual(values["guarding.open_incidents"], 1)
 
+	def test_machine_utilisation_lists_metered_units(self):
+		from frappe_rental.services import metering
+
+		unit = frappe.get_all(
+			"Rental Unit", filters={"is_group": 0, "status": ["!=", "Retired"]}, pluck="name", limit=1
+		)
+		if not unit:
+			self.skipTest("no unit on this site")
+		metering.create_meter(unit[0], "Hours", "h", 0, 0, 0, "TRP meter")
+		rows = report_packs.run("machines.utilisation", TODAY, TODAY)["rows"]
+		self.assertIn(unit[0], [r["unit"] for r in rows])
+
 	def test_period_checks(self):
 		with self.assertRaises(frappe.ValidationError):
 			report_packs.run("core.revenue", TODAY, add_days(TODAY, -1))

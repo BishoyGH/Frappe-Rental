@@ -347,7 +347,7 @@ def _overdue(types, start, end) -> list[dict]:
 		{
 			"booking": r.name,
 			"customer": r.customer,
-			"type": r.rental_type,
+			"type": r["rental_type"],
 			"due": r.to_datetime,
 			"hours": r.hours_overdue,
 		}
@@ -375,8 +375,8 @@ def _utilisation(types, start, end) -> list[dict]:
 	rows = sorted(rows, key=lambda r: -r["occupancy_pct"])
 	return [
 		{
-			"unit": r.name,
-			"type": r.rental_type,
+			"unit": r["name"],
+			"type": r["rental_type"],
 			"booked_hours": r["booked_hours"],
 			"percent": r["occupancy_pct"],
 		}
@@ -1118,13 +1118,13 @@ def _m_utilisation(types, start, end) -> list[dict]:
 	return sorted(
 		(
 			{
-				"unit": r.name,
-				"type": r.rental_type,
+				"unit": r["name"],
+				"type": r["rental_type"],
 				"booked_hours": r["booked_hours"],
 				"percent": r["occupancy_pct"],
 			}
 			for r in rows
-			if r.name in metered
+			if r["name"] in metered
 		),
 		key=lambda r: -r["percent"],
 	)
