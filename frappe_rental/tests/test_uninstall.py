@@ -17,8 +17,12 @@ from frappe_rental.services.setup import ROLES
 class TestUninstall(FrappeTestCase):
 	def setUp(self):
 		# Frappe v16 validates Vue-component fields against the built assets, which a test bench may lack.
-		# `create=True` keeps this a no-op on v15, which has no such lookup.
-		patcher = mock.patch("frappe.utils.island.get_ui_islands", return_value=[], create=True)
+		# v15 has no such module, so nothing is patched there.
+		try:
+			import frappe.utils.island  # noqa: F401
+		except ImportError:
+			return
+		patcher = mock.patch("frappe.utils.island.get_ui_islands", return_value=[])
 		patcher.start()
 		self.addCleanup(patcher.stop)
 
