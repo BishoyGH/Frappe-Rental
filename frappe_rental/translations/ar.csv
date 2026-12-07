@@ -920,3 +920,85 @@ Medium,متوسطة
 High,عالية
 Critical,حرجة
 Photo,صورة
+Add brand,إضافة ماركة
+Add model,إضافة موديل
+Allowance for {0},الحصة لـ {0}
+Already renewed as {0}.,تم التجديد بالفعل برقم {0}.
+Brand,الماركة
+Brand (Arabic),الماركة (بالعربي)
+Brand added,تمت إضافة الماركة
+Brand {0} exists already,الماركة {0} موجودة بالفعل
+Brands and models,الماركات والموديلات
+Colour,ألوان
+ERPNext Item,صنف ERPNext
+"Each part is issued from stock as an ERPNext Item. Type the Item code of the part you already stock, or make an Item with one click. Mapped parts can be used on visits and tasks.",كل قطعة غيار بتتصرف من المخزن كصنف في ERPNext. اكتب كود الصنف اللي عندك للقطعة، أو اعمل صنف جديد بضغطة واحدة. القطع المربوطة تتستخدم في الزيارات والمهام.
+End reading,قراءة النهاية
+Enter the brand name,اكتب اسم الماركة
+Enter the model name,اكتب اسم الموديل
+Extra use,الاستخدام الزائد
+First model (optional),أول موديل (اختياري)
+Invoice line text,نص بند الفاتورة
+Item code,كود الصنف
+Item {0} does not exist,الصنف {0} غير موجود
+Item {0} made and mapped,تم إنشاء الصنف {0} وربطه
+Machines,الماكينات
+Make Item,إنشاء صنف
+Meter unit,وحدة العدّاد
+Model,الموديل
+Model added,تمت إضافة الموديل
+Mono,أبيض وأسود
+New prices set at renewal of {0}: {1},أسعار جديدة اتحددت عند تجديد {0}: {1}
+Over-use line (extra copies),بند الاستخدام الزائد (الصفحات الزيادة)
+Over-use rate,سعر الاستخدام الزائد
+Over-use rate for {0},سعر الاستخدام الزائد لـ {0}
+"Over-use {period}: {start_reading} to {end_reading} {meter_unit}, allowance {allowance}, extra {extra}",استخدام زائد {period}: من {start_reading} إلى {end_reading} {meter_unit}، الحصة {allowance}، الزيادة {extra}
+Period from,الفترة من
+Period to,الفترة إلى
+Pick the brand and model on a machine and its print type (colour or black and white) is filled in. Add your own brand or model any time.,اختار الماركة والموديل على الماكينة ونوع الطباعة (ألوان أو أبيض وأسود) بيتملي لوحده. تقدر تضيف ماركة أو موديل بتاعك في أي وقت.
+Placeholders,المتغيّرات
+Preview the next term and set the new prices for each machine before you renew. Rent follows the indexation; allowance and over-use rates stay as they are unless you change them.,شوف المدة الجاية وحدد الأسعار الجديدة لكل ماكينة قبل ما تجدد. الإيجار بيتبع نسبة الزيادة، والحصة وسعر الصفحة الزيادة بيفضلوا زي ما هم إلا لو غيرتهم.
+Prices cannot be negative,الأسعار لا يمكن أن تكون بالسالب
+Print type,نوع الطباعة
+Print type is Mono or Colour,نوع الطباعة أبيض وأسود أو ألوان
+"Printer and copier setup: the brands and models you rent out, the spare parts and the ERPNext Item each one is issued as, and the text on invoice lines.",إعداد الطابعات والماكينات: الماركات والموديلات اللي بتأجرها، وقطع الغيار وصنف ERPNext اللي بتتصرف بيه كل واحدة، ونص بنود الفاتورة.
+Rate per unit,السعر للوحدة
+Renew with these prices,جدد بالأسعار دي
+Rent for {0},الإيجار لـ {0}
+Rent line,بند الإيجار
+Rental item,صنف التأجير
+Site,الموقع
+Standard,عادي
+Start from the built-in wording,ابدأ من الصياغة الجاهزة
+Start reading,قراءة البداية
+Unit or machine,الوحدة أو الماكينة
+Unknown line kind {0},نوع البند {0} غير معروف
+Unknown placeholders,متغيّرات غير معروفة
+Unknown placeholders: {0},متغيّرات غير معروفة: {0}
+Used in the period,المستخدم في الفترة
+"Write the text of an invoice line once, with placeholders in curly braces. A contract or a rental type can use its own text; this one is the default for all rentals and subscriptions. Leave it empty to keep the built-in text.",اكتب نص بند الفاتورة مرة واحدة بمتغيّرات بين أقواس معقوصة. العقد أو نوع التأجير ممكن يكون له نصه الخاص، وده النص الافتراضي لكل الإيجارات والاشتراكات. سيبه فاضي عشان يفضل النص الجاهز.
+{0} cannot be changed at renewal,{0} لا يمكن تغييره عند التجديد
+{0} has {1} already,{0} فيها {1} بالفعل
+Per machine,فاتورة لكل ماكينة
+Rent and over copies separate,فاتورة للإيجار وفاتورة للصفحات الزيادة
+Combined,فاتورة واحدة مجمعة
+Toner,تونر
+Ink,حبر
+Drum,درام
+Fuser,فيوزر
+Roller,رولر
+Belt,سير
+Waste container,علبة مخلفات
+Developer,ديفيلوبر
+Maintenance kit,طقم صيانة
+Both,الاتنين
+Renewal,التجديد
+Current,الحالي
+Proposed,المقترح
+Rent,الإيجار
+Invoice layout,شكل الفواتير
+Rent Item,صنف الإيجار
+Over-use Item,صنف الاستخدام الزائد
+Term (months),المدة (بالشهور)
+Indexation (%),نسبة الزيادة (%)
+For machines,للماكينات
+Models,الموديلات

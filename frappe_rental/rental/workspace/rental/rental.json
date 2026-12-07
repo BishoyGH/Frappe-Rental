@@ -827,9 +827,31 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Brand",
+   "link_count": 0,
+   "link_to": "Rental Brand",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Part Preset",
+   "link_count": 0,
+   "link_to": "Rental Part Preset",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-12-07 02:30:00.000000",
+ "modified": "2026-12-07 04:00:00.000000",
  "modified_by": "Administrator",
  "module": "Rental",
  "name": "Rental",

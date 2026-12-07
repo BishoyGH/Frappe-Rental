@@ -61,6 +61,7 @@ export const sections = [
       { label: 'Rate rules', route: 'RateRules', icon: 'badge-dollar-sign' },
       { label: 'Meters', route: 'Meters', icon: 'clock' },
       { label: 'Spare parts', route: 'SpareParts', icon: 'box' },
+      { label: 'Machines', route: 'Machines', icon: 'settings-2' },
       { label: 'Approvals', route: 'Approvals', icon: 'badge-dollar-sign' },
       { label: 'Pricing rules', route: 'PricingRules', icon: 'tag' },
       { label: 'Demand pricing', route: 'DemandPricing', icon: 'tag' },

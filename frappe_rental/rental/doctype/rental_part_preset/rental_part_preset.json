@@ -91,7 +91,7 @@
  ],
  "permissions": [
   {
-   "role": "System Manager",
+   "role": "Rental Admin",
    "read": 1,
    "write": 1,
    "create": 1,
@@ -107,7 +107,6 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "delete": 1,
    "report": 1,
    "export": 1,
    "print": 1,
@@ -119,14 +118,18 @@
    "read": 1,
    "report": 1,
    "export": 1,
-   "print": 1
+   "print": 1,
+   "email": 1,
+   "share": 1
   },
   {
    "role": "Rental Accountant",
    "read": 1,
    "report": 1,
    "export": 1,
-   "print": 1
+   "print": 1,
+   "email": 1,
+   "share": 1
   }
  ],
  "autoname": "field:part_name",

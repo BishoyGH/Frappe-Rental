@@ -214,6 +214,9 @@ def detail(name: str) -> dict:
 		"actions": {
 			"send_for_signature": can_write and doc.status in ("Draft", "In Review"),
 			"countersign": can_write and doc.status == "Awaiting Signature" and bool(doc.signed_on),
+			"renew": can_write
+			and doc.status in ("Active", "Ending")
+			and not frappe.db.exists("Rental Contract", {"renewal_of": doc.name}),
 		},
 	}
 
