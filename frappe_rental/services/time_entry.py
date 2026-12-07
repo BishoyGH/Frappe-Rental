@@ -69,6 +69,27 @@ def _activity_type() -> str:
 	return ACTIVITY
 
 
+def _clear_of_entries(start: datetime, end: datetime) -> tuple[datetime, datetime]:
+	"""Move an interval to just after the user's entries that overlap it (ERPNext refuses overlapping timesheets).
+
+	A timer runs in real time, while manual entries are laid out from 9:00, so the two can collide.
+	"""
+	names = frappe.get_all(
+		"Timesheet", filters={"user": frappe.session.user, "docstatus": ["<", 2]}, pluck="name", limit=2000
+	)
+	if not names:
+		return start, end
+	ends = frappe.get_all(
+		"Timesheet Detail",
+		filters={"parent": ["in", names], "from_time": ["<", end], "to_time": [">", start]},
+		pluck="to_time",
+	)
+	if not ends:
+		return start, end
+	new_start = max(get_datetime(e) for e in ends)
+	return new_start, new_start + (end - start)
+
+
 def _next_start(day) -> datetime:
 	"""9:00, or the end of the user's last entry that day, so entries never overlap (ERPNext refuses)."""
 	start = datetime.combine(day, datetime.min.time()) + timedelta(hours=9)
@@ -374,6 +395,7 @@ def timer_stop() -> dict:
 	start = get_datetime(t.started_at)
 	if end - start < timedelta(minutes=1):
 		end = start + timedelta(minutes=1)  # the shortest entry is one minute
+	start, end = _clear_of_entries(start, end)
 	result = log(t.rental_booking, from_time=start, to_time=end, note=t.note)
 	frappe.delete_doc("Rental Timer", frappe.session.user, ignore_permissions=True, force=True)
 	return result

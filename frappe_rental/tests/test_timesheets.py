@@ -308,6 +308,25 @@ class TestTimesheets(FrappeTestCase):
 		time_entry.timer_discard()
 		self.assertIsNone(time_entry.timer_status())
 
+	def test_timer_stop_does_not_collide_with_a_manual_entry(self):
+		"""Manual entries run from 9:00 and a timer runs in real time: the timer entry moves after the overlap."""
+		b, _unit = self.provider_booking()
+		self.set_rules([{"hourly_rate": 60}])
+		day = frappe.utils.add_to_date(frappe.utils.now_datetime(), days=40)  # clear of other tests' entries
+		time_entry.log(
+			b.name,
+			from_time=frappe.utils.add_to_date(day, hours=-2),
+			to_time=frappe.utils.add_to_date(day, hours=2),
+		)
+		time_entry.timer_start(b.name)
+		frappe.db.set_value(
+			"Rental Timer", frappe.session.user, "started_at", frappe.utils.add_to_date(day, minutes=-30)
+		)
+		result = (
+			time_entry.timer_stop()
+		)  # starts inside the manual entry: moved after it, not an OverlapError
+		self.assertAlmostEqual(result["hours"], 1 / 60, places=2)
+
 	# F258
 	def stock_item(self, qty=10):
 		code = f"T258-{random_string(5)}"
