@@ -25,9 +25,26 @@ from frappe import _
 from frappe.utils import flt, get_datetime, getdate, nowdate
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services import billable_events, billing, billing_schedule, erpnext_sync, events
+from frappe_rental.services import (
+	billable_events,
+	billing,
+	billing_schedule,
+	erpnext_sync,
+	events,
+	line_text,
+)
 
 ROW = "Rental Billing Schedule"
+PER_MACHINE = "Per machine"
+SEPARATE = "Rent and over copies separate"
+COMBINED = "Combined"
+
+
+def layout_of(contract: str | None) -> str:
+	"""F299: how the contract wants its invoices laid out (Standard, Per machine, Separate, Combined)."""
+	if not contract:
+		return "Standard"
+	return frappe.db.get_value("Rental Contract", contract, "invoice_layout") or "Standard"
 
 
 def run_due_invoices(today=None) -> list[str]:
@@ -44,12 +61,25 @@ def run_due_invoices(today=None) -> list[str]:
 		b = frappe.db.get_value(
 			"Rental Booking",
 			row.parent,
-			["docstatus", "customer", "company", "currency", "taxes_and_charges"],
+			["docstatus", "customer", "company", "currency", "taxes_and_charges", "rental_contract"],
 			as_dict=True,
 		)
 		if not b or b.docstatus != 1:
 			continue
 		schedule = batch_schedule(b.customer)
+		if layout_of(b.rental_contract) in (SEPARATE, COMBINED) and _is_period_row(row.name):
+			if schedule and not is_batch_day(schedule, today):
+				continue  # F049: held until the customer's batch day
+			month = str(row.invoice_date)[:7]
+			key = (
+				b.customer,
+				f"contract {b.rental_contract} {month}",
+				b.company,
+				b.currency,
+				b.taxes_and_charges or "",
+			)
+			groups.setdefault(key, []).append(row.name)
+			continue
 		if schedule and _is_period_row(row.name):
 			if not is_batch_day(schedule, today):
 				continue  # F049: held until the customer's batch day
@@ -151,15 +181,16 @@ def _bill_leftover_events(today) -> list[str]:
 		pluck="rental_contract",
 		distinct=True,
 	):
+		if layout_of(name) == COMBINED and _has_planned_rent(name):
+			continue  # F299: the next rent invoice of the contract carries them
 		frappe.db.savepoint("rental_invoice_contract")
 		try:
-			si = invoice_contract_events(name, today)
+			sis = invoice_contract_events_all(name, today)
 		except Exception:
 			frappe.db.rollback(save_point="rental_invoice_contract")
 			frappe.log_error(title=_("Rental contract charges failed for {0}").format(name))
 			continue
-		if si:
-			made.append(si)
+		made += sis
 	for name in bookings:
 		if frappe.db.get_value("Rental Booking", name, "docstatus") != 1:
 			continue
@@ -195,38 +226,61 @@ def invoice_events(booking, today=None) -> str | None:
 	return si.name
 
 
-def invoice_contract_events(contract: str, today=None) -> str | None:
-	"""Bill a contract's own Pending charges (termination fees) on one invoice."""
-	today = getdate(today or nowdate())
-	names = [
-		r[0]
-		for r in frappe.db.sql(
-			"""select name from `tabRental Billable Event` where rental_contract=%s and status='Pending'
-			and coalesce(rental_booking, '')='' and event_date<=%s order by event_date for update""",
-			(contract, today),
+def _has_planned_rent(contract: str) -> bool:
+	return bool(
+		frappe.db.sql(
+			"""select 1 from `tabRental Billing Schedule` r join `tabRental Booking` b on b.name=r.parent
+			where r.parenttype='Rental Booking' and r.status='Planned' and b.docstatus=1
+			and b.rental_contract=%s limit 1""",
+			contract,
 		)
-	]
-	if not names:
-		return None
-	doc = frappe.get_doc("Rental Contract", contract)
-	holder = frappe._dict(
-		name=None,
-		customer=doc.customer,
-		company=doc.company,
-		currency=doc.currency,
-		cost_center=None,
-		taxes_and_charges=None,
 	)
-	si = _new_invoice(holder, today)
-	si.rental_booking = None
-	billable_events.append_to_invoice(si, holder, names)
-	si.flags.ignore_permissions = True  # contract charges queued by a permitted termination
-	si.insert()
-	billable_events.mark_invoiced(names, si.name)
-	if _submit():
-		si.submit()
-		events.emit("invoice_created", si, extra={"rental_contract": contract})
-	return si.name
+
+
+def invoice_contract_events(contract: str, today=None) -> str | None:
+	"""Bill a contract's own Pending charges (termination fees, over-use). Returns the first invoice."""
+	made = invoice_contract_events_all(contract, today)
+	return made[0] if made else None
+
+
+def invoice_contract_events_all(contract: str, today=None) -> list[str]:
+	"""Bill a contract's own Pending charges on one invoice, or one per machine for a Per machine contract (F299)."""
+	today = getdate(today or nowdate())
+	rows = frappe.db.sql(
+		"""select name, rental_unit from `tabRental Billable Event` where rental_contract=%s and status='Pending'
+		and coalesce(rental_booking, '')='' and event_date<=%s order by event_date, creation for update""",
+		(contract, today),
+	)
+	if not rows:
+		return []
+	groups: dict = {}
+	per_machine = layout_of(contract) == PER_MACHINE
+	for name, unit in rows:
+		groups.setdefault(unit if per_machine else None, []).append(name)
+	doc = frappe.get_doc("Rental Contract", contract)
+	made = []
+	for names in groups.values():
+		holder = frappe._dict(
+			name=None,
+			customer=doc.customer,
+			company=doc.company,
+			currency=doc.currency,
+			cost_center=None,
+			taxes_and_charges=None,
+		)
+		si = _new_invoice(holder, today)
+		si.rental_booking = None
+		billable_events.append_to_invoice(si, holder, names)
+		si.flags.ignore_permissions = (
+			True  # contract charges queued by a permitted termination or period close
+		)
+		si.insert()
+		billable_events.mark_invoiced(names, si.name)
+		if _submit():
+			si.submit()
+			events.emit("invoice_created", si, extra={"rental_contract": contract})
+		made.append(si.name)
+	return made
 
 
 def _new_invoice(booking, invoice_date):
@@ -291,27 +345,35 @@ def _is_whole_booking(booking, row) -> bool:
 	)
 
 
-def _append_row(si, booking, row, tag_lines: bool = False) -> list[str]:
+def _append_row(si, booking, row, tag_lines: bool = False, only_line: str | None = None) -> list[str]:
 	"""Add one schedule row's items (split by line amount) and its due events. Returns event names."""
 	if row.get("extra_label"):
 		return _append_extra_row(si, booking, row, tag_lines)
 	account = erpnext_sync._income_account(booking)
-	lines = erpnext_sync._item_rows(booking)
+	lines = erpnext_sync._item_rows(booking, (row.period_from, row.period_to))
 	precision = billing._precision(booking)
 	amounts = billing_schedule._split([flt(r["rate"]) for r in lines], flt(row.amount), precision)
+	first_line = booking.lines[0].name if booking.lines else None
 	period = _("{0} to {1}").format(row.period_from, row.period_to)
+	templated = bool(line_text.template_for("rent", booking.get("rental_contract"), booking.rental_type))
 	tags = {"rental_booking": booking.name, "rental_billing_row": row.name} if tag_lines else {}
 	for line, amount in zip(lines, amounts, strict=True):
 		if not amount:
 			continue
+		mine = line.get("rental_booking_line") or first_line  # charges ride on the first machine's invoice
+		if only_line and mine != only_line:
+			continue
 		prefix = f"{booking.name}: " if tag_lines else ""
-		item = {**line, "rate": amount, "description": f"{prefix}{line['description']}, {period}", **tags}
+		text = line["description"] if templated else f"{line['description']}, {period}"
+		item = {**line, "rate": amount, "description": f"{prefix}{text}", **tags}
 		if account and line.get("rental_booking_line"):
 			item["income_account"] = account
 		if booking.cost_center:
 			item["cost_center"] = booking.cost_center
 		item.update(_deferred(booking, row))
 		si.append("items", item)
+	if only_line and only_line != first_line:
+		return []
 	before = len(si.items)
 	extras = billable_events.append_to_invoice(
 		si, booking, billable_events.pending(booking.name, row.invoice_date)
@@ -342,9 +404,21 @@ def _append_extra_row(si, booking, row, tag_lines: bool) -> list[str]:
 
 
 def _period_invoice(booking, row) -> str:
+	"""One invoice for the row; a Per machine contract (F299) gets one for each machine line of the booking."""
+	lines = [None]
+	if len(booking.lines) > 1 and layout_of(booking.get("rental_contract")) == PER_MACHINE:
+		lines = [line.name for line in booking.lines]
+	first = None
+	for only in lines:
+		name = _one_period_invoice(booking, row, only)
+		first = first or name
+	return first
+
+
+def _one_period_invoice(booking, row, only_line=None) -> str:
 	si = _new_invoice(booking, row.invoice_date)
 	si.rental_billing_row = row.name
-	extras = _append_row(si, booking, row)
+	extras = _append_row(si, booking, row, only_line=only_line)
 	for tax in compat.template_taxes(booking.taxes_and_charges):
 		si.append("taxes", tax)
 	si.flags.ignore_permissions = True  # system job billing a confirmed booking on its schedule
@@ -352,7 +426,12 @@ def _period_invoice(booking, row) -> str:
 	billable_events.mark_invoiced(extras, si.name)
 	if _submit():
 		si.submit()
-		events.emit("invoice_created", si, key=str(row.period_from), extra={"rental_booking": booking.name})
+		events.emit(
+			"invoice_created",
+			si,
+			key=f"{row.period_from}:{only_line}" if only_line else str(row.period_from),
+			extra={"rental_booking": booking.name},
+		)
 	return si.name
 
 
@@ -401,6 +480,15 @@ def consolidated_invoice(row_names: list[str], today=None) -> str | None:
 	extras = []
 	for booking, row in rows:
 		extras += _append_row(si, booking, row, tag_lines=True)
+	contract = first.get("rental_contract")
+	if (
+		contract
+		and layout_of(contract) == COMBINED
+		and len({b.get("rental_contract") for b, _r in rows}) == 1
+	):
+		extras += billable_events.append_to_invoice(
+			si, first, billable_events.pending_contract(contract, today or nowdate())
+		)
 	for tax in compat.template_taxes(first.taxes_and_charges):
 		si.append("taxes", tax)
 	si.flags.ignore_permissions = True  # system job billing confirmed bookings on their schedules

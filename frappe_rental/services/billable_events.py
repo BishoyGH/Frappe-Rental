@@ -92,6 +92,19 @@ def pending(booking: str, upto=None) -> list[str]:
 	]
 
 
+def pending_contract(contract: str, upto=None) -> list[str]:
+	"""Pending events that belong to a contract and no single booking, locked for this transaction."""
+	upto = getdate(upto or nowdate())
+	return [
+		r[0]
+		for r in frappe.db.sql(
+			f"select name from `tab{DOCTYPE}` where rental_contract=%s and status='Pending'"
+			" and coalesce(rental_booking, '')='' and event_date<=%s order by event_date, creation for update",
+			(contract, upto),
+		)
+	]
+
+
 def income_account(event, company: str) -> str | None:
 	account = event.income_account or frappe.db.get_single_value(
 		"Rental Settings", ACCOUNT_SETTING.get(event.event_type, "rental_income_account")
@@ -107,11 +120,13 @@ def append_to_invoice(si, booking, names: list[str]) -> list[str]:
 	for name in names:
 		event = frappe.get_doc(DOCTYPE, name)
 		row = {
-			"item_code": _event_item(event.event_type),
+			"item_code": _mapped_item(event) or _event_item(event.event_type),
 			"description": event.description or event.event_type,
 			"qty": 1,
 			"rate": flt(event.amount),
 		}
+		if event.get("rental_unit"):
+			row["rental_unit"] = event.rental_unit
 		account = income_account(event, booking.company)
 		if account:
 			row["income_account"] = account
@@ -125,6 +140,22 @@ def append_to_invoice(si, booking, names: list[str]) -> list[str]:
 def mark_invoiced(names: list[str], sales_invoice: str) -> None:
 	for name in names:
 		frappe.db.set_value(DOCTYPE, name, {"status": "Invoiced", "sales_invoice": sales_invoice})
+
+
+def _mapped_item(event) -> str | None:
+	"""F300: over-use lines use the Item mapped on the contract or its Rental Type."""
+	if event.event_type != "Overage":
+		return None
+	from frappe_rental.services import line_text
+
+	contract = event.rental_contract or (
+		event.rental_booking
+		and frappe.db.get_value("Rental Booking", event.rental_booking, "rental_contract")
+	)
+	rental_type = event.rental_booking and frappe.db.get_value(
+		"Rental Booking", event.rental_booking, "rental_type"
+	)
+	return line_text.item_for("overage", contract, rental_type)
 
 
 def _event_item(event_type: str) -> str:

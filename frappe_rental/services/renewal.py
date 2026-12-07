@@ -71,9 +71,30 @@ def _terms(doc, term_months=None, indexation_percent=None) -> tuple:
 	return start, add_days(add_months(start, months), -1), months, pct
 
 
-def preview(doc, term_months=None, indexation_percent=None) -> dict:
-	"""Side by side view of the current and the proposed term. Changes nothing (F231)."""
+PRICE_FIELDS = ("rate_override", "included_allowance", "overage_rate")
+
+
+def _prices(prices) -> dict:
+	"""F302: new prices typed in at renewal, {allocation row name or "contract": {field: value}}, checked."""
+	out = {}
+	for key, fields in (prices or {}).items():
+		for field, value in (fields or {}).items():
+			if value in (None, ""):
+				continue
+			if field not in PRICE_FIELDS:
+				frappe.throw(_("{0} cannot be changed at renewal").format(field))
+			if flt(value) < 0:
+				frappe.throw(_("Prices cannot be negative"))
+			out.setdefault(key, {})[field] = flt(value)
+	return out
+
+
+def preview(doc, term_months=None, indexation_percent=None, prices=None) -> dict:
+	"""Side by side view of the current and the proposed term. Changes nothing (F231, F302).
+
+	Rows with a ``row`` and ``field`` can be edited: send them back as ``prices`` to renew with those values."""
 	start, end, months, pct = _terms(doc, term_months, indexation_percent)
+	typed = _prices(prices)
 	factor = 1 + pct / 100
 	changes = [
 		{"label": _("Start date"), "current": str(doc.start_date), "proposed": str(start)},
@@ -90,13 +111,40 @@ def preview(doc, term_months=None, indexation_percent=None) -> dict:
 					"proposed": flt(row.period_amount * factor, 2),
 				}
 			)
-	for row in doc.allocations or []:
-		if row.status in ("Reserved", "Active") and flt(row.rate_override):
+	for field, label in (
+		("included_allowance", _("Allowance")),
+		("overage_rate", _("Over-use rate")),
+	):
+		if flt(doc.get(field)):
+			proposed = typed.get("contract", {}).get(field, flt(doc.get(field)))
 			changes.append(
 				{
-					"label": _("Rate for {0}").format(row.rental_unit or row.rental_item),
-					"current": flt(row.rate_override),
-					"proposed": flt(row.rate_override * factor, 2),
+					"label": label,
+					"current": flt(doc.get(field)),
+					"proposed": proposed,
+					"row": "contract",
+					"field": field,
+				}
+			)
+	for row in doc.allocations or []:
+		if row.status not in ("Reserved", "Active"):
+			continue
+		who = row.rental_unit or row.rental_item
+		for field, label, index in (
+			("rate_override", _("Rent for {0}"), True),
+			("included_allowance", _("Allowance for {0}"), False),
+			("overage_rate", _("Over-use rate for {0}"), False),
+		):
+			if not flt(row.get(field)):
+				continue
+			default = flt(row.get(field) * factor, 2) if index else flt(row.get(field))
+			changes.append(
+				{
+					"label": label.format(who),
+					"current": flt(row.get(field)),
+					"proposed": typed.get(row.name, {}).get(field, default),
+					"row": row.name,
+					"field": field,
 				}
 			)
 	return {
@@ -108,13 +156,16 @@ def preview(doc, term_months=None, indexation_percent=None) -> dict:
 	}
 
 
-def renew(doc, term_months=None, indexation_percent=None) -> str:
-	"""Create the next term. Safe to run twice: an existing renewal is returned."""
+def renew(doc, term_months=None, indexation_percent=None, prices=None) -> str:
+	"""Create the next term. Safe to run twice: an existing renewal is returned. ``prices`` (F302) sets new rent,
+	allowance or over-use rates per allocation row (or "contract") instead of the indexed ones."""
 	existing = frappe.db.get_value("Rental Contract", {"renewal_of": doc.name})
 	if existing:
 		return existing
 	start, end, months, pct = _terms(doc, term_months, indexation_percent)
 	factor = 1 + pct / 100
+	typed = _prices(prices)
+	old_names = {r.idx: r.name for r in doc.allocations}
 	new = frappe.copy_doc(doc)
 	new.update(
 		{
@@ -135,6 +186,10 @@ def renew(doc, term_months=None, indexation_percent=None) -> str:
 		row.capacity_used = 0
 		if flt(row.rate_override):
 			row.rate_override = flt(row.rate_override * factor, 2)
+		for field, value in typed.get(old_names.get(row.idx), {}).items():
+			row.set(field, value)
+	for field, value in typed.get("contract", {}).items():
+		new.set(field, value)
 	new.allocations = [r for r in new.allocations if r.status in ("Reserved", "Active")]
 	new.visits = []  # the renewal plans its own visits on activation
 	for row in new.billing_plan:
@@ -142,6 +197,10 @@ def renew(doc, term_months=None, indexation_percent=None) -> str:
 			row.period_amount = flt(row.period_amount * factor, 2)
 	new.flags.ignore_permissions = True  # renewal allowed by the signed agreement
 	new.insert()
+	if typed:
+		new.add_comment(
+			"Info", _("New prices set at renewal of {0}: {1}").format(doc.name, frappe.as_json(typed))
+		)
 	allocations.release_all(doc)
 	doc.flags.amending = True
 	if doc.status == "Active":

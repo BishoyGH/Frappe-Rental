@@ -129,8 +129,13 @@ def _allocations(doc) -> list[dict]:
 				"capacity_used",
 				"exclusive",
 				"status",
+				"rate_override",
+				"included_allowance",
+				"overage_rate",
+				"site",
 			)
 		}
+		| {"print_type": a.rental_unit and frappe.db.get_value("Rental Unit", a.rental_unit, "print_type")}
 		for a in doc.get("allocations") or []
 	]
 
@@ -164,6 +169,11 @@ def _overview(doc) -> dict:
 		"terminated_on",
 		"termination_reason",
 		"renewal_of",
+		"invoice_layout",
+		"rent_item",
+		"overage_item",
+		"rent_line_template",
+		"overage_line_template",
 	)
 	out = {f: doc.get(f) for f in fields}
 	out["customer_name"] = frappe.db.get_value("Customer", doc.customer, "customer_name") or doc.customer

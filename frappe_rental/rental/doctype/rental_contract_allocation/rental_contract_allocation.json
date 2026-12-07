@@ -20,7 +20,9 @@
   "substitution_allowed",
   "swapped_from",
   "change_reason",
-  "hours_logged"
+  "hours_logged",
+  "included_allowance",
+  "overage_rate"
  ],
  "fields": [
   {
@@ -125,6 +127,18 @@
    "label": "Hours logged",
    "read_only": 1,
    "description": "Timesheet hours drawn from this pool."
+  },
+  {
+   "fieldname": "included_allowance",
+   "fieldtype": "Float",
+   "label": "Allowance for this unit",
+   "description": "Overrides the contract allowance for this unit"
+  },
+  {
+   "fieldname": "overage_rate",
+   "fieldtype": "Currency",
+   "label": "Over-use rate for this unit",
+   "description": "Overrides the contract rate for this unit"
   }
  ],
  "links": [],

@@ -82,7 +82,10 @@
   "calendar_section",
   "extra_calendar",
   "calendar_overrides",
-  "numerals"
+  "numerals",
+  "line_text_section",
+  "rent_line_template",
+  "overage_line_template"
  ],
  "fields": [
   {
@@ -569,6 +572,23 @@
    "fieldtype": "Small Text",
    "label": "Calendar overrides",
    "description": "One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates."
+  },
+  {
+   "fieldname": "line_text_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice line text"
+  },
+  {
+   "fieldname": "rent_line_template",
+   "fieldtype": "Small Text",
+   "label": "Rent line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "overage_line_template",
+   "fieldtype": "Small Text",
+   "label": "Over-use line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
   }
  ],
  "issingle": 1,
