@@ -5,7 +5,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import contract_insights, esign
+from frappe_rental.services import contract_insights, esign, invoicing
 from frappe_rental.services.idempotency import idempotent
 
 
@@ -60,6 +60,15 @@ def countersign(name: str) -> dict:
 	doc = _contract(name, staff=True)
 	esign.countersign(doc)
 	return {"status": doc.status, "signed_pdf": doc.signed_pdf}
+
+
+@frappe.whitelist(methods=["POST"])
+def invoice_due(name: str) -> dict:
+	"""Bill the contract's pending charges up to today (the Desk button; same service as the scheduled run)."""
+	doc = _contract(name, staff=True)
+	if not frappe.has_permission("Sales Invoice", "create"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	return {"invoices": invoicing.invoice_contract_events_all(doc.name)}
 
 
 # Maintenance visits (T46)

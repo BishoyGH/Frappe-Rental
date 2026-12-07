@@ -49,7 +49,28 @@ CONTRACT_HTML = (
 <p><b>{{ _("Signed by") }}:</b> {{ doc.signed_by or "" }} {{ show(doc.signed_on or "") }}</p></div>"""
 )
 
+INVOICE_HTML = (
+	_STYLE
+	+ """<div class="rl"><h2>{{ _("Invoice") }}</h2><p class="muted">{{ show(doc.name) }} - {{ show(doc.posting_date) }}</p>
+<p><b>{{ _("Customer") }}:</b> {{ doc.customer_name or doc.customer }}<br><b>{{ _("Due") }}:</b> {{ show(doc.due_date) }}</p>
+<table><tr><th>{{ _("Item") }}</th><th>{{ _("Qty") }}</th><th>{{ _("Amount") }}</th></tr>
+{% for l in doc.items %}<tr><td>{{ l.item_name or l.item_code }}</td><td>{{ show(l.qty) }}</td><td>{{ show(l.get_formatted("amount")) }}</td></tr>{% endfor %}</table>
+<p><b>{{ _("Total") }}:</b> {{ show(doc.get_formatted("grand_total")) }}
+<br><b>{{ _("Outstanding") }}:</b> {{ show(doc.get_formatted("outstanding_amount")) }}</p></div>"""
+)
+
+RECEIPT_HTML = (
+	_STYLE
+	+ """<div class="rl"><h2>{{ _("Receipt") }}</h2><p class="muted">{{ show(doc.name) }} - {{ show(doc.posting_date) }}</p>
+<p><b>{{ _("Received from") }}:</b> {{ doc.party_name or doc.party }}<br><b>{{ _("Mode of payment") }}:</b> {{ doc.mode_of_payment or "" }}
+<br><b>{{ _("Amount") }}:</b> {{ show(doc.get_formatted("paid_amount")) }}</p>
+{% if doc.references %}<table><tr><th>{{ _("Document") }}</th><th>{{ _("Allocated") }}</th></tr>
+{% for r in doc.references %}<tr><td>{{ r.reference_name }}</td><td>{{ show(r.get_formatted("allocated_amount")) }}</td></tr>{% endfor %}</table>{% endif %}</div>"""
+)
+
 DEFAULTS = {
+	"Rental Invoice": ("Sales Invoice", INVOICE_HTML),
+	"Rental Receipt": ("Payment Entry", RECEIPT_HTML),
 	"Rental Booking Confirmation": ("Rental Booking", BOOKING_HTML),
 	"Rental Handover Form": ("Rental Handover", HANDOVER_HTML),
 	"Rental Contract Form": ("Rental Contract", CONTRACT_HTML),
