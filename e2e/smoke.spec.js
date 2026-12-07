@@ -16,6 +16,10 @@ test('signed-in staff see the shell', async ({ page }) => {
   await expect(page).toHaveURL(/\/rental\/bookings$/)
   const sidebar = page.getByTestId('sidebar')
   await expect(sidebar).toBeVisible()
+  for (const group of ['Catalog', 'Setup']) {
+    const btn = sidebar.getByTestId(`group-${group}`)
+    if ((await btn.getAttribute('aria-expanded')) === 'false') await btn.click()
+  }
   for (const label of ['Dashboard', 'Bookings', 'Calendar', 'Availability', 'Items', 'Settings']) {
     await expect(sidebar.getByRole('link', { name: label, exact: true })).toBeVisible()
   }
