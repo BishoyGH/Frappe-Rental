@@ -156,3 +156,16 @@ class TestCleaning(FrappeTestCase):
 		mine = cleaning.my_sites(self.contract.customer, self.contract.name)
 		self.assertEqual(mine[0]["visits"][0]["score"], 4)
 		self.assertEqual(cleaning.my_sites(self.contract.customer, "NO-CONTRACT"), [])
+
+	def test_preset_has_the_three_cleaning_services_with_arabic_names(self):
+		from frappe_rental.services import industry_presets
+
+		for key, ar in (
+			("recurring_site_cleaning", "نظافة دورية للمواقع"),
+			("deep_cleaning_service", "نظافة عميقة"),
+			("post_construction_cleaning", "نظافة ما بعد التشطيب"),
+		):
+			preset = next(p for p in industry_presets.all_presets() if p["key"] == key)
+			loc = industry_presets.localized(preset, "ar")
+			self.assertEqual(loc["name"], ar)
+			self.assertTrue(loc["clause_rows"])

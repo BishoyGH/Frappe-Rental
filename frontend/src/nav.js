@@ -12,6 +12,7 @@ export const sections = [
       { label: 'Handovers', route: 'Handovers', icon: 'package' },
       { label: 'Time entry', route: 'TimeEntry', icon: 'calendar-range' },
       { label: 'Guarding', route: 'Guarding', icon: 'shield' },
+      { label: 'Cleaning', route: 'Cleaning', icon: 'sparkles' },
       { label: 'Staff load', route: 'StaffLoad', icon: 'users' },
       { label: 'Today board', route: 'TodayBoard', icon: 'layout-dashboard' },
       { label: 'Billing calendar', route: 'BillingCalendar', icon: 'calendar-range' },

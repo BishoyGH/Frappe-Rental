@@ -43,6 +43,7 @@ const built = {
   RateRules: () => import('./pages/RateRulesPage.vue'),
   Meters: () => import('./pages/MetersPage.vue'),
   Guarding: () => import('./pages/GuardingPage.vue'),
+  Cleaning: () => import('./pages/CleaningPage.vue'),
   SpareParts: () => import('./pages/SparePartsPage.vue'),
   Approvals: () => import('./pages/ApprovalsPage.vue'),
   DemandPricing: () => import('./pages/DemandPricingPage.vue'),
