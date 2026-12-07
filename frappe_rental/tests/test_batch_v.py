@@ -107,29 +107,44 @@ class TestBatchV(FrappeTestCase):
 			export_api.preview("2026-01-01", "2026-02-01")
 
 	# F132
-	def test_scheduled_report_due_rules_and_send(self):
+	def test_scheduled_report_sends_through_auto_email_report(self):
 		definition = json.dumps({"doctype": "Rental Unit", "columns": ["name", "status"]})
 		name = sched_api.save_schedule(
 			f"V132 {self.tag}", definition, "a@example.com; b@example.com", "Weekly"
 		)["name"]
-		doc = frappe.get_doc("Rental Scheduled Report", name)
-		self.assertTrue(scheduled_reports.is_due(doc))
+		doc = frappe.get_doc("Auto Email Report", name)
+		self.assertEqual(doc.report, "Rental Builder Report")
+		self.assertEqual(doc.email_to.split(), ["a@example.com", "b@example.com"])
+		self.assertEqual(json.loads(doc.filters)["_user"], frappe.session.user)
 		with patch("frappe.sendmail") as mail:
 			out = sched_api.send_now(name)
 		kwargs = mail.call_args.kwargs
 		self.assertEqual(kwargs["recipients"], ["a@example.com", "b@example.com"])
 		self.assertEqual(kwargs["attachments"][0]["fname"], out["file"])
-		self.assertIn("name,status", kwargs["attachments"][0]["fcontent"])
-		self.assertEqual(out["recipients"], ["a@example.com", "b@example.com"])
+		self.assertIn('"Name","Status"', kwargs["attachments"][0]["fcontent"])
 		self.assertTrue(out["file"].endswith(".csv"))
-		doc.reload()
-		self.assertFalse(scheduled_reports.is_due(doc))  # sent today
-		self.assertTrue(scheduled_reports.is_due(doc, "2099-01-01"))
-		doc.frequency = "Daily"
-		self.assertTrue(scheduled_reports.is_due(doc, frappe.utils.add_days(frappe.utils.getdate(), 1)))
-		doc.enabled = 0
-		self.assertFalse(scheduled_reports.is_due(doc, "2099-01-01"))
-		self.assertEqual(scheduled_reports.run_due(), [])  # the job skips what was sent today
+		listed = {r["name"]: r for r in sched_api.list_schedules()["rows"]}
+		self.assertEqual(listed[name]["title"], f"V132 {self.tag}")
+		self.assertEqual(listed[name]["recipients"], "a@example.com, b@example.com")
+		self.assertEqual(json.loads(listed[name]["definition"])["doctype"], "Rental Unit")
+		sched_api.toggle_schedule(name, 0)
+		self.assertEqual(frappe.db.get_value("Auto Email Report", name, "enabled"), 0)
+		sched_api.delete_schedule(name)
+		self.assertFalse(frappe.db.exists("Auto Email Report", name))
+
+	def test_scheduled_report_runs_as_its_owner(self):
+		definition = json.dumps({"doctype": "Rental Unit", "columns": ["name"]})
+		with scheduled_reports.as_user("Guest"):
+			self.assertEqual(frappe.session.user, "Guest")
+		self.assertNotEqual(frappe.session.user, "Guest")
+		agent = make_user("Rental Manager")
+		frappe.set_user(agent)
+		name = sched_api.save_schedule(f"V132 own {self.tag}", definition, "a@example.com")["name"]
+		self.assertEqual(frappe.db.get_value("Auto Email Report", name, "user"), agent)
+		doc = frappe.get_doc("Auto Email Report", name)
+		doc.user = "Administrator"  # an agent cannot make a schedule run as someone else
+		with self.assertRaises(frappe.PermissionError):
+			doc.save()
 
 	def test_scheduled_report_rejects_bad_input(self):
 		good = json.dumps({"doctype": "Rental Unit"})

@@ -29,7 +29,7 @@ Business events are recorded as **Rental Event Log** rows. The unique `event_key
 
 ## Outgoing webhooks (F146, F147)
 
-Add endpoints in the staff app under Webhooks (or Desk > Rental Webhook). Each event above creates one **Rental Webhook Delivery** per endpoint whose event list matches (an empty list means all). The body is `{"id", "event", "created", "data"}`; `data` is the event payload. Headers: `X-Rental-Event`, `X-Rental-Delivery` (stable across retries: deduplicate on it), `X-Rental-Timestamp` and `X-Rental-Signature` = `sha256=` + HMAC-SHA256 of `<timestamp>.<raw body>` with the endpoint secret. Reject timestamps older than five minutes. A non-2xx answer marks the delivery Failed; staff can retry it, and the hourly job retries up to five times.
+Add endpoints in the staff app under Webhooks (or Desk > Webhook). A rental webhook is a native Frappe **Webhook** on **Rental Event Log**, doc event `after_insert`; the extra field *Rental events* lists the events it listens to (empty means all) and becomes the Webhook's own condition. The body is `{"id", "event", "created", "data"}`; `data` is the event payload. With a secret set, Frappe adds `X-Frappe-Webhook-Signature`, the base64 HMAC-SHA256 of the body with that secret. Frappe tries each delivery three times and keeps every try in **Webhook Request Log**, which the Webhooks page shows as the delivery log.
 
 ## Staff alerts
 

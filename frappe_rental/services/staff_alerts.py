@@ -34,7 +34,7 @@ REFERENCES = (
 	"Rental Housekeeping Task",
 	"Rental Booking",
 	"Rental Unit",
-	"Rental Issue",
+	"Issue",
 	"Rental Cleaning Visit",
 )
 

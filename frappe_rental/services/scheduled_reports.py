@@ -1,24 +1,24 @@
-"""Scheduled report emails (F132).
+"""Scheduled report emails (F132, replaced by native Auto Email Report in A010).
 
-A Rental Scheduled Report keeps a report-builder definition (F123), a frequency, a format (CSV or PDF) and a list of
-recipients. The daily job sends every enabled report that is due. The report runs with the permissions of the user who
-owns the schedule, so a recipient can never see more than its owner could. One failing report records its error and
-does not stop the others. Sending twice on the same day is prevented by ``last_sent_on``.
+A schedule is an ordinary Auto Email Report on the Script Report "Rental Builder Report". Its report filter holds the
+report-builder definition (F123), so Frappe's own scheduler, formats (HTML, CSV, XLSX, PDF), "send only if data" and
+email queue do the sending. What stays here: input checks, the owner rule (a report runs with the rights of the user
+who owns the schedule, so a recipient never sees more than its owner could) and the list shape the page uses.
 """
 
-import csv
-import io
 import json
+from contextlib import contextmanager
 
 import frappe
 from frappe import _
-from frappe.utils import escape_html, get_datetime, getdate, now_datetime, validate_email_address
+from frappe.utils import validate_email_address
 
-from frappe_rental.services import report_builder
-
-DOCTYPE = "Rental Scheduled Report"
+DOCTYPE = "Auto Email Report"
+REPORT = "Rental Builder Report"
+USER_KEY = "_user"
 MAX_RECIPIENTS = 20
-MIN_DAYS = {"Daily": 1, "Weekly": 7}
+FORMATS = ("CSV", "PDF", "HTML", "XLSX")
+FREQUENCIES = ("Daily", "Weekly", "Monthly")
 
 
 def parse_recipients(text: str) -> list[str]:
@@ -52,94 +52,102 @@ def parse_definition(text) -> dict:
 	return spec
 
 
-def validate(doc) -> None:
-	parse_recipients(doc.recipients)
-	parse_definition(doc.definition)
+@contextmanager
+def as_user(user: str | None):
+	"""Run the report as the schedule's owner. Frappe's job runs as Administrator, which would see everything."""
+	previous = frappe.session.user
+	if user and user != previous:
+		frappe.set_user(user)
+	try:
+		yield
+	finally:
+		if frappe.session.user != previous:
+			frappe.set_user(previous)
 
 
-def is_due(doc, today=None) -> bool:
-	today = getdate(today or now_datetime())
-	if not doc.enabled:
-		return False
-	if not doc.last_sent_on:
-		return True
-	last = getdate(get_datetime(doc.last_sent_on))
-	if doc.frequency == "Monthly":
-		return (today.year, today.month) > (last.year, last.month)
-	return (today - last).days >= MIN_DAYS.get(doc.frequency, 7)
+def _filters(doc) -> dict:
+	try:
+		return json.loads(doc.filters) if isinstance(doc.filters, str) else dict(doc.filters or {})
+	except ValueError:
+		return {}
 
 
-def _pdf(result: dict, title: str) -> bytes:
-	from frappe.utils.pdf import get_pdf
+def validate(doc, method=None) -> None:
+	"""doc_events hook of Auto Email Report: only our report is checked."""
+	if doc.report != REPORT:
+		return
+	filters = _filters(doc)
+	parse_definition(filters.get("definition"))
+	if doc.user != frappe.session.user and "System Manager" not in frappe.get_roles():
+		frappe.throw(_("A report schedule can only run as yourself"), frappe.PermissionError)
+	filters[USER_KEY] = doc.user
+	doc.filters = json.dumps(filters)
 
-	head = "".join(f"<th>{escape_html(c)}</th>" for c in result["columns"])
-	rows = "".join(
-		"<tr>"
-		+ "".join(
-			f"<td>{escape_html(str(r.get(c) if r.get(c) is not None else ''))}</td>"
-			for c in result["columns"]
+
+def create(title: str, definition, recipients: str, frequency: str, report_format: str, enabled: int = 1):
+	if frequency not in FREQUENCIES:
+		frappe.throw(_("Frequency must be Daily, Weekly or Monthly"))
+	if report_format not in FORMATS:
+		frappe.throw(_("Unknown report format"))
+	spec = parse_definition(definition)
+	emails = parse_recipients(recipients)
+	if not (title or "").strip():
+		frappe.throw(_("Add a title"))
+	doc = frappe.get_doc(
+		{
+			"doctype": DOCTYPE,
+			"report": REPORT,
+			"user": frappe.session.user,
+			"description": title.strip(),
+			"email_to": "\n".join(emails),
+			"frequency": frequency,
+			"format": report_format,
+			"enabled": 1 if int(enabled) else 0,
+			"filters": json.dumps({"definition": json.dumps(spec)}),
+		}
+	)
+	doc.insert()
+	return doc
+
+
+def rows() -> list[dict]:
+	out = []
+	for r in frappe.get_list(
+		DOCTYPE,
+		filters={"report": REPORT},
+		fields=["name", "description", "enabled", "frequency", "format", "email_to", "filters"],
+		order_by="description asc",
+	):
+		out.append(
+			{
+				"name": r.name,
+				"title": r.description,
+				"enabled": r.enabled,
+				"frequency": r.frequency,
+				"report_format": r.format,
+				"recipients": ", ".join((r.email_to or "").split()),
+				"definition": _filters(r).get("definition") or "",
+				"last_sent_on": last_sent(r.name),
+				"last_error": "",
+			}
 		)
-		+ "</tr>"
-		for r in result["rows"]
-	)
-	html = (
-		f"<h3>{escape_html(title)}</h3><table border='1' cellspacing='0' cellpadding='3'>"
-		f"<tr>{head}</tr>{rows}</table>"
-	)
-	return get_pdf(html)
+	return out
 
 
-def build(doc) -> tuple[str, bytes | str, int]:
-	"""(file name, content, row count) of the report in the schedule's format."""
-	spec = parse_definition(doc.definition)
-	result = report_builder.run(**spec)
-	stem = frappe.scrub(doc.title) or "report"
-	if doc.report_format == "PDF":
-		return f"{stem}.pdf", _pdf(result, doc.title), len(result["rows"])
-	buf = io.StringIO()
-	writer = csv.writer(buf)
-	writer.writerow(result["columns"])
-	for row in result["rows"]:
-		writer.writerow([report_builder._safe(row.get(c)) for c in result["columns"]])
-	return f"{stem}.csv", buf.getvalue(), len(result["rows"])
+def last_sent(name: str):
+	return frappe.db.get_value(
+		"Email Queue",
+		{"reference_doctype": DOCTYPE, "reference_name": name},
+		"creation",
+		order_by="creation desc",
+	)
 
 
 def send(name: str) -> dict:
-	"""Run one schedule now as its owner and email the file. Records the outcome on the schedule."""
+	"""Send one schedule now through the native Auto Email Report."""
 	doc = frappe.get_doc(DOCTYPE, name)
-	recipients = parse_recipients(doc.recipients)
-	previous = frappe.session.user
-	frappe.set_user(doc.owner)
-	try:
-		fname, content, count = build(doc)
-	finally:
-		frappe.set_user(previous)
-	frappe.sendmail(
-		recipients=recipients,
-		subject=_("Report: {0}").format(doc.title),
-		message=_("The report {0} is attached ({1} rows).").format(escape_html(doc.title), count),
-		attachments=[{"fname": fname, "fcontent": content}],
-		now=False,
-	)
-	frappe.db.set_value(DOCTYPE, name, {"last_sent_on": now_datetime(), "last_error": ""})
-	return {"name": name, "rows": count, "recipients": recipients, "file": fname}
-
-
-def run_due() -> list[str]:
-	"""Daily job: send every enabled schedule that is due."""
-	sent = []
-	for name in frappe.get_all(DOCTYPE, filters={"enabled": 1}, pluck="name"):
-		doc = frappe.get_doc(DOCTYPE, name)
-		if not is_due(doc):
-			continue
-		frappe.db.savepoint("rental_scheduled_report")
-		try:
-			send(name)
-			sent.append(name)
-		except Exception as e:
-			frappe.db.rollback(save_point="rental_scheduled_report")
-			frappe.clear_messages()
-			frappe.db.set_value(
-				DOCTYPE, name, "last_error", (frappe.utils.strip_html(str(e)) or type(e).__name__)[:140]
-			)
-	return sent
+	doc.check_permission("write")
+	if doc.report != REPORT:
+		frappe.throw(_("Not a rental report schedule"))
+	doc.send()
+	return {"name": name, "recipients": doc.email_to.split(), "file": doc.get_file_name()}

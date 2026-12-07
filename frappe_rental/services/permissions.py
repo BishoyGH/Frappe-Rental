@@ -173,12 +173,6 @@ MATRIX = {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwcd",
 	},
-	"Rental Scheduled Report": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
 	"Rental Season": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "r",
@@ -338,20 +332,6 @@ MATRIX = {
 	"Rental Booking Archive": {
 		"Rental Admin": "r",
 		"Rental Manager": "r",
-	},
-	"Rental Webhook": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "r",
-	},
-	"Rental Webhook Delivery": {
-		"Rental Admin": "rw",
-		"Rental Manager": "r",
-	},
-	"Rental Issue": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
 	},
 	"Rental Maintenance Plan": {
 		"Rental Admin": "rwcd",

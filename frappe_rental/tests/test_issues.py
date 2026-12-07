@@ -54,7 +54,7 @@ class TestIssues(FrappeTestCase):
 		self.assertIn(out["name"], [r["name"] for r in api.issue_list()])
 		self.assertEqual(api.resolve_issue(out["name"], "Plumber sent")["status"], "Resolved")
 		self.assertEqual(api.resolve_issue(out["name"], "again")["status"], "Resolved")
-		self.assertEqual(frappe.db.get_value("Rental Issue", out["name"], "resolution"), "Plumber sent")
+		self.assertEqual(frappe.db.get_value("Issue", out["name"], "resolution_details"), "Plumber sent")
 		self.assertNotIn(out["name"], [r["name"] for r in api.issue_list()])
 
 	def test_only_own_active_booking_and_not_guests(self):

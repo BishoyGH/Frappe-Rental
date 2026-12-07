@@ -32,7 +32,6 @@ WITH_BOOKING = (
 	"Rental Booking Message",
 	"Rental Damage Report",
 	"Rental Handover",
-	"Rental Issue",
 	"Rental Meter Reading",
 	"Rental Deposit",
 	"Rental Billable Event",

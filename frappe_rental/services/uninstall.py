@@ -7,6 +7,7 @@ Idempotent: safe to run twice.
 
 import frappe
 
+from frappe_rental.services import native_perms
 from frappe_rental.services.custom_fields import CUSTOM_FIELDS
 from frappe_rental.services.events import TEMPLATES
 from frappe_rental.services.print_layouts import DEFAULTS
@@ -16,7 +17,14 @@ WORKSPACE = "Rental"
 
 
 def remove_all() -> dict:
-	removed = {"custom_fields": 0, "print_formats": 0, "notifications": 0, "roles": 0, "workspaces": 0}
+	removed = {
+		"custom_fields": 0,
+		"print_formats": 0,
+		"notifications": 0,
+		"roles": 0,
+		"workspaces": 0,
+		"permissions": 0,
+	}
 	for doctype, fields in CUSTOM_FIELDS.items():
 		for f in fields:
 			name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": f["fieldname"]})
@@ -27,6 +35,7 @@ def remove_all() -> dict:
 				removed["custom_fields"] += 1
 		frappe.clear_cache(doctype=doctype)
 	_remove_dimension()
+	removed["permissions"] = native_perms.remove()
 	for name in DEFAULTS:
 		if frappe.db.exists("Print Format", name):
 			frappe.delete_doc("Print Format", name, force=True, ignore_permissions=True)  # uninstall, no user
