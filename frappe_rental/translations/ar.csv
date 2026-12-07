@@ -1092,3 +1092,108 @@ visits planned,زيارات مخططة
 {0} extra visits,{0} زيارات إضافية
 {0} hours at {1},{0} ساعات بسعر {1}
 {0} m2 at {1},{0} م² بسعر {1}
+Absences and replacements,الغياب والبدلاء
+Absent today,الغائبون اليوم
+Active bookings,الحجوزات النشطة
+Active meters,العدادات النشطة
+Active sites,المواقع النشطة
+Arrivals in the next 7 days,الوصول خلال 7 أيام
+Average score,متوسط التقييم
+Billed,المفوتر
+Billed against shifts worked,المفوتر مقابل الورديات المنفذة
+Billed amount,المبلغ المفوتر
+Booked hours,الساعات المحجوزة
+Bookings in the next 7 days,الحجوزات خلال 7 أيام
+Cleaning companies,شركات النظافة
+Coming arrivals (next 30 days),الوصول القادم (30 يوماً)
+Coming bookings (next 30 days),الحجوزات القادمة (30 يوماً)
+Complaints,الشكاوى
+Contracts near their limit,عقود قاربت حدها
+Cost,التكلفة
+Coverage against required,التغطية مقابل المطلوب
+Covered %,نسبة التغطية %
+Covered by a replacement,تمت تغطيته ببديل
+Currency,العملة
+Damage cost by unit,تكلفة التلفيات لكل وحدة
+Damage reports,تقارير التلف
+Days absent,أيام الغياب
+Days ago,منذ أيام
+Days left,الأيام المتبقية
+Done %,المنجز %
+Equipment and tools,المعدات والأدوات
+"Halls, rooms and events",القاعات والغرف والمناسبات
+High or critical,عالية أو حرجة
+Hours overdue,ساعات التأخير
+"Housing, stays and storage",السكن والإقامة والتخزين
+Incidents by post,الحوادث لكل موقع حراسة
+Late arrivals,التأخر في الحضور
+Licences expiring (30 days),تراخيص تنتهي (30 يوماً)
+"Licences, training and medical expiring",تراخيص وتدريب وفحص طبي تنتهي
+"Low scores, last 30 days",تقييمات منخفضة، آخر 30 يوماً
+Machines and printers,الماكينات والطابعات
+Margin,الهامش
+Margin per site (before wages),الهامش لكل موقع (قبل الأجور)
+Measured in,وحدة القياس
+"Missed visits, last 30 days",زيارات فائتة، آخر 30 يوماً
+Open incidents,حوادث مفتوحة
+Oldest due date,أقدم تاريخ استحقاق
+Outstanding invoices,فواتير غير مسددة
+Over-use to bill,استهلاك زائد للفوترة
+Overtime hours,ساعات العمل الإضافي
+Overtime over the weekly limit,العمل الإضافي فوق الحد الأسبوعي
+Places filled,الأماكن المشغولة
+Places filled today,الأماكن المشغولة اليوم
+Places required,الأماكن المطلوبة
+Planned or done,مخطط أو منفذ
+Quality score by site,تقييم الجودة لكل موقع
+Readings due,قراءات مستحقة
+Receivables by customer,المستحقات لكل عميل
+Registration and insurance expiring,ترخيص وتأمين ينتهيان
+Rental type,نوع الإيجار
+Revenue,الإيراد
+Revenue by type,الإيراد حسب النوع
+Revenue this month,إيراد هذا الشهر
+Security guarding,الحراسة الأمنية
+Services and subscriptions,الخدمات والاشتراكات
+Shifts billed,الورديات المفوترة
+Shifts worked,الورديات المنفذة
+Starts,يبدأ
+State,الحالة
+Still open,لا تزال مفتوحة
+Supplies cost,تكلفة المستلزمات
+Supplies cost by site,تكلفة المستلزمات لكل موقع
+Top customers,أفضل العملاء
+Unfilled,غير مشغول
+Usage against allowance,الاستهلاك مقابل الحد المسموح
+Use per machine,الاستخدام لكل ماكينة
+Used %,المستخدم %
+Utilisation %,نسبة الاستخدام %
+Utilisation by unit,الاستخدام لكل وحدة
+Utilisation of metered machines,استخدام الماكينات المقاسة
+"Utilisation, last 30 days",الاستخدام، آخر 30 يوماً
+Vehicles and boats,المركبات والقوارب
+Visits done,الزيارات المنفذة
+Visits done against planned,الزيارات المنفذة مقابل المخططة
+Visits scored,الزيارات المقيّمة
+Visits today,زيارات اليوم
+Warranty and service contract ending,ضمان وعقد صيانة ينتهيان
+Was due,كان مستحقاً
+Week ending,الأسبوع المنتهي
+What,ماذا
+Whole business,النشاط كله
+Business reports,تقارير النشاط
+Choose a period of at most {0} days,اختر فترة لا تزيد عن {0} يوماً
+Coverage is shown for at most 92 days,تُعرض التغطية لفترة 92 يوماً كحد أقصى
+Expiring,ينتهي قريباً
+Forget saved period,حذف الفترة المحفوظة
+"Last 7 days, saved",آخر 7 أيام، محفوظة
+No reports are available for your role.,لا توجد تقارير متاحة لدورك.
+No rows for this period.,لا توجد بيانات لهذه الفترة.
+Period saved for this report.,تم حفظ الفترة لهذا التقرير.
+"Ready-made reports and figures for the kinds of business you installed. A pack appears when you install its industry and hides when you remove it. Pick a period, run a report, save the period for next time, or export it as CSV.",تقارير وأرقام جاهزة لأنواع النشاط التي ثبّتّها. تظهر الحزمة عند تثبيت نشاطها وتختفي عند إزالته. اختر فترة وشغّل التقرير واحفظ الفترة للمرة القادمة أو صدّره بصيغة CSV.
+Save this period,حفظ هذه الفترة
+Saved period removed.,تم حذف الفترة المحفوظة.
+The start date must not be after the end date,يجب ألا يكون تاريخ البداية بعد تاريخ النهاية
+This pack is not switched on for your industries,هذه الحزمة غير مفعّلة لأنشطتك
+This report is not switched on for your industries,هذا التقرير غير مفعّل لأنشطتك
+Unknown report {0},تقرير غير معروف {0}

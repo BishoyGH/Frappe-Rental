@@ -41,6 +41,7 @@ export const sections = [
       { label: 'Industries', route: 'Industries', icon: 'layers' },
       { label: 'Booking widget', route: 'BookingWidget', icon: 'layout-dashboard' },
       { label: 'Rate cards', route: 'RateCards', icon: 'badge-dollar-sign' },
+      { label: 'Business reports', route: 'NicheReports', icon: 'layout-dashboard' },
       { label: 'Report builder', route: 'ReportBuilder', icon: 'file-text' },
       { label: 'Notification log', route: 'NotificationLog', icon: 'file-text' },
       { label: 'Bulk price', route: 'BulkPrice', icon: 'badge-dollar-sign' },

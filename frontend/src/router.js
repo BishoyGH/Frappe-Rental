@@ -14,6 +14,7 @@ const built = {
   Contracts: () => import('./pages/ContractsList.vue'),
   Dashboard: () => import('./pages/DashboardPage.vue'),
   ReportBuilder: () => import('./pages/ReportBuilderPage.vue'),
+  NicheReports: () => import('./pages/NicheReportsPage.vue'),
   NotificationLog: () => import('./pages/NotificationLogPage.vue'),
   BulkPrice: () => import('./pages/BulkPricePage.vue'),
   PriceHistory: () => import('./pages/PriceHistoryPage.vue'),
