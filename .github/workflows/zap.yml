@@ -74,7 +74,7 @@ jobs:
         run: |
           cd ~/bench/apps/frappe_rental/frontend && yarn install --frozen-lockfile && yarn build
           cd ~/bench
-          mkdir -p sites/assets && ln -sfn ~/bench/apps/frappe_rental/frappe_rental/public sites/assets/frappe_rental
+          mkdir -p sites/assets && { [ -s sites/assets/assets.json ] || echo '{}' > sites/assets/assets.json; } && ln -sfn ~/bench/apps/frappe_rental/frappe_rental/public sites/assets/frappe_rental
           bench --site test.localhost execute frappe_rental.tests.e2e_fixtures.setup
           bench --site test.localhost rental-demo --with-bookings
           nohup bench --site test.localhost serve --port 8000 > ~/serve.log 2>&1 &

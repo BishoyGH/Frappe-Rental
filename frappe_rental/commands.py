@@ -18,6 +18,13 @@ def rental_demo(context, with_bookings=False, basic=False):
 	try:
 		from frappe_rental.services.demo import make_demo, make_full_demo
 
+		if frappe.conf.allow_tests:
+			click.echo(
+				"Warning: this site allows tests. Demo data makes some tests fail here; "
+				"use a separate site (scripts/demo-site.sh).",
+				err=True,
+			)
+
 		out = (make_demo if basic else make_full_demo)(with_bookings=with_bookings)
 		frappe.db.commit()
 		click.echo(f"Demo data ready: {len(out['items'])} items, {len(out['customers'])} customers")

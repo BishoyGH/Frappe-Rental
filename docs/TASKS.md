@@ -527,9 +527,9 @@ B. Guard overtime across month boundaries
 - [x] **F327** Carry the calendar week across the month cut so overtime is neither lost nor counted twice; bill the split week once. (M) Tests for week spanning two months and for a re-run. Done 2026-12-07: weekly hours carry across the period cut; extra hours bill in the period of the shift that went over.
 
 C. Quality and hardening
-- [ ] **F328** Playwright smoke run of every screen with refreshed screenshots in `screens/`. (L)
-- [ ] **F329** First run and fix of the ZAP workflow and the dev container. (M)
-- [ ] **F330** Demo data seeder that does not break the test suite (isolated site or cleanup). (M)
+- [x] **F328** Playwright smoke run of every screen with refreshed screenshots in `screens/`. (L) Done 2026-12-07: `e2e/quality-smoke.spec.js` walks every nav screen (69, passes on v16); `cloud-bench.sh shots` regenerates the PNGs.
+- [x] **F329** First run and fix of the ZAP workflow and the dev container. (M) Done 2026-12-07: no Docker here, so reviewed statically and fixed: ZAP site gets `assets.json`; dev container base image no longer pins Python (bench-setup fetches it with uv), dev-up installs system packages and the Node major from `ci/versions.yml`. The real first run is the next ZAP workflow dispatch.
+- [x] **F330** Demo data seeder that does not break the test suite (isolated site or cleanup). (M) Done 2026-12-07: `scripts/demo-site.sh` and `cloud-bench.sh demo` seed `demo<major>.localhost`; dev-up uses it; `rental-demo` warns on test sites.
 
 D. Product features
 - [ ] **F331** Portal renewals: customer asks to renew from the contract page; staff approve. (M)

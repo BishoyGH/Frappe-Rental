@@ -6,6 +6,8 @@
 #                                               e.g. test 16 --module frappe_rental.tests.test_foo
 #   scripts/cloud-bench.sh lint                 ruff check + format check
 #   scripts/cloud-bench.sh frontend             yarn install + build (frontend/)
+#   scripts/cloud-bench.sh demo  [15|16]        demo site on its own DB (demo<major>.localhost) with demo data; never touches the test site (F330)
+#   scripts/cloud-bench.sh shots [15|16]        demo site + built frontend + Playwright smoke of every screen; PNGs land in e2e/screens/ (F328)
 #   scripts/cloud-bench.sh services             (re)start MariaDB and Redis
 # Default major is 16. Versions of Python/Node/branches come from ci/versions.yml (via bench-setup.sh).
 # MariaDB is the distro one (10.11), fine for tests; CI stays the authority for the exact version matrix.
@@ -98,6 +100,29 @@ case "$cmd" in
     fi
     "$B/env/bin/python" -c 'import hypothesis' 2>/dev/null || uv pip install -q --python "$B/env/bin/python" hypothesis   # property tests (F202)
     cd "$B" && exec bench --site "rental$M.localhost" run-tests --app frappe_rental "$@" ;;
+  demo)
+    M="$(major "${1:-}")"; services; as_frappe _demo "$M" ;;
+  _demo)
+    M="$1"; use_node "$M"; B="$HOME/bench-v$M"
+    rsync -a --delete --exclude .git --exclude node_modules --exclude 'frontend/dist' --exclude __pycache__ "$ROOT/" "$B/apps/frappe_rental/"
+    "$ROOT/scripts/demo-site.sh" "$M" "$B" ;;
+  shots) # the app tree is root's, so root builds the frontend and runs Playwright; the frappe user seeds and serves
+    M="$(major "${1:-}")"; services; as_frappe _demo "$M"
+    ( use_node 16; cd "$ROOT/frontend" && yarn install --frozen-lockfile && yarn build )
+    as_frappe _serve "$M"
+    use_node 16; cd "$ROOT/e2e" && yarn install --frozen-lockfile
+    rc=0; PW_CHROMIUM="${PW_CHROMIUM:-/opt/pw-browsers/chromium}" FRAPPE_MAJOR="$M" BASE_URL=http://127.0.0.1:8000 npx playwright test quality-smoke.spec.js --trace off || rc=$?
+    as_frappe _stop "$M"
+    echo "Screens in $ROOT/e2e/screens (smoke-<screen>-$M.png)"; exit $rc ;;
+  _serve)
+    M="$1"; B="$HOME/bench-v$M"; use_node "$M"
+    rsync -a --delete "$ROOT/frappe_rental/public/" "$B/apps/frappe_rental/frappe_rental/public/"
+    rsync -a --delete "$ROOT/frappe_rental/www/" "$B/apps/frappe_rental/frappe_rental/www/" 2>/dev/null || true
+    mkdir -p "$B/sites/assets"; [ -s "$B/sites/assets/assets.json" ] || echo '{}' >"$B/sites/assets/assets.json"
+    ln -sfn "$B/apps/frappe_rental/frappe_rental/public" "$B/sites/assets/frappe_rental"
+    cd "$B" && { nohup bench --site "demo$M.localhost" serve --port 8000 >/tmp/serve-$M.log 2>&1 </dev/null & echo $! >/tmp/serve-$M.pid; }
+    for _ in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:8000/api/method/ping && break; sleep 2; done ;;
+  _stop) kill "$(cat /tmp/serve-$1.pid)" 2>/dev/null || true ;;
   lint)
     command -v ruff >/dev/null || uv tool install ruff >/dev/null
     cd "$ROOT" && ruff check . && ruff format --check . ;;
