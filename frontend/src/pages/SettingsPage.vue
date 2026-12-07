@@ -131,11 +131,12 @@ const eventLabel = (e) => __(LABELS[e] || e)
 const brandForm = ref({ name: '', logo: '', color: '' })
 
 async function load() {
-  data.value = await api('alerts.get')
-  rules.value = data.value.rules.map((r) => ({ ...r }))
-  limits.value = { ...data.value.limits }
-  const b = await api('branding.get_brand')
+  // fetch both first and assign together: the brand form must not be overwritten after the person starts typing
+  const [d, b] = await Promise.all([api('alerts.get'), api('branding.get_brand')])
   brandForm.value = { name: b.name === 'Rental' ? '' : b.name, logo: b.logo || '', color: b.color || '' }
+  rules.value = d.rules.map((r) => ({ ...r }))
+  limits.value = { ...d.limits }
+  data.value = d
 }
 async function saveLimits() {
   saving.value = true
