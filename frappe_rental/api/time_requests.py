@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import time_requests
 
 
@@ -15,12 +16,14 @@ def _signed_in() -> None:
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=10, seconds=60)
 def request_time(name: str, kind: str, requested_time: str, note: str | None = None) -> dict:
+	require_signed_in()
 	_signed_in()
 	return time_requests.make(name, kind, requested_time, note)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def my_time_requests(name: str) -> list[dict]:
+	require_signed_in()
 	_signed_in()
 	return time_requests.mine(name)
 

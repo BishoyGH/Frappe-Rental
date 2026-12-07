@@ -1,14 +1,13 @@
 """Staff view endpoints: today board, activity feed, filters, home layout, unit 360 (F091, F094, F100, F101, F105)."""
 
 import frappe
-from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import staff_views
 
 
 def _staff() -> None:
-	if frappe.session.user == "Guest":
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_staff()
 
 
 @frappe.whitelist(methods=["GET", "POST"])

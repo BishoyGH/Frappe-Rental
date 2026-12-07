@@ -3,6 +3,7 @@ import json
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import rental_type as rental_type_service
 from frappe_rental.services import sample_data, setup_ui, wizard
 
@@ -167,18 +168,21 @@ def get_records(
 	page_length: int = 50,
 ) -> dict:
 	"""List rows for a setup screen (Rental Type, Rental Item, Rental Unit, Customer)."""
+	require_staff()
 	return setup_ui.get_records(doctype, search, _obj(filters, _("Filters")), start, page_length)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def get_record(doctype: str, name: str) -> dict:
 	"""One record for a setup form, with the custom fields its item type adds."""
+	require_staff()
 	return setup_ui.get_record(doctype, name)
 
 
 @frappe.whitelist(methods=["POST"])
 def save_record(doctype: str, data: str | dict, name: str | None = None) -> dict:
 	"""Create or update a setup record; only the screen's fields are accepted."""
+	require_staff()
 	return {"name": setup_ui.save_record(doctype, _obj(data, _("Data")), name or None)}
 
 
@@ -266,6 +270,7 @@ def sample_data_preview() -> dict:
 @frappe.whitelist(methods=["POST"])
 def clear_sample_data() -> dict:
 	"""Delete unused sample items, units and rate cards. Real data and used samples stay."""
+	require_staff()
 	return sample_data.clear()
 
 

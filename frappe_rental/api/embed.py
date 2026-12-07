@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_admin
 from frappe_rental.services import embed
 
 
@@ -15,4 +16,5 @@ def get(item: str | None = None) -> dict:
 
 @frappe.whitelist(methods=["POST"])
 def save_origins(origins: str = "") -> dict:
+	require_admin()
 	return embed.save_origins(origins)

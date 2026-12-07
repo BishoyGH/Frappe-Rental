@@ -5,6 +5,7 @@ import json
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in, require_staff
 from frappe_rental.services import (
 	amendment_requests,
 	clause_versions,
@@ -48,6 +49,7 @@ def request_amendment(
 	effective_date: str | None = None,
 	idempotency_key: str | None = None,
 ) -> dict:
+	require_staff()
 	return {"name": amendment_requests.request(contract, reason, _json(changes), effective_date)}
 
 
@@ -62,6 +64,7 @@ def amendment_requests_for(contract: str | None = None, pending_only: int = 0) -
 
 @frappe.whitelist(methods=["POST"])
 def decide_amendment(name: str, approve: int, note: str | None = None) -> dict:
+	require_staff()
 	return amendment_requests.decide(name, bool(int(approve)), note)
 
 
@@ -71,6 +74,7 @@ def decide_amendment(name: str, approve: int, note: str | None = None) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def clause_library() -> list[dict]:
 	"""Clauses with their current version, for the library screen."""
+	require_staff()
 	return frappe.get_list(
 		"Rental Clause",
 		fields=["name", "title", "category", "version", "disabled", "modified"],
@@ -81,11 +85,13 @@ def clause_library() -> list[dict]:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def clause_versions_list(clause: str) -> list[dict]:
+	require_staff()
 	return clause_versions.versions(clause)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def clause_compare(clause: str, old: int, new: int) -> dict:
+	require_staff()
 	return clause_versions.compare(clause, int(old), int(new))
 
 
@@ -101,6 +107,7 @@ def bulk_contracts(
 	values: str | dict | None = None,
 	send: int = 0,
 ) -> dict:
+	require_staff()
 	if isinstance(customers, str):
 		customers = json.loads(customers or "[]")
 	return contract_bulk.generate(
@@ -126,6 +133,7 @@ def escalate_rent(name: str, percent: float, effective_date: str) -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def sla_report(name: str) -> dict:
+	require_staff()
 	return sla.report(name)
 
 
@@ -159,11 +167,13 @@ def payout_statement(
 def create_payout(
 	rental_unit: str, from_date: str, to_date: str, commission_percent: float | None = None
 ) -> dict:
+	require_staff()
 	return {"name": provider_payouts.create(rental_unit, from_date, to_date, commission_percent)}
 
 
 @frappe.whitelist(methods=["POST"])
 def mark_payout_paid(name: str, paid_on: str | None = None) -> dict:
+	require_staff()
 	return provider_payouts.mark_paid(name, paid_on)
 
 
@@ -172,11 +182,13 @@ def mark_payout_paid(name: str, paid_on: str | None = None) -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def overdue_risk_for(customer: str) -> dict:
+	require_staff()
 	return overdue_risk.score(customer)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def overdue_risk_ranking(limit: int = 20) -> list[dict]:
+	require_staff()
 	return overdue_risk.ranking(int(limit or 20))
 
 
@@ -192,12 +204,14 @@ def payout_list(rental_unit: str | None = None, status: str | None = None) -> li
 
 @frappe.whitelist(methods=["GET", "POST"])
 def payout_document(name: str) -> dict:
+	require_staff()
 	return provider_payouts.self_billing_statement(name)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def my_payout_statements() -> list[dict]:
 	"""The signed-in provider's own statements."""
+	require_signed_in()
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return provider_payouts.my_statements(frappe.session.user)

@@ -5,6 +5,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import (
 	amendments,
 	booking_notes,
@@ -354,6 +355,7 @@ def _my_customers(user: str) -> list[str]:
 @frappe.whitelist(methods=["GET", "POST"])
 def list_mine(start: int = 0, page_length: int = 20) -> dict:
 	"""The signed-in customer's own bookings, newest first."""
+	require_signed_in()
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Log in to see your bookings"), frappe.PermissionError)
 	customers = _my_customers(frappe.session.user)
@@ -457,6 +459,7 @@ def checkin(
 @frappe.whitelist(methods=["GET", "POST"])
 def amendment_history(booking: str, limit: int = 100) -> list[dict]:
 	"""Staff: who changed which field, line or charge of this booking, newest first (F006)."""
+	require_signed_in()
 	return amendments.history(booking, cint(limit))
 
 

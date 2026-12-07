@@ -4,14 +4,14 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
+from frappe_rental.permissions import require_perm
 from frappe_rental.services import staff_alerts
 
 LIMIT_FIELDS = ("quiet_hours_start", "quiet_hours_end", "outbound_limit_per_hour", "escalate_after_hours")
 
 
 def _staff() -> None:
-	if not frappe.has_permission("Rental Booking", "read"):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_perm("Rental Booking", "read")
 
 
 @frappe.whitelist(methods=["GET", "POST"])

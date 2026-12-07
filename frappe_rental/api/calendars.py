@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import calendars, seasons
 
 
@@ -51,6 +52,7 @@ def block_days(year: int, keys: str | list, units: str | list | None = None) -> 
 @frappe.whitelist(methods=["GET", "POST"])
 def label(date: str, mode: str | None = None) -> str:
 	"""The extra calendar date for one day (for emails, PDFs and the portal to show)."""
+	require_signed_in()
 	if mode is not None and mode not in calendars.MODES:
 		frappe.throw(_("Unknown calendar"))
 	return calendars.date_with_calendar(date, mode)

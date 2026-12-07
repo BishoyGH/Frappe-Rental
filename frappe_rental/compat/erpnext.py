@@ -112,7 +112,7 @@ def _ensure_selling_price_list(company: str | None) -> None:
 			"selling": 1,
 			"enabled": 1,
 		}
-	).insert(ignore_permissions=True)
+	).insert(ignore_permissions=True)  # test/bootstrap helper, no user context
 	frappe.db.set_single_value("Selling Settings", "selling_price_list", "Standard Selling")
 
 

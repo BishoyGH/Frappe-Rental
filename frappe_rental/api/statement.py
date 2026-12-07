@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import billing_calendar, statement
 
 
@@ -16,6 +17,7 @@ def get(customer: str, as_of: str | None = None) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def mine() -> list[dict]:
 	"""Portal: statements for the customers the signed-in user acts for."""
+	require_signed_in()
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Log in to see your statement"), frappe.PermissionError)
 	return statement.mine()

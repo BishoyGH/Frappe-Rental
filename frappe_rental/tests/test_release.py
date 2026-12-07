@@ -22,7 +22,7 @@ class TestRelease(FrappeTestCase):
 	def test_after_install_can_run_on_every_migrate(self):
 		install.after_install()
 		before = self.counts()
-		install.after_install()  # what `bench migrate` does on every upgrade
+		install.after_migrate()  # what `bench migrate` does on every upgrade
 		self.assertEqual(self.counts(), before)
 
 	def test_version_is_semver_and_in_the_changelog(self):

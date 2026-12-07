@@ -375,6 +375,7 @@ def timer_stop() -> dict:
 	if end - start < timedelta(minutes=1):
 		end = start + timedelta(minutes=1)  # the shortest entry is one minute
 	result = log(t.rental_booking, from_time=start, to_time=end, note=t.note)
+	# the timer row is the caller's own, keyed by their user name; removing it needs no extra role
 	frappe.delete_doc("Rental Timer", frappe.session.user, ignore_permissions=True, force=True)
 	return result
 
@@ -382,4 +383,5 @@ def timer_stop() -> dict:
 def timer_discard() -> None:
 	"""Drop the running timer without logging anything."""
 	if frappe.db.exists("Rental Timer", frappe.session.user):
+		# the caller's own timer row, keyed by their user name
 		frappe.delete_doc("Rental Timer", frappe.session.user, ignore_permissions=True, force=True)

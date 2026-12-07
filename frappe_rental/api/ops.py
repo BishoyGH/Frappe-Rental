@@ -5,6 +5,7 @@ import json
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import damage, staff_ops
 
 
@@ -112,6 +113,7 @@ def settle_damage(name: str, method: str) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def search(query: str, limit: int = 5) -> list[dict]:
 	"""Global search box (F090): bookings, customers, units and items the user may read."""
+	require_staff()
 	from frappe_rental.services import global_search
 
 	return global_search.search(query, limit)

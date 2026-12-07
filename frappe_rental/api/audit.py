@@ -2,6 +2,7 @@
 
 import frappe
 
+from frappe_rental.permissions import require_admin
 from frappe_rental.services import audit
 
 
@@ -14,6 +15,7 @@ def trail(
 	to_date: str | None = None,
 	limit: int = 200,
 ) -> list[dict]:
+	require_admin()
 	return audit.changes(doctype, name, user, from_date, to_date, limit)
 
 
@@ -26,4 +28,5 @@ def export(
 	to_date: str | None = None,
 ) -> str:
 	"""The same changes as CSV text."""
+	require_admin()
 	return audit.export_csv(doctype=doctype, name=name, user=user, from_date=from_date, to_date=to_date)

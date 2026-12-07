@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import bulk_price, price_audit
 
 
@@ -32,6 +33,7 @@ def apply_change(
 @frappe.whitelist(methods=["GET", "POST"])
 def price_history(rate_card: str, limit: int = 100) -> list:
 	"""Rate changes of one rate card (F038)."""
+	require_staff()
 	return price_audit.history(rate_card, limit)
 
 
@@ -39,4 +41,5 @@ def price_history(rate_card: str, limit: int = 100) -> list:
 @rate_limit(limit=10, seconds=60)
 def rollback_price_change(rate_card: str, change: str) -> dict:
 	"""Put back the old values of one logged price change (F038)."""
+	require_staff()
 	return price_audit.rollback(rate_card, change)

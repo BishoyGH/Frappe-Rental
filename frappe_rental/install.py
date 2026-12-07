@@ -1,10 +1,15 @@
 from frappe_rental.services.setup import create_defaults
 
 
-def after_install():
+def after_migrate():
+	"""Runs on every migrate: the same steps, but the costly custom field sync only when its definitions changed."""
+	after_install(only_if_changed=True)
+
+
+def after_install(only_if_changed: bool = False):
 	from frappe_rental.services import custom_fields, events, machines, onboarding, print_layouts
 
-	custom_fields.install()
+	custom_fields.install(only_if_changed=only_if_changed)
 	create_defaults()
 	events.install_notifications()
 	print_layouts.install()

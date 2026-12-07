@@ -6,6 +6,7 @@ Checks permissions and input, then calls ``services/guarding.py``.
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import contract_views, guard_billing, guarding
 from frappe_rental.services.idempotency import idempotent
 
@@ -219,6 +220,7 @@ def close_incident(incident: str) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def my_incidents(contract: str) -> list[dict]:
 	"""Portal: incidents at the customer's posts that staff shared with them."""
+	require_signed_in()
 	doc = contract_views.customer_contract(contract)
 	return guarding.client_incidents(doc.customer, doc.name)
 

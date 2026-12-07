@@ -1,16 +1,15 @@
 """System status API (F182, F188, F192): background jobs, lock contention and translations. Admin only."""
 
 import frappe
-from frappe import _
 
+from frappe_rental.permissions import require_roles
 from frappe_rental.services import job_monitor, lock_monitor, translations
 
 ROLES = ("Rental Admin", "System Manager")
 
 
 def _admin() -> None:
-	if not set(ROLES) & set(frappe.get_roles()):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_roles(*ROLES)
 
 
 @frappe.whitelist(methods=["GET", "POST"])

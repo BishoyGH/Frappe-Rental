@@ -10,6 +10,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import checkout
 from frappe_rental.services.idempotency import idempotent
 
@@ -53,17 +54,20 @@ def start(booking: str | dict, idempotency_key: str | None = None) -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def summary(name: str) -> dict:
+	require_signed_in()
 	return checkout.summary(name)
 
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=20, seconds=60)
 def sign(name: str, signer_name: str, signature: str, otp: str | None = None) -> dict:
+	require_signed_in()
 	return checkout.sign(name, signer_name, signature, otp)
 
 
 @frappe.whitelist(methods=["POST"])
 def finish(name: str) -> dict:
+	require_signed_in()
 	return checkout.finish(name)
 
 
@@ -71,4 +75,5 @@ def finish(name: str) -> dict:
 @rate_limit(limit=20, seconds=60)
 def pay(name: str, purpose: str = "Deposit", invoice: str | None = None) -> dict:
 	"""Where to pay the customer's own booking: the deposit while held, the balance once invoiced."""
+	require_signed_in()
 	return checkout.payment(name, purpose, invoice)

@@ -4,12 +4,14 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in, require_staff
 from frappe_rental.services import reviews
 
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=10, seconds=300)
 def submit_review(booking: str, rating: int, comment: str | None = None, title: str | None = None) -> dict:
+	require_signed_in()
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Log in to leave a review"), frappe.PermissionError)
 	return {"review": reviews.submit(booking, int(rating), comment, title)}
@@ -17,6 +19,7 @@ def submit_review(booking: str, rating: int, comment: str | None = None, title: 
 
 @frappe.whitelist(methods=["POST"])
 def moderate_review(review: str, approve: int, reply: str | None = None) -> dict:
+	require_staff()
 	return reviews.moderate(review, bool(int(approve)), reply)
 
 
