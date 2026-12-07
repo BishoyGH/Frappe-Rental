@@ -227,7 +227,8 @@ class TestReports(FrappeTestCase):
 		self.assertTrue(all(h["route"].startswith("/") for h in hits))
 		frappe.set_user("Guest")
 		try:
-			self.assertEqual(ops.search(doc.name), [])
+			with self.assertRaises(frappe.PermissionError):
+				ops.search(doc.name)
 			with self.assertRaises(frappe.PermissionError):
 				ops.invoice_preview()
 		finally:

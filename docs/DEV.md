@@ -104,7 +104,7 @@ In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontain
 
 1. All tasks ticked in `docs/TASKS.md`, CI green on v15 and v16, `python scripts/extract_messages.py --check ar` clean.
 2. Set `__version__` in `frappe_rental/__init__.py` and add a heading for it in `CHANGELOG.md` (`tests/test_release.py` checks both).
-3. Upgrade check: on a bench with the previous tag installed, `git checkout <new>`, `bench --site <site> migrate`, then run the test suite. Every migrate re-runs `install.after_install`, which is idempotent and covered by a test. There are no data patches: schema changes are DocType JSON only.
+3. Upgrade check: on a bench with the previous tag installed, `git checkout <new>`, `bench --site <site> migrate`, then run the test suite. Every migrate runs `install.after_migrate` (the same steps as `after_install`, idempotent, covered by a test; the custom field sync is skipped when `CUSTOM_FIELDS` did not change). There are no data patches: schema changes are DocType JSON only.
 4. Packaging: `cd frontend && yarn install --frozen-lockfile && yarn build` produces `public/frontend` and `www/rental.html` (both git-ignored build output), so Marketplace and Frappe Cloud builds must run `bench build --app frappe_rental` or the frontend build before packaging. Check `pyproject.toml` bounds against `ci/versions.yml`.
 5. Tag `v1.0.0` on main (`git tag -a v1.0.0 -m "v1.0.0"` and push the tag). Earlier tags `v0.1.0` (phase 3) and `v0.2.0` (phase 4) are only added if wanted for history.
 6. Next major: keep the next-major CI job as allowed-to-fail until its tests pass, then promote it to the matrix in `ci/versions.yml`.
@@ -134,3 +134,9 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 - v16 rejects SQL function strings in `get_list` fields.
 - Rental Type has a minimum duration; the T18 test type needs 1 day.
 - One e2e test (`settings alert rules show the defaults`) failed once on v15 and passed on re-run: treat as flaky, re-run before changing code.
+
+## Patches and uninstall
+
+- `frappe_rental/patches.txt` is ready and empty: add one dotted path per line under `[pre_model_sync]` or `[post_model_sync]` only for data changes. Patches must be idempotent. Schema changes are DocType JSON only.
+- `bench uninstall-app frappe_rental` runs `services/uninstall.py`, which removes our custom fields, print formats, notifications, roles, accounting dimension and workspace (`tests/test_uninstall.py`).
+- Every whitelisted endpoint in `api/` calls a guard from `frappe_rental/permissions.py` (`require_signed_in`, `require_staff`, `require_admin`, `require_roles`, `require_perm`); `tests/test_endpoint_guards.py` fails otherwise. Every `ignore_permissions=True` needs a comment (`tests/test_ignore_permissions.py`).

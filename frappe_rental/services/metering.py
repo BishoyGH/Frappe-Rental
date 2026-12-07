@@ -343,6 +343,7 @@ def on_handover_cancel(doc) -> None:
 			filters={"rental_booking": doc.rental_booking, "event_type": "Overage", "status": "Pending"},
 			pluck="name",
 		):
+			# system clean-up of this booking's own pending overage rows when its meter reading is corrected
 			frappe.delete_doc("Rental Billable Event", name, ignore_permissions=True)
 
 

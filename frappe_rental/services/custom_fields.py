@@ -226,7 +226,36 @@ CUSTOM_FIELDS = {
 }
 
 
-def install() -> None:
+STAMP = "rental_custom_fields_hash"
+
+
+def _digest() -> str:
+	import hashlib
+	import json
+
+	return hashlib.sha1(json.dumps(CUSTOM_FIELDS, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def is_current() -> bool:
+	"""True when the fields in CUSTOM_FIELDS were already installed and the definitions have not changed."""
+	if frappe.db.get_default(STAMP) != _digest():
+		return False
+	return all(
+		frappe.db.exists("Custom Field", {"dt": dt, "fieldname": fields[0]["fieldname"]})
+		for dt, fields in CUSTOM_FIELDS.items()
+		if fields
+	)
+
+
+def install(only_if_changed: bool = False) -> None:
+	"""Create or update the custom fields. ``only_if_changed`` skips the work when nothing changed (migrate)."""
+	if only_if_changed and is_current():
+		return
+	_install()
+	frappe.db.set_default(STAMP, _digest())
+
+
+def _install() -> None:
 	try:
 		create_custom_fields(CUSTOM_FIELDS, update=True)
 	except frappe.ValidationError:

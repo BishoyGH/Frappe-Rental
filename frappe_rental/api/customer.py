@@ -3,12 +3,14 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import consent, customer360, customer_settings, gdpr
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def overview(customer: str, limit: int = 20) -> dict:
 	"""Staff: a customer's bookings, contracts, deposits, balance and recent events."""
+	require_signed_in()
 	return customer360.overview(customer, limit)
 
 
@@ -23,6 +25,7 @@ def record_consent(customer: str, marketing: int | None = None, terms_version: s
 @frappe.whitelist(methods=["GET", "POST"])
 def get_settings(customer: str) -> dict:
 	"""Staff: the customer's invoice batching and message language (F049)."""
+	require_signed_in()
 	return customer_settings.get(customer)
 
 
@@ -31,16 +34,19 @@ def save_settings(
 	customer: str, invoice_batch: str | None = None, notify_language: str | None = None
 ) -> dict:
 	"""Staff: set invoice batching (Weekly, Monthly or empty) and the message language."""
+	require_signed_in()
 	return customer_settings.save(customer, invoice_batch, notify_language)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def export_data(customer: str) -> dict:
 	"""Manager: everything the app holds about a customer (F172)."""
+	require_signed_in()
 	return gdpr.export(customer)
 
 
 @frappe.whitelist(methods=["POST"])
 def erase_data(customer: str) -> dict:
 	"""Manager: anonymise a customer and remove contacts and ID documents (F172)."""
+	require_signed_in()
 	return gdpr.erase(customer)

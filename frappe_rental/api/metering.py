@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import contract_views, meter_periods, metering
 
 
@@ -174,6 +175,7 @@ def my_add_reading(
 	photo_data: str | None = None,
 ) -> dict:
 	"""A customer sends a reading for a meter on their contract (portal)."""
+	require_signed_in()
 	doc = contract_views.customer_contract(contract)
 	m = frappe.db.get_value("Rental Meter", meter, ["rental_unit", "status"], as_dict=True)
 	booking = m and frappe.db.sql(

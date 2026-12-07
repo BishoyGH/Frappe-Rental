@@ -173,10 +173,12 @@ def archive_booking(name: str) -> str:
 				"payload": frappe.as_json(payload, indent=None),
 			}
 		).insert(ignore_permissions=True)  # system job: the archive is written on behalf of the schedule
+	# system job: the rows were copied into the archive above, so the live copies are removed on its behalf
 	for doctype, names in with_booking.items():
 		for n in names:
 			frappe.delete_doc(doctype, n, force=True, ignore_permissions=True, delete_permanently=True)
 			keep_series(n)
+	# the booking itself goes last, after its archive copy was written
 	frappe.delete_doc(BOOKING, name, force=True, ignore_permissions=True, delete_permanently=True)
 	keep_series(name)
 	return "already" if have else "archived"
@@ -287,5 +289,6 @@ def restore(name: str) -> dict:
 	for rows in data["records"].values():
 		for row in rows:
 			_put_back(row)
+	# restore finished: the archive record has served its purpose (role checked by the API)
 	frappe.delete_doc(ARCHIVE, name, force=True, ignore_permissions=True, delete_permanently=True)
 	return {"name": name, "records": sum(len(v) for v in data["records"].values())}

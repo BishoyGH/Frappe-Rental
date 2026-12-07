@@ -79,12 +79,12 @@ def run(bookings: int = 100000, units: int = 500, samples: int = 200, rental_typ
 			"rental_type": rental_type,
 			"rate_card": card,
 		}
-	).insert(ignore_permissions=True)
+	).insert(ignore_permissions=True)  # load-test fixture, no user context
 	names = [
 		frappe.get_doc(
 			{"doctype": "Rental Unit", "unit_name": f"PERF {i} {random_string(4)}", "rental_item": item.name}
 		)
-		.insert(ignore_permissions=True)
+		.insert(ignore_permissions=True)  # load-test fixture, no user context
 		.name
 		for i in range(units)
 	]

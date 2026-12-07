@@ -6,6 +6,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.api import booking as booking_api
+from frappe_rental.permissions import require_signed_in
 
 
 @frappe.whitelist(methods=["GET", "POST"])
@@ -21,6 +22,7 @@ def quote(
 ) -> dict:
 	"""Price items for a period without saving anything. ``items`` is a list of
 	``{"rental_item", "rental_unit"?, "qty"?}``. Returns lines, charges and totals."""
+	require_signed_in()
 	rows = json.loads(items) if isinstance(items, str) else items
 	if not isinstance(rows, list) or not rows or not all(isinstance(r, dict) for r in rows):
 		frappe.throw(_("Items must be a non-empty list of objects"))

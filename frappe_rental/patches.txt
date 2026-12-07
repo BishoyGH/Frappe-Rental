@@ -1,0 +1,7 @@
+# Data patches, one dotted path per line, run once by `bench migrate` in this order.
+# Schema changes go in DocType JSON, not here. A patch must be idempotent (safe to run twice).
+# Sections: [pre_model_sync] runs before DocType sync, [post_model_sync] after it.
+# Example (do not enable): frappe_rental.patches.v1_0.example_patch
+[pre_model_sync]
+
+[post_model_sync]

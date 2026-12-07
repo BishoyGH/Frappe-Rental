@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import help_center
 
 
@@ -13,11 +14,13 @@ def _signed_in():
 
 @frappe.whitelist(methods=["GET", "POST"])
 def search(q: str = "") -> list[dict]:
+	require_signed_in()
 	_signed_in()
 	return help_center.search(q)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def article(slug: str) -> dict:
+	require_signed_in()
 	_signed_in()
 	return help_center.article(slug)

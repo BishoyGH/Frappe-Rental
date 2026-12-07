@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import blocks, revenue_recognition
 from frappe_rental.services.idempotency import idempotent
 
@@ -31,14 +32,17 @@ def create_block(
 
 @frappe.whitelist(methods=["POST"])
 def remove_block(name: str) -> dict:
+	require_staff()
 	return blocks.remove(name)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def revenue_schedule(booking: str) -> dict:
+	require_staff()
 	return revenue_recognition.schedule(booking)
 
 
 @frappe.whitelist(methods=["GET", "POST"])
 def deferred_revenue(as_of: str | None = None, min_days: int = 28) -> dict:
+	require_staff()
 	return revenue_recognition.deferred_report(as_of, int(min_days or 0))

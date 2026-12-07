@@ -5,6 +5,7 @@ import json
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import report_builder
 
 
@@ -19,6 +20,7 @@ def _json(value, label: str):
 
 @frappe.whitelist(methods=["GET", "POST"])
 def sources() -> list[dict]:
+	require_staff()
 	return report_builder.sources()
 
 
@@ -32,6 +34,7 @@ def run(
 	measures: str | list | None = None,
 	order_by: str | None = None,
 ) -> dict:
+	require_staff()
 	return report_builder.run(
 		doctype,
 		_json(columns, _("Columns")),
@@ -54,6 +57,7 @@ def export(
 	order_by: str | None = None,
 ) -> str:
 	"""The same report as CSV text."""
+	require_staff()
 	return report_builder.export_csv(
 		doctype=doctype,
 		columns=_json(columns, _("Columns")),

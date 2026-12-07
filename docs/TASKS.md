@@ -17,10 +17,10 @@ Phase 0: repo cleanup (docs only)
 - [x] **A004** Remove handout tooling. (S) Close PR 91 if still open; make sure no `docs/handouts/`, handout scripts or handout wording is on `main` (README, `CLAUDE.md`).
 
 Phase 1: safety
-- [ ] **A005** Uninstall hooks. (S) `before_uninstall` removes our custom fields, Print Formats, Notifications, roles and workspace; test installs then uninstalls on both versions.
-- [ ] **A006** Shared permission guard. (M) One `require_roles(...)` helper used by every whitelisted endpoint (about 465), no logic change beyond the check; test fails for any endpoint without one. Resolve the inconsistent patterns (service-level, `_staff()` only blocking Guest, none).
-- [ ] **A007** Bare `ignore_permissions=True`. (S) Add the required comment and a test to each of the 17 that lack one (e.g. `industry_presets.py`, `ical.py`, `metering.py`), or remove the flag.
-- [ ] **A008** Patch convention. (S) Keep `patches.txt` ready (header and one example comment), document in `DEV.md`; make `after_migrate` cheaper by skipping steps that are already applied.
+- [x] **A005** Uninstall hooks. (S) `before_uninstall` removes our custom fields, Print Formats, Notifications, roles and workspace; test installs then uninstalls on both versions.
+- [x] **A006** Shared permission guard. (M) One `require_roles(...)` helper used by every whitelisted endpoint (about 465), no logic change beyond the check; test fails for any endpoint without one. Resolve the inconsistent patterns (service-level, `_staff()` only blocking Guest, none).
+- [x] **A007** Bare `ignore_permissions=True`. (S) Add the required comment and a test to each of the 17 that lack one (e.g. `industry_presets.py`, `ical.py`, `metering.py`), or remove the flag.
+- [x] **A008** Patch convention. (S) Keep `patches.txt` ready (header and one example comment), document in `DEV.md`; make `after_migrate` cheaper by skipping steps that are already applied.
 
 Phase 2: extend native (each task: bench-check the native feature on v15 and v16, extend with custom fields and hooks, delete ours with its code and tests, add a one-line reason to `DECISIONS.md` for anything kept)
 - [ ] **A009** Webhook: extend the Frappe Webhook (custom fields plus hooks for signing, retries and the delivery log); drop Rental Webhook and Rental Webhook Delivery if the extension covers them.

@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import customer_documents as svc
 
 
@@ -14,6 +15,7 @@ def _signed_in() -> None:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def mine() -> list[dict]:
+	require_signed_in()
 	_signed_in()
 	return svc.listing()
 
@@ -21,6 +23,7 @@ def mine() -> list[dict]:
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=10, seconds=60)
 def upload_document(document_type: str, file_data: str, expires_on: str | None = None) -> dict:
+	require_signed_in()
 	_signed_in()
 	return svc.upload(document_type, file_data, expires_on)
 

@@ -1,6 +1,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import out_of_service, unit_assign, unit_expiry, unit_lifecycle
 from frappe_rental.services import unit as unit_service
 
@@ -77,4 +78,5 @@ def depreciation(unit: str, on: str | None = None) -> dict:
 @frappe.whitelist(methods=["POST"])
 def sell_unit(unit: str, price: float, on: str | None = None) -> dict:
 	"""Staff: record the sale of a unit and retire it; returns the gain or loss (F222)."""
+	require_staff()
 	return unit_lifecycle.sell(unit, float(price), on)

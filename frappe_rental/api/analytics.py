@@ -3,6 +3,7 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_staff
 from frappe_rental.services import analytics, contract_profit, maintenance_costs
 
 
@@ -112,6 +113,7 @@ def unit_cost_of_ownership(unit: str, company: str | None = None) -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def maintenance_cost(from_date: str, to_date: str, unit: str | None = None) -> dict:
 	"""Cost of finished maintenance work by unit and by month (F220)."""
+	require_staff()
 	return {
 		"by_unit": maintenance_costs.by_unit(from_date, to_date),
 		"by_month": maintenance_costs.by_month(from_date, to_date, unit),

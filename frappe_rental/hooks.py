@@ -7,7 +7,8 @@ app_license = "gpl-3.0"
 required_apps = ["erpnext"]
 
 after_install = "frappe_rental.install.after_install"
-after_migrate = ["frappe_rental.install.after_install"]
+before_uninstall = "frappe_rental.services.uninstall.before_uninstall"
+after_migrate = ["frappe_rental.install.after_migrate"]
 
 doc_events = {
 	**{

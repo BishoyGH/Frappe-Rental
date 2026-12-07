@@ -4,6 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in, require_staff
 from frappe_rental.services import contract_insights, esign
 from frappe_rental.services.idempotency import idempotent
 
@@ -102,6 +103,7 @@ def complete_visit(name: str, visit: str, notes: str | None = None) -> dict:
 def listing(
 	status: str | None = None, search: str | None = None, start: int = 0, page_length: int = 20
 ) -> dict:
+	require_staff()
 	from frappe_rental.services import contract_views
 
 	return contract_views.listing(status or None, search or None, start, page_length)
@@ -109,6 +111,7 @@ def listing(
 
 @frappe.whitelist(methods=["GET", "POST"])
 def detail(name: str) -> dict:
+	require_staff()
 	from frappe_rental.services import contract_views
 
 	return contract_views.detail(name)
@@ -153,6 +156,7 @@ def _signed_in() -> None:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def my_contracts() -> dict:
+	require_signed_in()
 	from frappe_rental.services import contract_views
 
 	_signed_in()
@@ -161,6 +165,7 @@ def my_contracts() -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def my_contract(name: str) -> dict:
+	require_signed_in()
 	from frappe_rental.services import contract_views
 
 	_signed_in()
@@ -170,6 +175,7 @@ def my_contract(name: str) -> dict:
 @frappe.whitelist(methods=["POST"])
 def my_request_renewal(name: str, term_months: int | None = None, note: str | None = None) -> dict:
 	"""A customer asks to renew one of their running contracts (F331). Staff approve in the review queue."""
+	require_signed_in()
 	from frappe_rental.services import contract_views, renewal_requests
 
 	_signed_in()

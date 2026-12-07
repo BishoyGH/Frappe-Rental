@@ -3,12 +3,12 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_perm
 from frappe_rental.services import approvals
 
 
 def _staff(perm: str = "read") -> None:
-	if not frappe.has_permission(approvals.DOCTYPE, perm):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_perm(approvals.DOCTYPE, perm)
 
 
 @frappe.whitelist(methods=["POST"])

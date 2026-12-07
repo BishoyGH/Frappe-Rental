@@ -1,16 +1,15 @@
 """My bookings portal endpoints (T37). Signed-in customers only; ownership is checked in ``services.portal``."""
 
 import frappe
-from frappe import _
 from frappe.rate_limiter import rate_limit
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import addons, contract_views, portal
 from frappe_rental.services.idempotency import idempotent
 
 
 def _signed_in() -> None:
-	if frappe.session.user == "Guest":
-		frappe.throw(_("Log in to see your bookings"), frappe.PermissionError)
+	require_signed_in()
 
 
 @frappe.whitelist(methods=["GET", "POST"])

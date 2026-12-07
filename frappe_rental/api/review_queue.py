@@ -1,14 +1,13 @@
 """Review queue API (F334): everything waiting on a manager, with bulk approve and bulk edit."""
 
 import frappe
-from frappe import _
 
+from frappe_rental.permissions import require_perm
 from frappe_rental.services import renewal_requests, review_queue
 
 
 def _staff() -> None:
-	if not frappe.has_permission("Rental Contract", "read"):
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_perm("Rental Contract", "read")
 
 
 @frappe.whitelist(methods=["GET", "POST"])

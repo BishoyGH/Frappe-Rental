@@ -3,12 +3,12 @@
 import frappe
 from frappe import _
 
+from frappe_rental.permissions import require_signed_in
 from frappe_rental.services import user_prefs
 
 
 def _staff() -> None:
-	if frappe.session.user == "Guest":
-		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	require_signed_in()
 
 
 @frappe.whitelist(methods=["GET", "POST"])
