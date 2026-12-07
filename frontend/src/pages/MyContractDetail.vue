@@ -68,6 +68,15 @@
         <p v-if="c.meters.reading_frequency" class="mt-1 text-sm text-ink-gray-5">{{ __('Please send a reading') }} {{ __(c.meters.reading_frequency).toLowerCase() }}.</p>
       </section>
 
+      <section v-if="c.incidents && c.incidents.length" class="mb-4" data-testid="mc-incidents">
+        <h2 class="mb-2 font-semibold">{{ __('Security incidents') }}</h2>
+        <div v-for="(i, n) in c.incidents" :key="n" class="border-b py-1.5" data-testid="mc-incident">
+          <span class="font-medium">{{ i.post_name }}</span> · {{ __(i.severity) }} · {{ fmtDate(i.occurred_at, true) }}
+          <p class="text-ink-gray-7">{{ i.description }}</p>
+          <a v-if="i.photo" :href="i.photo" target="_blank" class="text-sm text-ink-blue-3 hover:underline">{{ __('Photo') }}</a>
+        </div>
+      </section>
+
       <section v-if="c.can_request_service || c.visits.length" class="mb-4" data-testid="mc-visits">
         <h2 class="mb-2 font-semibold">{{ __('Visits and service') }}</h2>
         <div v-for="(v, i) in c.visits" :key="i" class="flex items-center justify-between border-b py-1.5">

@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 test('alert rules show the defaults and save a new rule', async ({ page }) => {
   await page.goto('/rental/settings')
   await expect(page.getByTestId('st-rules')).toBeVisible()
-  expect(await page.getByTestId('st-rule').count()).toBeGreaterThan(0)
+  await expect(page.getByTestId('st-rule').first()).toBeVisible()
   await page.getByTestId('st-add').click()
   await page.getByTestId('st-save').click()
   await expect(page.getByTestId('st-message')).toBeVisible()

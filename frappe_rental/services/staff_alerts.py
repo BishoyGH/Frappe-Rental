@@ -21,6 +21,9 @@ ALERT_EVENTS = (
 	"issue_reported",
 	"meter_near_limit",
 	"meter_reading_missed",
+	"guard_licence_expiring",
+	"guard_absent",
+	"incident_reported",
 )
 
 REFERENCES = (
@@ -50,6 +53,11 @@ DEFAULT_RULES = (
 	("meter_near_limit", "Rental Manager"),
 	("meter_reading_missed", "Rental Manager"),
 	("meter_reading_missed", "Rental Agent"),
+	("guard_licence_expiring", "Rental Manager"),
+	("guard_absent", "Rental Manager"),
+	("guard_absent", "Rental Agent"),
+	("incident_reported", "Rental Manager"),
+	("incident_reported", "Rental Agent"),
 )
 
 
@@ -66,6 +74,9 @@ def subject(event: str, log) -> str:
 		"issue_reported": _("Issue reported by a customer: {0}"),
 		"meter_near_limit": _("Contract {0} is near its meter allowance"),
 		"meter_reading_missed": _("Meter reading overdue on contract {0}"),
+		"guard_licence_expiring": _("Guard certificate expiring: {0}"),
+		"guard_absent": _("Guard did not check in: shift {0}"),
+		"incident_reported": _("Security incident reported: {0}"),
 	}[event].format(ref)
 
 

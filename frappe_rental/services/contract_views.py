@@ -9,7 +9,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from frappe_rental.services import checkout, esign, meter_periods, timesheets
+from frappe_rental.services import checkout, esign, guarding, meter_periods, timesheets
 
 LIST_FIELDS = [
 	"name",
@@ -247,6 +247,7 @@ def my_detail(name: str) -> dict:
 		meters = meter_periods.portal_view(doc.name)
 	return {
 		"meters": meters,
+		"incidents": guarding.client_incidents(doc.customer, doc.name),
 		"hours": hours,
 		"hour_pools": pools,
 		"name": doc.name,
