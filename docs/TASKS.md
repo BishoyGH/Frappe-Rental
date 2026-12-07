@@ -447,7 +447,7 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F283** Security equipment issue. (S) Radios, uniforms, torches issued to guards and returned, through handovers. Done: `Rental Guard Equipment` (issue, return with condition, serial number checked, a guard with equipment cannot be set to Left). Deferred: issue through the handover screen (a separate list under each guard instead).
 
-- [ ] **F284** Security reports and dashboard. (M) See section E.
+- [x] **F284** Security reports and dashboard. (M) See section E. Done: Security guarding pack in `services/report_packs.py`: coverage against required, absences and replacements, overtime, licence expiry, billed against shifts worked, incidents; cards: places filled today, licences expiring, open incidents, absent today. Page Business reports. Deferred: payroll hours (no payroll data here; shifts worked stand in).
 
 - [x] **F285** Cleaning preset and terms. (S) Titles above, service types, per-language names. Done: three presets in Services (Recurring Site Cleaning, Deep Cleaning Service, Post-Construction Cleaning) with Arabic names and clauses (schedule and supplies, quality and complaints). Titles are market terms.
 
@@ -461,17 +461,17 @@ Source: the approved proposal list; numbers are stable IDs (F001 to F250). ⭐ =
 
 - [x] **F290** Billing per site, per square metre or per hour. (M) Rate types, extra visits and deep-clean one-offs. Done: per site (monthly rate), per square metre, per hour; extra visits and deep cleans at their own rate; a finished month is billed once per site as one Billable Event (`Rental Cleaning Billing`), margin before wages in the preview. Screen: `cleaning-billing-f290`.
 
-- [ ] **F291** Report pack engine (after F263, which adds preset uninstall and update). (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user.
+- [x] **F291** Report pack engine (after F263, which adds preset uninstall and update). (L) Preset declares its reports and dashboard tab; install enables, uninstall hides; permission per report; saved filters per user. Done: `services/report_packs.py` registry (report and card decorators, columns, DocType per report for the read check), packs switch on from installed presets (`industry` key and archetype) or data (posts, cleaning sites, meters), uninstall hides; saved period per user (fixed dates or last N days, user defaults); CSV export; API `api/report_packs.py`; page Business reports (`NicheReportsPage.vue`, route `/rental/business-reports`).
 
-- [ ] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A.
+- [x] **F292** Packs for guarding, cleaning and machines. (M) Built as part of B, C, A. Done: guarding (F284), cleaning (visits against planned, quality by site, supplies cost, margin per site; cards today, missed, low scores, active sites) and machines (usage against allowance, over-use to bill, readings due, use per machine, utilisation of metered machines; cards near limit, readings due, over-use, active meters).
 
-- [ ] **F293** Packs for the biggest existing niches. (L) Vehicles, equipment, halls and events, housing and stays, tools; about 5 reports and 4 KPI cards each.
+- [x] **F293** Packs for the biggest existing niches. (L) Vehicles, equipment, halls and events, housing and stays, tools; about 5 reports and 4 KPI cards each. Done: vehicles, equipment and tools, halls and events, housing and stays (5 to 7 reports and 5 cards each, limited to the pack's types): utilisation, revenue, receivables, overdue, top customers, coming bookings, plus expiries and damage cost for vehicles and equipment. Tools are part of the equipment pack.
 
-- [ ] **F294** Pack for each remaining preset group. (L) Generic pack by archetype so every installed preset has at least utilisation, revenue, overdue and customer reports.
+- [x] **F294** Pack for each remaining preset group. (L) Generic pack by archetype so every installed preset has at least utilisation, revenue, overdue and customer reports. Done: every archetype maps to a pack (services and subscriptions included), so every installed preset has utilisation, revenue, overdue and customer reports; the Whole business pack is always on.
 
-- [ ] **F295** Arabic strings and icons for the packs (S) through F261 and F264.
+- [x] **F295** Arabic strings and icons for the packs (S) through F261 and F264. Done: Arabic for every pack, report, column and card label in `ar.csv`; each pack has an icon.
 
-- [ ] **F296** Screens and e2e spec per group (S).
+- [x] **F296** Screens and e2e spec per group (S). Done: `e2e/quality-reports.spec.js` (packs, cards, a report, saved period, CSV) and `e2e/quality-machines.spec.js` (Machines page, contract Renewal tab, from the printer batch). Screens `reports-core-f291`, `reports-guarding-f284`, `reports-cleaning-f292`, `reports-machines-f292`.
 
 ## Machines and pricing batch (F297 to F305, 2026-12-07)
 

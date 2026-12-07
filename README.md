@@ -68,6 +68,7 @@ ERPNext must be installed on the site first. To create dev benches see `docs/DEV
 
 ### Reports and analytics
 - Availability, occupancy, utilisation, revenue and overdue reports; report builder; scheduled reports by email.
+- Business reports: ready-made report packs and dashboard cards per kind of business (security guarding, cleaning, machines and printers, vehicles, equipment and tools, halls and events, housing and stays, services), switched on by the industries you install, with a saved period per user and CSV export.
 - Forecast, RevPAR and ADR, cohorts, channels, cancellations, damage cost, heatmap, price vs demand, margin, deposit ageing, tax summary, funnel.
 
 ### Notifications and integrations
