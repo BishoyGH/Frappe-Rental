@@ -18,3 +18,5 @@ e2e/screens/
 .devcontainer/.env
 storybook-static/
 e2e/walkthrough/
+build/
+docs/handouts/_build/

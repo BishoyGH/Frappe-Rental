@@ -493,10 +493,10 @@ Printer and copier rental plus invoicing choices that apply to every rental and 
 
 PDF tutorial handouts, docs-only and tooling-only (no app code). Decisions (Bishoy, 2026-12-07): Midnight theme (dark slate with sky blue); every handout has 30 or more pages for a deep dive; demo company data with worked examples; four levels, Beginner (no ERP background) to Expert; niche handouts for copier rental, security companies and churches (church presets already exist in `docs/EGYPT_PRESETS.md`, so no new preset). Design: see `docs/HANDOUTS.md`.
 
-- [ ] **F306** Handout build tool. (M) `docs/handouts/` source (HTML template, Midnight theme tokens, sections as files) and `scripts/build_handouts.js` using the pre-installed Playwright to make PDFs; theme tokens in one file so more themes can be added later. Fix the flat page headings (gradient text) and add page numbers, contents page and glossary page.
-- [ ] **F307** Screenshot script. (M) Takes the screens each handout needs from the live app with demo data, so figures never go stale; a manifest lists figure id, route and caption.
-- [ ] **F308** Demo company data. (S) One seeded demo company per niche (Nile Shield Security, a copier dealer, a church community) with the names used in the handouts.
-- [ ] **F309** Level 1 Beginner handout, 30+ pages. (L) Words, logging in, tour, first rental item, first booking, first payment, getting help; one task per page.
+- [x] **F306** Handout build tool. (M) `docs/handouts/` source (HTML template, Midnight theme tokens, sections as files) and `scripts/build_handouts.js` using the pre-installed Playwright to make PDFs; theme tokens in one file so more themes can be added later. Fix the flat page headings (gradient text) and add page numbers, contents page and glossary page.
+- [x] **F307** Screenshot script. (M) Takes the screens each handout needs from the live app with demo data, so figures never go stale; a manifest lists figure id, route and caption.
+- [x] **F308** Demo company data. (S) One seeded demo company per niche (Nile Shield Security, a copier dealer, a church community) with the names used in the handouts.
+- [ ] **F309 (draft built, awaiting Bishoy review, F319)** Level 1 Beginner handout, 30+ pages. (L) Words, logging in, tour, first rental item, first booking, first payment, getting help; one task per page.
 - [ ] **F310** Level 2 Everyday handout, 30+ pages. (L) Calendar, bookings, handovers, deposits, invoices, reports, customer portal.
 - [ ] **F311** Level 3 Power handout, 30+ pages. (L) Settings, presets, alert rules, approvals, timesheets, pricing rules, import.
 - [ ] **F312** Level 4 Expert handout, 30+ pages. (L) Contracts and billing rules, invoice layouts, accounting, API, roles and permissions, backups, upgrades.

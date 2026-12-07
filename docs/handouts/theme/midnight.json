@@ -1,0 +1,31 @@
+{
+  "name": "Midnight",
+  "note": "The only theme for now. To add one, copy this file, change the values and pass --theme <name> to scripts/build_handouts.js.",
+  "color": {
+    "paper": "#ffffff",
+    "tint": "#f1f5f9",
+    "line": "#e2e8f0",
+    "ink": "#0f172a",
+    "slate": "#334155",
+    "muted": "#64748b",
+    "sky": "#0ea5e9",
+    "skyLight": "#38bdf8",
+    "skyTint": "#e0f2fe",
+    "night": "#0b1220",
+    "deep": "#1e3a5f",
+    "good": "#047857",
+    "goodTint": "#d1fae5",
+    "warn": "#b45309",
+    "warnTint": "#fef3c7",
+    "bad": "#b91c1c"
+  },
+  "gradient": {
+    "cover": "linear-gradient(135deg, #0b1220 0%, #0f172a 38%, #1e3a5f 72%, #0ea5e9 130%)",
+    "band": "linear-gradient(100deg, #0f172a 0%, #1e3a5f 55%, #0ea5e9 160%)",
+    "accent": "linear-gradient(135deg, #0ea5e9, #38bdf8)"
+  },
+  "font": {
+    "latin": "'Inter', 'Cairo', sans-serif",
+    "arabic": "'Cairo', 'Inter', sans-serif"
+  }
+}
