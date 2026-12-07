@@ -328,7 +328,7 @@ def make_invoice_payment(sales_invoice: str, amount, paid_to: str, reference: st
 	pe.paid_to_account_currency = frappe.get_cached_value("Account", paid_to, "account_currency")
 	pe.reference_no = reference
 	pe.reference_date = frappe.utils.nowdate()
-	pe.flags.ignore_permissions = True  # posted by the verified payment provider webhook
+	pe.flags.ignore_permissions = True  # posted by a cashier who already passed the permission check
 	pe.insert()
 	pe.submit()
 	return pe.name

@@ -45,7 +45,7 @@ Module `Rental`. Submittable docs use Frappe Workflow where noted.
 
 **Rental Deposit Rule** (percent or fixed; refundable; held in a liability account).
 
-**Rental Settings** (single): default accounts (deposit liability, rental income), default price list, grace period for late return, late fee rate, hold expiry minutes (default 15), auto-invoice toggle, portal toggles, payment gateway, timezone.
+**Rental Settings** (single): default accounts (deposit liability, rental income), default price list, grace period for late return, late fee rate, hold expiry minutes (default 15), auto-invoice toggle, portal toggles, timezone.
 
 ### 3.2 Transactions
 **Rental Quotation** (optional; becomes Booking; can link ERPNext Quotation).
@@ -123,7 +123,7 @@ Base: `/api/method/frappe_rental.api.<module>.<fn>`; standard `/api/resource/Ren
 - `POST booking.create_hold`, `booking.confirm`, `booking.modify`, `booking.cancel` (`preview=1` for refund calculation)
 - `POST booking.checkout`, `booking.checkin`
 - `GET booking.get`, `booking.list_mine`
-- `POST payment.create_request`; webhook `payment.gateway_callback`
+- `POST payment.create_request`
 - `GET contract.get`, `POST contract.sign`
 - Outbound events via Frappe Webhook doctype: `booking.confirmed`, `booking.cancelled`, `handover.completed`.
 - Idempotency key on create calls; rate limiting on public endpoints (`frappe.rate_limiter`).

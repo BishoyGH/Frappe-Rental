@@ -110,7 +110,7 @@
       <p v-if="state.hold_expires_on" class="text-sm text-ink-gray-5">{{ __('We hold this booking until {0}.', [fmtDate(state.hold_expires_on, true)]) }}</p>
       <template v-if="state.needs_deposit">
         <p>{{ __('A deposit of {0} confirms this booking.', [fmtMoney(state.deposit_required)]) }}</p>
-        <Button variant="solid" :label="__('Pay deposit')" :loading="busy" data-testid="book-pay" @click="pay" />
+        <p class="text-ink-gray-6">{{ __('Our staff will take the deposit and confirm your booking.') }}</p>
       </template>
       <Button v-else variant="solid" :label="__('Confirm booking')" :loading="busy" data-testid="book-confirm" @click="confirm" />
     </section>
@@ -222,13 +222,6 @@ const startBooking = () =>
 
 const signContract = () => run(async () => afterState(await api('checkout.sign', { name: state.value.name, signer_name: form.signer, signature: form.signer })))
 const confirm = () => run(async () => afterState(await api('checkout.finish', { name: state.value.name })))
-const pay = () =>
-  run(async () => {
-    const out = await api('checkout.pay', { name: state.value.name })
-    if (out.payment_url) window.location.href = out.payment_url
-    else afterState(out)
-  })
-
 const Summary = defineComponent({
   props: { state: { type: Object, required: true } },
   setup(props) {
@@ -247,14 +240,7 @@ onMounted(() => {
   else if (route.query.booking) resume(route.query.booking)
 })
 
-// Back from the payment page: the provider's webhook may land a moment after the redirect.
 async function resume(name) {
-  if (route.query.cancelled) error.value = __('Payment was cancelled. You can try again.')
-  for (let i = 0; i < (route.query.paid ? 10 : 1); i++) {
-    await run(async () => afterState(await api('checkout.summary', { name })))
-    if (!state.value.needs_deposit) return
-    await new Promise((r) => setTimeout(r, 1500))
-  }
-  if (route.query.paid) error.value = __('We have not received the payment confirmation yet. Refresh in a minute.')
+  await run(async () => afterState(await api('checkout.summary', { name })))
 }
 </script>

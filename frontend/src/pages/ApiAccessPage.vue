@@ -69,7 +69,7 @@
     </p>
 
     <h2 class="mb-1 text-base font-semibold">{{ __('Secrets and keys by age') }}</h2>
-    <p class="mb-2 max-w-3xl text-ink-gray-6">{{ __('Change secrets from time to time. A red row is older than the limit in Rental Settings. For a payment gateway key: make a new key in the gateway, paste it into Rental Settings, and the change is recorded here.') }}</p>
+    <p class="mb-2 max-w-3xl text-ink-gray-6">{{ __('Change secrets from time to time. A red row is older than the limit in Rental Settings. For a key kept in Rental Settings: make the new key where it was issued, paste it into Rental Settings, and the change is recorded here.') }}</p>
     <table v-if="secrets.length" class="w-full max-w-4xl border-collapse" data-testid="api-secrets">
       <thead><tr><th v-for="h in ['Kind', 'Name', 'Last changed', 'Age (days)', '']" :key="h" :class="th">{{ __(h) }}</th></tr></thead>
       <tbody>

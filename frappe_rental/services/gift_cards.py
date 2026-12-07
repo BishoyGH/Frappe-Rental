@@ -1,8 +1,7 @@
 """Gift cards and vouchers (F028).
 
-Staff issue a card (or the shop does once a gateway is wired) with an amount and an optional expiry. The holder
+Staff issue a card with an amount and an optional expiry. The holder
 redeems the code once: the full value moves to their credit balance (F043), which is then used on bookings.
-Selling cards on the website needs a payment provider and is not part of this module.
 """
 
 import secrets

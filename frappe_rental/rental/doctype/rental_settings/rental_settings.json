@@ -27,14 +27,6 @@
   "payments_section",
   "price_rounding",
   "refund_approval_threshold",
-  "card_surcharge_percent",
-  "payment_provider",
-  "payment_account",
-  "column_break_payments",
-  "stripe_secret_key",
-  "stripe_webhook_secret",
-  "tap_secret_key",
-  "tap_webhook_secret",
   "alerts_section",
   "daily_digest",
   "escalate_after_hours",
@@ -42,15 +34,6 @@
   "webhooks_section",
   "chat_webhook_url",
   "chat_webhook_events",
-  "whatsapp_section",
-  "whatsapp_provider",
-  "whatsapp_phone_number_id",
-  "whatsapp_token",
-  "whatsapp_templates",
-  "outbound_section",
-  "quiet_hours_start",
-  "quiet_hours_end",
-  "outbound_limit_per_hour",
   "credit_section",
   "auto_apply_credit",
   "loyalty_section",
@@ -126,7 +109,7 @@
    "fieldtype": "Int",
    "label": "Remind to rotate secrets after (days)",
    "default": "180",
-   "description": "Staff are reminded when a gateway key or API key is older than this. 0 turns the reminder off."
+   "description": "Staff are reminded when a stored key or API key is older than this. 0 turns the reminder off."
   },
   {
    "fieldname": "general_section",
@@ -261,60 +244,10 @@
    "description": "Rounds each booking line's price after discounts."
   },
   {
-   "fieldname": "card_surcharge_percent",
-   "fieldtype": "Percent",
-   "label": "Card payment surcharge",
-   "description": "Added to online card payments. Leave empty for no surcharge."
-  },
-  {
    "fieldname": "refund_approval_threshold",
    "fieldtype": "Currency",
    "label": "Refund approval threshold",
    "description": "Refunds above this amount need a Rental Manager or Rental Admin. Leave empty for no limit."
-  },
-  {
-   "fieldname": "payment_provider",
-   "fieldtype": "Select",
-   "label": "Payment provider",
-   "options": "\nStripe\nTap",
-   "description": "Customers pay deposits and balances online through this provider."
-  },
-  {
-   "fieldname": "payment_account",
-   "fieldtype": "Link",
-   "label": "Payment clearing account",
-   "options": "Account",
-   "description": "Bank or clearing account the provider settles into."
-  },
-  {
-   "fieldname": "column_break_payments",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "stripe_secret_key",
-   "fieldtype": "Password",
-   "label": "Stripe secret key",
-   "depends_on": "eval:doc.payment_provider=='Stripe'"
-  },
-  {
-   "fieldname": "stripe_webhook_secret",
-   "fieldtype": "Password",
-   "label": "Stripe webhook signing secret",
-   "depends_on": "eval:doc.payment_provider=='Stripe'",
-   "description": "Point a Stripe webhook at /api/method/frappe_rental.api.payment.stripe_webhook for checkout.session.completed, checkout.session.expired and checkout.session.async_payment_failed."
-  },
-  {
-   "fieldname": "tap_secret_key",
-   "fieldtype": "Password",
-   "label": "Tap secret key",
-   "depends_on": "eval:doc.payment_provider=='Tap'"
-  },
-  {
-   "fieldname": "tap_webhook_secret",
-   "fieldtype": "Password",
-   "label": "Tap webhook secret",
-   "depends_on": "eval:doc.payment_provider=='Tap'",
-   "description": "Point Tap's webhook at /api/method/frappe_rental.api.payment.tap_webhook."
   },
   {
    "fieldname": "alerts_section",
@@ -350,60 +283,6 @@
    "fieldtype": "Small Text",
    "label": "Events",
    "description": "Event names separated by commas or new lines. Empty means the staff alert events."
-  },
-  {
-   "fieldname": "whatsapp_section",
-   "fieldtype": "Section Break",
-   "label": "WhatsApp"
-  },
-  {
-   "fieldname": "whatsapp_provider",
-   "fieldtype": "Select",
-   "label": "WhatsApp provider",
-   "options": "\nCloud API",
-   "description": "Messages go only to customers who agreed to WhatsApp messages."
-  },
-  {
-   "fieldname": "whatsapp_phone_number_id",
-   "fieldtype": "Data",
-   "label": "Phone number ID",
-   "depends_on": "eval:doc.whatsapp_provider"
-  },
-  {
-   "fieldname": "whatsapp_token",
-   "fieldtype": "Password",
-   "label": "Access token",
-   "depends_on": "eval:doc.whatsapp_provider"
-  },
-  {
-   "fieldname": "whatsapp_templates",
-   "fieldtype": "Small Text",
-   "label": "Templates",
-   "depends_on": "eval:doc.whatsapp_provider",
-   "description": "One per line: event=template_name or event=template_name:language (default en). Each template takes the customer name and the reference as its two variables."
-  },
-  {
-   "fieldname": "outbound_section",
-   "fieldtype": "Section Break",
-   "label": "Outbound message limits"
-  },
-  {
-   "fieldname": "quiet_hours_start",
-   "fieldtype": "Time",
-   "label": "Quiet hours start",
-   "description": "Customer messages (WhatsApp) wait until quiet hours end. Leave both empty to send any time."
-  },
-  {
-   "fieldname": "quiet_hours_end",
-   "fieldtype": "Time",
-   "label": "Quiet hours end"
-  },
-  {
-   "fieldname": "outbound_limit_per_hour",
-   "fieldtype": "Int",
-   "label": "Messages per customer per hour",
-   "default": "0",
-   "description": "Extra messages wait for the next hour. 0 means no limit."
   },
   {
    "fieldname": "escalate_after_hours",

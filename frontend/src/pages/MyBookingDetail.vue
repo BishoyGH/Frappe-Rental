@@ -20,7 +20,6 @@
 
       <section v-if="b.needs_deposit" class="mt-4" data-testid="mb-deposit">
         <p>{{ __('A deposit of {0} is due.', [money(b.deposit_required - b.deposit_paid)]) }}</p>
-        <Button class="mt-2" variant="solid" :label="__('Pay deposit')" :loading="busy" data-testid="mb-pay-deposit" @click="pay('Deposit')" />
       </section>
 
       <section v-if="b.invoices.length" class="mt-4">
@@ -30,7 +29,7 @@
           <span class="flex items-center gap-3">
             <span>{{ money(i.grand_total) }}</span>
             <Badge v-if="i.paid" :label="__('Paid')" theme="green" />
-            <Button v-else size="sm" variant="solid" :label="__('Pay {0}', [money(i.outstanding_amount)])" :loading="busy" :data-testid="`mb-pay-${i.name}`" @click="pay('Balance', i.name)" />
+            <span v-else class="text-ink-gray-6">{{ __('Due {0}', [money(i.outstanding_amount)]) }}</span>
           </span>
         </div>
       </section>
@@ -229,15 +228,7 @@ const sendReview = () =>
     await api('review.submit_review', { booking: props.name, rating: rating.value, title: reviewTitle.value || undefined, comment: reviewText.value || undefined })
     await load()
   }, __('Thank you for your review'))
-const pay = (purpose, invoice) =>
-  run(async () => {
-    const out = await api('checkout.pay', { name: props.name, purpose, ...(invoice ? { invoice } : {}) })
-    window.location.href = out.payment_url
-  })
-
 onMounted(async () => {
-  if (route.query.cancelled) error.value = __('Payment was cancelled. You can try again.')
   await load()
-  if (route.query.paid && !error.value) message.value = __('Thank you. We will confirm your payment shortly.')
 })
 </script>

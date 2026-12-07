@@ -1,10 +1,10 @@
 """Secrets rotation helper (F178): when was each stored secret last changed, and what is due.
 
-Every Password field of Rental Settings (payment gateway keys and webhook signing secrets), every webhook secret
+Every Password field of Rental Settings (keys and signing secrets), every webhook secret
 and every API key is a secret with an age. Saving Rental Settings with a new value in a Password field records
 a rotation (Rental Secret Rotation: who, when). ``status`` lists them with their age; one that is older than
 Rental Settings ``secret_max_age_days`` (0 turns this off) is due, and the daily ``remind`` job tells every
-Rental Admin once a week. Rotating a gateway key itself happens in the gateway's dashboard: paste the new key
+Rental Admin once a week. A key issued elsewhere is rotated there: paste the new key
 into Rental Settings and the rotation is recorded. For secrets this app owns the helper generates the
 replacement: ``rotate_webhook_secret`` and ``api_keys.rotate``.
 
@@ -73,7 +73,7 @@ def settings_on_update(doc, method=None) -> None:
 
 
 def mark_rotated(field: str, note: str | None = None) -> dict:
-	"""For a key changed somewhere else (for example the gateway dashboard shows a new key at once)."""
+	"""For a key changed somewhere else (for example the issuer's dashboard shows a new key at once)."""
 	api_keys.check_permission()
 	if field not in {f["fieldname"] for f in _fields()}:
 		frappe.throw(_("Unknown secret"))

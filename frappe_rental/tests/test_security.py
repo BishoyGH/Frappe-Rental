@@ -17,8 +17,6 @@ GUEST_METHODS = {
 	"contract.verify_signed",
 	"quote.respond_by_token",
 	"public.calendar",
-	"payment.stripe_webhook",
-	"payment.tap_webhook",
 	"ical.feed",
 	"health.check",
 	"v1.openapi_spec",
