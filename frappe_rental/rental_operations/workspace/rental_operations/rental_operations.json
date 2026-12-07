@@ -1,0 +1,244 @@
+{
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Operations</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Housekeeping Tasks\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Approval Request\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Check In\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Damage Report\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Handover\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Housekeeping Task\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Incident\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Operations\", \"col\": 12}}]",
+ "creation": "2026-12-07 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "tool",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rental Operations",
+ "modified": "2026-12-07 22:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Operations",
+ "name": "Rental Operations",
+ "number_cards": [
+  {
+   "label": "Open Housekeeping Tasks",
+   "number_card_name": "Open Housekeeping Tasks"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Rental Admin"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Rental Agent"
+  },
+  {
+   "role": "Rental Accountant"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 33.0,
+ "shortcuts": [
+  {
+   "label": "Rental Approval Request",
+   "link_to": "Rental Approval Request",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Check In",
+   "link_to": "Rental Check In",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Damage Report",
+   "link_to": "Rental Damage Report",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Handover",
+   "link_to": "Rental Handover",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Housekeeping Task",
+   "link_to": "Rental Housekeeping Task",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Incident",
+   "link_to": "Rental Incident",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rental Operations",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Operations",
+   "link_count": 14,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Approval Request",
+   "link_count": 0,
+   "link_to": "Rental Approval Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Check In",
+   "link_count": 0,
+   "link_to": "Rental Check In",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Damage Report",
+   "link_count": 0,
+   "link_to": "Rental Damage Report",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Handover",
+   "link_count": 0,
+   "link_to": "Rental Handover",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Housekeeping Task",
+   "link_count": 0,
+   "link_to": "Rental Housekeeping Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Incident",
+   "link_count": 0,
+   "link_to": "Rental Incident",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Inspection Template",
+   "link_count": 0,
+   "link_to": "Rental Inspection Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Maintenance Plan",
+   "link_count": 0,
+   "link_to": "Rental Maintenance Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Schedule",
+   "link_count": 0,
+   "link_to": "Rental Schedule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Shift",
+   "link_count": 0,
+   "link_to": "Rental Shift",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Stay Change",
+   "link_count": 0,
+   "link_to": "Rental Stay Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Time Request",
+   "link_count": 0,
+   "link_to": "Rental Time Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Timer",
+   "link_count": 0,
+   "link_to": "Rental Timer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Visit Part",
+   "link_count": 0,
+   "link_to": "Rental Visit Part",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Cleaning</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Planned Cleaning Visits\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cleaning Billing\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cleaning Crew\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cleaning Site\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cleaning Visit\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Cleaning\", \"col\": 12}}]",
+ "creation": "2026-12-07 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "sparkles",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rental Cleaning",
+ "modified": "2026-12-07 22:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Cleaning",
+ "name": "Rental Cleaning",
+ "number_cards": [
+  {
+   "label": "Planned Cleaning Visits",
+   "number_card_name": "Planned Cleaning Visits"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Rental Admin"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Rental Agent"
+  },
+  {
+   "role": "Rental Accountant"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 35.0,
+ "shortcuts": [
+  {
+   "label": "Rental Cleaning Billing",
+   "link_to": "Rental Cleaning Billing",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Cleaning Crew",
+   "link_to": "Rental Cleaning Crew",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Cleaning Site",
+   "link_to": "Rental Cleaning Site",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Cleaning Visit",
+   "link_to": "Rental Cleaning Visit",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rental Cleaning",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Billing",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Billing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Crew",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Crew",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Site",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Site",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cleaning Visit",
+   "link_count": 0,
+   "link_to": "Rental Cleaning Visit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ]
+}

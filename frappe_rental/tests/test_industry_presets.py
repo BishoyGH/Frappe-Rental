@@ -11,7 +11,9 @@ from frappe_rental.rental.presets import industries as data
 from frappe_rental.services import handover
 from frappe_rental.services import industry_presets as svc
 
-TYPE_JSON = Path(frappe.get_app_path("frappe_rental", "rental", "doctype", "rental_type", "rental_type.json"))
+TYPE_JSON = Path(
+	frappe.get_app_path("frappe_rental", "rental_setup", "doctype", "rental_type", "rental_type.json")
+)
 
 
 def _options(fieldname):

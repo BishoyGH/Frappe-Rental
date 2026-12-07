@@ -1,0 +1,532 @@
+{
+ "actions": [],
+ "creation": "2026-11-25 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "general_section",
+  "default_company",
+  "default_price_list",
+  "hold_expiry_minutes",
+  "auto_invoice",
+  "late_return_section",
+  "grace_period_minutes",
+  "no_show_after_hours",
+  "late_fee_rate",
+  "accounts_section",
+  "rental_income_account",
+  "deposit_liability_account",
+  "late_fee_income_account",
+  "damage_recovery_account",
+  "deposit_forfeiture_income_account",
+  "write_off_account",
+  "write_off_limit",
+  "discount_approval_limit",
+  "rented_out_warehouse",
+  "submit_scheduled_invoices",
+  "payments_section",
+  "price_rounding",
+  "refund_approval_threshold",
+  "alerts_section",
+  "daily_digest",
+  "escalate_after_hours",
+  "alert_rules",
+  "webhooks_section",
+  "chat_webhook_url",
+  "chat_webhook_events",
+  "credit_section",
+  "auto_apply_credit",
+  "loyalty_section",
+  "loyalty_enabled",
+  "loyalty_points_per_unit",
+  "loyalty_point_value",
+  "referral_section",
+  "referral_reward",
+  "privacy_section",
+  "id_retention_days",
+  "archive_after_days",
+  "archive_with_invoices",
+  "report_packs_off",
+  "secret_max_age_days",
+  "staff_ip_allowlist",
+  "anomaly_section",
+  "anomaly_discount_pct",
+  "anomaly_refund_factor",
+  "branding_section",
+  "brand_name",
+  "brand_logo",
+  "brand_color",
+  "timesheet_section",
+  "timesheet_approval_required",
+  "unbilled_hours_days",
+  "timesheet_rates",
+  "staffing_section",
+  "handovers_per_staff_per_day",
+  "embed_section",
+  "embed_allowed_origins",
+  "calendar_section",
+  "extra_calendar",
+  "calendar_overrides",
+  "numerals",
+  "line_text_section",
+  "rent_line_template",
+  "overage_line_template"
+ ],
+ "fields": [
+  {
+   "fieldname": "privacy_section",
+   "fieldtype": "Section Break",
+   "label": "Privacy"
+  },
+  {
+   "fieldname": "staff_ip_allowlist",
+   "fieldtype": "Small Text",
+   "label": "Staff IP allow-list",
+   "description": "Addresses or networks (one per line or comma separated, e.g. 203.0.113.0/24) that staff may work from. Empty allows any address. System Managers are never locked out."
+  },
+  {
+   "fieldname": "ip_blocklist",
+   "fieldtype": "Small Text",
+   "label": "Blocked addresses",
+   "description": "Addresses or networks refused on the rental API and public pages (one per line or comma separated). System Managers are never blocked."
+  },
+  {
+   "fieldname": "id_retention_days",
+   "fieldtype": "Int",
+   "label": "Keep ID documents (days after the booking ends)",
+   "default": "0",
+   "description": "A daily job deletes check-in ID images and numbers this many days after the booking ends. 0 keeps them."
+  },
+  {
+   "fieldname": "archive_after_days",
+   "fieldtype": "Int",
+   "label": "Archive finished bookings (days after they end)",
+   "default": "0",
+   "description": "A daily job moves finished bookings with no invoice to the archive table. 0 keeps everything live."
+  },
+  {
+   "fieldname": "secret_max_age_days",
+   "fieldtype": "Int",
+   "label": "Remind to rotate secrets after (days)",
+   "default": "180",
+   "description": "Staff are reminded when a stored key or API key is older than this. 0 turns the reminder off."
+  },
+  {
+   "fieldname": "general_section",
+   "fieldtype": "Section Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_price_list",
+   "fieldtype": "Link",
+   "label": "Default Price List",
+   "options": "Price List"
+  },
+  {
+   "default": "15",
+   "fieldname": "hold_expiry_minutes",
+   "fieldtype": "Int",
+   "label": "Hold Expiry (minutes)"
+  },
+  {
+   "default": "0",
+   "fieldname": "auto_invoice",
+   "fieldtype": "Check",
+   "label": "Auto Invoice"
+  },
+  {
+   "fieldname": "late_return_section",
+   "fieldtype": "Section Break",
+   "label": "Late Return"
+  },
+  {
+   "default": "0",
+   "fieldname": "grace_period_minutes",
+   "fieldtype": "Int",
+   "label": "Grace Period (minutes)"
+  },
+  {
+   "fieldname": "no_show_after_hours",
+   "fieldtype": "Int",
+   "label": "Mark No Show After (hours)",
+   "default": "0",
+   "description": "Confirmed bookings not collected this many hours after their start become No Show and free their units. 0 turns it off."
+  },
+  {
+   "default": "0",
+   "fieldname": "late_fee_rate",
+   "fieldtype": "Percent",
+   "label": "Late Fee Rate (%)"
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Accounts"
+  },
+  {
+   "fieldname": "rental_income_account",
+   "fieldtype": "Link",
+   "label": "Rental Income",
+   "options": "Account"
+  },
+  {
+   "fieldname": "deposit_liability_account",
+   "fieldtype": "Link",
+   "label": "Customer Deposits (Rental)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "late_fee_income_account",
+   "fieldtype": "Link",
+   "label": "Late Fee Income",
+   "options": "Account"
+  },
+  {
+   "fieldname": "damage_recovery_account",
+   "fieldtype": "Link",
+   "label": "Damage Recovery",
+   "options": "Account"
+  },
+  {
+   "fieldname": "deposit_forfeiture_income_account",
+   "fieldtype": "Link",
+   "label": "Deposit Forfeiture Income",
+   "options": "Account"
+  },
+  {
+   "fieldname": "write_off_account",
+   "fieldtype": "Link",
+   "label": "Small Balance Write-off",
+   "options": "Account",
+   "description": "Expense account debited when staff write off a small unpaid balance."
+  },
+  {
+   "fieldname": "write_off_limit",
+   "fieldtype": "Currency",
+   "label": "Write-off Limit",
+   "description": "Largest balance one invoice may be written off with the wizard. 0 turns the wizard off."
+  },
+  {
+   "fieldname": "discount_approval_limit",
+   "fieldtype": "Percent",
+   "label": "Discount approval limit (%)",
+   "description": "A booking discount above this percent needs an approved request from a Rental Manager or Rental Admin. Leave empty for no limit."
+  },
+  {
+   "fieldname": "rented_out_warehouse",
+   "fieldtype": "Link",
+   "label": "Rented Out Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "submit_scheduled_invoices",
+   "fieldtype": "Check",
+   "label": "Submit scheduled invoices",
+   "default": "1",
+   "description": "Off: the daily billing job leaves invoices in draft for review"
+  },
+  {
+   "fieldname": "payments_section",
+   "fieldtype": "Section Break",
+   "label": "Online payments"
+  },
+  {
+   "fieldname": "price_rounding",
+   "fieldtype": "Select",
+   "label": "Price rounding",
+   "options": "\nNearest 1\nNearest 5\nNearest 10\nEnds in .99",
+   "description": "Rounds each booking line's price after discounts."
+  },
+  {
+   "fieldname": "refund_approval_threshold",
+   "fieldtype": "Currency",
+   "label": "Refund approval threshold",
+   "description": "Refunds above this amount need a Rental Manager or Rental Admin. Leave empty for no limit."
+  },
+  {
+   "fieldname": "alerts_section",
+   "fieldtype": "Section Break",
+   "label": "Staff alerts"
+  },
+  {
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Email a daily digest to managers",
+   "description": "Arrivals, departures and overdue returns, sent each morning to Rental Managers."
+  },
+  {
+   "fieldname": "alert_rules",
+   "fieldtype": "Table",
+   "label": "Alert rules",
+   "options": "Rental Alert Rule",
+   "description": "Who is alerted for each event. Empty means the defaults."
+  },
+  {
+   "fieldname": "webhooks_section",
+   "fieldtype": "Section Break",
+   "label": "Chat webhooks"
+  },
+  {
+   "fieldname": "chat_webhook_url",
+   "fieldtype": "Data",
+   "label": "Slack or Teams webhook URL",
+   "description": "An https incoming-webhook URL. Leave empty to turn chat notifications off."
+  },
+  {
+   "fieldname": "chat_webhook_events",
+   "fieldtype": "Small Text",
+   "label": "Events",
+   "description": "Event names separated by commas or new lines. Empty means the staff alert events."
+  },
+  {
+   "fieldname": "escalate_after_hours",
+   "fieldtype": "Int",
+   "label": "Escalate unread alerts after (hours)",
+   "description": "An alert still unread after this many hours is repeated to the Rental Managers. 0 turns it off."
+  },
+  {
+   "fieldname": "credit_section",
+   "fieldtype": "Section Break",
+   "label": "Customer credit"
+  },
+  {
+   "fieldname": "auto_apply_credit",
+   "fieldtype": "Check",
+   "label": "Apply credit to new invoices",
+   "default": "0",
+   "description": "A new rental invoice takes the customer's credit balance off as a discount, up to the invoice total"
+  },
+  {
+   "fieldname": "loyalty_section",
+   "fieldtype": "Section Break",
+   "label": "Loyalty points"
+  },
+  {
+   "fieldname": "loyalty_enabled",
+   "fieldtype": "Check",
+   "label": "Loyalty Enabled",
+   "default": "0",
+   "description": "Customers earn points when a rental is returned"
+  },
+  {
+   "fieldname": "loyalty_points_per_unit",
+   "fieldtype": "Float",
+   "label": "Loyalty Points Per Unit",
+   "default": "1",
+   "depends_on": "loyalty_enabled",
+   "description": "Points earned per 1 of currency spent (booking total)"
+  },
+  {
+   "fieldname": "loyalty_point_value",
+   "fieldtype": "Float",
+   "label": "Loyalty Point Value",
+   "default": "0.01",
+   "depends_on": "loyalty_enabled",
+   "description": "Credit a customer gets per point redeemed"
+  },
+  {
+   "fieldname": "referral_section",
+   "fieldtype": "Section Break",
+   "label": "Referrals"
+  },
+  {
+   "fieldname": "referral_reward",
+   "fieldtype": "Currency",
+   "label": "Referral Reward",
+   "description": "Credit the referrer gets when the friend's first rental is returned. 0 = referrals off"
+  },
+  {
+   "fieldname": "anomaly_section",
+   "fieldtype": "Section Break",
+   "label": "Anomaly alerts"
+  },
+  {
+   "fieldname": "anomaly_discount_pct",
+   "fieldtype": "Percent",
+   "label": "Flag discounts from",
+   "default": "30",
+   "description": "A booking line discounted this much or more raises an anomaly alert. 0 turns it off."
+  },
+  {
+   "fieldname": "anomaly_refund_factor",
+   "fieldtype": "Float",
+   "label": "Flag refunds above (times the average)",
+   "default": "3",
+   "description": "A deposit refund this many times the average refund raises an anomaly alert. 0 turns it off."
+  },
+  {
+   "fieldname": "branding_section",
+   "fieldtype": "Section Break",
+   "label": "Branding"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "description": "Shown in the staff app and on the booking pages instead of the app name."
+  },
+  {
+   "fieldname": "brand_logo",
+   "fieldtype": "Attach Image",
+   "label": "Brand Logo"
+  },
+  {
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Colour",
+   "description": "Main button and link colour of the booking pages, for example #2563eb."
+  },
+  {
+   "fieldname": "timesheet_section",
+   "fieldtype": "Section Break",
+   "label": "Timesheets"
+  },
+  {
+   "fieldname": "timesheet_approval_required",
+   "fieldtype": "Check",
+   "label": "Timesheets need manager approval",
+   "description": "Hours logged on the time entry screen wait for approval before they are submitted and billed."
+  },
+  {
+   "fieldname": "unbilled_hours_days",
+   "fieldtype": "Int",
+   "label": "Flag unbilled hours after (days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "timesheet_rates",
+   "fieldtype": "Table",
+   "label": "Hourly rate rules",
+   "options": "Rental Timesheet Rate",
+   "description": "Most specific row wins: contract, then provider, then rental type, then a row with none of them."
+  },
+  {
+   "fieldname": "staffing_section",
+   "fieldtype": "Section Break",
+   "label": "Staffing"
+  },
+  {
+   "fieldname": "handovers_per_staff_per_day",
+   "fieldtype": "Int",
+   "label": "Handovers one staff member can do per day",
+   "default": "8",
+   "description": "Used by the Staff load page to compare handovers due with staff on duty."
+  },
+  {
+   "fieldname": "embed_section",
+   "fieldtype": "Section Break",
+   "label": "Booking widget"
+  },
+  {
+   "fieldname": "embed_allowed_origins",
+   "fieldtype": "Small Text",
+   "label": "Websites that may embed the booking form",
+   "description": "One address per line, such as https://example.com. Leave empty to allow none. Your web server must not add its own X-Frame-Options header."
+  },
+  {
+   "fieldname": "calendar_section",
+   "fieldtype": "Section Break",
+   "label": "Calendars"
+  },
+  {
+   "fieldname": "extra_calendar",
+   "fieldtype": "Select",
+   "label": "Extra calendar",
+   "options": "\nHijri\nCoptic\nBoth",
+   "description": "Shown after the date in lists, PDFs, emails and the portal. Each person can choose their own in the app."
+  },
+  {
+   "fieldname": "numerals",
+   "fieldtype": "Select",
+   "label": "Digits",
+   "options": "\nWestern\nArabic-Indic",
+   "description": "Leave empty to follow the language: Arabic shows ٠١٢٣, others show 0123. Each person can choose their own in the app."
+  },
+  {
+   "fieldname": "calendar_overrides",
+   "fieldtype": "Small Text",
+   "label": "Calendar overrides",
+   "description": "One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates."
+  },
+  {
+   "fieldname": "line_text_section",
+   "fieldtype": "Section Break",
+   "label": "Invoice line text"
+  },
+  {
+   "fieldname": "rent_line_template",
+   "fieldtype": "Small Text",
+   "label": "Rent line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "overage_line_template",
+   "fieldtype": "Small Text",
+   "label": "Over-use line text",
+   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "archive_with_invoices",
+   "fieldtype": "Check",
+   "label": "Archive bookings that have paid invoices",
+   "default": "0",
+   "description": "Settled invoices and orders stay where they are; their names are kept in the archive row."
+  },
+  {
+   "fieldname": "report_packs_off",
+   "fieldtype": "Small Text",
+   "label": "Report packs turned off",
+   "description": "Keys of report packs to hide (one per line or comma separated), for example guarding or halls. The core pack cannot be turned off."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-06 21:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Setup",
+ "name": "Rental Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

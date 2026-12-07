@@ -1,0 +1,277 @@
+{
+ "charts": [],
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Billing</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Instalments\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Billable Event\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cancellation Policy\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cash Session\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Charge\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Credit Entry\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Deposit\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Billing\", \"col\": 12}}]",
+ "creation": "2026-12-07 00:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "money-coins-1",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Rental Billing",
+ "modified": "2026-12-07 22:40:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Billing",
+ "name": "Rental Billing",
+ "number_cards": [
+  {
+   "label": "Overdue Instalments",
+   "number_card_name": "Overdue Instalments"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Rental Admin"
+  },
+  {
+   "role": "Rental Manager"
+  },
+  {
+   "role": "Rental Agent"
+  },
+  {
+   "role": "Rental Accountant"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 32.0,
+ "shortcuts": [
+  {
+   "label": "Rental Billable Event",
+   "link_to": "Rental Billable Event",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Cancellation Policy",
+   "link_to": "Rental Cancellation Policy",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Cash Session",
+   "link_to": "Rental Cash Session",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Charge",
+   "link_to": "Rental Charge",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Credit Entry",
+   "link_to": "Rental Credit Entry",
+   "type": "DocType"
+  },
+  {
+   "label": "Rental Deposit",
+   "link_to": "Rental Deposit",
+   "type": "DocType"
+  }
+ ],
+ "title": "Rental Billing",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Billing",
+   "link_count": 17,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Billable Event",
+   "link_count": 0,
+   "link_to": "Rental Billable Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cancellation Policy",
+   "link_count": 0,
+   "link_to": "Rental Cancellation Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Cash Session",
+   "link_count": 0,
+   "link_to": "Rental Cash Session",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Charge",
+   "link_count": 0,
+   "link_to": "Rental Charge",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Credit Entry",
+   "link_count": 0,
+   "link_to": "Rental Credit Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Deposit",
+   "link_count": 0,
+   "link_to": "Rental Deposit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Deposit Rule",
+   "link_count": 0,
+   "link_to": "Rental Deposit Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Discount Rule",
+   "link_count": 0,
+   "link_to": "Rental Discount Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Gift Card",
+   "link_count": 0,
+   "link_to": "Rental Gift Card",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Loyalty Entry",
+   "link_count": 0,
+   "link_to": "Rental Loyalty Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Payment Plan",
+   "link_count": 0,
+   "link_to": "Rental Payment Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Price Change",
+   "link_count": 0,
+   "link_to": "Rental Price Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Promo Code",
+   "link_count": 0,
+   "link_to": "Rental Promo Code",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Provider Payout",
+   "link_count": 0,
+   "link_to": "Rental Provider Payout",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Quote",
+   "link_count": 0,
+   "link_to": "Rental Quote",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Referral",
+   "link_count": 0,
+   "link_to": "Rental Referral",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Rental Tax Rule",
+   "link_count": 0,
+   "link_to": "Rental Tax Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ]
+}

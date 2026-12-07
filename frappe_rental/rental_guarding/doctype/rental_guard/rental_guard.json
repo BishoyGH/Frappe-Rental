@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 02:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-07 02:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Guarding",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Rental Guard",
+ "autoname": "format:GRD-{#####}",
+ "track_changes": 1,
+ "title_field": "guard_name",
+ "field_order": [
+  "guard_name",
+  "role_title",
+  "status",
+  "phone",
+  "employee",
+  "rate",
+  "licence_no",
+  "licence_expiry",
+  "training_cert_no",
+  "training_expiry",
+  "medical_expiry",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "guard_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "role_title",
+   "fieldtype": "Select",
+   "label": "Role",
+   "options": "Guard\nShift leader\nSupervisor",
+   "default": "Guard",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nSuspended\nLeft",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone"
+  },
+  {
+   "fieldname": "licence_no",
+   "fieldtype": "Data",
+   "label": "Licence number"
+  },
+  {
+   "fieldname": "licence_expiry",
+   "fieldtype": "Date",
+   "label": "Licence expires",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "training_cert_no",
+   "fieldtype": "Data",
+   "label": "Training certificate number"
+  },
+  {
+   "fieldname": "training_expiry",
+   "fieldtype": "Date",
+   "label": "Training certificate expires"
+  },
+  {
+   "fieldname": "medical_expiry",
+   "fieldtype": "Date",
+   "label": "Medical fitness expires"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "description": "Hours worked are written to this employee's Timesheet."
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Own rate",
+   "description": "Billed in place of the post's rate for this guard's shifts. Empty uses the post's rate."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}

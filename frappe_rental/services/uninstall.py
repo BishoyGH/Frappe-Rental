@@ -10,10 +10,9 @@ import frappe
 from frappe_rental.services import native_perms
 from frappe_rental.services.custom_fields import CUSTOM_FIELDS
 from frappe_rental.services.events import TEMPLATES
+from frappe_rental.services.modules import MODULES
 from frappe_rental.services.print_layouts import DEFAULTS
 from frappe_rental.services.setup import ROLES
-
-WORKSPACE = "Rental"
 
 
 def remove_all() -> dict:
@@ -44,9 +43,12 @@ def remove_all() -> dict:
 		if frappe.db.exists("Notification", name):
 			frappe.delete_doc("Notification", name, force=True, ignore_permissions=True)  # uninstall, no user
 			removed["notifications"] += 1
-	if frappe.db.exists("Workspace", WORKSPACE):
-		frappe.delete_doc("Workspace", WORKSPACE, force=True, ignore_permissions=True)  # uninstall, no user
-		removed["workspaces"] += 1
+	for workspace in MODULES:
+		if frappe.db.exists("Workspace", workspace):
+			frappe.delete_doc(
+				"Workspace", workspace, force=True, ignore_permissions=True
+			)  # uninstall, no user
+			removed["workspaces"] += 1
 	for role in ROLES:
 		if frappe.db.exists("Role", role):
 			frappe.db.delete("Has Role", {"role": role})

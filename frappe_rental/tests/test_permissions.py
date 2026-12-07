@@ -1,6 +1,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
+from frappe_rental.services.modules import MODULES
 from frappe_rental.services.permissions import MATRIX, PERMS
 from frappe_rental.services.setup import ROLES, create_roles
 
@@ -52,5 +53,10 @@ class TestPermissionMatrix(FrappeTestCase):
 		self.assertTrue(frappe.db.exists("Workspace", "Rental"))
 		for card in ("Available Units", "Published Rental Items"):
 			self.assertTrue(frappe.db.exists("Number Card", card))
-		links = {link.link_to for link in frappe.get_doc("Workspace", "Rental").links if link.type == "Link"}
+		links = {
+			link.link_to
+			for name in MODULES
+			for link in frappe.get_doc("Workspace", name).links
+			if link.type == "Link"
+		}
 		self.assertTrue(set(MATRIX) <= links, set(MATRIX) - links)

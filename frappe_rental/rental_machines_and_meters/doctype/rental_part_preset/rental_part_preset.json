@@ -1,0 +1,137 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-07 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Machines and Meters",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Rental Part Preset",
+ "field_order": [
+  "part_name",
+  "part_name_ar",
+  "category",
+  "print_type",
+  "colour_channel",
+  "column_break_1",
+  "brand",
+  "model_name",
+  "item_code",
+  "is_preset"
+ ],
+ "fields": [
+  {
+   "fieldname": "part_name",
+   "fieldtype": "Data",
+   "label": "Part",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "part_name_ar",
+   "fieldtype": "Data",
+   "label": "Part (Arabic)"
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Select",
+   "label": "Category",
+   "options": "Toner\nInk\nDrum\nFuser\nRoller\nBelt\nWaste container\nDeveloper\nMaintenance kit\nOther",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "print_type",
+   "fieldtype": "Select",
+   "label": "For machines",
+   "options": "Both\nMono\nColour",
+   "default": "Both",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "colour_channel",
+   "fieldtype": "Select",
+   "label": "Colour",
+   "options": "\nBlack\nCyan\nMagenta\nYellow"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Link",
+   "label": "Brand",
+   "options": "Rental Brand"
+  },
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "ERPNext Item",
+   "options": "Item",
+   "in_list_view": 1,
+   "description": "The stock Item this part is issued and billed as"
+  },
+  {
+   "fieldname": "is_preset",
+   "fieldtype": "Check",
+   "label": "From the catalogue",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "field:part_name",
+ "naming_rule": "By fieldname"
+}

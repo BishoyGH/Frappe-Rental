@@ -2,9 +2,11 @@
 
 import frappe
 
+from frappe_rental.services.modules import MODULES
+
 
 def rental_tables() -> list[str]:
-	names = frappe.get_all("DocType", filters={"module": "Rental"}, pluck="name")
+	names = frappe.get_all("DocType", filters={"module": ["in", MODULES]}, pluck="name")
 	return [n for n in names if frappe.db.table_exists(n)]
 
 

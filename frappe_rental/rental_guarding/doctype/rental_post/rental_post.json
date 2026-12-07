@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 02:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-12-07 04:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Rental Guarding",
+ "owner": "Administrator",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "Rental Post",
+ "autoname": "format:POST-{#####}",
+ "track_changes": 1,
+ "title_field": "post_name",
+ "field_order": [
+  "post_name",
+  "customer",
+  "contract",
+  "site_label",
+  "status",
+  "shift_hours",
+  "day_headcount",
+  "night_headcount",
+  "address",
+  "equipment",
+  "instructions",
+  "billing_section",
+  "billing_basis",
+  "rate",
+  "night_rate",
+  "night_premium_percent",
+  "holiday_premium_percent",
+  "holiday_list",
+  "overtime_premium_percent",
+  "shortfall_credit_percent"
+ ],
+ "fields": [
+  {
+   "fieldname": "post_name",
+   "fieldtype": "Data",
+   "label": "Post",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contract",
+   "fieldtype": "Link",
+   "label": "Contract",
+   "options": "Rental Contract",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "site_label",
+   "fieldtype": "Data",
+   "label": "Contract site"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nClosed",
+   "default": "Active",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shift_hours",
+   "fieldtype": "Select",
+   "label": "Shift length (hours)",
+   "options": "8\n12",
+   "default": "12"
+  },
+  {
+   "fieldname": "day_headcount",
+   "fieldtype": "Int",
+   "label": "Guards per day shift",
+   "default": "1"
+  },
+  {
+   "fieldname": "night_headcount",
+   "fieldtype": "Int",
+   "label": "Guards per night shift",
+   "default": "1"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Small Text",
+   "label": "Equipment at the post"
+  },
+  {
+   "fieldname": "instructions",
+   "fieldtype": "Small Text",
+   "label": "Post instructions"
+  },
+  {
+   "fieldname": "billing_section",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "billing_basis",
+   "fieldtype": "Select",
+   "label": "Billing basis",
+   "options": "Per shift\nPer hour",
+   "default": "Per shift"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate (day and evening)"
+  },
+  {
+   "fieldname": "night_rate",
+   "fieldtype": "Currency",
+   "label": "Night rate (leave empty to use the premium)"
+  },
+  {
+   "fieldname": "night_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Night premium %"
+  },
+  {
+   "fieldname": "holiday_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Holiday premium %"
+  },
+  {
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday list",
+   "options": "Holiday List"
+  },
+  {
+   "fieldname": "overtime_premium_percent",
+   "fieldtype": "Percent",
+   "label": "Overtime premium % (hours above 48 a week)"
+  },
+  {
+   "fieldname": "shortfall_credit_percent",
+   "fieldtype": "Percent",
+   "label": "Shortfall credit % (of the rate of an unfilled shift)",
+   "default": "100"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Rental Admin",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Agent",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Rental Accountant",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ]
+}
