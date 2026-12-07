@@ -123,6 +123,9 @@ def record(
 	meter=None,
 	estimated=0,
 	is_reset=0,
+	timesheet=None,
+	visit=None,
+	ignore_permissions=False,
 ) -> str:
 	doc = frappe.get_doc(
 		{
@@ -136,9 +139,13 @@ def record(
 			"meter": meter,
 			"estimated": cint(estimated),
 			"is_reset": cint(is_reset),
+			"rental_timesheet": timesheet,
+			"source_visit": visit,
 		}
 	)
-	doc.flags.ignore_permissions = bool(handover)  # handover submit was permission-checked
+	doc.flags.ignore_permissions = (
+		bool(handover) or ignore_permissions
+	)  # handover submit was permission-checked
 	doc.insert()
 	return doc.name
 

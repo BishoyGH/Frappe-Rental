@@ -124,6 +124,8 @@ def history(meter: str) -> list[dict]:
 			"review_status",
 			"review_reason",
 			"rental_booking",
+			"rental_timesheet",
+			"source_visit",
 		],
 		order_by="read_on desc, creation desc",
 		limit=200,

@@ -54,3 +54,11 @@ test('customer sees meter use against the allowance and sends a reading', async 
   await page.getByTestId('mc-send-reading').first().click()
   await expect(page.getByTestId('mc-message')).toBeVisible()
 })
+
+test('time entry: read the meter in the same step as the hours', async ({ page }) => {
+  await page.goto('/rental/time-entry')
+  await page.getByTestId('te-booking').click()
+  await page.getByRole('option', { name: /RCON-/ }).first().click()
+  await expect(page.getByTestId('te-meter').first()).toBeVisible()
+  await shot(page, 'time-entry-meters-f269')
+})

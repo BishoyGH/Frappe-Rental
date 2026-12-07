@@ -26,7 +26,9 @@
   "is_reset",
   "rolled_over",
   "review_status",
-  "review_reason"
+  "review_reason",
+  "rental_timesheet",
+  "source_visit"
  ],
  "fields": [
   {
@@ -124,6 +126,20 @@
    "fieldname": "review_reason",
    "fieldtype": "Data",
    "label": "Why it needs a look",
+   "read_only": 1
+  },
+  {
+   "fieldname": "rental_timesheet",
+   "fieldtype": "Link",
+   "label": "Timesheet",
+   "options": "Timesheet",
+   "read_only": 1,
+   "description": "The time entry logged with this reading (hours are billed from it, use from the reading)"
+  },
+  {
+   "fieldname": "source_visit",
+   "fieldtype": "Data",
+   "label": "Visit",
    "read_only": 1
   }
  ],

@@ -263,3 +263,45 @@ class TestMeters(FrappeTestCase):
 		self.assertEqual(
 			[(r["unit"], r["from_reading"], r["to_reading"], r["used"]) for r in rows], [(unit, 10, 75, 65)]
 		)
+
+	def test_meter_reading_with_hours_in_one_step_bills_apart(self):
+		"""F269 with timesheets: one entry carries hours and a reading; hours and extra use bill separately."""
+		from frappe_rental.services import time_entry
+
+		c = self.contract(allowance_period="Monthly")
+		booking, unit = self.book(rental_contract=c.name)
+		m = self.meter(unit)
+		self.read(booking, unit, 0, "2026-07-01 00:00")
+		self.assertEqual([x["name"] for x in time_entry.meters_for(contract=c.name)], [m])
+		out = time_entry.log(
+			contract=c.name,
+			hours=2,
+			day="2026-07-10",
+			note="Service",
+			readings=[{"meter": m, "reading": 150}],
+		)
+		reading = frappe.db.get_value(
+			"Rental Meter Reading",
+			{"meter": m, "reading": 150},
+			["rental_timesheet", "rental_booking"],
+			as_dict=True,
+		)
+		self.assertEqual(reading.rental_timesheet, out["name"])
+		self.assertEqual(reading.rental_booking, booking.name)
+		hours = frappe.get_all(
+			"Rental Billable Event",
+			filters={"rental_contract": c.name, "event_type": "Timesheet"},
+			pluck="amount",
+		)
+		meter_bill = meter_periods.bill_period(c.name, "2026-07-15")
+		overage = frappe.get_all(
+			"Rental Billable Event",
+			filters={"rental_contract": c.name, "event_type": "Overage"},
+			fields=["name", "amount"],
+		)
+		self.assertEqual(
+			[(e.name, flt(e.amount)) for e in overage], [(meter_bill, 100)]
+		)  # 50 over x 2, no hours in it
+		self.assertNotIn(100, [flt(h) for h in hours])
+		with self.assertRaises(frappe.ValidationError):
+			time_entry.log(contract=c.name, hours=1, readings=[{"meter": "MTR-NOPE", "reading": 1}])

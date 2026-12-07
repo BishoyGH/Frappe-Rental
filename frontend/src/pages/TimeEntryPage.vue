@@ -36,6 +36,14 @@
             <FormControl v-model="part.warehouse" type="text" :placeholder="__('Warehouse')" data-testid="te-part-warehouse" />
           </div>
         </details>
+        <details v-if="meterRows.length" class="mt-2" open data-testid="te-meters">
+          <summary class="cursor-pointer text-ink-gray-6">{{ __('Meter readings') }}</summary>
+          <p class="mt-1 text-sm text-ink-gray-5">{{ __('Read the meters on this visit. Hours are billed from the time entry and extra use from the readings, never both.') }}</p>
+          <div v-for="m in meterRows" :key="m.name" class="mt-1 flex items-center gap-2" data-testid="te-meter">
+            <span class="flex-1">{{ m.meter_label || m.name }} · {{ m.rental_unit }}<span class="block text-sm text-ink-gray-5">{{ __('Last reading') }}: {{ m.last_reading ?? '-' }} {{ m.meter_unit }}</span></span>
+            <FormControl v-model="meterValues[m.name]" type="number" :placeholder="__('Reading')" data-testid="te-meter-reading" />
+          </div>
+        </details>
         <Button class="mt-3" variant="solid" :label="__('Log time')" :loading="busy" :disabled="!form.booking || !form.hours" data-testid="te-submit" @click="logTime" />
       </section>
 
@@ -120,7 +128,7 @@
 
 <script setup>
 import { Badge, Button, FormControl } from 'frappe-ui'
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
@@ -165,6 +173,21 @@ const bookingOptions = computed(() => [
   ...bookings.value.map((b) => ({ label: `${b.name} · ${b.customer_name}`, value: b.name })),
   ...contracts.value.map((c) => ({ label: `${__('Contract')} ${c.name} · ${c.customer_name}`, value: `contract:${c.name}` })),
 ])
+const meterRows = ref([])
+const meterValues = reactive({})
+watch(
+  () => form.booking,
+  async (v) => {
+    meterRows.value = []
+    if (!v) return
+    const target = v.startsWith('contract:') ? { contract: v.slice('contract:'.length) } : { booking: v }
+    try {
+      meterRows.value = await api('timesheets.booking_meters', target)
+    } catch {
+      meterRows.value = []
+    }
+  },
+)
 const isContract = computed(() => form.booking.startsWith('contract:'))
 const pools = computed(() => {
   if (isContract.value) return contracts.value.find((c) => `contract:${c.name}` === form.booking)?.balance || []
@@ -220,12 +243,16 @@ async function reload() {
 const logTime = () =>
   guarded(async () => {
     const parts = part.item_code && Number(part.qty) ? [{ item_code: part.item_code, qty: Number(part.qty), warehouse: part.warehouse || undefined }] : undefined
+    const readings = meterRows.value
+      .filter((m) => meterValues[m.name] !== undefined && meterValues[m.name] !== '')
+      .map((m) => ({ meter: m.name, reading: Number(meterValues[m.name]) }))
     const target = isContract.value ? { contract: form.booking.slice('contract:'.length) } : { booking: form.booking }
-    const r = await api('timesheets.log_time', { ...target, day: form.day, hours: Number(form.hours), note: form.note || undefined, parts })
+    const r = await api('timesheets.log_time', { ...target, day: form.day, hours: Number(form.hours), note: form.note || undefined, parts, readings })
     message.value = r.status === 'Submitted' ? __('Logged {0} h.').replace('{0}', r.hours) : __('Logged {0} h. It waits for approval.').replace('{0}', r.hours)
     form.hours = ''
     form.note = ''
     Object.assign(part, { item_code: '', qty: '', warehouse: '' })
+    for (const k of Object.keys(meterValues)) delete meterValues[k]
     await reload()
   })
 const startTimer = () =>

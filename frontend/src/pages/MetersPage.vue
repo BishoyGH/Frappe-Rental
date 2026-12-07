@@ -74,6 +74,7 @@
                         <Badge v-if="h.estimated" :label="__('Estimated')" theme="orange" />
                         <Badge v-if="h.is_reset" :label="__('Reset')" theme="blue" />
                         <Badge v-if="h.rolled_over" :label="__('Rollover')" theme="blue" />
+                        <Badge v-if="h.rental_timesheet" :label="__('With time entry')" theme="gray" />
                         <Badge v-if="h.review_status" :label="__(h.review_status)" :theme="h.review_status === 'Approved' ? 'green' : h.review_status === 'Pending' ? 'orange' : 'red'" />
                       </td>
                       <td :class="td">{{ h.rental_booking }}</td>

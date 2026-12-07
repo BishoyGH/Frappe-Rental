@@ -813,3 +813,7 @@ Quarterly,ربع سنوياً
 Reset,إعادة ضبط
 From reading,من قراءة
 To reading,إلى قراءة
+Meter readings,قراءات العدادات
+"Read the meters on this visit. Hours are billed from the time entry and extra use from the readings, never both.","اقرأ العدادات في هذه الزيارة. تُحاسب الساعات من تسجيل الوقت والاستهلاك الزائد من القراءات، ولا يُحاسب الاثنان معاً."
+Meter {0} is not on a live booking of this contract,العداد {0} ليس على حجز قائم في هذا العقد
+With time entry,مع تسجيل وقت

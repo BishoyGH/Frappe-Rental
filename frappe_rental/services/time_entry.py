@@ -14,7 +14,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, get_datetime, getdate, now_datetime
 
-from frappe_rental.services import project_asset, provider, timesheets, visit_parts
+from frappe_rental.services import metering, project_asset, provider, timesheets, visit_parts
 
 ACTIVITY = "Rental visit"
 STATUS_OF = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
@@ -114,9 +114,22 @@ def my_contracts() -> list[dict]:
 
 
 def log(
-	booking=None, hours=None, day=None, from_time=None, to_time=None, note=None, parts=None, contract=None
+	booking=None,
+	hours=None,
+	day=None,
+	from_time=None,
+	to_time=None,
+	note=None,
+	parts=None,
+	contract=None,
+	readings=None,
+	visit=None,
 ) -> dict:
-	"""Log hours on a booking, or on a contract alone when no booking is given (billed to the contract)."""
+	"""Log hours on a booking, or on a contract alone when no booking is given (billed to the contract).
+
+	``readings`` (meter and reading pairs, F269) are recorded in the same step and keep this entry and the
+	``visit`` as their source. Billing stays apart: the hours bill from the Timesheet, extra use from the readings.
+	"""
 	if booking:
 		_check(booking)
 	elif not may_log_contract(contract):
@@ -185,6 +198,19 @@ def log(
 				visit_date=getdate(start),
 				ignore_permissions=True,  # booking checked by `_check`; providers have no desk rights
 			)
+	for r in readings or []:
+		if r.get("meter") and r.get("reading") not in (None, ""):
+			metering.record(
+				_reading_booking(booking, contract, r["meter"]),
+				frappe.db.get_value("Rental Meter", r["meter"], "rental_unit"),
+				r["reading"],
+				"Interim",
+				start,
+				meter=r["meter"],
+				timesheet=ts.name,
+				visit=visit if visit and frappe.db.exists("Rental Contract Visit", visit) else None,
+				ignore_permissions=True,  # booking or contract checked above; providers have no desk rights
+			)
 	if not needs_approval:
 		ts.submit()
 	return {
@@ -193,6 +219,51 @@ def log(
 		"status": "Pending approval" if needs_approval else "Submitted",
 		"approval": ts.get("rental_approval") or "",
 	}
+
+
+def _reading_booking(booking, contract, meter: str) -> str:
+	"""The booking a reading belongs to: the one being worked on, or the contract's live booking of that unit."""
+	unit = frappe.db.get_value("Rental Meter", meter, "rental_unit")
+	if not unit:
+		frappe.throw(_("Meter not found"), frappe.DoesNotExistError)
+	if booking:
+		return booking
+	rows = frappe.db.sql(
+		"""select b.name from `tabRental Booking` b join `tabRental Booking Line` l on l.parent=b.name
+		where b.rental_contract=%s and b.docstatus=1 and l.rental_unit=%s and b.status in ('Confirmed', 'Checked Out')
+		order by b.from_datetime desc limit 1""",
+		(contract, unit),
+	)
+	if not rows:
+		frappe.throw(_("Meter {0} is not on a live booking of this contract").format(meter))
+	return rows[0][0]
+
+
+def meters_for(booking=None, contract=None) -> list[dict]:
+	"""Active meters on the units of a booking, or of a contract's live bookings, with the last reading."""
+	if booking:
+		_check(booking)
+		units = frappe.get_all("Rental Booking Line", filters={"parent": booking}, pluck="rental_unit")
+	elif may_log_contract(contract):
+		units = [
+			r[0]
+			for r in frappe.db.sql(
+				"""select distinct l.rental_unit from `tabRental Booking Line` l join `tabRental Booking` b on b.name=l.parent
+				where b.rental_contract=%s and b.docstatus=1 and b.status in ('Confirmed', 'Checked Out')""",
+				contract,
+			)
+		]
+	else:
+		return []
+	out = []
+	for m in frappe.get_all(
+		"Rental Meter",
+		filters={"rental_unit": ["in", [u for u in units if u] or [""]], "status": "Active"},
+		fields=["name", "meter_label", "rental_unit", "meter_unit"],
+	):
+		last = metering.last_reading(m.name)
+		out.append({**m, "last_reading": last and last.reading})
+	return out
 
 
 def totals(day=None) -> dict:
