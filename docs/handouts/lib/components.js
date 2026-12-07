@@ -2,12 +2,13 @@
 // Inline markup: **bold** and `code`. Blocks are plain objects, see docs/handouts/README.md.
 const fs = require('fs')
 const path = require('path')
+const { tech } = require('./tech')
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>')
 
 function make(lang, figures, figDir) {
-  const t = (v) => (Array.isArray(v) ? v[lang === 'ar' ? 1 : 0] : v ?? '')
+  const t = (v) => (Array.isArray(v) ? (lang === 'ar' ? tech(v[1]) : v[0]) : v ?? '')
   const i = (v) => inline(t(v))
   let figNo = 0
   const label = (en, ar) => (lang === 'ar' ? ar : en)
