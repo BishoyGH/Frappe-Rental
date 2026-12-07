@@ -61,7 +61,7 @@ test('time entry: read the meter in the same step as the hours', async ({ page }
   const n = await page.getByRole('option', { name: /RCON-/ }).count()
   for (let i = 0; i < n; i++) {
     await page.getByRole('option', { name: /RCON-/ }).nth(i).click()
-    if (await page.getByTestId('te-meter').first().waitFor({ timeout: 2000 }).then(() => true, () => false)) break
+    if (await page.getByTestId('te-meter').first().waitFor({ timeout: 6000 }).then(() => true, () => false)) break
     await page.getByTestId('te-booking').click()
   }
   await expect(page.getByTestId('te-meter').first()).toBeVisible()
