@@ -483,29 +483,7 @@ Printer and copier rental plus invoicing choices that apply to every rental and 
 
 > F039 notes: statement of account is data plus API (`api.statement.get` for staff, `mine` for the portal); a PDF print format and the portal screen follow with the portal batch. F040 notes: dunning fires a `payment_reminder` event per overdue invoice at 1, 7, 14 and 30 days past due (email template is installed disabled); automatic late-fee escalation is deferred to a follow-up on top of T24 billable events.
 
-## Handouts batch (F306 to F320, 2026-12-07)
-
-PDF tutorial handouts, docs-only and tooling-only (no app code). Decisions (Bishoy, 2026-12-07): Midnight theme (dark slate with sky blue); every handout has 30 or more pages for a deep dive; demo company data with worked examples; four levels, Beginner (no ERP background) to Expert; niche handouts for copier rental, security companies and churches (church presets already exist in `docs/EGYPT_PRESETS.md`, so no new preset). Design: see `docs/HANDOUTS.md`.
-
-- [ ] **F306** Handout build tool. (M) `docs/handouts/` source (HTML template, Midnight theme tokens, sections as files) and `scripts/build_handouts.js` using the pre-installed Playwright to make PDFs; theme tokens in one file so more themes can be added later. Fix the flat page headings (gradient text) and add page numbers, contents page and glossary page.
-- [ ] **F307** Screenshot script. (M) Takes the screens each handout needs from the live app with demo data, so figures never go stale; a manifest lists figure id, route and caption.
-- [ ] **F308** Demo company data. (S) One seeded demo company per niche (Nile Shield Security, a copier dealer, a church community) with the names used in the handouts.
-- [ ] **F309** Level 1 Beginner handout, 30+ pages. (L) Words, logging in, tour, first rental item, first booking, first payment, getting help; one task per page.
-- [ ] **F310** Level 2 Everyday handout, 30+ pages. (L) Calendar, bookings, handovers, deposits, invoices, reports, customer portal.
-- [ ] **F311** Level 3 Power handout, 30+ pages. (L) Settings, presets, alert rules, approvals, timesheets, pricing rules, import.
-- [ ] **F312** Level 4 Expert handout, 30+ pages. (L) Contracts and billing rules, invoice layouts, accounting, API, roles and permissions, backups, upgrades.
-- [ ] **F313** Copier and printer rental handouts, levels 1 to 3, 30+ pages each. (L) Machines, brands and parts, meters, per-machine prices, invoice layout, renewal.
-- [ ] **F314** Security company handouts, levels 1 to 3, 30+ pages each. (L) Posts, guards, roster, attendance, incidents, billing under Law 86/2015, reports.
-- [ ] **F315** Church handouts, levels 1 to 3, 30+ pages each. (L) Halls and events, community presets, volunteers, bookings, donations-free billing, calendar (Coptic dates F259).
-- [ ] **F316** Arabic (right-to-left) versions of every handout. (L) Same layout mirrored, Arabic-Indic digits option.
-- [ ] **F317** In-app handout library. (M) Help page lists handouts by level and niche with download links (builds on F216).
-- [ ] **F318** Handout refresh check. (S) CI-free script that lists figures whose screen changed since the last build.
-- [ ] **F319** Sample review. (S) Bishoy reviews one finished handout per level before the rest are built.
-- [ ] **F320** Handout index and README link. (S) List of all handouts in the README.
-
-Order: build the Follow-up batch (F321 to F338) FIRST (Bishoy, 2026-12-07), then F306 to F308, F319 after the first Level 1 draft, then levels, niches, Arabic, library. Suggested threads: tooling plus Level 1 and 2; Levels 3 and 4; copiers; security; churches; Arabic and library.
-
-## Follow-up batch (F321 to F338, 2026-12-07), build before the handouts
+## Follow-up batch (F321 to F338, 2026-12-07), done
 
 Deferred items, a month-boundary fix, hardening and product features. Approved by Bishoy 2026-12-07 ("execute them first"). The handout theme is Midnight (see Handouts batch); the app UI keeps the Frappe UI look.
 
@@ -530,3 +508,46 @@ D. Product features
 - [x] **F332** Portal meter submissions with photo. (S) Done 2026-12-07: optional JPG/PNG photo on the portal reading, kept as a private file (`photo` field on the reading), linked on the Meters review list and the Review queue.
 - [x] **F333** Profitability per contract: revenue, parts and wages, trend. (L) Done 2026-12-07: `services/contract_profit.py`, page Contract profit (monthly trend). Parts are visit parts and cleaning supplies; wages are guard shifts (payroll Timesheet costing, else hours at the guard's rate). Deferred: wages of non-guard time entries.
 - [x] **F334** Staff bulk edit and approve queue. (M) Done 2026-12-07: Review queue page gathers amendments, renewal requests, flagged meter readings and approvals; bulk approve or reject (per item, failures listed) and bulk edit of the renewal term.
+
+## Audit batch (A001 to A0xx, 2026-12-07): clean up, extend native, restructure
+
+Approved by Bishoy 2026-12-07. Rule: extend native Frappe and ERPNext (custom fields, links, hooks) wherever it serves the purpose; keep an own DocType only when native cannot express the behaviour, and record why in `DECISIONS.md`. PDF handouts are dropped. No client has installed the app, so no data-migration patches are needed: replaced DocTypes are deleted with their code and tests. Docs-only tasks do not run CI. One fresh thread per phase.
+
+Phase 0: repo cleanup (docs only)
+- [ ] **A001** Retire dead docs. (S) Delete `docs/HANDOUTS.md`, `docs/EGYPT_PRESETS.md`, `docs/ACCEPTANCE_PHASE2.md` (move its one-paragraph summary into the test docstring), `docs/NICHE_PACK.md` (keep user-facing facts in `docs/MACHINES.md` and `docs/guide/`), `docs/guide/supported-versions.md`, `docs/api/openapi.yaml` (and its mention in `DECISIONS.md`). Fix every link to them.
+- [ ] **A002** Merge small docs. (S) `FINAL_DECISIONS.md` into `DECISIONS.md`; `PENTEST.md` into `SECURITY.md` (update `zap.yml` and `test_security.py` references); `RELEASE.md` into `DEV.md`; `INDUSTRIES.md` into `docs/guide/admin-setup.md` (update the README link).
+- [ ] **A003** Shrink the big docs. (M) `TASKS.md`: keep open tasks and this batch only (git history keeps the ticked ones). `CHECKPOINT.md`: replace with a status page of about 3 kB and move subsystem notes (report packs, guarding, machines) into the docs of those features. `PLAN.md`: trim to the data model and API reference. Update the source-of-truth list in `CLAUDE.md` and the README links. Keep `docs/guide/walkthroughs/` (video scripts stay).
+- [ ] **A004** Remove handout tooling. (S) Close PR 91 if still open; make sure no `docs/handouts/`, handout scripts or handout wording is on `main` (README, `CLAUDE.md`).
+
+Phase 1: safety
+- [ ] **A005** Uninstall hooks. (S) `before_uninstall` removes our custom fields, Print Formats, Notifications, roles and workspace; test installs then uninstalls on both versions.
+- [ ] **A006** Shared permission guard. (M) One `require_roles(...)` helper used by every whitelisted endpoint (about 465), no logic change beyond the check; test fails for any endpoint without one. Resolve the inconsistent patterns (service-level, `_staff()` only blocking Guest, none).
+- [ ] **A007** Bare `ignore_permissions=True`. (S) Add the required comment and a test to each of the 17 that lack one (e.g. `industry_presets.py`, `ical.py`, `metering.py`), or remove the flag.
+- [ ] **A008** Patch convention. (S) Keep `patches.txt` ready (header and one example comment), document in `DEV.md`; make `after_migrate` cheaper by skipping steps that are already applied.
+
+Phase 2: extend native (each task: bench-check the native feature on v15 and v16, extend with custom fields and hooks, delete ours with its code and tests, add a one-line reason to `DECISIONS.md` for anything kept)
+- [ ] **A009** Webhook: extend the Frappe Webhook (custom fields plus hooks for signing, retries and the delivery log); drop Rental Webhook and Rental Webhook Delivery if the extension covers them.
+- [ ] **A010** Auto Email Report replaces Rental Scheduled Report; update `scheduled_reports.py`, the API and the page.
+- [ ] **A011** Issue replaces Rental Issue (booking link as custom field); one path with `cleaning.py` which already creates native Issues.
+- [ ] **A012** Quotation replaces Rental Quote if it can carry booking dates, units and the expiry and accept flow; otherwise keep and document why.
+- [ ] **A013** Pricing Rule and Coupon Code replace Rental Promo Code and Rental Discount Rule; rental-only conditions (duration, season) as custom fields.
+- [ ] **A014** Loyalty Program and Loyalty Point Entry replace Rental Loyalty Entry; referrals stay.
+- [ ] **A015** Asset Maintenance replaces Rental Maintenance Plan for asset-backed units; decide and document the plain-unit case.
+- [ ] **A016** Native Workflows replace Rental Approval Request for Booking, Contract, Amendment and Renewal approvals.
+- [ ] **A017** Check Rental Timer, Rental Cash Session and Rental Credit Entry against Timesheet, POS Opening and Closing Entry and native advances; replace or keep with a recorded reason.
+- [ ] **A018** Reason log. (S) `DECISIONS.md` gets one line per own DocType that stays (booking, unit, contract, rate card, handover, meter, guard, shift, gift card and the rest) saying why native cannot do it.
+
+Phase 3: modules
+- [ ] **A019** Split the single `Rental` module into about 8 (Rental, Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup): `modules.txt`, each DocType's `module`, one workspace per module with shortcuts and number cards, custom fields `module` value. Align with the SPA sidebar groups. Tests on both versions.
+
+Phase 4: Desk fit
+- [ ] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source).
+- [ ] **A021** Desk form buttons on Booking, Contract and Handover (confirm, invoice, hand over) calling the same services as the SPA.
+- [ ] **A022** Print Formats for invoices, receipts and the handover form where the three bundled layouts do not cover them.
+
+Phase 5: code structure
+- [ ] **A023** Group `services/` (190 files) into subpackages matching the modules, with temporary re-export shims; update `hooks.py`, docs, tests and the OpenAPI generator.
+- [ ] **A024** `services/_common.py` for the helpers repeated in 3 to 9 files (`_check`, `_rows`, `_precision`, `_company`, `_lock`, `_post`).
+- [ ] **A025** Move presets (`industries.py`, `egypt.py`, `i18n.py`) and the report-pack registry to data files with a loader.
+- [ ] **A026** Split `report_packs.py`, `guarding.py` and `invoicing.py`.
+- [ ] **A027** Coverage and `vulture` run to find real dead code and delete it; rename `test_batch*.py` files by feature; remove the shims from A023.
