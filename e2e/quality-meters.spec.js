@@ -57,7 +57,9 @@ test('customer sees meter use against the allowance and sends a reading', async 
 
 test('time entry: read the meter in the same step as the hours', async ({ page }) => {
   await page.goto('/rental/time-entry')
+  await expect(page.getByTestId('te-totals')).toBeVisible()
   await page.getByTestId('te-booking').click()
+  await page.getByRole('option', { name: /RCON-/ }).first().waitFor()
   const n = await page.getByRole('option', { name: /RCON-/ }).count()
   for (let i = 0; i < n; i++) {
     await page.getByRole('option', { name: /RCON-/ }).nth(i).click()
