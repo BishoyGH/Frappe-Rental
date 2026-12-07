@@ -345,6 +345,11 @@ AR_CLAUSES = {
 	),
 }
 
+from frappe_rental.rental.presets import egypt as _egypt  # noqa: E402
+
+AR_CATEGORIES.update({k: v[0] for k, v in _egypt.CATEGORIES.items()})
+AR_UNITS.update(_egypt.UNITS)
+
 LANGUAGES = {
 	"ar": {
 		"categories": AR_CATEGORIES,
@@ -463,3 +468,15 @@ PRESETS = {
 		"tennis_and_padel_court": {"name": "ملعب بادل وتنس", "unit": "ملعب", "customer": "اللاعب"},
 	}
 }
+
+
+def _egypt_presets():
+	from frappe_rental.rental.presets import industries as data
+
+	taken = {_egypt.key(r[0]) for r in data.INDUSTRIES if r[0] not in {x[0] for x in _egypt.rows()}}
+	for en, ar, _cat, archetype, unit in _egypt.rows(taken):
+		dunit, _customer = _egypt.DEFAULT_WORDS[archetype]
+		PRESETS["ar"][_egypt.key(en)] = {"name": ar, "unit": AR_UNITS[unit or dunit]}
+
+
+_egypt_presets()

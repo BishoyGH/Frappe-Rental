@@ -24,6 +24,27 @@ class TestLanguageData(FrappeTestCase):
 		self.assertFalse({r[4].get("unit", "Item") for r in data.INDUSTRIES} - set(ar["units"]))
 		self.assertFalse({r[4].get("customer", "Customer") for r in data.INDUSTRIES} - set(ar["customers"]))
 
+	def test_egypt_niche_batches(self):
+		"""F265 to F267: Egypt presets are data rows with Arabic names, valid keys and icons."""
+		import re
+
+		from frappe_rental.rental.presets import egypt, icons
+
+		rows = egypt.rows(
+			{egypt.key(r[0]) for r in data.INDUSTRIES if r[0] not in {x[0] for x in egypt.rows()}}
+		)
+		self.assertGreaterEqual(len(rows), 500)
+		keys = [egypt.key(r[0]) for r in rows]
+		self.assertEqual(len(keys), len(set(keys)))
+		self.assertTrue(all(re.fullmatch(r"[a-z0-9_]+", k) for k in keys))
+		over = i18n.PRESETS["ar"]
+		self.assertFalse(set(keys) - set(over))
+		self.assertTrue(all(over[k]["name"] and over[k]["unit"] for k in keys))
+		self.assertEqual(sum(1 for r in rows if r[2] == "Community") >= 80, True)
+		for category in egypt.CATEGORIES:
+			self.assertIn(category, i18n.AR_CATEGORIES)
+			self.assertNotEqual(icons.CATEGORY_ICONS[category], "package")
+
 	def test_egypt_variants_point_at_real_presets(self):
 		keys = {svc.key_for(r[0]) for r in data.INDUSTRIES}
 		over = i18n.PRESETS["ar"]
