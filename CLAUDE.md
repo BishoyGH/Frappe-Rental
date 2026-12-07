@@ -4,8 +4,8 @@ App `frappe_rental` extending ERPNext, supporting **Frappe and ERPNext v15 and v
 
 ## Source of truth (read before any task)
 1. `docs/COMPATIBILITY.md` (v15 and v16 rules) overrides every "Frappe v15" mention elsewhere.
-2. `docs/FINAL_DECISIONS.md`, `docs/INVOICING.md`, `docs/CONTRACTS.md`, `docs/DECISIONS.md` override `docs/PLAN.md` where they differ.
-3. `docs/PLAN.md` for DocTypes, workflows, ERPNext map, API, layout.
+2. `docs/DECISIONS.md`, `docs/INVOICING.md`, `docs/CONTRACTS.md` override `docs/PLAN.md` where they differ.
+3. `docs/PLAN.md` for the data model, ERPNext map, roles and API reference. `docs/CHECKPOINT.md` is the short status page.
 4. `docs/TASKS.md` is the ordered backlog. Work one task at a time, in order, unless a task says otherwise.
 
 ## How to work a task

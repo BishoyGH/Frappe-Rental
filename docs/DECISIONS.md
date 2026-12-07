@@ -132,7 +132,7 @@ F108, F159, F166, F167, F079, F212, F215, F138.
 ## Batch AA (2026-12-06)
 F148, F149, F208, F181, F184, F183, F185, F178.
 - API keys (F148) authenticate through a header (`X-Rental-Api-Key`), not Frappe's `Authorization` header, so they never collide with Frappe's own token and OAuth checks. v1 methods are guest-allowed whitelisted methods whose first act is the key check; the key's user then runs the call. Metering rows are committed straight away (a refused or read-only call would otherwise roll its own count back).
-- The OpenAPI file and TypeScript client (F149) are generated from the v1 code and committed; a test keeps them current. The older staff-API reference `docs/api/openapi.yaml` is unchanged.
+- The OpenAPI file and TypeScript client (F149) are generated from the v1 code and committed; a test keeps them current. The older hand-written staff-API reference was removed (A001).
 - Search cache (F181) stores only the free-unit list, never prices. Invalidation is a generation counter bumped on every busy-row, unit, item or type write and again after commit; 120 s expiry as a backstop.
 - Fuzzy search (F184) keeps its index in worker memory (rebuilt at most every 30 s per DocType) and returns names only; results are re-read through `get_list`, so permissions apply.
 - Archive (F183): a booking moves only if nothing outside the allowed Rental records links to it, found from DocType metadata, so ERPNext links (invoices, orders, projects) keep it live. Deferred: archiving together with invoices. Naming series counters are kept after a delete so numbers are never reused and restore cannot clash.
@@ -151,3 +151,31 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 - Roster limits are constants in `services/guarding.py`: 8 hours rest between shifts of one guard, one rest day in any seven days. Weekly hours above 48 are shown as overtime and not blocked, because overtime is lawful when paid. Change the constants once the executive regulations are confirmed.
 - A replacement is a new shift linked to the absent guard; the original shift is kept as Absent so attendance and billing see both.
 - An incident is visible to the client only after staff share it (`client_notified`).
+
+## Resolved open decisions (answers to the old PLAN section 12)
+
+The owner asked for the best choices for the app. These are the defaults; each can be changed later without redesign.
+
+1. **Launch scope**: the generic engine (D1). Acceptance presets in order: Device, Apartment, Photographer (service), then Maintenance contract, Hotel room, Storage.
+2. **Deposits**: liability account with manual or one-click refund in v1 (D5).
+3. **Frontend**: Frappe UI (Vue 3 + `frappe-ui`) for staff app and customer booking flow (D2). Public item pages are also rendered server-side by Frappe website routes for SEO and speed, then hand over to the Vue booking flow. Desk stays for setup doctypes.
+4. **Market**: market-neutral. Multi-currency, per-type tax templates, i18n and RTL (Arabic ready), per-location timezone. Payments go through ERPNext Payment Request. No country-specific logic in core.
+5. **Multi-company and branches**: supported in the data model from day one (`company` on every transaction, Location belongs to a Company, User Permissions by Location and Company). The UI defaults to a single company so small users see no extra fields.
+6. **Distribution**: built as a reusable product, not a one-off. Licence GPL-3.0 (matches Frappe and ERPNext, allows Marketplace listing). No hard-coded business names, accounts or item types; install creates editable defaults.
+
+## Technical defaults
+Frappe v15 and ERPNext v15; Python 3.11; MariaDB 10.6; Redis. Developer tooling: `bench`, `ruff`, pre-commit, GitHub Actions CI. Tests with `FrappeTestCase`; frontend with Vite and `frappe-ui`. Semantic versioning, `develop` and `version-15` branches. Frappe Cloud compatible (no custom system packages).
+
+## Updated roadmap (replaces `PLAN.md` section 10)
+
+| Phase | Weeks | Deliverable |
+|---|---|---|
+| 0 Foundations | 1-2 | App skeleton, CI, Rental Type, Item, Unit (with identification and Asset/Serial links), Location, roles, accounting defaults |
+| 1 Core booking | 3-9 | Booking, availability and overlap engine, pricing rules, calendar, Sales Order and Invoice sync, Frappe UI staff app shell (list, detail, calendar, availability) |
+| 2 Money and operations | 10-16 | Billing plans and schedules (D6), deposits, cancellation policy, handover and return with scan, damage, Asset Movement and stock entries, late fees, allocation-to-availability integration, reports and dashboard |
+| 3 Customer website and payments | 17-22 | Item pages, availability calendar, booking flow, payments, my bookings, notifications, REST API v1 |
+| 4 Contracts and services | 23-29 | Terms library, templates, amendments, e-signature, allocations and call-off bookings (D7), Subscriptions, provider schedules, Project and Timesheet, visit scheduler |
+| 5 Extensions | 30-35 | Metered usage, consolidated invoices, housekeeping, waitlist, multi-location polish, extra presets |
+| 6 Hardening and release | 36-40 | Performance, security review, docs, demo data, Marketplace packaging, v1.0 |
+
+Phases 0-3 give a sellable MVP (about 22 weeks) with one or two developers; the Frappe UI app adds roughly 4 weeks compared with desk-only.

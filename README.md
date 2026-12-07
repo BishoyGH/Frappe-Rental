@@ -23,7 +23,7 @@ ERPNext must be installed on the site first. To create dev benches see `docs/DEV
 ### Core rental engine
 - Rent anything: resources (units) and services (providers), with your own item types and custom fields.
 - Locations (tree, timezone, cost centre), rental types, items linked to ERPNext Items, units with codes, barcodes and QR.
-- 158 industry presets (vehicles, equipment, property, events, medical and more) plus a guided setup wizard and sample data. See `docs/INDUSTRIES.md`.
+- 158 industry presets (vehicles, equipment, property, events, medical and more) plus a guided setup wizard and sample data. See the Industry presets section of `docs/guide/admin-setup.md`.
 - Availability engine with overlap checks, buffers, holds that expire, blocks for maintenance or owner use, overbooking per type, waitlist and substitutions.
 - Booking lifecycle: hold, confirm, cancel, recurring series, group and multi-unit bookings, templates, book again, split and merge, quotes with a public accept link, amendment history, no-show detection, auto-assign best unit.
 - Minimum and maximum stay rules, turnover days, sources, tags and colour labels, customer preferences.

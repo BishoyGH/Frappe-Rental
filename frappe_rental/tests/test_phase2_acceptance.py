@@ -3,6 +3,14 @@
 1. Quarterly device: a year-long rental billed in four quarterly invoices that add up to the booking.
 2. Hotel stay: three nights, invoiced, checked in and out.
 3. Damage with deposit refund: deposit collected, damage taken from it, the rest refunded.
+
+Figures: (1) 12 months at 300 a month, quarterly in advance, gives 4 invoices (1 Jan, 1 Apr, 1 Jul, 1 Oct) adding up
+to the booking net total, and a second daily run makes none; (2) 3 nights at 80 is net 240 and check-out then return
+frees the room; (3) deposit 500, damage 150, refund 350 leaves 0 held and the deposit liability account nets to zero over
+three Journal Entries (cash to deposits, deposits to Damage Recovery, deposits to cash). Every voucher must balance.
+Accountant checklist: deposits never touch income; damage recovery only after approval; period invoices link to the
+booking and schedule row; cancelling creates Credit Notes, posted invoices are never edited; late fees and damage show
+as separate lines. To review on a site run `bench rental-demo --with-bookings` and open General Ledger by voucher.
 """
 
 import frappe

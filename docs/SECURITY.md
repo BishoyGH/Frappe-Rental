@@ -37,3 +37,58 @@ Stored keys are Password fields (encrypted). No secrets in the repository. SQL u
 Personal data we hold: customer name, email, phone (Customer, Contact, User), signature audit fields (IP, browser) on contracts, payment references. None is written to logs; the event payload carries ids and totals, not contact details. Error logs are written only for failed staff alerts and carry no customer data. Guests never receive another person's data: portal reads are ownership checked and answer "not found" otherwise.
 
 CI now runs a dependency audit (fails on high findings) and a secrets scan in the lint job.
+
+## Penetration-test checklist (F180)
+
+Run before each release and after any change to guest, portal, payment or webhook code. The automated part is the
+`ZAP scan` workflow (`.github/workflows/zap.yml`, weekly and on demand); the manual part below covers what a scanner
+cannot judge. Record the date, version and findings in the release notes.
+
+### Automated: OWASP ZAP
+
+- **Baseline scan** of the public pages (`/rental`, `/rental/book`, public item pages, the quote and verify pages): passive checks for missing headers, cookies without flags, leaked versions, mixed content.
+- **API scan** of `docs/openapi.json` (the `/api/v1` gateway) with the sandbox site: injection, wrong content types, error leaks.
+- Failing rules (FAIL) fail the job; warnings are reported in the artifact `zap-report`. Rules we accept are in `ci/zap-rules.tsv`, each with a reason. Add a rule there only with a reason; do not widen it to silence a real finding.
+- The scan runs against a throw-away bench seeded with demo data. Never point it at a production site.
+
+### Manual checklist
+
+Guest endpoints (each must be rate limited; `tests/test_security.py` fails on a new one):
+
+| Method | Check |
+|---|---|
+| `checkout.extras`, `checkout.waiver_offer`, `checkout.start` | Try another customer's email (must say "sign in", never reveal the account), huge quantities, negative prices, past dates, dates far in the future, HTML in names. |
+| `public.items`, `public.quote`, `public.calendar` | Filter injection, huge page sizes, unpublished items, hidden prices. |
+| `quote.view_by_token`, `quote.respond_by_token` | Guess or reuse tokens, accept twice, accept an expired quote. |
+| `contract.verify_signed` | Wrong code, wrong contract, upload a different file, hammer the endpoint. |
+| `ical.feed` | Feed token for another unit or customer, token after revoke. |
+| `health.check` | Reveals no versions, hostnames or paths. |
+| `v1.openapi_spec`, `v1.catalogue`, `v1.availability`, `v1.bookings`, `v1.booking`, `v1.create_booking`, `v1.usage` | Missing, revoked or expired API key, key scope too small, key of another customer, rate limit, replayed idempotency key with different data. |
+
+Accounts and sessions:
+
+- Customer A cannot read or change customer B's booking, contract, invoice, document, credit or issue (swap ids in every portal call; answers must be "not found").
+- A portal user cannot open the staff app APIs; a staff role without Rental rights gets "not permitted".
+- Signing codes expire, are single use, and lock after repeated failures. Magic links expire.
+- Logout ends the session; password reset links do not leak the account.
+
+Data handling:
+
+- Uploads: wrong type, huge file, script in an SVG or PDF name, path in the filename, files of another booking.
+- Stored text (notes, messages, issue text, names) is escaped everywhere it is shown, including emails and PDFs.
+- No secrets, tokens or personal data in logs, error pages, URLs or webhook payload samples.
+- CSV and report exports: a cell starting with `=`, `+`, `-` or `@` is neutralised.
+- Webhooks we send: target cannot be a private address (SSRF), secret is sent as a signature only.
+
+Platform:
+
+- Response headers on the public pages: `Content-Security-Policy` (or `frame-ancestors` for the embed route), `X-Content-Type-Options`, `Referrer-Policy`, `Strict-Transport-Security` on https.
+- `bench` secrets rotated as in `docs/SECURITY.md` and the System status "Secrets" report; `developer_mode` is off in production.
+- `yarn audit` and `pip` dependency audit are clean (CI fails on high findings).
+- Backups restore into a fresh site and the restored copy passes `health.check`.
+
+### Findings log
+
+| Date | Version | Finding | Status |
+|---|---|---|---|
+| (none yet: first scan runs when the workflow is first triggered) | | | |
