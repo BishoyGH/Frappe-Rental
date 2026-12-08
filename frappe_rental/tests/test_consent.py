@@ -6,7 +6,7 @@ from frappe.utils import random_string
 
 from frappe_rental.api import customer as customer_api
 from frappe_rental.api import health as health_api
-from frappe_rental.services import two_factor
+from frappe_rental.services.setup import two_factor
 
 
 class TestConsent(FrappeTestCase):

@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import health as health_api
-from frappe_rental.services import magic_link
+from frappe_rental.services.setup import magic_link
 
 
 class TestMagicLink(FrappeTestCase):

@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import gift_cards
+from frappe_rental.services.core import gift_cards
 
 
 class RentalGiftCard(Document):

@@ -7,14 +7,14 @@ app_license = "gpl-3.0"
 required_apps = ["erpnext"]
 
 after_install = "frappe_rental.install.after_install"
-before_uninstall = "frappe_rental.services.uninstall.before_uninstall"
+before_uninstall = "frappe_rental.services.setup.uninstall.before_uninstall"
 after_migrate = ["frappe_rental.install.after_migrate"]
 
 doc_events = {
-	"Webhook": {"validate": "frappe_rental.services.webhooks.validate"},
-	"Auto Email Report": {"validate": "frappe_rental.services.scheduled_reports.validate"},
+	"Webhook": {"validate": "frappe_rental.services.operations.webhooks.validate"},
+	"Auto Email Report": {"validate": "frappe_rental.services.operations.scheduled_reports.validate"},
 	**{
-		dt: {"after_insert": "frappe_rental.services.onboarding.on_insert"}
+		dt: {"after_insert": "frappe_rental.services.setup.onboarding.on_insert"}
 		for dt in (
 			"Rental Type",
 			"Rental Rate Card",
@@ -27,33 +27,33 @@ doc_events = {
 	},
 	"Sales Invoice": {
 		"before_insert": [
-			"frappe_rental.services.split_billing.invoice_before_insert",
-			"frappe_rental.services.credit.invoice_before_insert",
+			"frappe_rental.services.billing.split_billing.invoice_before_insert",
+			"frappe_rental.services.core.credit.invoice_before_insert",
 		],
 		"after_insert": [
-			"frappe_rental.services.split_billing.invoice_after_insert",
-			"frappe_rental.services.credit.invoice_after_insert",
+			"frappe_rental.services.billing.split_billing.invoice_after_insert",
+			"frappe_rental.services.core.credit.invoice_after_insert",
 		],
-		"on_submit": "frappe_rental.services.split_billing.invoice_on_submit",
+		"on_submit": "frappe_rental.services.billing.split_billing.invoice_on_submit",
 		"on_cancel": [
-			"frappe_rental.services.credit.invoice_on_cancel",
-			"frappe_rental.services.split_billing.invoice_on_cancel",
+			"frappe_rental.services.core.credit.invoice_on_cancel",
+			"frappe_rental.services.billing.split_billing.invoice_on_cancel",
 		],
 	},
 	"Rental Settings": {
-		"validate": "frappe_rental.services.secret_rotation.settings_validate",
-		"on_update": "frappe_rental.services.secret_rotation.settings_on_update",
+		"validate": "frappe_rental.services.setup.secret_rotation.settings_validate",
+		"on_update": "frappe_rental.services.setup.secret_rotation.settings_on_update",
 	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
-	"Communication": {"after_insert": "frappe_rental.services.inbound_email.on_communication"},
-	"Item": {"on_update": "frappe_rental.services.rental_item.item_on_update"},
+	"Communication": {"after_insert": "frappe_rental.services.operations.inbound_email.on_communication"},
+	"Item": {"on_update": "frappe_rental.services.core.rental_item.item_on_update"},
 	"Timesheet": {
-		"before_submit": "frappe_rental.services.timesheets.before_submit",
+		"before_submit": "frappe_rental.services.contracts.timesheets.before_submit",
 		"on_submit": [
-			"frappe_rental.services.provider.on_timesheet_submit",
-			"frappe_rental.services.visit_parts.on_timesheet_submit",
+			"frappe_rental.services.machines.provider.on_timesheet_submit",
+			"frappe_rental.services.machines.visit_parts.on_timesheet_submit",
 		],
-		"on_cancel": "frappe_rental.services.timesheets.on_cancel",
+		"on_cancel": "frappe_rental.services.contracts.timesheets.on_cancel",
 	},
 }
 
@@ -69,19 +69,21 @@ def _also(doctype: str, events: tuple[str, ...], handler: str) -> None:
 # Anything that changes which units are free invalidates the cached availability searches (F181).
 for _doctype in ("Rental Unit", "Rental Item", "Rental Type", "Rental Availability Cache"):
 	_also(
-		_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.search_cache.invalidate"
+		_doctype,
+		("after_insert", "on_update", "on_trash"),
+		"frappe_rental.services.core.search_cache.invalidate",
 	)
 
 for _doctype in ("Rental Booking", "Customer", "Rental Unit", "Rental Item"):
-	_also(_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.fuzzy_index.bump")
+	_also(_doctype, ("after_insert", "on_update", "on_trash"), "frappe_rental.services.core.fuzzy_index.bump")
 
 setup_wizard_complete = "frappe_rental.install.setup_wizard_complete"
 
 jinja = {
 	"methods": [
-		"frappe_rental.services.unit.qr_data_uri",
-		"frappe_rental.services.calendars.date_with_calendar",
-		"frappe_rental.services.numerals.show",
+		"frappe_rental.services.core.unit.qr_data_uri",
+		"frappe_rental.services.core.calendars.date_with_calendar",
+		"frappe_rental.services.setup.numerals.show",
 	]
 }
 
@@ -90,57 +92,57 @@ rental_pricing_hooks = []
 
 # Handlers called with (event, log) each time a rental event fires (see docs/EVENTS.md).
 rental_event_handlers = [
-	"frappe_rental.services.loyalty.on_event",
-	"frappe_rental.services.referrals.on_event",
+	"frappe_rental.services.core.loyalty.on_event",
+	"frappe_rental.services.core.referrals.on_event",
 ]
 
 scheduler_events = {
 	"cron": {
 		"*/5 * * * *": [
-			"frappe_rental.services.lifecycle.expire_holds",
-			"frappe_rental.services.events.remind_expiring_holds",
+			"frappe_rental.services.core.lifecycle.expire_holds",
+			"frappe_rental.services.operations.events.remind_expiring_holds",
 		]
 	},
 	"daily": [
-		"frappe_rental.services.invoicing.run_due_invoices",
-		"frappe_rental.services.statement.send_reminders",
-		"frappe_rental.services.waitlist.expire",
-		"frappe_rental.services.esign.remind_unsigned",
-		"frappe_rental.services.renewal.run",
-		"frappe_rental.services.maintenance.run",
-		"frappe_rental.services.guest_notices.run",
-		"frappe_rental.services.digest.send_daily",
-		"frappe_rental.services.digest.send_weekly",
-		"frappe_rental.services.unit_expiry.check",
-		"frappe_rental.services.retention.purge_expired",
-		"frappe_rental.services.milestones.run",
-		"frappe_rental.services.gift_cards.expire",
-		"frappe_rental.services.payment_plans.mark_overdue",
-		"frappe_rental.services.quotes.expire",
-		"frappe_rental.services.anomalies.run",
-		"frappe_rental.services.meter_periods.run",
-		"frappe_rental.services.meter_periods.remind",
-		"frappe_rental.services.guarding.licence_alerts",
-		"frappe_rental.services.guard_billing.run",
-		"frappe_rental.services.cleaning.run",
-		"frappe_rental.services.cleaning.bill_month",
-		"frappe_rental.services.secret_rotation.remind",
-		"frappe_rental.services.api_keys.purge_usage",
-		"frappe_rental.services.booking_archive.run_due",
+		"frappe_rental.services.billing.invoicing.run_due_invoices",
+		"frappe_rental.services.billing.statement.send_reminders",
+		"frappe_rental.services.core.waitlist.expire",
+		"frappe_rental.services.contracts.esign.remind_unsigned",
+		"frappe_rental.services.contracts.renewal.run",
+		"frappe_rental.services.operations.maintenance.run",
+		"frappe_rental.services.core.guest_notices.run",
+		"frappe_rental.services.operations.digest.send_daily",
+		"frappe_rental.services.operations.digest.send_weekly",
+		"frappe_rental.services.core.unit_expiry.check",
+		"frappe_rental.services.setup.retention.purge_expired",
+		"frappe_rental.services.contracts.milestones.run",
+		"frappe_rental.services.core.gift_cards.expire",
+		"frappe_rental.services.contracts.payment_plans.mark_overdue",
+		"frappe_rental.services.core.quotes.expire",
+		"frappe_rental.services.operations.anomalies.run",
+		"frappe_rental.services.machines.meter_periods.run",
+		"frappe_rental.services.machines.meter_periods.remind",
+		"frappe_rental.services.guarding.guarding.licence_alerts",
+		"frappe_rental.services.guarding.guard_billing.run",
+		"frappe_rental.services.cleaning.cleaning.run",
+		"frappe_rental.services.cleaning.cleaning.bill_month",
+		"frappe_rental.services.setup.secret_rotation.remind",
+		"frappe_rental.services.setup.api_keys.purge_usage",
+		"frappe_rental.services.core.booking_archive.run_due",
 	],
 	"hourly": [
-		"frappe_rental.services.guarding.mark_absent",
-		"frappe_rental.services.lifecycle.mark_no_shows",
-		"frappe_rental.services.handover.check_overdue",
-		"frappe_rental.services.visits.check_sla",
-		"frappe_rental.services.housekeeping.check_overdue",
-		"frappe_rental.services.ical.sync_all",
-		"frappe_rental.services.staff_alerts.escalate_unread",
+		"frappe_rental.services.guarding.guarding.mark_absent",
+		"frappe_rental.services.core.lifecycle.mark_no_shows",
+		"frappe_rental.services.core.handover.check_overdue",
+		"frappe_rental.services.operations.visits.check_sla",
+		"frappe_rental.services.operations.housekeeping.check_overdue",
+		"frappe_rental.services.core.ical.sync_all",
+		"frappe_rental.services.core.staff_alerts.escalate_unread",
 	],
 }
 
-before_request = ["frappe_rental.services.ip_allowlist.check"]
-after_request = ["frappe_rental.services.embed.after_request"]
+before_request = ["frappe_rental.services.setup.ip_allowlist.check"]
+after_request = ["frappe_rental.services.core.embed.after_request"]
 
 page_renderer = ["frappe_rental.pwa.ServiceWorkerRenderer"]
 

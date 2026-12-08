@@ -3,7 +3,7 @@
 Changes one operator or constant at a time in a service file, runs the matching tests, and reports the
 mutants the tests did not notice (survivors). A surviving mutant means a behaviour no test pins down.
 
-    python scripts/mutation_check.py --target frappe_rental/services/pricing.py \\
+    python scripts/mutation_check.py --target frappe_rental/services/core/pricing.py \\
         --runner "scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_pricing" \\
         --limit 25 --seed 1 --min-score 70
 

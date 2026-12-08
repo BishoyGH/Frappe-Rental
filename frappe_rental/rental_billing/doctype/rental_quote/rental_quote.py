@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import quotes
+from frappe_rental.services.core import quotes
 
 
 class RentalQuote(Document):

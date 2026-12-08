@@ -3,7 +3,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, today
 
 from frappe_rental.api import gift_card as api
-from frappe_rental.services import credit, gift_cards
+from frappe_rental.services.core import credit, gift_cards
 from frappe_rental.tests.utils import make_customer
 
 

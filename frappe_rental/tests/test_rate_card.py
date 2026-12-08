@@ -3,8 +3,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services.rate_card import find_overlap
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core.rate_card import find_overlap
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def row(idx, **kw):

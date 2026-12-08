@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import provider
+from frappe_rental.services.machines import provider
 
 
 class RentalSchedule(Document):

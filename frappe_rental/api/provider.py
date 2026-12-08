@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import provider
+from frappe_rental.services.machines import provider
 
 
 @frappe.whitelist(methods=["GET", "POST"])

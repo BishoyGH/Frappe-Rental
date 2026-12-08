@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import booking_ics, demo, wishlist
+from frappe_rental.services.core import booking_ics, wishlist
+from frappe_rental.services.setup import demo
 
 
 class TestWishlist(FrappeTestCase):

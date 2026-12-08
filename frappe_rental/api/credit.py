@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import credit
+from frappe_rental.services.core import credit
 
 
 def _allowed(customer: str | None) -> str:
@@ -11,7 +11,7 @@ def _allowed(customer: str | None) -> str:
 		frappe.throw(_("Log in to see your credit"), frappe.PermissionError)
 	if customer and frappe.has_permission(credit.DOCTYPE, "read"):
 		return customer
-	from frappe_rental.services import checkout
+	from frappe_rental.services.core import checkout
 
 	mine = checkout.my_customers()
 	if not mine or (customer and customer not in mine):

@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services import contracts, project_asset
+from frappe_rental.services.contracts import contracts
+from frappe_rental.services.operations import project_asset
 from frappe_rental.tests import test_allocations as t42
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27

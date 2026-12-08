@@ -4,9 +4,9 @@ from frappe.utils import random_string
 
 from frappe_rental.api.booking import quote as api_quote
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import booking as svc
-from frappe_rental.services import demand_pricing, discount_rules, lifecycle
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import booking as svc
+from frappe_rental.services.core import demand_pricing, discount_rules, lifecycle
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 

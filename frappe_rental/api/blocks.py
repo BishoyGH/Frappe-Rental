@@ -4,8 +4,9 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import blocks, revenue_recognition
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.billing import revenue_recognition
+from frappe_rental.services.core import blocks
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 @frappe.whitelist(methods=["GET", "POST"])

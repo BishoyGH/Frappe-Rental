@@ -1,14 +1,15 @@
 """Security guarding API (F275 to F283): guards, posts, roster, attendance, incidents, equipment.
 
-Checks permissions and input, then calls ``services/guarding.py``.
+Checks permissions and input, then calls ``services/guarding/guarding.py``.
 """
 
 import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import contract_views, guard_billing, guarding
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.contracts import contract_views
+from frappe_rental.services.guarding import guard_billing, guarding
+from frappe_rental.services.setup.idempotency import idempotent
 
 GUARD_FIELDS = [
 	"name",

@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
 from frappe_rental.api import statement as api
-from frappe_rental.services import billing_calendar
+from frappe_rental.services.billing import billing_calendar
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_invoicing as t23
 from frappe_rental.tests.test_staff_app import make_user

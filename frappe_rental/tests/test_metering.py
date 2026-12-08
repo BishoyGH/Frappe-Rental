@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.services import metering
+from frappe_rental.services.machines import metering
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests.test_contracts import make_contract
 
@@ -118,7 +118,7 @@ class TestMetering(FrappeTestCase):
 		self.assertEqual(self.overage(booking.name), [])
 
 	def test_contract_terms_override_type(self):
-		from frappe_rental.services import contracts
+		from frappe_rental.services.contracts import contracts
 
 		contract = make_contract(
 			customer=self.customer, included_allowance=10, allowance_unit="Km", overage_rate=5

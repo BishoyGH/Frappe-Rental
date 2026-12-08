@@ -4,7 +4,7 @@ from unittest.mock import patch
 
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services.pricing import PricingError, billable_units, quote, quote_with_hooks
+from frappe_rental.services.core.pricing import PricingError, billable_units, quote, quote_with_hooks
 
 
 def R(idx, time_unit, rate, **kw):

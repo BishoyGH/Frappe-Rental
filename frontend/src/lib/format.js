@@ -61,7 +61,7 @@ const COPTIC_MONTHS = {
   ar: ['توت', 'بابه', 'هاتور', 'كيهك', 'طوبه', 'أمشير', 'برمهات', 'برمودة', 'بشنس', 'بؤونة', 'أبيب', 'مسرى', 'النسيء'],
 }
 
-// Coptic (year, month 1 to 13, day) of a Date; same maths as services/calendars.py
+// Coptic (year, month 1 to 13, day) of a Date; same maths as services/core/calendars.py
 export function copticParts(d) {
   const jdn = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) + 2440588
   const c = jdn - 1825030

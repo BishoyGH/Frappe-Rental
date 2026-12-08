@@ -8,7 +8,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import now_datetime, random_string
 
 from frappe_rental.api import alerts as api
-from frappe_rental.services import events, staff_alerts, visits
+from frappe_rental.services.core import staff_alerts
+from frappe_rental.services.operations import events, visits
 from frappe_rental.tests.test_contract_views import active
 
 

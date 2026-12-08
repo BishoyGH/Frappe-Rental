@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import billing_holiday, demo
+from frappe_rental.services.billing import billing_holiday
+from frappe_rental.services.setup import demo
 
 
 class TestBillingHoliday(FrappeTestCase):

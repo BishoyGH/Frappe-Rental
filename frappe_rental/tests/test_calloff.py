@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import calloff
+from frappe_rental.services.core import calloff
 from frappe_rental.tests import test_allocations as t42
 from frappe_rental.tests import test_erpnext_sync as t16
 
@@ -20,7 +20,7 @@ class TestCalloff(FrappeTestCase):
 		cls.make_fixtures()
 
 	def active(self, rows, **kw):
-		from frappe_rental.services import contracts
+		from frappe_rental.services.contracts import contracts
 		from frappe_rental.tests.test_contracts import make_contract
 
 		doc = make_contract(allocations=rows, **kw)
@@ -111,7 +111,7 @@ class TestCalloff(FrappeTestCase):
 	def test_inactive_contract_rejected(self):
 		unit = self.unit()
 		doc = self.active([{"allocation_type": "Specific unit", "rental_unit": unit}])
-		from frappe_rental.services import contracts
+		from frappe_rental.services.contracts import contracts
 
 		contracts.terminate(doc, "done")
 		with self.assertRaises(frappe.ValidationError):

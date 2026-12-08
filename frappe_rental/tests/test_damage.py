@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date, flt, now_datetime, random_string
 
-from frappe_rental.services import damage, deposits
+from frappe_rental.services.core import damage, deposits
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 

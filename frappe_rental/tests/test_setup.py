@@ -1,7 +1,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import setup
+from frappe_rental.services.setup import setup
 from frappe_rental.tests.utils import make_company
 
 

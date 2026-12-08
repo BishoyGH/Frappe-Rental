@@ -38,13 +38,13 @@ Phase 3: modules
 - [x] **A019** Split the single `Rental` module into about 8 (Rental, Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup): `modules.txt`, each DocType's `module`, one workspace per module with shortcuts and number cards, custom fields `module` value. Align with the SPA sidebar groups. Tests on both versions.
 
 Phase 4: Desk fit
-- [x] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source). One Script Report `Rental Report Pack` (pick the report), one Custom Number Card per KPI and a Revenue Dashboard Chart, created on migrate by `services/desk_cards.py`.
+- [x] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source). One Script Report `Rental Report Pack` (pick the report), one Custom Number Card per KPI and a Revenue Dashboard Chart, created on migrate by `services/operations/desk_cards.py`.
 - [x] **A021** Desk form buttons on Booking, Contract and Handover (confirm, invoice, hand over) calling the same services as the SPA. Booking: Hold, Confirm, Create Invoice; Contract: Countersign, Invoice Due Charges (new `api.contract.invoice_due`); Handover: Hand over.
 - [x] **A022** Print Formats for invoices, receipts and the handover form where the three bundled layouts do not cover them. Added `Rental Invoice` (Sales Invoice) and `Rental Receipt` (Payment Entry); the handover form already existed.
 
 Phase 5: code structure
-- [ ] **A023** Group `services/` (190 files) into subpackages matching the modules, with temporary re-export shims; update `hooks.py`, docs, tests and the OpenAPI generator.
-- [ ] **A024** `services/_common.py` for the helpers repeated in 3 to 9 files (`_check`, `_rows`, `_precision`, `_company`, `_lock`, `_post`).
-- [ ] **A025** Move presets (`industries.py`, `egypt.py`, `i18n.py`) and the report-pack registry to data files with a loader.
-- [ ] **A026** Split `report_packs.py`, `guarding.py` and `invoicing.py`.
-- [ ] **A027** Coverage and `vulture` run to find real dead code and delete it; rename `test_batch*.py` files by feature; remove the shims from A023.
+- [x] **A023** Group `services/` (190 files) into subpackages matching the modules, with temporary re-export shims; update `hooks.py`, docs, tests and the OpenAPI generator. Done: 9 subpackages (core, contracts, billing, operations, guarding, cleaning, machines, setup) and every import, hook, doc and workflow path rewritten, so no shims were needed.
+- [x] **A024** `services/_common.py` for the helpers repeated in 3 to 9 files (`_check`, `_rows`, `_precision`, `_company`, `_lock`, `_post`). Done: `services/_common.py` holds the helpers that were identical (`day_bounds`, `lock_doc`, `require_any_role`, `require_permission`); the other same-named helpers differ in behaviour and stay (DECISIONS.md).
+- [x] **A025** Move presets (`industries.py`, `egypt.py`, `i18n.py`) and the report-pack registry to data files with a loader. Done: preset data and report-pack groups are JSON/text under `rental/presets/data/` read by `rental/presets/loader.py`; the module APIs are unchanged. The report registry stays decorator based (it binds each report to its function).
+- [x] **A026** Split `report_packs.py`, `guarding.py` and `invoicing.py`. Done: `report_packs/` package (registry, business, guarding, cleaning, machines), `guarding` into attendance and incidents, `invoicing` into invoice_rows and consolidation; public names re-exported from the original module.
+- [x] **A027** Coverage and `vulture` run to find real dead code and delete it; rename `test_batch*.py` files by feature; remove the shims from A023. Done: 4 unreferenced functions deleted, `test_batch*.py` renamed by feature. Left (used only by tests): `invoice_contract_events`, `plan_change`, `revenue_gl_total`, `signed_contract`. No shims existed to remove.

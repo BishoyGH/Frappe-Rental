@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import accounting_export
+from frappe_rental.services.billing import accounting_export
 
 
 def _roles_ok():

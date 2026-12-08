@@ -3,7 +3,8 @@
 import frappe
 
 from frappe_rental.permissions import require_roles
-from frappe_rental.services import job_monitor, lock_monitor, translations
+from frappe_rental.services.operations import job_monitor, lock_monitor
+from frappe_rental.services.setup import translations
 
 ROLES = ("Rental Admin", "System Manager")
 

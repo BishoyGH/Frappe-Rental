@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import demo, staff_views
+from frappe_rental.services.core import staff_views
+from frappe_rental.services.setup import demo
 
 
 class TestStaffViews(FrappeTestCase):

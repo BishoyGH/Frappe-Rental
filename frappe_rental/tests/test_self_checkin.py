@@ -8,7 +8,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe_rental.api import check_in as staff_api
 from frappe_rental.api import portal as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests import test_portal as t37
 
 PNG = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"x" * 40).decode()
@@ -85,7 +85,7 @@ class TestSelfCheckIn(FrappeTestCase):
 	def test_retention_purges_id_after_booking_ends(self):
 		from frappe.utils import add_days
 
-		from frappe_rental.services import retention
+		from frappe_rental.services.setup import retention
 
 		_user, name = self.customer_booking(self.item(), "2027-07-09")
 		out = self.submit(name)

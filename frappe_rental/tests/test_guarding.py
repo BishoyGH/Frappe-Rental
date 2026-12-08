@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import guarding as api
-from frappe_rental.services import guarding, industry_presets
+from frappe_rental.services.guarding import guarding
+from frappe_rental.services.setup import industry_presets
 from frappe_rental.tests.test_staff_alerts import staff_user, unread
 
 DAY = "2031-03-10"

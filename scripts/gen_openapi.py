@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
-from frappe_rental.services import openapi  # noqa: E402
+from frappe_rental.services.setup import openapi  # noqa: E402
 
 if __name__ == "__main__":
 	check = "--check" in sys.argv

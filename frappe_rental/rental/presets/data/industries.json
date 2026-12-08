@@ -1,0 +1,3199 @@
+{
+ "fields": {
+  "brand": [
+   "Brand",
+   "Data",
+   null
+  ],
+  "model": [
+   "Model",
+   "Data",
+   null
+  ],
+  "year": [
+   "Year",
+   "Int",
+   null
+  ],
+  "color": [
+   "Colour",
+   "Data",
+   null
+  ],
+  "size": [
+   "Size",
+   "Data",
+   null
+  ],
+  "material": [
+   "Material",
+   "Data",
+   null
+  ],
+  "weight_kg": [
+   "Weight (kg)",
+   "Float",
+   null
+  ],
+  "capacity": [
+   "Capacity",
+   "Int",
+   null
+  ],
+  "max_load_kg": [
+   "Max load (kg)",
+   "Float",
+   null
+  ],
+  "power_w": [
+   "Power (W)",
+   "Int",
+   null
+  ],
+  "voltage": [
+   "Voltage",
+   "Data",
+   null
+  ],
+  "battery_wh": [
+   "Battery (Wh)",
+   "Int",
+   null
+  ],
+  "fuel_type": [
+   "Fuel type",
+   "Select",
+   "\nPetrol\nDiesel\nElectric\nHybrid\nGas\nNone"
+  ],
+  "transmission": [
+   "Transmission",
+   "Select",
+   "\nManual\nAutomatic"
+  ],
+  "seats": [
+   "Seats",
+   "Int",
+   null
+  ],
+  "engine_cc": [
+   "Engine (cc)",
+   "Int",
+   null
+  ],
+  "plate_number": [
+   "Plate Number",
+   "Data",
+   null
+  ],
+  "length_m": [
+   "Length (m)",
+   "Float",
+   null
+  ],
+  "height_m": [
+   "Height (m)",
+   "Float",
+   null
+  ],
+  "area_sqm": [
+   "Area (sqm)",
+   "Float",
+   null
+  ],
+  "bedrooms": [
+   "Bedrooms",
+   "Int",
+   null
+  ],
+  "bathrooms": [
+   "Bathrooms",
+   "Int",
+   null
+  ],
+  "floor": [
+   "Floor",
+   "Int",
+   null
+  ],
+  "max_guests": [
+   "Max guests",
+   "Int",
+   null
+  ],
+  "furnished": [
+   "Furnished",
+   "Check",
+   null
+  ],
+  "pets_allowed": [
+   "Pets allowed",
+   "Check",
+   null
+  ],
+  "parking_spaces": [
+   "Parking spaces",
+   "Int",
+   null
+  ],
+  "resolution": [
+   "Resolution",
+   "Data",
+   null
+  ],
+  "lens_mount": [
+   "Lens mount",
+   "Data",
+   null
+  ],
+  "screen_size_in": [
+   "Screen size (in)",
+   "Float",
+   null
+  ],
+  "storage_gb": [
+   "Storage (GB)",
+   "Int",
+   null
+  ],
+  "operating_system": [
+   "Operating system",
+   "Data",
+   null
+  ],
+  "certification": [
+   "Certification",
+   "Data",
+   null
+  ],
+  "requires_license": [
+   "Licence required",
+   "Check",
+   null
+  ],
+  "minimum_age": [
+   "Minimum age",
+   "Int",
+   null
+  ],
+  "operator_included": [
+   "Operator included",
+   "Check",
+   null
+  ],
+  "speciality": [
+   "Speciality",
+   "Data",
+   null
+  ],
+  "experience_years": [
+   "Experience (years)",
+   "Int",
+   null
+  ],
+  "languages": [
+   "Languages",
+   "Data",
+   null
+  ],
+  "indoor": [
+   "Indoor",
+   "Check",
+   null
+  ],
+  "surface": [
+   "Surface",
+   "Data",
+   null
+  ],
+  "temperature_c": [
+   "Temperature (C)",
+   "Float",
+   null
+  ],
+  "sterile": [
+   "Sterile",
+   "Check",
+   null
+  ],
+  "condition_grade": [
+   "Condition",
+   "Select",
+   "\nNew\nLike new\nGood\nFair"
+  ],
+  "bed_type": [
+   "Bed Type",
+   "Data",
+   null
+  ]
+ },
+ "archetypes": {
+  "gear_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Serial",
+   "deposit": 20,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 60,
+   "clauses": [
+    "use",
+    "damage",
+    "late",
+    "liability"
+   ],
+   "checks": [
+    [
+     "Item matches the booking",
+     "Both"
+    ],
+    [
+     "Accessories and cables present",
+     "Both"
+    ],
+    [
+     "Cosmetic condition photographed",
+     "Both"
+    ],
+    [
+     "Cleaned and reset",
+     "Return"
+    ]
+   ]
+  },
+  "gear_hour": {
+   "mode": "Resource",
+   "time_unit": "Hour",
+   "identification_mode": "Serial",
+   "deposit": 10,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 15,
+   "min_duration": 1,
+   "clauses": [
+    "use",
+    "damage",
+    "late"
+   ],
+   "checks": [
+    [
+     "Item matches the booking",
+     "Both"
+    ],
+    [
+     "Accessories present",
+     "Both"
+    ],
+    [
+     "Working order",
+     "Both"
+    ]
+   ]
+  },
+  "vehicle_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Asset",
+   "deposit": 30,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 120,
+   "meter_unit": "Km",
+   "clauses": [
+    "use",
+    "damage",
+    "late",
+    "liability",
+    "insurance",
+    "fines"
+   ],
+   "checks": [
+    [
+     "Driving licence verified",
+     "Check-out"
+    ],
+    [
+     "Odometer and fuel level recorded",
+     "Both"
+    ],
+    [
+     "Exterior and interior photographed",
+     "Both"
+    ],
+    [
+     "Tyres, lights and spare checked",
+     "Both"
+    ],
+    [
+     "Keys and documents handed over",
+     "Both"
+    ]
+   ]
+  },
+  "vessel_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Asset",
+   "deposit": 30,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 120,
+   "meter_unit": "Hours",
+   "clauses": [
+    "use",
+    "damage",
+    "late",
+    "liability",
+    "insurance"
+   ],
+   "checks": [
+    [
+     "Operator licence or skipper confirmed",
+     "Check-out"
+    ],
+    [
+     "Safety equipment counted",
+     "Both"
+    ],
+    [
+     "Fuel and engine hours recorded",
+     "Both"
+    ],
+    [
+     "Hull and equipment photographed",
+     "Both"
+    ],
+    [
+     "Briefing given",
+     "Check-out"
+    ]
+   ]
+  },
+  "pooled_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Pooled",
+   "allow_quantity": 1,
+   "deposit": 10,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 60,
+   "clauses": [
+    "use",
+    "damage",
+    "late"
+   ],
+   "checks": [
+    [
+     "Quantity counted out",
+     "Check-out"
+    ],
+    [
+     "Quantity counted back",
+     "Return"
+    ],
+    [
+     "Damaged or missing pieces noted",
+     "Return"
+    ]
+   ]
+  },
+  "batch_week": {
+   "mode": "Resource",
+   "time_unit": "Week",
+   "identification_mode": "Batch",
+   "allow_quantity": 1,
+   "deposit": 20,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 120,
+   "clauses": [
+    "use",
+    "damage",
+    "late",
+    "liability",
+    "site"
+   ],
+   "checks": [
+    [
+     "Quantity and batch counted out",
+     "Check-out"
+    ],
+    [
+     "Quantity and batch counted back",
+     "Return"
+    ],
+    [
+     "Condition of each lot noted",
+     "Both"
+    ],
+    [
+     "Delivery or collection signed",
+     "Both"
+    ]
+   ]
+  },
+  "room_hour": {
+   "mode": "Resource",
+   "time_unit": "Hour",
+   "identification_mode": "None",
+   "hold": 1,
+   "checkin": 1,
+   "housekeeping": 1,
+   "buffer_before": 15,
+   "buffer_after": 15,
+   "min_duration": 1,
+   "clauses": [
+    "use",
+    "damage",
+    "cancel"
+   ],
+   "checks": [
+    [
+     "Room layout as booked",
+     "Check-out"
+    ],
+    [
+     "Equipment working",
+     "Both"
+    ],
+    [
+     "Room left clean and tidy",
+     "Return"
+    ]
+   ]
+  },
+  "venue_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "None",
+   "hold": 1,
+   "deposit": 30,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "housekeeping": 1,
+   "buffer_before": 120,
+   "buffer_after": 240,
+   "clauses": [
+    "use",
+    "damage",
+    "liability",
+    "cancel",
+    "noise"
+   ],
+   "checks": [
+    [
+     "Walk-through with the client",
+     "Check-out"
+    ],
+    [
+     "Utilities and meters read",
+     "Both"
+    ],
+    [
+     "Furniture and fittings counted",
+     "Both"
+    ],
+    [
+     "Venue left clean, nothing damaged",
+     "Return"
+    ]
+   ]
+  },
+  "stay_night": {
+   "mode": "Resource",
+   "time_unit": "Night",
+   "identification_mode": "None",
+   "hold": 1,
+   "deposit": 20,
+   "checkin": 1,
+   "inspection": 1,
+   "housekeeping": 1,
+   "buffer_after": 120,
+   "clauses": [
+    "use",
+    "damage",
+    "cancel",
+    "house"
+   ],
+   "checks": [
+    [
+     "ID checked and guest registered",
+     "Check-out"
+    ],
+    [
+     "Keys or access codes given",
+     "Check-out"
+    ],
+    [
+     "Room condition photographed",
+     "Both"
+    ],
+    [
+     "Minibar and extras recorded",
+     "Return"
+    ]
+   ]
+  },
+  "lease_month": {
+   "mode": "Resource",
+   "time_unit": "Month",
+   "identification_mode": "None",
+   "deposit": 30,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "min_duration": 1,
+   "clauses": [
+    "payment",
+    "use",
+    "damage",
+    "maintenance",
+    "termination",
+    "liability"
+   ],
+   "checks": [
+    [
+     "Keys handed over",
+     "Check-out"
+    ],
+    [
+     "Meter readings recorded",
+     "Both"
+    ],
+    [
+     "Condition photographed room by room",
+     "Both"
+    ],
+    [
+     "Inventory list signed",
+     "Both"
+    ]
+   ]
+  },
+  "storage_month": {
+   "mode": "Resource",
+   "time_unit": "Month",
+   "identification_mode": "None",
+   "deposit": 10,
+   "contract": 1,
+   "checkin": 1,
+   "min_duration": 1,
+   "clauses": [
+    "payment",
+    "use",
+    "prohibited",
+    "termination",
+    "liability"
+   ],
+   "checks": [
+    [
+     "Access code or lock issued",
+     "Check-out"
+    ],
+    [
+     "Space inspected and empty",
+     "Both"
+    ],
+    [
+     "Prohibited goods declaration signed",
+     "Check-out"
+    ]
+   ]
+  },
+  "desk_day": {
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Pooled",
+   "allow_quantity": 1,
+   "hold": 1,
+   "clauses": [
+    "use",
+    "cancel",
+    "house"
+   ],
+   "checks": [
+    [
+     "Access card or code issued",
+     "Check-out"
+    ],
+    [
+     "Desk left tidy",
+     "Return"
+    ]
+   ]
+  },
+  "service_hour": {
+   "mode": "Service",
+   "time_unit": "Hour",
+   "identification_mode": "None",
+   "hold": 1,
+   "min_duration": 1,
+   "clauses": [
+    "service",
+    "cancel",
+    "payment"
+   ],
+   "checks": [
+    [
+     "Scope of work confirmed",
+     "Check-out"
+    ]
+   ]
+  },
+  "service_day": {
+   "mode": "Service",
+   "time_unit": "Day",
+   "identification_mode": "None",
+   "hold": 1,
+   "clauses": [
+    "service",
+    "cancel",
+    "payment"
+   ],
+   "checks": [
+    [
+     "Scope of work confirmed",
+     "Check-out"
+    ],
+    [
+     "Work signed off",
+     "Return"
+    ]
+   ]
+  },
+  "service_use": {
+   "mode": "Service",
+   "time_unit": "Use",
+   "identification_mode": "None",
+   "hold": 1,
+   "clauses": [
+    "service",
+    "cancel"
+   ],
+   "checks": [
+    [
+     "Booking details confirmed",
+     "Check-out"
+    ]
+   ]
+  },
+  "subscription_month": {
+   "mode": "Resource",
+   "time_unit": "Month",
+   "identification_mode": "Serial",
+   "deposit": 20,
+   "contract": 1,
+   "checkin": 1,
+   "inspection": 1,
+   "buffer_after": 120,
+   "min_duration": 1,
+   "clauses": [
+    "payment",
+    "use",
+    "damage",
+    "maintenance",
+    "termination",
+    "liability"
+   ],
+   "checks": [
+    [
+     "Delivery and set-up completed",
+     "Check-out"
+    ],
+    [
+     "Customer trained on use",
+     "Check-out"
+    ],
+    [
+     "Condition photographed",
+     "Both"
+    ],
+    [
+     "Cleaned and sanitised",
+     "Return"
+    ]
+   ]
+  }
+ },
+ "clauses": {
+  "use": [
+   "Use",
+   "Use",
+   "The renter will use the rented item or space with care, for its intended purpose only, and will not sublet or lend it."
+  ],
+  "damage": [
+   "Damage and loss",
+   "Liability",
+   "The renter is responsible for loss of or damage to the item while it is in their care, beyond normal wear. Repair or replacement cost may be charged to the deposit."
+  ],
+  "late": [
+   "Late return",
+   "Payment",
+   "Items returned after the agreed end, plus the grace period, are charged a late fee for each started period."
+  ],
+  "liability": [
+   "Liability",
+   "Liability",
+   "The owner is not liable for injury or loss caused by misuse. The renter will follow the safety instructions provided."
+  ],
+  "insurance": [
+   "Insurance",
+   "Insurance",
+   "The renter confirms valid insurance or accepts the insurance cover and excess stated on the booking."
+  ],
+  "fines": [
+   "Fines and tolls",
+   "Liability",
+   "Fines, tolls and penalties incurred during the rental are paid by the renter, with an administration fee."
+  ],
+  "site": [
+   "Site and safe use",
+   "Use",
+   "The renter is responsible for safe, lawful use on site, for assembly by competent people, and for site access for collection."
+  ],
+  "cancel": [
+   "Cancellation",
+   "Termination",
+   "Cancellations follow the cancellation policy on the booking. No-shows are charged in full."
+  ],
+  "noise": [
+   "Noise and conduct",
+   "Use",
+   "The renter keeps noise and conduct within local rules and the capacity limit and leaves the venue as found."
+  ],
+  "house": [
+   "House rules",
+   "Use",
+   "Guests follow the house rules, respect quiet hours and other people's property, and report problems at once."
+  ],
+  "payment": [
+   "Payment",
+   "Payment",
+   "Rent is invoiced in advance for each period and is due on the invoice date. The deposit is held until the end of the term."
+  ],
+  "maintenance": [
+   "Maintenance",
+   "Maintenance",
+   "The renter reports faults promptly. The owner repairs normal faults; the renter pays for damage caused by misuse."
+  ],
+  "termination": [
+   "Termination",
+   "Termination",
+   "Either party may end the agreement with the notice period stated in the contract. Items are returned in good condition."
+  ],
+  "prohibited": [
+   "Prohibited goods",
+   "Use",
+   "No hazardous, illegal, perishable or flammable goods may be stored."
+  ],
+  "service": [
+   "Service terms",
+   "Use",
+   "The provider delivers the agreed service at the booked time. Changes need the provider's agreement; materials are charged as extras."
+  ]
+ },
+ "industries": [
+  [
+   "Car Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "year",
+    "transmission",
+    "fuel_type",
+    "seats",
+    "plate_number",
+    "color"
+   ],
+   {
+    "unit": "Car",
+    "customer": "Driver",
+    "tags": "auto sedan hatchback"
+   }
+  ],
+  [
+   "Luxury and Sports Car",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "year",
+    "transmission",
+    "engine_cc",
+    "plate_number"
+   ],
+   {
+    "deposit": 50,
+    "tags": "supercar prestige"
+   }
+  ],
+  [
+   "Van Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "seats",
+    "max_load_kg",
+    "fuel_type",
+    "plate_number"
+   ],
+   {
+    "unit": "Van"
+   }
+  ],
+  [
+   "Truck Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "length_m",
+    "fuel_type",
+    "requires_license",
+    "plate_number"
+   ],
+   {
+    "unit": "Truck"
+   }
+  ],
+  [
+   "Motorcycle Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "engine_cc",
+    "requires_license",
+    "plate_number",
+    "size"
+   ],
+   {
+    "unit": "Motorcycle"
+   }
+  ],
+  [
+   "Scooter and Moped Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "engine_cc",
+    "requires_license",
+    "plate_number"
+   ],
+   {
+    "unit": "Scooter"
+   }
+  ],
+  [
+   "Electric Bike Rental",
+   "Vehicles",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "battery_wh",
+    "size"
+   ],
+   {
+    "unit": "E-bike"
+   }
+  ],
+  [
+   "Electric Scooter Rental",
+   "Vehicles",
+   "gear_hour",
+   [
+    "brand",
+    "model",
+    "battery_wh",
+    "max_load_kg"
+   ],
+   {
+    "unit": "E-scooter"
+   }
+  ],
+  [
+   "Cargo Bike Rental",
+   "Vehicles",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "battery_wh"
+   ],
+   {}
+  ],
+  [
+   "Campervan and RV Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "seats",
+    "bed_type",
+    "fuel_type",
+    "length_m",
+    "plate_number"
+   ],
+   {
+    "unit": "Camper",
+    "deposit": 40
+   }
+  ],
+  [
+   "Trailer Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "length_m",
+    "max_load_kg",
+    "plate_number",
+    "size"
+   ],
+   {
+    "unit": "Trailer"
+   }
+  ],
+  [
+   "Car with Driver",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "seats",
+    "languages",
+    "operator_included"
+   ],
+   {
+    "time_unit": "Hour",
+    "unit": "Car",
+    "deposit": 0,
+    "tags": "chauffeur limousine"
+   }
+  ],
+  [
+   "Bus and Coach Hire",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "seats",
+    "fuel_type",
+    "operator_included",
+    "plate_number"
+   ],
+   {
+    "unit": "Coach",
+    "deposit": 20
+   }
+  ],
+  [
+   "Forklift Rental",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "height_m",
+    "fuel_type",
+    "certification"
+   ],
+   {
+    "unit": "Forklift",
+    "meter_unit": "Hours",
+    "tags": "warehouse"
+   }
+  ],
+  [
+   "Golf Cart Rental",
+   "Vehicles",
+   "gear_day",
+   [
+    "brand",
+    "seats",
+    "battery_wh"
+   ],
+   {
+    "time_unit": "Hour",
+    "unit": "Cart"
+   }
+  ],
+  [
+   "Driving Instructor Car",
+   "Vehicles",
+   "vehicle_day",
+   [
+    "brand",
+    "transmission",
+    "plate_number"
+   ],
+   {
+    "time_unit": "Hour",
+    "unit": "Car",
+    "deposit": 0
+   }
+  ],
+  [
+   "Boat Rental",
+   "Marine and Air",
+   "vessel_day",
+   [
+    "brand",
+    "length_m",
+    "capacity",
+    "engine_cc",
+    "requires_license"
+   ],
+   {
+    "unit": "Boat"
+   }
+  ],
+  [
+   "Jet Ski Rental",
+   "Marine and Air",
+   "vessel_day",
+   [
+    "brand",
+    "model",
+    "engine_cc",
+    "minimum_age"
+   ],
+   {
+    "time_unit": "Hour",
+    "unit": "Jet ski",
+    "deposit": 20
+   }
+  ],
+  [
+   "Yacht Charter",
+   "Marine and Air",
+   "vessel_day",
+   [
+    "brand",
+    "length_m",
+    "capacity",
+    "bedrooms",
+    "operator_included"
+   ],
+   {
+    "deposit": 25,
+    "tags": "sailing"
+   }
+  ],
+  [
+   "Kayak and Paddleboard",
+   "Marine and Air",
+   "gear_hour",
+   [
+    "brand",
+    "size",
+    "weight_kg"
+   ],
+   {
+    "unit": "Board",
+    "deposit": 0
+   }
+  ],
+  [
+   "Houseboat Stay",
+   "Marine and Air",
+   "stay_night",
+   [
+    "length_m",
+    "bedrooms",
+    "max_guests",
+    "bathrooms"
+   ],
+   {}
+  ],
+  [
+   "Drone Rental",
+   "Marine and Air",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "resolution",
+    "battery_wh",
+    "requires_license"
+   ],
+   {
+    "unit": "Drone"
+   }
+  ],
+  [
+   "Helicopter Charter",
+   "Marine and Air",
+   "vessel_day",
+   [
+    "brand",
+    "seats",
+    "certification",
+    "operator_included"
+   ],
+   {
+    "time_unit": "Hour",
+    "deposit": 10
+   }
+  ],
+  [
+   "Surfboard and Wetsuit",
+   "Marine and Air",
+   "gear_day",
+   [
+    "size",
+    "material",
+    "brand"
+   ],
+   {
+    "unit": "Board",
+    "deposit": 0
+   }
+  ],
+  [
+   "Diving Gear",
+   "Marine and Air",
+   "gear_day",
+   [
+    "brand",
+    "size",
+    "certification"
+   ],
+   {
+    "unit": "Set",
+    "checks": [
+     [
+      "Tank pressure checked",
+      "Both"
+     ],
+     [
+      "Regulator tested",
+      "Check-out"
+     ]
+    ]
+   }
+  ],
+  [
+   "Ski and Snowboard Gear",
+   "Sports and Outdoor",
+   "gear_day",
+   [
+    "brand",
+    "size",
+    "length_m"
+   ],
+   {
+    "unit": "Set",
+    "deposit": 0,
+    "tags": "winter boots poles"
+   }
+  ],
+  [
+   "Scaffolding",
+   "Construction",
+   "batch_week",
+   [
+    "material",
+    "height_m",
+    "weight_kg",
+    "certification"
+   ],
+   {
+    "unit": "Lot",
+    "tags": "builder"
+   }
+  ],
+  [
+   "Excavator and Digger",
+   "Construction",
+   "vessel_day",
+   [
+    "brand",
+    "model",
+    "weight_kg",
+    "operator_included",
+    "power_w"
+   ],
+   {
+    "unit": "Machine",
+    "deposit": 30,
+    "tags": "earthmoving"
+   }
+  ],
+  [
+   "Crane Hire",
+   "Construction",
+   "vessel_day",
+   [
+    "brand",
+    "max_load_kg",
+    "height_m",
+    "operator_included",
+    "certification"
+   ],
+   {
+    "unit": "Crane",
+    "deposit": 20
+   }
+  ],
+  [
+   "Concrete Mixer",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "capacity",
+    "power_w"
+   ],
+   {
+    "unit": "Mixer"
+   }
+  ],
+  [
+   "Power Tools",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "power_w",
+    "voltage"
+   ],
+   {
+    "unit": "Tool",
+    "deposit": 20
+   }
+  ],
+  [
+   "Generator Rental",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "fuel_type",
+    "voltage"
+   ],
+   {
+    "unit": "Generator",
+    "meter_unit": "Hours"
+   }
+  ],
+  [
+   "Air Compressor",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "capacity"
+   ],
+   {
+    "unit": "Compressor",
+    "meter_unit": "Hours"
+   }
+  ],
+  [
+   "Ladders and Access Towers",
+   "Construction",
+   "gear_day",
+   [
+    "height_m",
+    "material",
+    "max_load_kg"
+   ],
+   {
+    "unit": "Ladder"
+   }
+  ],
+  [
+   "Aerial Work Platform",
+   "Construction",
+   "vessel_day",
+   [
+    "brand",
+    "height_m",
+    "max_load_kg",
+    "certification"
+   ],
+   {
+    "unit": "Platform",
+    "meter_unit": "Hours",
+    "tags": "cherry picker"
+   }
+  ],
+  [
+   "Portable Toilets",
+   "Construction",
+   "pooled_day",
+   [
+    "capacity"
+   ],
+   {
+    "unit": "Unit",
+    "tags": "sanitation event site"
+   }
+  ],
+  [
+   "Site Cabin and Container Office",
+   "Construction",
+   "lease_month",
+   [
+    "length_m",
+    "area_sqm",
+    "furnished"
+   ],
+   {
+    "unit": "Cabin"
+   }
+  ],
+  [
+   "Fencing and Barriers",
+   "Construction",
+   "batch_week",
+   [
+    "length_m",
+    "material"
+   ],
+   {
+    "unit": "Panel"
+   }
+  ],
+  [
+   "Light Tower",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "fuel_type"
+   ],
+   {
+    "unit": "Tower",
+    "meter_unit": "Hours"
+   }
+  ],
+  [
+   "Pressure Washer and Cleaning Machines",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "voltage"
+   ],
+   {
+    "unit": "Machine"
+   }
+  ],
+  [
+   "Floor Sander and Flooring Tools",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "voltage"
+   ],
+   {}
+  ],
+  [
+   "Welding Equipment",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "voltage",
+    "certification"
+   ],
+   {}
+  ],
+  [
+   "Pallets and Crates",
+   "Logistics",
+   "batch_week",
+   [
+    "size",
+    "material",
+    "max_load_kg"
+   ],
+   {
+    "unit": "Pallet",
+    "deposit": 10
+   }
+  ],
+  [
+   "Shipping Container",
+   "Logistics",
+   "storage_month",
+   [
+    "length_m",
+    "height_m",
+    "temperature_c"
+   ],
+   {
+    "unit": "Container",
+    "deposit": 20
+   }
+  ],
+  [
+   "Refrigerated Trailer",
+   "Logistics",
+   "vehicle_day",
+   [
+    "length_m",
+    "temperature_c",
+    "power_w",
+    "plate_number"
+   ],
+   {
+    "unit": "Trailer"
+   }
+  ],
+  [
+   "Test and Measuring Instruments",
+   "Construction",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "certification"
+   ],
+   {
+    "unit": "Instrument",
+    "deposit": 30,
+    "checks": [
+     [
+      "Calibration certificate included",
+      "Check-out"
+     ]
+    ]
+   }
+  ],
+  [
+   "Party Tent and Marquee",
+   "Events",
+   "venue_day",
+   [
+    "length_m",
+    "capacity",
+    "material"
+   ],
+   {
+    "unit": "Tent",
+    "deposit": 30
+   }
+  ],
+  [
+   "Tables and Chairs",
+   "Events",
+   "pooled_day",
+   [
+    "material",
+    "color",
+    "size"
+   ],
+   {
+    "unit": "Piece"
+   }
+  ],
+  [
+   "Bouncy Castle and Inflatables",
+   "Events",
+   "gear_day",
+   [
+    "size",
+    "capacity",
+    "minimum_age",
+    "power_w"
+   ],
+   {
+    "unit": "Inflatable",
+    "checks": [
+     [
+      "Blower and anchors included",
+      "Both"
+     ]
+    ]
+   }
+  ],
+  [
+   "Sound System and PA",
+   "Events",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "capacity",
+    "operator_included"
+   ],
+   {
+    "unit": "System"
+   }
+  ],
+  [
+   "DJ Equipment",
+   "Events",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "power_w"
+   ],
+   {
+    "unit": "Kit"
+   }
+  ],
+  [
+   "Stage and Lighting",
+   "Events",
+   "gear_day",
+   [
+    "size",
+    "power_w",
+    "operator_included"
+   ],
+   {
+    "unit": "Stage",
+    "deposit": 30
+   }
+  ],
+  [
+   "Photo Booth",
+   "Events",
+   "gear_day",
+   [
+    "brand",
+    "operator_included",
+    "resolution"
+   ],
+   {
+    "unit": "Booth",
+    "tags": "wedding"
+   }
+  ],
+  [
+   "Event Decor and Props",
+   "Events",
+   "pooled_day",
+   [
+    "color",
+    "size",
+    "material"
+   ],
+   {
+    "unit": "Piece"
+   }
+  ],
+  [
+   "Catering Equipment",
+   "Events",
+   "pooled_day",
+   [
+    "capacity",
+    "power_w",
+    "material"
+   ],
+   {
+    "unit": "Piece",
+    "tags": "chafing warmer"
+   }
+  ],
+  [
+   "Cotton Candy and Popcorn Machines",
+   "Events",
+   "gear_day",
+   [
+    "brand",
+    "power_w"
+   ],
+   {
+    "unit": "Machine"
+   }
+  ],
+  [
+   "Dance Floor and Staging Panels",
+   "Events",
+   "batch_week",
+   [
+    "size",
+    "material"
+   ],
+   {
+    "unit": "Panel",
+    "time_unit": "Day"
+   }
+  ],
+  [
+   "Costume Rental",
+   "Fashion",
+   "pooled_day",
+   [
+    "size",
+    "color",
+    "material"
+   ],
+   {
+    "unit": "Costume",
+    "checks": [
+     [
+      "Accessories and wig counted",
+      "Both"
+     ]
+    ]
+   }
+  ],
+  [
+   "Formal Wear and Tuxedos",
+   "Fashion",
+   "pooled_day",
+   [
+    "size",
+    "color",
+    "brand"
+   ],
+   {
+    "unit": "Outfit",
+    "deposit": 30
+   }
+  ],
+  [
+   "Wedding Gowns",
+   "Fashion",
+   "gear_day",
+   [
+    "size",
+    "color",
+    "brand",
+    "condition_grade"
+   ],
+   {
+    "unit": "Gown",
+    "deposit": 40,
+    "checks": [
+     [
+      "Dry cleaning booked",
+      "Return"
+     ]
+    ]
+   }
+  ],
+  [
+   "Designer Handbags and Jewellery",
+   "Fashion",
+   "gear_day",
+   [
+    "brand",
+    "material",
+    "condition_grade"
+   ],
+   {
+    "unit": "Piece",
+    "deposit": 50
+   }
+  ],
+  [
+   "Mascot and Character Suits",
+   "Fashion",
+   "gear_day",
+   [
+    "size",
+    "color"
+   ],
+   {
+    "unit": "Suit"
+   }
+  ],
+  [
+   "Camera Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "resolution",
+    "lens_mount",
+    "battery_wh"
+   ],
+   {
+    "unit": "Camera",
+    "checks": [
+     [
+      "Memory card formatted",
+      "Return"
+     ],
+     [
+      "Battery charge level noted",
+      "Both"
+     ]
+    ]
+   }
+  ],
+  [
+   "Lens Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "lens_mount"
+   ],
+   {
+    "unit": "Lens",
+    "deposit": 30
+   }
+  ],
+  [
+   "Film Lighting",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "power_w",
+    "voltage"
+   ],
+   {
+    "unit": "Light"
+   }
+  ],
+  [
+   "Projector and Screen",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "resolution",
+    "screen_size_in"
+   ],
+   {
+    "unit": "Projector"
+   }
+  ],
+  [
+   "LED Video Wall",
+   "Media and Tech",
+   "gear_day",
+   [
+    "size",
+    "resolution",
+    "operator_included"
+   ],
+   {
+    "unit": "Wall",
+    "deposit": 40
+   }
+  ],
+  [
+   "Podcast and Audio Kit",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model"
+   ],
+   {
+    "unit": "Kit"
+   }
+  ],
+  [
+   "VR Headset Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "storage_gb"
+   ],
+   {
+    "unit": "Headset"
+   }
+  ],
+  [
+   "Gaming Console Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "storage_gb"
+   ],
+   {
+    "unit": "Console"
+   }
+  ],
+  [
+   "Laptop Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "operating_system",
+    "storage_gb",
+    "screen_size_in"
+   ],
+   {
+    "unit": "Laptop",
+    "time_unit": "Week",
+    "tags": "computer"
+   }
+  ],
+  [
+   "Tablet and Phone Rental",
+   "Media and Tech",
+   "gear_day",
+   [
+    "brand",
+    "model",
+    "operating_system",
+    "storage_gb"
+   ],
+   {
+    "unit": "Device",
+    "time_unit": "Week"
+   }
+  ],
+  [
+   "Printer and Copier Lease",
+   "Media and Tech",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "resolution"
+   ],
+   {
+    "unit": "Machine",
+    "meter_unit": "Pages"
+   }
+  ],
+  [
+   "Network and Server Equipment",
+   "Media and Tech",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "storage_gb",
+    "power_w"
+   ],
+   {
+    "unit": "Appliance"
+   }
+  ],
+  [
+   "POS and Kiosk Terminals",
+   "Media and Tech",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "operating_system",
+    "screen_size_in"
+   ],
+   {
+    "unit": "Terminal"
+   }
+  ],
+  [
+   "Wheelchair and Mobility Aids",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "size",
+    "condition_grade"
+   ],
+   {
+    "unit": "Aid",
+    "customer": "Patient",
+    "deposit": 10,
+    "time_unit": "Week",
+    "checks": [
+     [
+      "Sanitised before check-out",
+      "Check-out"
+     ]
+    ]
+   }
+  ],
+  [
+   "Hospital Bed Rental",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "sterile"
+   ],
+   {
+    "unit": "Bed",
+    "customer": "Patient",
+    "deposit": 20
+   }
+  ],
+  [
+   "Oxygen Concentrator",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "power_w",
+    "certification",
+    "sterile"
+   ],
+   {
+    "unit": "Concentrator",
+    "customer": "Patient",
+    "checks": [
+     [
+      "Filter checked and flow tested",
+      "Both"
+     ]
+    ]
+   }
+  ],
+  [
+   "CPAP and Sleep Equipment",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "sterile"
+   ],
+   {
+    "unit": "Machine",
+    "customer": "Patient"
+   }
+  ],
+  [
+   "Mobility Scooter",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "battery_wh",
+    "max_load_kg"
+   ],
+   {
+    "unit": "Scooter",
+    "customer": "Patient",
+    "time_unit": "Week"
+   }
+  ],
+  [
+   "Baby Equipment",
+   "Medical",
+   "gear_day",
+   [
+    "brand",
+    "condition_grade"
+   ],
+   {
+    "unit": "Item",
+    "time_unit": "Week",
+    "tags": "stroller crib car seat"
+   }
+  ],
+  [
+   "Breast Pump Rental",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "sterile"
+   ],
+   {
+    "unit": "Pump",
+    "customer": "Mother",
+    "time_unit": "Week"
+   }
+  ],
+  [
+   "Rehabilitation Equipment",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "max_load_kg",
+    "sterile"
+   ],
+   {
+    "unit": "Device",
+    "customer": "Patient"
+   }
+  ],
+  [
+   "Medical Imaging and Lab Equipment",
+   "Medical",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "certification",
+    "power_w"
+   ],
+   {
+    "unit": "Device",
+    "deposit": 40
+   }
+  ],
+  [
+   "Camping Gear",
+   "Sports and Outdoor",
+   "pooled_day",
+   [
+    "capacity",
+    "brand",
+    "size"
+   ],
+   {
+    "unit": "Piece",
+    "deposit": 0,
+    "tags": "tent sleeping bag"
+   }
+  ],
+  [
+   "Golf Club Rental",
+   "Sports and Outdoor",
+   "gear_day",
+   [
+    "brand",
+    "size"
+   ],
+   {
+    "unit": "Set",
+    "deposit": 0
+   }
+  ],
+  [
+   "Climbing and Mountaineering Gear",
+   "Sports and Outdoor",
+   "gear_day",
+   [
+    "brand",
+    "size",
+    "certification"
+   ],
+   {
+    "unit": "Set",
+    "checks": [
+     [
+      "Ropes and harnesses inspected",
+      "Both"
+     ]
+    ]
+   }
+  ],
+  [
+   "Fishing Gear",
+   "Sports and Outdoor",
+   "gear_day",
+   [
+    "brand",
+    "length_m"
+   ],
+   {
+    "unit": "Set",
+    "deposit": 0
+   }
+  ],
+  [
+   "Tennis and Padel Court",
+   "Sports and Outdoor",
+   "room_hour",
+   [
+    "surface",
+    "indoor",
+    "capacity"
+   ],
+   {
+    "unit": "Court",
+    "customer": "Player",
+    "tags": "racket"
+   }
+  ],
+  [
+   "Football and Multi-sport Pitch",
+   "Sports and Outdoor",
+   "room_hour",
+   [
+    "surface",
+    "indoor",
+    "capacity",
+    "area_sqm"
+   ],
+   {
+    "unit": "Pitch",
+    "customer": "Team",
+    "tags": "soccer"
+   }
+  ],
+  [
+   "Swimming Pool and Lanes",
+   "Sports and Outdoor",
+   "room_hour",
+   [
+    "length_m",
+    "capacity",
+    "temperature_c",
+    "indoor"
+   ],
+   {
+    "unit": "Pool"
+   }
+  ],
+  [
+   "Horse and Riding Hire",
+   "Sports and Outdoor",
+   "service_hour",
+   [
+    "speciality",
+    "weight_kg",
+    "minimum_age"
+   ],
+   {
+    "unit": "Horse",
+    "customer": "Rider"
+   }
+  ],
+  [
+   "Go-kart and Racing Track",
+   "Sports and Outdoor",
+   "room_hour",
+   [
+    "engine_cc",
+    "minimum_age"
+   ],
+   {
+    "unit": "Kart",
+    "time_unit": "Hour"
+   }
+  ],
+  [
+   "Fitness Equipment",
+   "Sports and Outdoor",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "power_w",
+    "weight_kg"
+   ],
+   {
+    "unit": "Machine"
+   }
+  ],
+  [
+   "Bowling Lane and Game Room",
+   "Sports and Outdoor",
+   "room_hour",
+   [
+    "capacity",
+    "indoor"
+   ],
+   {
+    "unit": "Lane"
+   }
+  ],
+  [
+   "Boardroom and Conference Room",
+   "Spaces",
+   "room_hour",
+   [
+    "capacity",
+    "screen_size_in",
+    "floor"
+   ],
+   {
+    "unit": "Room",
+    "customer": "Organiser"
+   }
+  ],
+  [
+   "Coworking Hot Desk",
+   "Spaces",
+   "desk_day",
+   [
+    "floor"
+   ],
+   {
+    "unit": "Desk",
+    "customer": "Member",
+    "tags": "flexible desk"
+   }
+  ],
+  [
+   "Private Office",
+   "Spaces",
+   "lease_month",
+   [
+    "area_sqm",
+    "capacity",
+    "floor",
+    "furnished"
+   ],
+   {
+    "unit": "Office",
+    "customer": "Tenant"
+   }
+  ],
+  [
+   "Photo Studio",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "height_m",
+    "power_w"
+   ],
+   {
+    "unit": "Studio"
+   }
+  ],
+  [
+   "Recording Studio",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "operator_included"
+   ],
+   {
+    "unit": "Studio"
+   }
+  ],
+  [
+   "Rehearsal Room",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "capacity"
+   ],
+   {
+    "unit": "Room",
+    "customer": "Band"
+   }
+  ],
+  [
+   "Dance and Yoga Studio",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "capacity",
+    "surface"
+   ],
+   {
+    "unit": "Studio"
+   }
+  ],
+  [
+   "Commercial Kitchen",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "certification",
+    "power_w"
+   ],
+   {
+    "unit": "Kitchen",
+    "tags": "ghost kitchen commissary"
+   }
+  ],
+  [
+   "Workshop and Maker Space",
+   "Spaces",
+   "room_hour",
+   [
+    "area_sqm",
+    "certification",
+    "power_w"
+   ],
+   {
+    "unit": "Bay",
+    "customer": "Maker"
+   }
+  ],
+  [
+   "Art Studio and Pottery Space",
+   "Spaces",
+   "lease_month",
+   [
+    "area_sqm",
+    "surface"
+   ],
+   {
+    "unit": "Studio",
+    "customer": "Artist"
+   }
+  ],
+  [
+   "Event Venue and Banquet Hall",
+   "Spaces",
+   "venue_day",
+   [
+    "capacity",
+    "area_sqm",
+    "parking_spaces",
+    "indoor"
+   ],
+   {
+    "unit": "Hall",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Wedding Venue",
+   "Spaces",
+   "venue_day",
+   [
+    "capacity",
+    "area_sqm",
+    "parking_spaces",
+    "indoor"
+   ],
+   {
+    "unit": "Venue",
+    "customer": "Couple",
+    "deposit": 40
+   }
+  ],
+  [
+   "Rooftop and Outdoor Space",
+   "Spaces",
+   "venue_day",
+   [
+    "capacity",
+    "area_sqm"
+   ],
+   {
+    "unit": "Space"
+   }
+  ],
+  [
+   "Pop-up Shop and Market Stall",
+   "Spaces",
+   "venue_day",
+   [
+    "area_sqm",
+    "power_w"
+   ],
+   {
+    "unit": "Stall",
+    "customer": "Vendor",
+    "time_unit": "Day",
+    "deposit": 10,
+    "tags": "retail"
+   }
+  ],
+  [
+   "Billboard and Advertising Space",
+   "Spaces",
+   "storage_month",
+   [
+    "size",
+    "resolution"
+   ],
+   {
+    "unit": "Billboard",
+    "customer": "Advertiser",
+    "tags": "signage"
+   }
+  ],
+  [
+   "Parking Space",
+   "Spaces",
+   "storage_month",
+   [
+    "length_m",
+    "height_m",
+    "floor"
+   ],
+   {
+    "unit": "Space",
+    "deposit": 0,
+    "time_unit": "Day"
+   }
+  ],
+  [
+   "Garage and Car Storage",
+   "Spaces",
+   "storage_month",
+   [
+    "length_m",
+    "area_sqm"
+   ],
+   {
+    "unit": "Garage"
+   }
+  ],
+  [
+   "Warehouse Space",
+   "Spaces",
+   "storage_month",
+   [
+    "area_sqm",
+    "height_m",
+    "temperature_c"
+   ],
+   {
+    "unit": "Bay",
+    "customer": "Tenant"
+   }
+  ],
+  [
+   "Cold Storage",
+   "Spaces",
+   "storage_month",
+   [
+    "area_sqm",
+    "temperature_c"
+   ],
+   {
+    "unit": "Cell"
+   }
+  ],
+  [
+   "Wine and Valuables Vault",
+   "Spaces",
+   "storage_month",
+   [
+    "size",
+    "temperature_c"
+   ],
+   {
+    "unit": "Locker",
+    "deposit": 20
+   }
+  ],
+  [
+   "Vacation Rental Home",
+   "Accommodation",
+   "stay_night",
+   [
+    "bedrooms",
+    "bathrooms",
+    "max_guests",
+    "pets_allowed",
+    "parking_spaces",
+    "area_sqm"
+   ],
+   {
+    "unit": "Home",
+    "customer": "Guest",
+    "tags": "airbnb"
+   }
+  ],
+  [
+   "Guesthouse and Bed and Breakfast",
+   "Accommodation",
+   "stay_night",
+   [
+    "bedrooms",
+    "max_guests",
+    "bed_type"
+   ],
+   {
+    "unit": "Room",
+    "customer": "Guest"
+   }
+  ],
+  [
+   "Hostel Bed",
+   "Accommodation",
+   "stay_night",
+   [
+    "bed_type",
+    "max_guests"
+   ],
+   {
+    "unit": "Bed",
+    "customer": "Guest",
+    "deposit": 0
+   }
+  ],
+  [
+   "Campsite and Caravan Pitch",
+   "Accommodation",
+   "stay_night",
+   [
+    "length_m",
+    "power_w",
+    "max_guests"
+   ],
+   {
+    "unit": "Pitch",
+    "customer": "Camper",
+    "deposit": 0
+   }
+  ],
+  [
+   "Glamping Tent and Cabin",
+   "Accommodation",
+   "stay_night",
+   [
+    "bedrooms",
+    "max_guests",
+    "bed_type"
+   ],
+   {
+    "unit": "Tent",
+    "customer": "Guest"
+   }
+  ],
+  [
+   "Serviced Apartment",
+   "Accommodation",
+   "lease_month",
+   [
+    "bedrooms",
+    "bathrooms",
+    "area_sqm",
+    "floor",
+    "furnished"
+   ],
+   {
+    "unit": "Apartment",
+    "customer": "Tenant",
+    "time_unit": "Night"
+   }
+  ],
+  [
+   "Student Housing",
+   "Accommodation",
+   "lease_month",
+   [
+    "bedrooms",
+    "floor",
+    "furnished",
+    "bed_type"
+   ],
+   {
+    "unit": "Room",
+    "customer": "Student"
+   }
+  ],
+  [
+   "Co-living Room",
+   "Accommodation",
+   "lease_month",
+   [
+    "bedrooms",
+    "bathrooms",
+    "floor",
+    "furnished"
+   ],
+   {
+    "unit": "Room",
+    "customer": "Resident"
+   }
+  ],
+  [
+   "House Lease",
+   "Property",
+   "lease_month",
+   [
+    "bedrooms",
+    "bathrooms",
+    "area_sqm",
+    "parking_spaces",
+    "pets_allowed",
+    "furnished"
+   ],
+   {
+    "unit": "House",
+    "customer": "Tenant"
+   }
+  ],
+  [
+   "Commercial Office Lease",
+   "Property",
+   "lease_month",
+   [
+    "area_sqm",
+    "floor",
+    "parking_spaces",
+    "furnished"
+   ],
+   {
+    "unit": "Suite",
+    "customer": "Tenant"
+   }
+  ],
+  [
+   "Retail Shop Lease",
+   "Property",
+   "lease_month",
+   [
+    "area_sqm",
+    "floor",
+    "height_m"
+   ],
+   {
+    "unit": "Shop",
+    "customer": "Tenant"
+   }
+  ],
+  [
+   "Land and Plot Lease",
+   "Property",
+   "lease_month",
+   [
+    "area_sqm",
+    "surface"
+   ],
+   {
+    "unit": "Plot",
+    "customer": "Lessee",
+    "time_unit": "Year"
+   }
+  ],
+  [
+   "Furniture Rental",
+   "Home",
+   "subscription_month",
+   [
+    "material",
+    "color",
+    "size",
+    "bedrooms"
+   ],
+   {
+    "unit": "Set",
+    "tags": "sofa bed"
+   }
+  ],
+  [
+   "Appliance Rental",
+   "Home",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "power_w"
+   ],
+   {
+    "unit": "Appliance",
+    "tags": "washing machine fridge"
+   }
+  ],
+  [
+   "Home Staging",
+   "Home",
+   "subscription_month",
+   [
+    "material",
+    "color",
+    "size"
+   ],
+   {
+    "unit": "Package",
+    "customer": "Seller"
+   }
+  ],
+  [
+   "Piano and Instrument Rental",
+   "Home",
+   "subscription_month",
+   [
+    "brand",
+    "model",
+    "material"
+   ],
+   {
+    "unit": "Instrument",
+    "customer": "Player"
+   }
+  ],
+  [
+   "Toy and Board Game Rental",
+   "Home",
+   "gear_day",
+   [
+    "brand",
+    "minimum_age"
+   ],
+   {
+    "unit": "Toy",
+    "time_unit": "Week",
+    "deposit": 10
+   }
+  ],
+  [
+   "Book and Media Library",
+   "Home",
+   "gear_day",
+   [
+    "languages"
+   ],
+   {
+    "unit": "Title",
+    "customer": "Member",
+    "time_unit": "Week",
+    "deposit": 0
+   }
+  ],
+  [
+   "Art and Painting Rental",
+   "Home",
+   "subscription_month",
+   [
+    "size",
+    "material"
+   ],
+   {
+    "unit": "Artwork",
+    "customer": "Collector",
+    "deposit": 30
+   }
+  ],
+  [
+   "Plant and Greenery Rental",
+   "Home",
+   "subscription_month",
+   [
+    "height_m",
+    "size"
+   ],
+   {
+    "unit": "Plant"
+   }
+  ],
+  [
+   "Water Dispenser and Coolers",
+   "Home",
+   "subscription_month",
+   [
+    "brand",
+    "capacity"
+   ],
+   {
+    "unit": "Dispenser"
+   }
+  ],
+  [
+   "Tractor and Farm Machinery",
+   "Agriculture",
+   "vessel_day",
+   [
+    "brand",
+    "model",
+    "power_w",
+    "operator_included"
+   ],
+   {
+    "unit": "Machine",
+    "deposit": 30,
+    "meter_unit": "Hours"
+   }
+  ],
+  [
+   "Harvester and Combine",
+   "Agriculture",
+   "vessel_day",
+   [
+    "brand",
+    "model",
+    "power_w",
+    "operator_included"
+   ],
+   {
+    "unit": "Harvester",
+    "meter_unit": "Hours",
+    "deposit": 40
+   }
+  ],
+  [
+   "Irrigation Equipment",
+   "Agriculture",
+   "gear_day",
+   [
+    "length_m",
+    "power_w"
+   ],
+   {
+    "unit": "Kit",
+    "time_unit": "Week"
+   }
+  ],
+  [
+   "Livestock Trailer and Handling",
+   "Agriculture",
+   "vehicle_day",
+   [
+    "length_m",
+    "capacity",
+    "plate_number"
+   ],
+   {
+    "unit": "Trailer"
+   }
+  ],
+  [
+   "Beehive Pollination Service",
+   "Agriculture",
+   "subscription_month",
+   [
+    "capacity"
+   ],
+   {
+    "unit": "Hive",
+    "customer": "Grower"
+   }
+  ],
+  [
+   "Farm Land Lease",
+   "Agriculture",
+   "lease_month",
+   [
+    "area_sqm",
+    "surface"
+   ],
+   {
+    "unit": "Field",
+    "customer": "Farmer",
+    "time_unit": "Year"
+   }
+  ],
+  [
+   "Interpreter and Translator",
+   "Services",
+   "service_hour",
+   [
+    "languages",
+    "certification"
+   ],
+   {
+    "unit": "Interpreter",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Personal Trainer",
+   "Services",
+   "service_hour",
+   [
+    "speciality",
+    "experience_years"
+   ],
+   {
+    "unit": "Trainer",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Private Tutor",
+   "Services",
+   "service_hour",
+   [
+    "speciality",
+    "experience_years",
+    "languages"
+   ],
+   {
+    "unit": "Tutor",
+    "customer": "Student"
+   }
+  ],
+  [
+   "Videographer",
+   "Services",
+   "service_day",
+   [
+    "speciality",
+    "experience_years",
+    "resolution"
+   ],
+   {
+    "unit": "Videographer",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Makeup and Hair Artist",
+   "Services",
+   "service_hour",
+   [
+    "speciality",
+    "experience_years"
+   ],
+   {
+    "unit": "Artist",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Cleaner and Housekeeper",
+   "Services",
+   "service_hour",
+   [
+    "speciality"
+   ],
+   {
+    "unit": "Cleaner",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Handyman and Trades",
+   "Services",
+   "service_hour",
+   [
+    "speciality",
+    "certification"
+   ],
+   {
+    "unit": "Tradesperson",
+    "customer": "Client",
+    "tags": "plumber electrician"
+   }
+  ],
+  [
+   "Babysitter and Nanny",
+   "Services",
+   "service_hour",
+   [
+    "experience_years",
+    "languages",
+    "minimum_age"
+   ],
+   {
+    "unit": "Sitter",
+    "customer": "Parent"
+   }
+  ],
+  [
+   "Massage and Therapy",
+   "Services",
+   "service_hour",
+   [
+    "speciality",
+    "certification"
+   ],
+   {
+    "unit": "Therapist",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Salon Chair Rental",
+   "Services",
+   "storage_month",
+   [
+    "floor"
+   ],
+   {
+    "unit": "Chair",
+    "customer": "Stylist",
+    "deposit": 10
+   }
+  ],
+  [
+   "Equipment Operator",
+   "Services",
+   "service_day",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Operator",
+    "customer": "Client",
+    "tags": "crane driver"
+   }
+  ],
+  [
+   "Security Guard and Event Staff",
+   "Services",
+   "service_hour",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Guard",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Fixed Post Guarding",
+   "Services",
+   "service_hour",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Guard",
+    "customer": "Client",
+    "tags": "security guard post building site"
+   }
+  ],
+  [
+   "Mobile Patrol Service",
+   "Services",
+   "service_hour",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Patrol",
+    "customer": "Client",
+    "tags": "security patrol rounds"
+   }
+  ],
+  [
+   "Escort Security",
+   "Services",
+   "service_day",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Escort",
+    "customer": "Client",
+    "tags": "security escort convoy"
+   }
+  ],
+  [
+   "Event Security Cover",
+   "Services",
+   "service_hour",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Guard",
+    "customer": "Client",
+    "tags": "security event crowd"
+   }
+  ],
+  [
+   "Recurring Site Cleaning",
+   "Services",
+   "service_hour",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Cleaning crew",
+    "customer": "Client",
+    "tags": "cleaning janitorial offices buildings contract"
+   }
+  ],
+  [
+   "Deep Cleaning Service",
+   "Services",
+   "service_day",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Cleaning crew",
+    "customer": "Client",
+    "tags": "cleaning deep sanitising one-off"
+   }
+  ],
+  [
+   "Post-Construction Cleaning",
+   "Services",
+   "service_day",
+   [
+    "certification",
+    "experience_years"
+   ],
+   {
+    "unit": "Cleaning crew",
+    "customer": "Client",
+    "tags": "cleaning finishing handover builders"
+   }
+  ],
+  [
+   "Chef and Catering Hire",
+   "Services",
+   "service_day",
+   [
+    "speciality",
+    "experience_years"
+   ],
+   {
+    "unit": "Chef",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Live Band and Musician",
+   "Services",
+   "service_use",
+   [
+    "speciality",
+    "capacity"
+   ],
+   {
+    "unit": "Act",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Wedding and Event Planner",
+   "Services",
+   "service_day",
+   [
+    "speciality",
+    "experience_years"
+   ],
+   {
+    "unit": "Planner",
+    "customer": "Client"
+   }
+  ],
+  [
+   "Repair and Inspection Visit",
+   "Services",
+   "service_use",
+   [
+    "speciality",
+    "certification"
+   ],
+   {
+    "unit": "Technician",
+    "customer": "Client"
+   }
+  ]
+ ]
+}

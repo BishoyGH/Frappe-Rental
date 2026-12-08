@@ -5,7 +5,8 @@ from unittest.mock import patch
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import guard_billing, isolate
+from frappe_rental.services.guarding import guard_billing
+from frappe_rental.services.setup import isolate
 from frappe_rental.tests.test_contracts import make_contract
 from frappe_rental.tests.test_guarding import post
 

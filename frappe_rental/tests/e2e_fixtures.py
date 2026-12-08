@@ -8,7 +8,7 @@ Idempotent: safe to run on every CI leg and locally.
 import frappe
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 TYPE, CARD, ITEM, CUSTOMER = "E2E Type", "E2E Card", "E2E Camera", "E2E Customer"
@@ -114,7 +114,7 @@ def _shop(currency) -> None:
 				{"doctype": "Rental Unit", "unit_name": f"E2E BIKE-{n:02}", "rental_item": bike.name}
 			).insert()
 	if not frappe.db.exists("User", RETURNING_EMAIL):
-		from frappe_rental.services import checkout
+		from frappe_rental.services.core import checkout
 
 		user = frappe.get_doc(
 			{
@@ -136,7 +136,7 @@ def _contract() -> None:
 		return
 	from frappe.utils import add_days, nowdate
 
-	from frappe_rental.services import contracts
+	from frappe_rental.services.contracts import contracts
 	from frappe_rental.tests.test_contracts import make_contract
 
 	doc = make_contract(
@@ -166,7 +166,8 @@ def _batch_s() -> None:
 	"""A confirmed booking with a time request and a message, an approval request and a failed webhook (batch S)."""
 	if frappe.db.exists("Webhook", {"request_url": "https://hooks.zapier.com/hooks/catch/1/e2e/"}):
 		return
-	from frappe_rental.services import approvals, booking_messages
+	from frappe_rental.services.contracts import approvals
+	from frappe_rental.services.core import booking_messages
 
 	unit = frappe.db.get_value(
 		"Rental Unit", {"unit_name": "E2E KIT-10"}, ["name", "rental_item"], as_dict=True
@@ -183,7 +184,7 @@ def _batch_s() -> None:
 			"lines": [{"rental_item": unit.rental_item, "rental_unit": unit.name, "qty": 1}],
 		}
 	).insert()
-	from frappe_rental.services import lifecycle
+	from frappe_rental.services.core import lifecycle
 
 	lifecycle.place_hold(doc)
 	doc.submit()
@@ -225,7 +226,8 @@ def _batch_s() -> None:
 
 def _batch_t() -> None:
 	"""A contract waiting for the returning customer's signature (signature pad, batch T)."""
-	from frappe_rental.services import checkout, contracts
+	from frappe_rental.services.contracts import contracts
+	from frappe_rental.services.core import checkout
 	from frappe_rental.tests.test_contracts import make_contract
 
 	frappe.set_user(RETURNING_EMAIL)
@@ -240,7 +242,7 @@ def _batch_t() -> None:
 
 def _batch_w() -> None:
 	"""Something for the technician page: an open cleaning task assigned to Administrator and a contract with visits."""
-	from frappe_rental.services import contracts
+	from frappe_rental.services.contracts import contracts
 	from frappe_rental.tests.test_contracts import make_contract
 
 	unit = frappe.db.get_value("Rental Unit", {"unit_name": "E2E KIT-10"})
@@ -264,7 +266,8 @@ def _batch_w() -> None:
 def _batch_x() -> None:
 	"""Timesheets (F251 to F258): a provider booking with billed hours and an allowance, one entry waiting
 	for approval and one never billed, so the time entry tabs, the Today board alert and the portal have rows."""
-	from frappe_rental.services import contracts, provider, time_entry, timesheets
+	from frappe_rental.services.contracts import contracts, time_entry, timesheets
+	from frappe_rental.services.machines import provider
 	from frappe_rental.tests.test_contracts import make_contract
 
 	if frappe.db.exists("Rental Unit", {"unit_name": "E2E Photographer"}):
@@ -360,7 +363,7 @@ def _batch_y() -> None:
 	Employee (Staff load page)."""
 	from unittest import mock
 
-	from frappe_rental.services import contracts, esign
+	from frappe_rental.services.contracts import contracts, esign
 	from frappe_rental.tests.test_contracts import make_contract
 	from frappe_rental.tests.test_esign import tiny_pdf
 
@@ -470,7 +473,7 @@ def _batch_aa() -> None:
 	"""Batch AA: two old closed bookings for the Archive page (one already archived), a key and a webhook."""
 	from frappe.utils import add_days, nowdate
 
-	from frappe_rental.services import booking_archive
+	from frappe_rental.services.core import booking_archive
 
 	if frappe.db.exists("Rental Booking Archive", {"customer": CUSTOMER}):
 		return
@@ -494,7 +497,7 @@ def _batch_aa() -> None:
 			{"status": "Closed", "from_datetime": f"{old} 10:00:00", "to_datetime": f"{old} 14:00:00"},
 		)
 		made.append(doc.name)
-	from frappe_rental.services import availability
+	from frappe_rental.services.core import availability
 
 	for name in made:
 		availability.release("Rental Booking", name)
@@ -505,7 +508,9 @@ def _meters() -> None:
 	"""Meters (F269 to F274): a contract with a monthly allowance, one meter over its limit and a reading to review."""
 	from frappe.utils import add_days, now_datetime
 
-	from frappe_rental.services import contracts, lifecycle, metering
+	from frappe_rental.services.contracts import contracts
+	from frappe_rental.services.core import lifecycle
+	from frappe_rental.services.machines import metering
 	from frappe_rental.tests.test_contracts import make_contract
 
 	customer = frappe.db.get_value("Customer", {"customer_name": "Robin Returning"}) or CUSTOMER
@@ -551,7 +556,7 @@ def _guarding() -> None:
 	and an incident shared with the customer of the metered contract."""
 	from frappe.utils import add_days, nowdate
 
-	from frappe_rental.services import guarding
+	from frappe_rental.services.guarding import guarding
 
 	if frappe.db.exists("Rental Post", {"post_name": "E2E Tower"}):
 		return
@@ -597,7 +602,8 @@ def _cleaning() -> None:
 	site with a visit today, a finished and scored visit, and a missed one, on the metered contract."""
 	from frappe.utils import add_days, add_months, get_first_day, nowdate
 
-	from frappe_rental.services import cleaning, guarding
+	from frappe_rental.services.cleaning import cleaning
+	from frappe_rental.services.guarding import guarding
 
 	if frappe.db.exists("Rental Cleaning Site", {"site_name": "E2E Office Block"}):
 		return

@@ -5,7 +5,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import reviews
+from frappe_rental.services.core import reviews
 
 
 @frappe.whitelist(methods=["POST"])

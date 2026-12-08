@@ -2,7 +2,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import referral as api
-from frappe_rental.services import credit, demo, referrals
+from frappe_rental.services.core import credit, referrals
+from frappe_rental.services.setup import demo
 from frappe_rental.tests.utils import make_customer
 
 

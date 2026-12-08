@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import wishlist
+from frappe_rental.services.core import wishlist
 
 
 def _signed_in() -> None:
@@ -38,7 +38,7 @@ def companions() -> list[dict]:
 	"""Saved guest profiles and companions (F071)."""
 	require_staff()
 	_signed_in()
-	from frappe_rental.services import guest_profiles
+	from frappe_rental.services.core import guest_profiles
 
 	return guest_profiles.get()
 
@@ -47,6 +47,6 @@ def companions() -> list[dict]:
 def save_companions(people: str | list) -> list[dict]:
 	require_staff()
 	_signed_in()
-	from frappe_rental.services import guest_profiles
+	from frappe_rental.services.core import guest_profiles
 
 	return guest_profiles.save(frappe.parse_json(people) if isinstance(people, str) else people)

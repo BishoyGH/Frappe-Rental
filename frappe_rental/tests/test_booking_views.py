@@ -5,8 +5,8 @@ from frappe.utils import random_string
 from frappe_rental.api import attachments as attachments_api
 from frappe_rental.api import booking as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import recurrence
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup import recurrence
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.test_lifecycle import make_type
 from frappe_rental.tests.test_staff_app import make_user
 from frappe_rental.tests.utils import make_customer

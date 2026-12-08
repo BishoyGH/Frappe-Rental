@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import unit as api
-from frappe_rental.services import staff_alerts, unit_expiry
+from frappe_rental.services.core import staff_alerts, unit_expiry
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 from frappe_rental.tests.test_staff_alerts import staff_user, unread

@@ -6,7 +6,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import availability as av
+from frappe_rental.services.core import availability as av
 
 
 def fake_booking(unit, start, end, qty=1, rental_type="T13 Exclusive", item=None):

@@ -2,7 +2,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import review as api
-from frappe_rental.services import demo, public_site, reviews
+from frappe_rental.services.core import public_site, reviews
+from frappe_rental.services.setup import demo
 from frappe_rental.tests.utils import make_customer
 
 
@@ -103,7 +104,7 @@ class TestReviews(FrappeTestCase):
 		self.assertEqual(reviews.summary(item.name), {"average": 0, "count": 0, "reviews": []})
 
 	def test_portal_detail_offers_the_review_form_once(self):
-		from frappe_rental.services import portal
+		from frappe_rental.services.core import portal
 
 		customer, booking = self.returned_booking("2029-11-20 10:00", "2029-11-22 10:00")
 		frappe.db.set_value("Rental Booking", booking, "docstatus", 1)

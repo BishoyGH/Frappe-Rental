@@ -3,7 +3,8 @@
 import frappe
 
 from frappe_rental.permissions import require_perm
-from frappe_rental.services import renewal_requests, review_queue
+from frappe_rental.services.contracts import renewal_requests
+from frappe_rental.services.core import review_queue
 
 
 def _staff() -> None:

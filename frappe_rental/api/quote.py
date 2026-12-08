@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from frappe_rental.services import quotes
+from frappe_rental.services.core import quotes
 
 
 def _need(ptype: str) -> None:

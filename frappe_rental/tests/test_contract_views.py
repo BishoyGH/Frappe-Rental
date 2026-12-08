@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.api import contract as api
-from frappe_rental.services import contracts
+from frappe_rental.services.contracts import contracts
 from frappe_rental.tests.test_contracts import make_contract
 
 

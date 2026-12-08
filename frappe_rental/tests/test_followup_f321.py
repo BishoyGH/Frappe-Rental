@@ -8,7 +8,10 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
 from frappe_rental.api import desk_options
-from frappe_rental.services import booking_archive, cleaning, guard_billing, guarding, report_packs
+from frappe_rental.services.cleaning import cleaning
+from frappe_rental.services.core import booking_archive
+from frappe_rental.services.guarding import guard_billing, guarding
+from frappe_rental.services.operations import report_packs
 from frappe_rental.tests import test_spare_parts
 from frappe_rental.tests.test_contracts import make_contract
 from frappe_rental.tests.test_guard_billing import TODAY, worked
@@ -219,7 +222,7 @@ class TestIncidentEmail(FrappeTestCase):
 		).insert()
 		p = post("TI Post", customer=customer.name)
 		inc = guarding.report_incident(p.name, "Gate forced", "High")
-		with mock.patch("frappe_rental.services.rtl.mail") as mail:
+		with mock.patch("frappe_rental.services.setup.rtl.mail") as mail:
 			out = guarding.share_with_client(inc)
 			guarding.share_with_client(inc)
 		self.assertTrue(out["emailed"])

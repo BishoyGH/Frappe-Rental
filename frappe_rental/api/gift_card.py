@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from frappe_rental.services import gift_cards
+from frappe_rental.services.core import gift_cards
 
 
 @frappe.whitelist(methods=["POST"])
@@ -25,7 +25,7 @@ def issue_card(
 @rate_limit(limit=10, seconds=300)
 def redeem_card(code: str, customer: str | None = None) -> dict:
 	"""A signed-in customer redeems a code into their own credit; staff may redeem for a customer."""
-	from frappe_rental.services import checkout
+	from frappe_rental.services.core import checkout
 
 	if frappe.session.user == "Guest":
 		frappe.throw(_("Log in to redeem a gift card"), frappe.PermissionError)

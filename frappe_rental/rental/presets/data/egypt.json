@@ -1,0 +1,108 @@
+{
+ "codes": {
+  "gd": "gear_day",
+  "gh": "gear_hour",
+  "vd": "vehicle_day",
+  "vs": "vessel_day",
+  "pd": "pooled_day",
+  "bw": "batch_week",
+  "rh": "room_hour",
+  "ve": "venue_day",
+  "sn": "stay_night",
+  "lm": "lease_month",
+  "sm": "storage_month",
+  "dk": "desk_day",
+  "sh": "service_hour",
+  "sd": "service_day",
+  "su": "service_use",
+  "sb": "subscription_month"
+ },
+ "default_words": {
+  "gear_day": [
+   "Set",
+   "Customer"
+  ],
+  "gear_hour": [
+   "Set",
+   "Customer"
+  ],
+  "vehicle_day": [
+   "Car",
+   "Customer"
+  ],
+  "vessel_day": [
+   "Boat",
+   "Customer"
+  ],
+  "pooled_day": [
+   "Item",
+   "Customer"
+  ],
+  "batch_week": [
+   "Item",
+   "Customer"
+  ],
+  "room_hour": [
+   "Room",
+   "Customer"
+  ],
+  "venue_day": [
+   "Hall",
+   "Customer"
+  ],
+  "stay_night": [
+   "Room",
+   "Guest"
+  ],
+  "lease_month": [
+   "Unit",
+   "Tenant"
+  ],
+  "storage_month": [
+   "Space",
+   "Customer"
+  ],
+  "desk_day": [
+   "Desk",
+   "Customer"
+  ],
+  "service_hour": [
+   "Technician",
+   "Client"
+  ],
+  "service_day": [
+   "Technician",
+   "Client"
+  ],
+  "service_use": [
+   "Technician",
+   "Client"
+  ],
+  "subscription_month": [
+   "Unit",
+   "Member"
+  ]
+ },
+ "units": {
+  "Class": "فصل",
+  "Session": "حصة",
+  "Trip": "رحلة",
+  "Vehicle": "مركبة",
+  "Visit": "زيارة",
+  "Plan": "اشتراك"
+ },
+ "categories": {
+  "Tourism": [
+   "السياحة والرحلات",
+   "ship"
+  ],
+  "Education and Kids": [
+   "التعليم والأطفال",
+   "landmark"
+  ],
+  "Community": [
+   "الكنيسة والمجتمع",
+   "hand-helping"
+  ]
+ }
+}

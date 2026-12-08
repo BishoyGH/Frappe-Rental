@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import handover
+from frappe_rental.services.core import handover
 
 
 class RentalHandover(Document):

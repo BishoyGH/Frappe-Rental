@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import calendars, seasons
+from frappe_rental.services.core import calendars, seasons
 
 
 def _can(doctype: str, ptype: str) -> None:

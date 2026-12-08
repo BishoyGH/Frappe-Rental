@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, nowdate
 
-from frappe_rental.services import billable_events, invoicing
+from frappe_rental.services.billing import billable_events, invoicing
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_invoicing as t23
 

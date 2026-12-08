@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import numerals, print_layouts, user_prefs
+from frappe_rental.services.core import user_prefs
+from frappe_rental.services.setup import numerals, print_layouts
 
 
 class TestNumerals(FrappeTestCase):

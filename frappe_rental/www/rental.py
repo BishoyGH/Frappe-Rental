@@ -7,8 +7,9 @@ import re
 import frappe
 from frappe import _
 
-from frappe_rental.services import branding, calendars, numerals
-from frappe_rental.services.permissions import MATRIX
+from frappe_rental.services.core import calendars
+from frappe_rental.services.setup import branding, numerals
+from frappe_rental.services.setup.permissions import MATRIX
 
 no_cache = 1
 STAFF_ROLES = frozenset({role for roles in MATRIX.values() for role in roles} | {"System Manager"})

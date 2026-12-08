@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import demo, digest
+from frappe_rental.services.operations import digest
+from frappe_rental.services.setup import demo
 
 
 class TestDigest(FrappeTestCase):

@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
 from frappe_rental.api import metering as api
-from frappe_rental.services import meter_periods, metering
+from frappe_rental.services.machines import meter_periods, metering
 from frappe_rental.tests import test_metering as t49
 from frappe_rental.tests.test_contracts import make_contract
 from frappe_rental.tests.test_staff_alerts import staff_user, unread
@@ -43,7 +43,7 @@ class TestMeters(FrappeTestCase):
 		return metering.create_meter(unit, **{"kind": "Distance", "meter_unit": "Km", **kw})
 
 	def contract(self, **kw):
-		from frappe_rental.services import contracts
+		from frappe_rental.services.contracts import contracts
 
 		doc = make_contract(
 			customer=self.customer, included_allowance=100, allowance_unit="Km", overage_rate=2, **kw
@@ -286,7 +286,7 @@ class TestMeters(FrappeTestCase):
 
 	def test_meter_reading_with_hours_in_one_step_bills_apart(self):
 		"""F269 with timesheets: one entry carries hours and a reading; hours and extra use bill separately."""
-		from frappe_rental.services import time_entry
+		from frappe_rental.services.contracts import time_entry
 
 		c = self.contract(allowance_period="Monthly")
 		booking, unit = self.book(rental_contract=c.name)

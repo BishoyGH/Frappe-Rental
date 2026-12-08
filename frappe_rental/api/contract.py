@@ -5,8 +5,9 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import contract_insights, esign, invoicing
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.billing import invoicing
+from frappe_rental.services.contracts import contract_insights, esign
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 def _contract(name: str, staff: bool = False):
@@ -83,7 +84,7 @@ def request_service(name: str, notes: str, idempotency_key: str | None = None) -
 		doc.flags.ignore_permissions = (
 			True  # a customer who may sign for it (checked by _contract) asks for a visit
 		)
-	from frappe_rental.services import visits
+	from frappe_rental.services.operations import visits
 
 	return {"visit": visits.request_service(doc, notes)}
 
@@ -91,7 +92,7 @@ def request_service(name: str, notes: str, idempotency_key: str | None = None) -
 @frappe.whitelist(methods=["POST"])
 def assign_visit(name: str, visit: str, technician: str, start: str, hours: float = 2) -> dict:
 	doc = _contract(name, staff=True)
-	from frappe_rental.services import visits
+	from frappe_rental.services.operations import visits
 
 	return {"booking": visits.assign(doc, visit, technician, start, float(hours or 2))}
 
@@ -99,7 +100,7 @@ def assign_visit(name: str, visit: str, technician: str, start: str, hours: floa
 @frappe.whitelist(methods=["POST"])
 def complete_visit(name: str, visit: str, notes: str | None = None) -> dict:
 	doc = _contract(name, staff=True)
-	from frappe_rental.services import visits
+	from frappe_rental.services.operations import visits
 
 	visits.complete(doc, visit, notes)
 	return {"status": "Done"}
@@ -113,7 +114,7 @@ def listing(
 	status: str | None = None, search: str | None = None, start: int = 0, page_length: int = 20
 ) -> dict:
 	require_staff()
-	from frappe_rental.services import contract_views
+	from frappe_rental.services.contracts import contract_views
 
 	return contract_views.listing(status or None, search or None, start, page_length)
 
@@ -121,7 +122,7 @@ def listing(
 @frappe.whitelist(methods=["GET", "POST"])
 def detail(name: str) -> dict:
 	require_staff()
-	from frappe_rental.services import contract_views
+	from frappe_rental.services.contracts import contract_views
 
 	return contract_views.detail(name)
 
@@ -134,7 +135,7 @@ def renewal_preview(
 	prices: str | dict | None = None,
 ) -> dict:
 	"""Staff: the current and proposed next term side by side. Changes nothing. ``prices`` tries new prices."""
-	from frappe_rental.services import renewal
+	from frappe_rental.services.contracts import renewal
 
 	return renewal.preview(
 		_contract(name, staff=True), term_months, indexation_percent, frappe.parse_json(prices)
@@ -149,7 +150,7 @@ def renew_now(
 	prices: str | dict | None = None,
 ) -> dict:
 	"""Staff: accept the proposal and create the next term (idempotent). ``prices`` sets new per-machine prices."""
-	from frappe_rental.services import renewal
+	from frappe_rental.services.contracts import renewal
 
 	return {
 		"renewal": renewal.renew(
@@ -166,7 +167,7 @@ def _signed_in() -> None:
 @frappe.whitelist(methods=["GET", "POST"])
 def my_contracts() -> dict:
 	require_signed_in()
-	from frappe_rental.services import contract_views
+	from frappe_rental.services.contracts import contract_views
 
 	_signed_in()
 	return contract_views.my_listing()
@@ -175,7 +176,7 @@ def my_contracts() -> dict:
 @frappe.whitelist(methods=["GET", "POST"])
 def my_contract(name: str) -> dict:
 	require_signed_in()
-	from frappe_rental.services import contract_views
+	from frappe_rental.services.contracts import contract_views
 
 	_signed_in()
 	return contract_views.my_detail(name)
@@ -185,7 +186,7 @@ def my_contract(name: str) -> dict:
 def my_request_renewal(name: str, term_months: int | None = None, note: str | None = None) -> dict:
 	"""A customer asks to renew one of their running contracts (F331). Staff approve in the review queue."""
 	require_signed_in()
-	from frappe_rental.services import contract_views, renewal_requests
+	from frappe_rental.services.contracts import contract_views, renewal_requests
 
 	_signed_in()
 	return renewal_requests.request(contract_views.customer_contract(name), term_months, note)
@@ -210,6 +211,6 @@ def renewal_pipeline(months: int = 12) -> dict:
 @rate_limit(limit=30, seconds=60)
 def verify_signed(contract: str, code: str, fingerprint: str | None = None) -> dict:
 	"""Guest: check a signed contract PDF by the address and code printed on it (F176)."""
-	from frappe_rental.services import contract_verify
+	from frappe_rental.services.contracts import contract_verify
 
 	return contract_verify.verify(contract, code, fingerprint)

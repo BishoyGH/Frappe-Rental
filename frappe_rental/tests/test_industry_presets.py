@@ -8,8 +8,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.rental.presets import industries as data
-from frappe_rental.services import handover
-from frappe_rental.services import industry_presets as svc
+from frappe_rental.services.core import handover
+from frappe_rental.services.setup import industry_presets as svc
 
 TYPE_JSON = Path(
 	frappe.get_app_path("frappe_rental", "rental_setup", "doctype", "rental_type", "rental_type.json")
@@ -81,7 +81,7 @@ class TestCatalogue(FrappeTestCase):
 
 
 def svc_fieldname_re():
-	from frappe_rental.services.rental_type import FIELDNAME_RE
+	from frappe_rental.services.core.rental_type import FIELDNAME_RE
 
 	return FIELDNAME_RE
 

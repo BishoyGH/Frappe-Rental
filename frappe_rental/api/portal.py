@@ -4,8 +4,9 @@ import frappe
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import addons, contract_views, portal
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.contracts import contract_views
+from frappe_rental.services.core import addons, portal
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 def _signed_in() -> None:
@@ -67,7 +68,7 @@ def download_contract(name: str) -> None:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def checkin_status(name: str) -> dict:
-	from frappe_rental.services import self_checkin
+	from frappe_rental.services.core import self_checkin
 
 	_signed_in()
 	return self_checkin.status(name)
@@ -78,7 +79,7 @@ def checkin_status(name: str) -> dict:
 def submit_checkin(
 	name: str, id_type: str, id_number: str, id_file: str, signed_by: str, accept: bool = False
 ) -> dict:
-	from frappe_rental.services import self_checkin
+	from frappe_rental.services.core import self_checkin
 
 	_signed_in()
 	return self_checkin.submit(name, id_type, id_number, id_file, signed_by, frappe.parse_json(accept))

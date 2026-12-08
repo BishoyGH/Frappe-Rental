@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, nowdate, random_string
 
-from frappe_rental.services import housekeeping, maintenance_costs, spare_parts
+from frappe_rental.services.machines import spare_parts
+from frappe_rental.services.operations import housekeeping, maintenance_costs
 from frappe_rental.tests import test_allocations as t42
 from frappe_rental.tests import test_erpnext_sync as t16
 

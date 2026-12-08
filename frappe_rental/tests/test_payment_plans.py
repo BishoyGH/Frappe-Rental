@@ -2,7 +2,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import payment_plan as api
-from frappe_rental.services import demo, payment_plans
+from frappe_rental.services.contracts import payment_plans
+from frappe_rental.services.setup import demo
 from frappe_rental.tests.utils import make_customer
 
 

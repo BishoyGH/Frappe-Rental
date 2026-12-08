@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import chat_webhooks
+from frappe_rental.services.operations import chat_webhooks
 
 
 class RentalSettings(Document):

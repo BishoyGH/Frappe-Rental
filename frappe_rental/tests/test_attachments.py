@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import attachments as api
-from frappe_rental.services import attachments
+from frappe_rental.services.setup import attachments
 
 PNG = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\nfake").decode()
 

@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_admin, require_signed_in
-from frappe_rental.services import branding
+from frappe_rental.services.setup import branding
 
 
 @frappe.whitelist(methods=["GET", "POST"])

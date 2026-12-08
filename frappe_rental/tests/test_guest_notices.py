@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date
 
-from frappe_rental.services import demo, guest_notices
+from frappe_rental.services.core import guest_notices
+from frappe_rental.services.setup import demo
 
 
 class TestGuestNotices(FrappeTestCase):

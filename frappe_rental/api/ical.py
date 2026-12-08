@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 from frappe.rate_limiter import rate_limit
 
-from frappe_rental.services import ical
+from frappe_rental.services.core import ical
 
 
 def _unit(unit: str, ptype: str):

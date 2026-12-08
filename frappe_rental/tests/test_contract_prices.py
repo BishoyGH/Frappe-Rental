@@ -4,8 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import booking as booking_service
-from frappe_rental.services import pricing
+from frappe_rental.services.core import booking as booking_service
+from frappe_rental.services.core import pricing
 from frappe_rental.tests import test_calloff as t43
 
 CARD = {

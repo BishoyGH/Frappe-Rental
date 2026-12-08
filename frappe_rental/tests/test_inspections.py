@@ -6,7 +6,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import housekeeping as api
-from frappe_rental.services import inspections
+from frappe_rental.services.core import inspections
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 

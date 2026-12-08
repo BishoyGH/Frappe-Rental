@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import checkout, referrals
+from frappe_rental.services.core import checkout, referrals
 
 
 def _customer(customer: str | None = None) -> str:

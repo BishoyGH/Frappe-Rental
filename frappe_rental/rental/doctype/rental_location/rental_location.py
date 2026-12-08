@@ -1,6 +1,6 @@
 from frappe.utils.nestedset import NestedSet
 
-from frappe_rental.services import location as location_service
+from frappe_rental.services.core import location as location_service
 
 
 class RentalLocation(NestedSet):

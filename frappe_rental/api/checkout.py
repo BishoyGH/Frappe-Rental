@@ -11,8 +11,8 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import checkout
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.core import checkout
+from frappe_rental.services.setup.idempotency import idempotent
 
 START_LIMIT = 10  # bookings started per IP per minute
 

@@ -7,7 +7,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import now_datetime
 
 from frappe_rental.api import analytics as api
-from frappe_rental.services import analytics, staff_alerts
+from frappe_rental.services.core import staff_alerts
+from frappe_rental.services.operations import analytics
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 from frappe_rental.tests.test_staff_alerts import staff_user, unread

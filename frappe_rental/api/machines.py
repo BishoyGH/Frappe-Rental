@@ -3,7 +3,8 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import line_text, machines
+from frappe_rental.services.machines import machines
+from frappe_rental.services.setup import line_text
 
 
 def _read(doctype: str) -> None:

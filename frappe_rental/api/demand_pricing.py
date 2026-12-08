@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import demand_pricing, seasons
+from frappe_rental.services.core import demand_pricing, seasons
 
 
 def _can(doctype: str, ptype: str) -> None:

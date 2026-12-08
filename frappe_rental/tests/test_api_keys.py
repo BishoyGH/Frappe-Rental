@@ -8,7 +8,7 @@ from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import api_keys as staff_api
 from frappe_rental.api import v1
-from frappe_rental.services import api_keys, secret_rotation
+from frappe_rental.services.setup import api_keys, secret_rotation
 
 HEADER_PATH = "frappe.get_request_header"
 

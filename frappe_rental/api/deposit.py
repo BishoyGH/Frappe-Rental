@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import deposits
+from frappe_rental.services.core import deposits
 
 
 def _deposit(name: str):

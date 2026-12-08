@@ -113,7 +113,7 @@ is available for requesting a payment.
 - Mid-stay changes (F014, F046) keep the confirmed booking as it is: the availability row of the line is closed at the change moment and the rest is reserved on the new unit; each change is a Rental Stay Change. An upgrade is a `Upgrade` billable event, a downgrade is customer credit (ledger kind `Adjustment`), both from the booking's own pricing of the rest of the stay.
 - Split billing (F047): the booking customer must be one of the payers and is first; their invoice is the booking's own (it keeps the Sales Order link), the others are standalone siblings with the same `rental_payer_group`. Payers can change only until the first invoice exists. Credit notes are not split.
 - Signed PDFs (F176): the timestamp is the server clock; the SHA-256 of the PDF is stored on the contract and the public page shows names and times only. A verification code (not the contract name alone) is needed.
-- RTL (F198): output is built through `services/rtl.py` inside the customer's language; ad hoc `frappe.sendmail` calls to customers should use `rtl.mail`.
+- RTL (F198): output is built through `services/setup/rtl.py` inside the customer's language; ad hoc `frappe.sendmail` calls to customers should use `rtl.mail`.
 - Inbound email (F120) accepts only mail from an address of the booking's customer; everything else is left untouched.
 - Spare parts (F221): stock is issued when the maintenance task is Done, once; visit parts (F258) stay the billable flow.
 - Project and Asset (F156): a Project per active contract and `rental_customer` / `rental_contract` marks on Assets; no new accounting entries.
@@ -148,7 +148,7 @@ F148, F149, F208, F181, F184, F183, F185, F178.
 
 ## Security guarding rules (F275 to F283, 2026-12-07)
 - A guard is rostered only while Active with licence, training certificate and medical certificate all valid on the shift date (Law 86/2015: trained and medically fit). Missing dates count as invalid.
-- Roster limits are constants in `services/guarding.py`: 8 hours rest between shifts of one guard, one rest day in any seven days. Weekly hours above 48 are shown as overtime and not blocked, because overtime is lawful when paid. Change the constants once the executive regulations are confirmed.
+- Roster limits are constants in `services/guarding/guarding.py`: 8 hours rest between shifts of one guard, one rest day in any seven days. Weekly hours above 48 are shown as overtime and not blocked, because overtime is lawful when paid. Change the constants once the executive regulations are confirmed.
 - A replacement is a new shift linked to the absent guard; the original shift is kept as Absent so attendance and billing see both.
 - An incident is visible to the client only after staff share it (`client_notified`).
 
@@ -200,6 +200,12 @@ Frappe v15 and ERPNext v15; Python 3.11; MariaDB 10.6; Redis. Developer tooling:
 Phases 0-3 give a sellable MVP (about 22 weeks) with one or two developers; the Frappe UI app adds roughly 4 weeks compared with desk-only.
 
 ## Module split (A019)
-The app has 8 modules: Rental (booking, items, units, rates, locations), Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup. Each has a workspace with shortcuts and a card per DocType; the list lives in `services/modules.py` and `modules.txt` (tested to match). Reports, print formats and custom fields on ERPNext DocTypes stay in the `Rental` module. `docs/PLAN.md` paths under `rental/doctype` now follow the module folders.
+The app has 8 modules: Rental (booking, items, units, rates, locations), Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup. Each has a workspace with shortcuts and a card per DocType; the list lives in `services/setup/modules.py` and `modules.txt` (tested to match). Reports, print formats and custom fields on ERPNext DocTypes stay in the `Rental` module. `docs/PLAN.md` paths under `rental/doctype` now follow the module folders.
 
 - **Desk fit (A020-A022).** The report-pack registry stays the source: Desk gets one generic Script Report (`Rental Report Pack`), Custom Number Cards (one per KPI) and a Dashboard Chart created idempotently on migrate, rather than one report file per registry entry (41 would drift from the registry). Desk buttons are thin JS calling the same whitelisted methods as the staff app.
+
+## Code structure (A023 to A027)
+- `services/` is grouped by module: `core`, `contracts`, `billing`, `operations`, `guarding`, `cleaning`, `machines`, `setup`. Import as `frappe_rental.services.<group>.<module>`. Shared helpers: `services/_common.py`.
+- The `_check`, `_rows`, `_precision`, `_company`, `_lock` and `_post` helpers named in the audit mostly share a name but not a body (different arguments, tables or rules), so only the identical ones moved to `_common.py`. Forcing the rest together would add parameters and no clarity.
+- Preset data lives in `rental/presets/data/` (JSON and one text table) loaded by `rental/presets/loader.py`. The report registry stays in code because each report is bound to its query function; only the pack groups moved to data.
+- Split modules (`report_packs/`, `guarding/attendance.py`, `guarding/incidents.py`, `billing/invoice_rows.py`, `billing/consolidation.py`) re-export their public names from the original module; import through the original module, not the split file first.

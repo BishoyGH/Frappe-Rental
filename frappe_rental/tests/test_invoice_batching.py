@@ -3,7 +3,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import invoicing
+from frappe_rental.services.billing import invoicing
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_invoicing as t23
 from frappe_rental.tests.utils import make_customer

@@ -4,8 +4,9 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import split_billing, split_stay
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.billing import split_billing
+from frappe_rental.services.core import split_stay
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 def _need(booking: str) -> None:

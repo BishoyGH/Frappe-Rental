@@ -1,7 +1,7 @@
 from frappe.utils.nestedset import NestedSet
 
-from frappe_rental.services import machines
-from frappe_rental.services import unit as unit_service
+from frappe_rental.services.core import unit as unit_service
+from frappe_rental.services.machines import machines
 
 
 class RentalUnit(NestedSet):

@@ -5,8 +5,9 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date, flt, now_datetime, random_string
 
 from frappe_rental.api import booking as api
-from frappe_rental.services import cancellation, erpnext_sync
-from frappe_rental.services.cancellation import compute
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.core import cancellation
+from frappe_rental.services.core.cancellation import compute
 from frappe_rental.tests import test_erpnext_sync as t16
 
 TIERS = [

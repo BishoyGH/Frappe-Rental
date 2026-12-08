@@ -10,9 +10,10 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, flt
 
-from frappe_rental.services import api_gateway, api_keys, booking_views, lifecycle, openapi, public_site
-from frappe_rental.services import search as search_service
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.core import booking_views, lifecycle, public_site
+from frappe_rental.services.core import search as search_service
+from frappe_rental.services.setup import api_gateway, api_keys, openapi
+from frappe_rental.services.setup.idempotency import idempotent
 
 IP_LIMIT = 600  # per IP per minute, on top of each key's own limit
 MAX_PAGE = 100

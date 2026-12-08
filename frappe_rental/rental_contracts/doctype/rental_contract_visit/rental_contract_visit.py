@@ -6,6 +6,6 @@ class RentalContractVisit(Document):
 
 
 def on_doctype_update():
-	from frappe_rental.services import indexes
+	from frappe_rental.services.setup import indexes
 
 	indexes.apply("Rental Contract Visit")

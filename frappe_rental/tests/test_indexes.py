@@ -3,7 +3,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import indexes
+from frappe_rental.services.setup import indexes
 
 
 def _indexed_columns(doctype):

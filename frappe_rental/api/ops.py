@@ -6,7 +6,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import damage, staff_ops
+from frappe_rental.services.core import damage, staff_ops
 
 
 def _booking(name: str, ptype: str = "read"):
@@ -114,7 +114,7 @@ def settle_damage(name: str, method: str) -> dict:
 def search(query: str, limit: int = 5) -> list[dict]:
 	"""Global search box (F090): bookings, customers, units and items the user may read."""
 	require_staff()
-	from frappe_rental.services import global_search
+	from frappe_rental.services.core import global_search
 
 	return global_search.search(query, limit)
 
@@ -122,7 +122,7 @@ def search(query: str, limit: int = 5) -> list[dict]:
 @frappe.whitelist(methods=["GET", "POST"])
 def invoice_preview(today: str | None = None) -> list[dict]:
 	"""Planned billing rows the next invoicing run would bill (F044), without creating anything."""
-	from frappe_rental.services import invoicing
+	from frappe_rental.services.billing import invoicing
 
 	if not frappe.has_permission("Sales Invoice", "create") or not frappe.has_permission(
 		"Rental Booking", "read"

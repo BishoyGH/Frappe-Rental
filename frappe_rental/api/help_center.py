@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import help_center
+from frappe_rental.services.setup import help_center
 
 
 def _signed_in():

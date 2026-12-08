@@ -32,7 +32,7 @@ class TestRentalLocation(FrappeTestCase):
 		self.assertTrue(child.cost_center)
 		self.assertTrue(frappe.db.exists("Cost Center", child.cost_center))
 		# idempotent
-		from frappe_rental.services.location import ensure_cost_center
+		from frappe_rental.services.core.location import ensure_cost_center
 
 		self.assertEqual(ensure_cost_center(child), child.cost_center)
 

@@ -6,8 +6,8 @@ from datetime import date, timedelta
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import billing
-from frappe_rental.services.billing_schedule import BillingPlanError, generate, periods, regenerate
+from frappe_rental.services.billing import billing
+from frappe_rental.services.billing.billing_schedule import BillingPlanError, generate, periods, regenerate
 
 D = date
 QUARTERLY = {"frequency": "Quarterly", "alignment": "Calendar period start", "timing": "In advance"}

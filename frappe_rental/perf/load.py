@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 import frappe
 from frappe.utils import random_string
 
-from frappe_rental.services import availability, search
+from frappe_rental.services.core import availability, search
 
 
 def _timed(fn, n):

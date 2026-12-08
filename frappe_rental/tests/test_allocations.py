@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
-from frappe_rental.services import allocations, availability, contracts
+from frappe_rental.services.contracts import allocations, contracts
+from frappe_rental.services.core import availability
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests.test_contracts import make_contract
 

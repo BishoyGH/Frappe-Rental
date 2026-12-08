@@ -16,7 +16,7 @@ def rental_demo(context, with_bookings=False, basic=False):
 	frappe.init(site=site)
 	frappe.connect()
 	try:
-		from frappe_rental.services.demo import make_demo, make_full_demo
+		from frappe_rental.services.setup.demo import make_demo, make_full_demo
 
 		if frappe.conf.allow_tests:
 			click.echo(
@@ -45,7 +45,7 @@ def rental_install_industries(context, keys, category=None, lang=None):
 	frappe.init(site=site)
 	frappe.connect()
 	try:
-		from frappe_rental.services.industry_presets import install
+		from frappe_rental.services.setup.industry_presets import install
 
 		created = install(list(keys) or None, category, lang or "en")
 		frappe.db.commit()
@@ -66,7 +66,7 @@ def rental_seed(context, profile, count=None):
 	frappe.init(site=site)
 	frappe.connect()
 	try:
-		from frappe_rental.services.seed_profiles import seed
+		from frappe_rental.services.setup.seed_profiles import seed
 
 		out = seed(profile, count)
 		frappe.db.commit()
@@ -85,7 +85,7 @@ def rental_db_maintenance(context):
 	frappe.init(site=site)
 	frappe.connect()
 	try:
-		from frappe_rental.services.db_maintenance import run
+		from frappe_rental.services.setup.db_maintenance import run
 
 		click.echo(f"Analyzed {len(run())} rental tables")
 	finally:

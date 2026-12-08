@@ -5,13 +5,9 @@ from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import contract as contract_api
 from frappe_rental.api import review_queue as queue_api
-from frappe_rental.services import (
-	contract_profit,
-	guard_billing,
-	guarding,
-	renewal_requests,
-	review_queue,
-)
+from frappe_rental.services.contracts import contract_profit, renewal_requests
+from frappe_rental.services.core import review_queue
+from frappe_rental.services.guarding import guard_billing, guarding
 from frappe_rental.tests.test_contract_views import active, portal_user
 from frappe_rental.tests.test_guarding import guard, post
 from frappe_rental.tests.test_staff_alerts import staff_user

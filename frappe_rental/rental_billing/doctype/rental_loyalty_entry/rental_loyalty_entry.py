@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import loyalty
+from frappe_rental.services.core import loyalty
 
 
 class RentalLoyaltyEntry(Document):

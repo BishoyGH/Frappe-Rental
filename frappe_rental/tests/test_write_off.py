@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services import erpnext_sync, write_off
+from frappe_rental.services.billing import erpnext_sync, write_off
 from frappe_rental.tests import test_erpnext_sync as t16
 
 
@@ -52,7 +52,7 @@ class TestWriteOff(FrappeTestCase):
 		)
 
 	def test_over_limit_balance_needs_approved_request_once(self):
-		from frappe_rental.services import approvals
+		from frappe_rental.services.contracts import approvals
 
 		frappe.db.delete("Rental Approval Request")
 		name = self.invoice_with_balance(50)

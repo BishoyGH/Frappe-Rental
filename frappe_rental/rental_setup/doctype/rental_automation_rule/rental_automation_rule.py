@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import automation
+from frappe_rental.services.operations import automation
 
 
 class RentalAutomationRule(Document):

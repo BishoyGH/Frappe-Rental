@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import invoicing
+from frappe_rental.services.billing import invoicing
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_invoicing as t23
 from frappe_rental.tests.utils import make_customer
@@ -61,7 +61,7 @@ class TestConsolidated(FrappeTestCase):
 		self.assertEqual(frappe.db.count("Sales Invoice", {"customer": self.customer, "docstatus": 1}), 3)
 
 	def test_pending_events_join_with_reference(self):
-		from frappe_rental.services import billable_events
+		from frappe_rental.services.billing import billable_events
 
 		a = self.monthly_booking()
 		b = self.monthly_booking()

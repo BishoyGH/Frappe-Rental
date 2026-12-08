@@ -6,18 +6,18 @@ from frappe.rate_limiter import rate_limit
 from frappe.utils import cint, now_datetime
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import (
-	amendments,
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.contracts import amendments
+from frappe_rental.services.core import booking as booking_service
+from frappe_rental.services.core import (
 	booking_notes,
 	booking_templates,
 	booking_views,
 	cancellation,
-	erpnext_sync,
 	lifecycle,
-	recurrence,
 )
-from frappe_rental.services import booking as booking_service
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.setup import recurrence
+from frappe_rental.services.setup.idempotency import idempotent
 
 # Create calls: at most this many per IP per minute (frappe.rate_limiter, Redis backed).
 CREATE_LIMIT = 60
@@ -304,7 +304,7 @@ def search_link(doctype: str, txt: str = "", rental_item: str | None = None) -> 
 @frappe.whitelist(methods=["POST"])
 def move(name: str, from_datetime: str, to_datetime: str, rental_unit: str | None = None) -> dict:
 	"""Move a draft or held booking (calendar drag). Rejected when the target unit or period is taken."""
-	from frappe_rental.services import timeline
+	from frappe_rental.services.core import timeline
 
 	doc = _get(name, "write")
 	timeline.move_booking(doc, from_datetime, to_datetime, rental_unit or None)
@@ -399,7 +399,7 @@ def _handover(name: str, handover_type: str, scans, lines, geo: dict | None = No
 			"posted_on": now_datetime(),
 		}
 	)
-	from frappe_rental.services import handover
+	from frappe_rental.services.core import handover
 
 	handover.stamp_location(doc, **(geo or {}))
 	for code in scans or []:
@@ -466,7 +466,7 @@ def amendment_history(booking: str, limit: int = 100) -> list[dict]:
 @frappe.whitelist(methods=["POST"])
 def split_booking(name: str, rows: str | list) -> dict:
 	"""Move some lines of a draft or held booking into a new booking (F015)."""
-	from frappe_rental.services import booking_tools
+	from frappe_rental.services.core import booking_tools
 
 	rows = json.loads(rows) if isinstance(rows, str) else rows
 	if not isinstance(rows, list):
@@ -477,6 +477,6 @@ def split_booking(name: str, rows: str | list) -> dict:
 @frappe.whitelist(methods=["POST"])
 def merge_booking(name: str, source: str) -> dict:
 	"""Move every line of another draft or held booking into this one and cancel it (F015)."""
-	from frappe_rental.services import booking_tools
+	from frappe_rental.services.core import booking_tools
 
 	return booking_tools.merge(_get(name, "write"), _get(source, "write"))

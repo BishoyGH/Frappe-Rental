@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import packages, tax_rules
+from frappe_rental.services.core import packages, tax_rules
 
 
 def _can(doctype: str, ptype: str) -> None:

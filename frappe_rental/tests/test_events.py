@@ -4,7 +4,10 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date, now_datetime
 
-from frappe_rental.services import demo, erpnext_sync, events, lifecycle
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.core import lifecycle
+from frappe_rental.services.operations import events
+from frappe_rental.services.setup import demo
 
 CALLS = []
 

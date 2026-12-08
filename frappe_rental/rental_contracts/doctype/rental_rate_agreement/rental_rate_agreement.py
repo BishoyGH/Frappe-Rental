@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import demand_pricing
+from frappe_rental.services.core import demand_pricing
 
 
 class RentalRateAgreement(Document):

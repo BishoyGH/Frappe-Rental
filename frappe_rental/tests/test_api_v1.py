@@ -7,7 +7,8 @@ from frappe.utils import random_string
 from frappe_rental.api import booking as booking_api
 from frappe_rental.api import payment as payment_api
 from frappe_rental.api import pricing as pricing_api
-from frappe_rental.services import demo, erpnext_sync, idempotency
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.setup import demo, idempotency
 from frappe_rental.tests.test_staff_app import make_user
 
 

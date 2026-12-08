@@ -3,7 +3,8 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import contracts, renewal, visits
+from frappe_rental.services.contracts import contracts, renewal
+from frappe_rental.services.operations import visits
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_provider as t45
 from frappe_rental.tests.test_contracts import make_contract

@@ -4,9 +4,9 @@ from frappe.utils import add_to_date, now_datetime, random_string
 
 from frappe_rental.api import booking as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import lifecycle
-from frappe_rental.services.availability import UnavailableError
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import lifecycle
+from frappe_rental.services.core.availability import UnavailableError
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 CACHE = "Rental Availability Cache"
@@ -276,4 +276,4 @@ class TestLifecycle(FrappeTestCase):
 
 	def test_scheduler_hook(self):
 		hooks = frappe.get_hooks("scheduler_events")["cron"]["*/5 * * * *"]
-		self.assertIn("frappe_rental.services.lifecycle.expire_holds", hooks)
+		self.assertIn("frappe_rental.services.core.lifecycle.expire_holds", hooks)

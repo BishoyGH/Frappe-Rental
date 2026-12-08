@@ -3,8 +3,8 @@ import os
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services.modules import MODULES
-from frappe_rental.services.uninstall import MODULES as UNINSTALL_MODULES
+from frappe_rental.services.setup.modules import MODULES
+from frappe_rental.services.setup.uninstall import MODULES as UNINSTALL_MODULES
 
 APP = os.path.dirname(os.path.dirname(__file__))
 

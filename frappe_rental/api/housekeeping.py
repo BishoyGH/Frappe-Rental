@@ -3,7 +3,8 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import housekeeping, inspections
+from frappe_rental.services.core import inspections
+from frappe_rental.services.operations import housekeeping
 
 
 @frappe.whitelist(methods=["GET", "POST"])

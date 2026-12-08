@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import credit, invoicing
+from frappe_rental.services.billing import invoicing
+from frappe_rental.services.core import credit
 from frappe_rental.tests import test_invoicing as t23
 from frappe_rental.tests.utils import make_customer
 

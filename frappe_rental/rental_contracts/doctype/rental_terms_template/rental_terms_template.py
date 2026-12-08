@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import terms
+from frappe_rental.services.contracts import terms
 
 
 class RentalTermsTemplate(Document):

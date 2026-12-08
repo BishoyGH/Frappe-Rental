@@ -2,7 +2,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import credit as api
-from frappe_rental.services import credit
+from frappe_rental.services.core import credit
 from frappe_rental.tests.utils import make_customer
 
 

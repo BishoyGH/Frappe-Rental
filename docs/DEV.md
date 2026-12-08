@@ -80,7 +80,7 @@ Measured with `frappe_rental.perf.load.run` (see its docstring) on a site with 1
 | `search.search` over one type, 3-day window, 50 results | p95 under 500 ms |
 | Daily invoicing job, 1,000 due rows | under 5 minutes |
 
-Composite indexes for these paths live in `frappe_rental/services/indexes.py` and are applied on migrate.
+Composite indexes for these paths live in `frappe_rental/services/setup/indexes.py` and are applied on migrate.
 
 Measured 2026-11-26 (100k bookings, 500 units): `is_available` p50/p95 0.7/0.8 ms on v15 and 0.4/0.6 ms on
 v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing target is not measured yet.
@@ -88,7 +88,7 @@ v16; `search` p50/p95 221/251 ms on v15 and 184/215 ms on v16. The invoicing tar
 ## Property-based and mutation tests (F202, F203)
 
 - `tests/test_properties.py` states laws for pricing (a longer rental never costs less, discounts never exceed the base, totals add up) and availability (`peak_load` agrees with a brute-force count). It uses Hypothesis, derandomized so a failure reproduces. `pip install hypothesis` in the bench env (`cloud-bench.sh test` and CI do it); without it the module skips.
-- `scripts/mutation_check.py` changes one operator or constant at a time in a service file and checks that the tests notice. Example: `python scripts/mutation_check.py --target frappe_rental/services/rounding.py --runner "scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_rounding" --limit 8`. Survivors are untested behaviour: add a test, as done for the default precision of `round_amount`. The workflow `mutation.yml` runs pricing, proration and rounding monthly and on demand (not on pull requests, it is slow), and may fail without blocking anything.
+- `scripts/mutation_check.py` changes one operator or constant at a time in a service file and checks that the tests notice. Example: `python scripts/mutation_check.py --target frappe_rental/services/core/rounding.py --runner "scripts/cloud-bench.sh test 16 --module frappe_rental.tests.test_rounding" --limit 8`. Survivors are untested behaviour: add a test, as done for the default precision of `round_amount`. The workflow `mutation.yml` runs pricing, proration and rounding monthly and on demand (not on pull requests, it is slow), and may fail without blocking anything.
 
 ## One command setup (F205)
 
@@ -112,7 +112,7 @@ In VS Code or GitHub Codespaces, "Reopen in Container" does it all: `.devcontain
 ## Working in several threads
 - Take a feature that is still unticked. To avoid clashes, tell the others which ids you take (one line in the PR or the project chat). Do not edit the same feature twice.
 - Branch from the PR branch head, push small commits to it, or push to your own `claude/...` branch and let the main thread merge. Always `git fetch && git merge` before pushing; never force-push.
-- Conflicts to expect: `docs/TASKS.md` (tick lines), `frappe_rental/services/permissions.py` MATRIX, `rental/workspace/rental/rental.json`, `translations/ar.csv`, `api/booking.py` imports. Resolve by keeping both sides.
+- Conflicts to expect: `docs/TASKS.md` (tick lines), `frappe_rental/services/setup/permissions.py` MATRIX, `rental/workspace/rental/rental.json`, `translations/ar.csv`, `api/booking.py` imports. Resolve by keeping both sides.
 
 ## Run tests locally first
 Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench.sh test <15|16> --module <module>` and `lint` before every push. Details in CLAUDE.md, section "Local test bench in the cloud sandbox".
@@ -138,5 +138,8 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 ## Patches and uninstall
 
 - `frappe_rental/patches.txt` is ready and empty: add one dotted path per line under `[pre_model_sync]` or `[post_model_sync]` only for data changes. Patches must be idempotent. Schema changes are DocType JSON only.
-- `bench uninstall-app frappe_rental` runs `services/uninstall.py`, which removes our custom fields, print formats, notifications, roles, accounting dimension and workspace (`tests/test_uninstall.py`).
+- `bench uninstall-app frappe_rental` runs `services/setup/uninstall.py`, which removes our custom fields, print formats, notifications, roles, accounting dimension and workspace (`tests/test_uninstall.py`).
 - Every whitelisted endpoint in `api/` calls a guard from `frappe_rental/permissions.py` (`require_signed_in`, `require_staff`, `require_admin`, `require_roles`, `require_perm`); `tests/test_endpoint_guards.py` fails otherwise. Every `ignore_permissions=True` needs a comment (`tests/test_ignore_permissions.py`).
+
+## Layout of `services/`
+`frappe_rental/services/<group>/<module>.py`, one group per app module (`core`, `contracts`, `billing`, `operations`, `guarding`, `cleaning`, `machines`, `setup`). Put a new service in the group of the module it belongs to. Helpers shared by several services go in `services/_common.py`. Preset and report-pack group data is in `frappe_rental/rental/presets/data/`.

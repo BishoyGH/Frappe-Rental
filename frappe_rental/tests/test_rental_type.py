@@ -1,7 +1,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import rental_type as svc
+from frappe_rental.services.core import rental_type as svc
 
 
 def make_type(name="T06 Gear", fields=None, **kw):

@@ -5,7 +5,8 @@ from unittest import mock
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import booking_messages, inbound_email
+from frappe_rental.services.core import booking_messages
+from frappe_rental.services.operations import inbound_email
 from frappe_rental.tests import test_erpnext_sync as t16
 
 

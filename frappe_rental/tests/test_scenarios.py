@@ -4,7 +4,9 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import demo, erpnext_sync, lifecycle
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.core import lifecycle
+from frappe_rental.services.setup import demo
 
 
 class TestPhase1Scenarios(FrappeTestCase):

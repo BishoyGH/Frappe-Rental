@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
-from frappe_rental.services import availability, housekeeping
+from frappe_rental.services.core import availability
+from frappe_rental.services.operations import housekeeping
 from frappe_rental.tests import test_erpnext_sync as t16
 
 TYPE = "T51 Room"

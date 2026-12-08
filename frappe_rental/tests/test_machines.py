@@ -4,7 +4,10 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.services import contracts, invoicing, line_text, machines, meter_periods, renewal
+from frappe_rental.services.billing import invoicing
+from frappe_rental.services.contracts import contracts, renewal
+from frappe_rental.services.machines import machines, meter_periods
+from frappe_rental.services.setup import line_text
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_invoicing as t23
 from frappe_rental.tests import test_meters as t_meters
@@ -384,7 +387,7 @@ class TestInvoiceLayouts(FrappeTestCase):
 		c = self.contract("Combined")
 		self.rent_booking(c.name)
 		self.rent_booking(c.name)
-		from frappe_rental.services import billable_events
+		from frappe_rental.services.billing import billable_events
 
 		billable_events.add(None, "Overage", 40, "Copies June", event_date="2026-01-05", contract=c.name)
 		made = invoicing.run_due_invoices("2026-01-15")
