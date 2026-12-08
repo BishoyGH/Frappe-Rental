@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import attachments
+from frappe_rental.services.setup import attachments
 
 
 def _doc(doctype: str, name: str, ptype: str):

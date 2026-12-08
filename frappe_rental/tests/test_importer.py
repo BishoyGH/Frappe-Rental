@@ -3,7 +3,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.api import setup as api
-from frappe_rental.services import demo, importer, rental_type
+from frappe_rental.services.core import rental_type
+from frappe_rental.services.setup import demo, importer
 from frappe_rental.tests.test_staff_app import make_user
 
 

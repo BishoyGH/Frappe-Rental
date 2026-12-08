@@ -7,7 +7,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import webhooks as api
-from frappe_rental.services import events, secret_rotation, webhooks
+from frappe_rental.services.operations import events, webhooks
+from frappe_rental.services.setup import secret_rotation
 from frappe_rental.tests.test_contract_views import active
 
 URL = "https://hooks.example.com/rental"

@@ -8,8 +8,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.rental.presets import i18n
 from frappe_rental.rental.presets import industries as data
-from frappe_rental.services import industry_presets as svc
-from frappe_rental.services import sample_data
+from frappe_rental.services.setup import industry_presets as svc
+from frappe_rental.services.setup import sample_data
 
 
 class TestLanguageData(FrappeTestCase):

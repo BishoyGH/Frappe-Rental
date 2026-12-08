@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import billing, contracts
+from frappe_rental.services.billing import billing
+from frappe_rental.services.contracts import contracts
 from frappe_rental.tests.utils import make_customer
 
 

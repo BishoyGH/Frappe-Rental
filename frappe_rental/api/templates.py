@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import template_editor as te
+from frappe_rental.services.setup import template_editor as te
 
 
 @frappe.whitelist(methods=["GET", "POST"])

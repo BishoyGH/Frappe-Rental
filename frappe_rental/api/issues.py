@@ -5,7 +5,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import issues
+from frappe_rental.services.operations import issues
 
 
 def _signed_in() -> None:

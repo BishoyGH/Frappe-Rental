@@ -1,13 +1,13 @@
 """Cleaning API (F285 to F290): crews, sites, visits, supplies, quality score, billing.
 
-Checks permissions and input, then calls ``services/cleaning.py``.
+Checks permissions and input, then calls ``services/cleaning/cleaning.py``.
 """
 
 import frappe
 from frappe import _
 
-from frappe_rental.services import cleaning
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.cleaning import cleaning
+from frappe_rental.services.setup.idempotency import idempotent
 
 CREW_FIELDS = ["name", "crew_name", "supervisor", "phone", "status"]
 SITE_FIELDS = [

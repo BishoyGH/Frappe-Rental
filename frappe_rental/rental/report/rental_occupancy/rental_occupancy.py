@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days
 
-from frappe_rental.services import reports
+from frappe_rental.services.operations import reports
 
 
 def execute(filters=None):

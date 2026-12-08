@@ -7,7 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate, random_string
 
 from frappe_rental.api import contract as api
-from frappe_rental.services import esign
+from frappe_rental.services.contracts import esign
 from frappe_rental.tests.test_contracts import make_contract
 
 PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
@@ -132,7 +132,7 @@ class TestContractVerify(FrappeTestCase):
 		return doc
 
 	def test_fingerprint_and_public_check(self):
-		from frappe_rental.services import contract_verify
+		from frappe_rental.services.contracts import contract_verify
 
 		doc = self.signed()
 		self.assertEqual(doc.signed_pdf_hash, contract_verify.sha256(self.PDF))
@@ -148,14 +148,14 @@ class TestContractVerify(FrappeTestCase):
 		self.assertFalse(contract_verify.verify(doc.name, doc.verify_code, "0" * 64)["your_copy_matches"])
 
 	def test_wrong_code_and_unknown_contract_look_alike(self):
-		from frappe_rental.services import contract_verify
+		from frappe_rental.services.contracts import contract_verify
 
 		doc = self.signed()
 		self.assertEqual(contract_verify.verify(doc.name, "nope"), {"valid": False})
 		self.assertEqual(contract_verify.verify("RC-NOPE", doc.verify_code), {"valid": False})
 
 	def test_tampered_stored_file_is_flagged(self):
-		from frappe_rental.services import contract_verify
+		from frappe_rental.services.contracts import contract_verify
 
 		doc = self.signed()
 		file = frappe.get_doc("File", {"file_url": doc.signed_pdf, "attached_to_name": doc.name})

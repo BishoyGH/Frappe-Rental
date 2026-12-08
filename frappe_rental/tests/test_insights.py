@@ -7,7 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import contract as api
-from frappe_rental.services import digest
+from frappe_rental.services.operations import digest
 from frappe_rental.tests.test_contract_views import active
 from frappe_rental.tests.test_staff_alerts import staff_user
 

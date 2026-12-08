@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import staff_views
+from frappe_rental.services.core import staff_views
 
 
 def _staff() -> None:
@@ -60,6 +60,6 @@ def unit_360(unit: str, days: int = 30) -> dict:
 def commands() -> list:
 	"""Command palette entries this user may open (F092)."""
 	_staff()
-	from frappe_rental.services import commands as palette
+	from frappe_rental.services.setup import commands as palette
 
 	return palette.available()

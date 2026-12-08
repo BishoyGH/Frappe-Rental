@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import billable_events
+from frappe_rental.services.billing import billable_events
 
 
 class RentalBillableEvent(Document):
@@ -9,6 +9,6 @@ class RentalBillableEvent(Document):
 
 
 def on_doctype_update():
-	from frappe_rental.services import indexes
+	from frappe_rental.services.setup import indexes
 
 	indexes.apply("Rental Billable Event")

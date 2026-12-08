@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services import handover
+from frappe_rental.services.core import handover
 from frappe_rental.tests import test_erpnext_sync as t16
 
 

@@ -3,7 +3,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import notification_log
+from frappe_rental.services.operations import notification_log
 
 
 def queue(status, reference):

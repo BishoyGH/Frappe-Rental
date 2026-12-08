@@ -1,7 +1,9 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import billing, calloff, lifecycle, provider, split_billing
-from frappe_rental.services import booking as booking_service
+from frappe_rental.services.billing import billing, split_billing
+from frappe_rental.services.core import booking as booking_service
+from frappe_rental.services.core import calloff, lifecycle
+from frappe_rental.services.machines import provider
 
 
 class RentalBooking(Document):
@@ -35,6 +37,6 @@ class RentalBooking(Document):
 
 
 def on_doctype_update():
-	from frappe_rental.services import indexes
+	from frappe_rental.services.setup import indexes
 
 	indexes.apply("Rental Booking")

@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import print_layouts
+from frappe_rental.services.setup import print_layouts
 
 
 @frappe.whitelist(methods=["GET", "POST"])

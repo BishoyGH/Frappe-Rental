@@ -2,8 +2,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import rental_item as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import rental_item as svc
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def make_type(name="T07 Camera", **kw):

@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import cleaning as api
-from frappe_rental.services import cleaning
+from frappe_rental.services.cleaning import cleaning
 from frappe_rental.tests.test_contracts import make_contract
 from frappe_rental.tests.test_staff_alerts import staff_user, unread
 
@@ -158,7 +158,7 @@ class TestCleaning(FrappeTestCase):
 		self.assertEqual(cleaning.my_sites(self.contract.customer, "NO-CONTRACT"), [])
 
 	def test_preset_has_the_three_cleaning_services_with_arabic_names(self):
-		from frappe_rental.services import industry_presets
+		from frappe_rental.services.setup import industry_presets
 
 		for key, ar in (
 			("recurring_site_cleaning", "نظافة دورية للمواقع"),

@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, today
 
 from frappe_rental.api import quote as api
-from frappe_rental.services import demo, quotes
+from frappe_rental.services.core import quotes
+from frappe_rental.services.setup import demo
 from frappe_rental.tests.utils import make_customer
 
 

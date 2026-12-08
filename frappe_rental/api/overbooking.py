@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import overbooking
+from frappe_rental.services.core import overbooking
 
 
 @frappe.whitelist(methods=["GET", "POST"])

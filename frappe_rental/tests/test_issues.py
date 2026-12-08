@@ -7,8 +7,8 @@ from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import issues as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import issues as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.operations import issues as svc
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests import test_portal as t37
 from frappe_rental.tests.test_staff_alerts import staff_user, unread
 

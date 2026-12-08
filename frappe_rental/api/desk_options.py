@@ -5,7 +5,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint
 
-from frappe_rental.services import report_packs
+from frappe_rental.services.operations import report_packs
 
 
 def _staff() -> None:

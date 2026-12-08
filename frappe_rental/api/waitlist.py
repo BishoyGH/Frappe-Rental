@@ -3,8 +3,8 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import waitlist as service
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.core import waitlist as service
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 @frappe.whitelist(methods=["POST"])

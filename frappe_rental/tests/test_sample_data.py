@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import setup as api
-from frappe_rental.services import sample_data, wizard
+from frappe_rental.services.setup import sample_data, wizard
 from frappe_rental.tests import test_erpnext_sync as t16
 
 

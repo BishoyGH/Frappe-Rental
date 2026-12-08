@@ -3,7 +3,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import proration
+from frappe_rental.services.core import proration
 
 
 class TestProration(FrappeTestCase):

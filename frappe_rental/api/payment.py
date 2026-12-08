@@ -9,7 +9,7 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.compat import erpnext as compat
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 @frappe.whitelist(methods=["POST"])

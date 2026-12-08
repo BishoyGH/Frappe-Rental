@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
-from frappe_rental.services import milestones
+from frappe_rental.services.contracts import milestones
 from frappe_rental.tests.test_contract_views import active
 
 

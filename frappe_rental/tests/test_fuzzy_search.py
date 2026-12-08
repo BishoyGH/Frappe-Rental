@@ -7,8 +7,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import fuzzy_index, global_search
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import fuzzy_index, global_search
+from frappe_rental.services.setup.setup import create_defaults
 
 FIELDS = ("name", "customer_name")
 

@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import terms
+from frappe_rental.services.contracts import terms
 
 
 @frappe.whitelist(methods=["GET", "POST"])

@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import alerts as api
-from frappe_rental.services import onboarding
+from frappe_rental.services.setup import onboarding
 
 
 class TestOnboarding(FrappeTestCase):

@@ -6,7 +6,8 @@ from frappe.utils import add_days, flt, nowdate
 
 from frappe_rental.api import dashboard
 from frappe_rental.api import statement as statement_api
-from frappe_rental.services import erpnext_sync, reports, statement
+from frappe_rental.services.billing import erpnext_sync, statement
+from frappe_rental.services.operations import reports
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 

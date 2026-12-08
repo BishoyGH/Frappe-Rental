@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import credit as credit_api
 from frappe_rental.api import gift_card, loyalty, referral
-from frappe_rental.services import credit, gift_cards
+from frappe_rental.services.core import credit, gift_cards
 from frappe_rental.tests.utils import make_customer
 
 

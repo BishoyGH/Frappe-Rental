@@ -6,8 +6,8 @@ from frappe.utils import add_days, nowdate, random_string
 
 from frappe_rental.api import booking_archive as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import availability, booking_archive
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import availability, booking_archive
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 

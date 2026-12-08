@@ -4,7 +4,7 @@ import frappe
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import write_off
+from frappe_rental.services.billing import write_off
 
 
 @frappe.whitelist(methods=["GET", "POST"])

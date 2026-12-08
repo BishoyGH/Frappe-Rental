@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.perf import budget, load
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup.setup import create_defaults
 
 
 class TestPerfBudget(FrappeTestCase):

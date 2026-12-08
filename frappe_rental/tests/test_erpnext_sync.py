@@ -5,8 +5,9 @@ from frappe.utils import random_string
 from frappe_rental.api import booking as api
 from frappe_rental.compat import erpnext as compat
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import custom_fields, erpnext_sync
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.billing import erpnext_sync
+from frappe_rental.services.setup import custom_fields
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 

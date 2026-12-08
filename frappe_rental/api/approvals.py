@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_perm
-from frappe_rental.services import approvals
+from frappe_rental.services.contracts import approvals
 
 
 def _staff(perm: str = "read") -> None:

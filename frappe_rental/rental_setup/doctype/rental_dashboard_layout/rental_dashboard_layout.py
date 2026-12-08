@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import dashboards
+from frappe_rental.services.operations import dashboards
 
 
 class RentalDashboardLayout(Document):

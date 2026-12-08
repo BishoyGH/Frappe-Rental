@@ -4,8 +4,8 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import rental_type as rental_type_service
-from frappe_rental.services import sample_data, setup_ui, wizard
+from frappe_rental.services.core import rental_type as rental_type_service
+from frappe_rental.services.setup import sample_data, setup_ui, wizard
 
 
 @frappe.whitelist(methods=["POST"])
@@ -35,7 +35,7 @@ def industry_catalogue(
 	"""Industry presets for the picker (names in ``lang``, session language by default), with installed flags."""
 	if not frappe.has_permission("Rental Type", "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
+	from frappe_rental.services.setup import industry_presets
 
 	_k, category, lang = _industry_args(None, category, lang)
 	return {
@@ -53,7 +53,7 @@ def industry_preview(
 	"""What installing these presets would create. Nothing is saved."""
 	if not frappe.has_permission("Rental Type", "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
+	from frappe_rental.services.setup import industry_presets
 
 	keys, category, lang = _industry_args(keys, category, lang)
 	return industry_presets.preview(keys, category, lang)
@@ -69,7 +69,7 @@ def install_industries(
 	"""Install the chosen industry presets (JSON list of keys; omit for all, or limit by category)."""
 	if not frappe.has_permission("Rental Type", "create"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
+	from frappe_rental.services.setup import industry_presets
 
 	keys, category, lang = _industry_args(keys, category, lang)
 	if int(sample_prices or 0) and not all(
@@ -84,7 +84,7 @@ def uninstall_industries(keys: str | list | None = None, category: str | None = 
 	"""Remove installed presets nothing uses; the rest are kept and listed with the reason."""
 	if not frappe.has_permission("Rental Type", "delete"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
+	from frappe_rental.services.setup import industry_presets
 
 	keys, category, _lang = _industry_args(keys, category, None)
 	if keys is None and not category:
@@ -99,7 +99,7 @@ def update_industries(
 	"""Add what a newer preset has and the installed type lacks. Nothing is overwritten."""
 	if not frappe.has_permission("Rental Type", "write"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
-	from frappe_rental.services import industry_presets
+	from frappe_rental.services.setup import industry_presets
 
 	keys, category, lang = _industry_args(keys, category, lang)
 	return industry_presets.update(keys, category, lang)
@@ -209,7 +209,7 @@ def type_fields(doctype: str, rental_type: str | None = None, rental_item: str |
 @frappe.whitelist(methods=["POST"])
 def import_csv(doctype: str, content: str, dry_run: int | bool = 0) -> dict:
 	"""Import items, units or customers from CSV text. ``dry_run`` previews without saving."""
-	from frappe_rental.services import importer
+	from frappe_rental.services.setup import importer
 
 	if doctype not in importer.DOCTYPES:
 		frappe.throw(_("{0} cannot be imported").format(doctype))
@@ -230,7 +230,7 @@ def _mapping(mapping) -> dict | None:
 
 
 def _importable(doctype: str):
-	from frappe_rental.services import importer
+	from frappe_rental.services.setup import importer
 
 	if doctype not in importer.DOCTYPES:
 		frappe.throw(_("{0} cannot be imported").format(doctype))
@@ -253,7 +253,7 @@ def import_mapped(doctype: str, content: str, mapping: str | dict) -> dict:
 
 @frappe.whitelist(methods=["GET", "POST"])
 def import_template(doctype: str) -> str:
-	from frappe_rental.services import importer
+	from frappe_rental.services.setup import importer
 
 	if not frappe.has_permission(doctype, "read"):
 		frappe.throw(_("Not permitted"), frappe.PermissionError)

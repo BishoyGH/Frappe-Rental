@@ -18,7 +18,7 @@ try:
 except ImportError:  # pragma: no cover - only without the test dependency
 	raise unittest.SkipTest("hypothesis is not installed") from None
 
-from frappe_rental.services import availability, pricing
+from frappe_rental.services.core import availability, pricing
 
 PROFILE = settings(max_examples=120, deadline=None, derandomize=True, suppress_health_check=list(HealthCheck))
 

@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 import frappe
 from frappe import _
 
-from frappe_rental.services import public_site
+from frappe_rental.services.core import public_site
 
 no_cache = 1
 

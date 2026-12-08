@@ -2,7 +2,7 @@
 
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services.rounding import round_amount
+from frappe_rental.services.core.rounding import round_amount
 
 
 class TestRounding(FrappeTestCase):

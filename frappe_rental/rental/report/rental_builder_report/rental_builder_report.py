@@ -2,7 +2,7 @@
 
 from frappe import _
 
-from frappe_rental.services import report_builder, scheduled_reports
+from frappe_rental.services.operations import report_builder, scheduled_reports
 
 
 def execute(filters=None):

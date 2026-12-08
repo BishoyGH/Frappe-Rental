@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import credit
+from frappe_rental.services.core import credit
 
 
 class RentalCreditEntry(Document):

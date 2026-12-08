@@ -8,7 +8,7 @@ def execute(filters=None):
 	f = frappe._dict(filters or {})
 	if not (f.from_datetime and f.to_datetime):
 		return [], []
-	from frappe_rental.services import search
+	from frappe_rental.services.core import search
 
 	rows = search.search(f.from_datetime, f.to_datetime, rental_type=f.rental_type, location=f.location)
 	columns = [

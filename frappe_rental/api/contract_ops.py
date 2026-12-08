@@ -6,17 +6,10 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import (
-	amendment_requests,
-	clause_versions,
-	contract_bulk,
-	escalation,
-	overdue_risk,
-	provider_payouts,
-	sla,
-	visits,
-)
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.billing import overdue_risk, provider_payouts
+from frappe_rental.services.contracts import amendment_requests, clause_versions, contract_bulk
+from frappe_rental.services.operations import escalation, sla, visits
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 def _contract(name: str, perm: str = "read"):

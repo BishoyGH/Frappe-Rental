@@ -4,7 +4,8 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import contract_views, meter_periods, metering
+from frappe_rental.services.contracts import contract_views
+from frappe_rental.services.machines import meter_periods, metering
 
 
 def _can(doctype: str, ptype: str = "read", name: str | None = None) -> None:

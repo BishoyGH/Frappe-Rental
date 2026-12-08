@@ -2,7 +2,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import waitlist as api
-from frappe_rental.services import demo, lifecycle, waitlist
+from frappe_rental.services.core import lifecycle, waitlist
+from frappe_rental.services.setup import demo
 
 START, END = "2029-03-03 10:00", "2029-03-05 10:00"
 

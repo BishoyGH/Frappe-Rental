@@ -5,7 +5,7 @@ from frappe import _
 from frappe.utils import cint
 
 from frappe_rental.permissions import require_perm
-from frappe_rental.services import staff_alerts
+from frappe_rental.services.core import staff_alerts
 
 LIMIT_FIELDS = ("escalate_after_hours",)
 
@@ -62,7 +62,7 @@ def mark_read(name: str) -> None:
 @frappe.whitelist(methods=["GET", "POST"])
 def onboarding() -> dict:
 	"""Setup checklist (Frappe Module Onboarding "Rental") for the staff app."""
-	from frappe_rental.services import onboarding as svc
+	from frappe_rental.services.setup import onboarding as svc
 
 	_staff()
 	return svc.status()

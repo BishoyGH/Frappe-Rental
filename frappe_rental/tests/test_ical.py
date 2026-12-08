@@ -7,7 +7,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, now_datetime
 
 from frappe_rental.api import ical as api
-from frappe_rental.services import availability, ical
+from frappe_rental.services.core import availability, ical
 from frappe_rental.tests import test_allocations as t42
 from frappe_rental.tests import test_erpnext_sync as t16
 

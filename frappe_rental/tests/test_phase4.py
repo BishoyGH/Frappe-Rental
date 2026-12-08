@@ -9,7 +9,10 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.services import allocations, availability, calloff, contracts, invoicing, renewal, visits
+from frappe_rental.services.billing import invoicing
+from frappe_rental.services.contracts import allocations, contracts, renewal
+from frappe_rental.services.core import availability, calloff
+from frappe_rental.services.operations import visits
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_provider as t45
 from frappe_rental.tests.test_contracts import make_contract

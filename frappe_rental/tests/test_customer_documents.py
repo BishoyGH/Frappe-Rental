@@ -8,8 +8,8 @@ from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import customer_documents as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import customer_documents as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import customer_documents as svc
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests import test_portal as t37
 
 PNG = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\n" + b"x" * 40).decode()

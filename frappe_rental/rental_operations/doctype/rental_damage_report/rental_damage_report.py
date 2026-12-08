@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import damage
+from frappe_rental.services.core import damage
 
 
 class RentalDamageReport(Document):

@@ -31,12 +31,12 @@ CUSTOMER = (
 	"frappe_rental/api/checkout.py",
 	"frappe_rental/api/portal.py",
 	"frappe_rental/api/public.py",
-	"frappe_rental/services/checkout.py",
-	"frappe_rental/services/portal.py",
-	"frappe_rental/services/public_site.py",
-	"frappe_rental/services/esign.py",
-	"frappe_rental/services/contract_verify.py",
-	"frappe_rental/services/inbound_email.py",
+	"frappe_rental/services/core/checkout.py",
+	"frappe_rental/services/core/portal.py",
+	"frappe_rental/services/core/public_site.py",
+	"frappe_rental/services/contracts/esign.py",
+	"frappe_rental/services/contracts/contract_verify.py",
+	"frappe_rental/services/operations/inbound_email.py",
 	"frontend/src/pages/VerifyContract.vue",
 )
 

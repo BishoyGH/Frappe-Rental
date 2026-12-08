@@ -1,0 +1,87 @@
+{
+ "GROUPS": {
+  "vehicles": {
+   "label": "Vehicles and boats",
+   "icon": "🚗",
+   "archetypes": [
+    "vehicle_day",
+    "vessel_day"
+   ]
+  },
+  "equipment": {
+   "label": "Equipment and tools",
+   "icon": "🛠️",
+   "archetypes": [
+    "gear_day",
+    "gear_hour",
+    "pooled_day",
+    "batch_week"
+   ]
+  },
+  "halls": {
+   "label": "Halls, rooms and events",
+   "icon": "🏛️",
+   "archetypes": [
+    "venue_day",
+    "room_hour",
+    "desk_day"
+   ]
+  },
+  "housing": {
+   "label": "Housing, stays and storage",
+   "icon": "🏠",
+   "archetypes": [
+    "stay_night",
+    "lease_month",
+    "storage_month"
+   ]
+  },
+  "services": {
+   "label": "Services and subscriptions",
+   "icon": "🧰",
+   "archetypes": [
+    "service_hour",
+    "service_day",
+    "service_use",
+    "subscription_month"
+   ]
+  }
+ },
+ "SPECIAL": {
+  "guarding": {
+   "label": "Security guarding",
+   "icon": "🛡️",
+   "presets": [
+    "fixed_post_guarding",
+    "mobile_patrol_service",
+    "escort_security",
+    "event_security_cover",
+    "security_guard_and_event_staff",
+    "event_security_guards"
+   ],
+   "data": "Rental Post"
+  },
+  "cleaning": {
+   "label": "Cleaning companies",
+   "icon": "🧹",
+   "presets": [
+    "recurring_site_cleaning",
+    "deep_cleaning_service",
+    "post_construction_cleaning"
+   ],
+   "data": "Rental Cleaning Site"
+  },
+  "machines": {
+   "label": "Machines and printers",
+   "icon": "🖨️",
+   "presets": [
+    "printer_and_copier_lease"
+   ],
+   "data": "Rental Meter"
+  }
+ },
+ "CORE": {
+  "label": "Whole business",
+  "icon": "📊"
+ }
+}

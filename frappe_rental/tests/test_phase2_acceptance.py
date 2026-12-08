@@ -18,7 +18,9 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
 from frappe_rental.api import booking as booking_api
-from frappe_rental.services import damage, demo, deposits, erpnext_sync, invoicing, lifecycle
+from frappe_rental.services.billing import erpnext_sync, invoicing
+from frappe_rental.services.core import damage, deposits, lifecycle
+from frappe_rental.services.setup import demo
 
 
 def ensure_fiscal_year(year: int, company: str) -> None:

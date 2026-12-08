@@ -17,9 +17,9 @@ from frappe.utils import random_string
 
 from frappe_rental.api import v1
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import api_keys, openapi
-from frappe_rental.services.api_gateway import REGISTRY
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup import api_keys, openapi
+from frappe_rental.services.setup.api_gateway import REGISTRY
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 V1_FILE = pathlib.Path(v1.__file__)

@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
-from frappe_rental.services import deposit_waiver
+from frappe_rental.services.core import deposit_waiver
 from frappe_rental.tests import test_erpnext_sync as t16
 
 

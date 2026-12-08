@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_perm
-from frappe_rental.services import notification_log
+from frappe_rental.services.operations import notification_log
 
 
 def _staff() -> None:

@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import booking_templates
+from frappe_rental.services.core import booking_templates
 
 
 class RentalBookingTemplate(Document):

@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, getdate, random_string
 
-from frappe_rental.services import hr_load
+from frappe_rental.services.operations import hr_load
 from frappe_rental.tests import test_erpnext_sync as t16
 
 DAY = "2031-03-10"

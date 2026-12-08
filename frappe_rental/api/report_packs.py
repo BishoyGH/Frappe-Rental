@@ -6,7 +6,7 @@ Every report checks the caller may read its DocType; saved periods are kept per 
 import frappe
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import report_packs
+from frappe_rental.services.operations import report_packs
 
 
 @frappe.whitelist(methods=["GET", "POST"])

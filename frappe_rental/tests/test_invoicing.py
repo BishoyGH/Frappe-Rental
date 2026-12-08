@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.services import invoicing
+from frappe_rental.services.billing import invoicing
 from frappe_rental.tests import test_erpnext_sync as t16
 
 MONTHLY = {"frequency": "Monthly", "alignment": "Calendar period start", "timing": "In advance"}

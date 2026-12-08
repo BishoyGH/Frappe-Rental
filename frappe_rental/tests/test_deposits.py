@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
 from frappe_rental.api import deposit as api
-from frappe_rental.services import deposits
+from frappe_rental.services.core import deposits
 from frappe_rental.tests import test_erpnext_sync as t16
 
 
@@ -96,7 +96,7 @@ class TestDeposits(FrappeTestCase):
 		self.assertEqual((dep.status, flt(dep.balance_held), len(dep.entries)), ("Settled", 0, 3))
 
 	def test_apply_to_invoice_reduces_outstanding(self):
-		from frappe_rental.services import erpnext_sync
+		from frappe_rental.services.billing import erpnext_sync
 
 		name = self.deposit()
 		deposits.collect(name, 500, cash_account=self.cash)

@@ -4,7 +4,7 @@ from frappe.utils import flt
 
 from frappe_rental.api import booking as booking_api
 from frappe_rental.api import ops
-from frappe_rental.services import demo
+from frappe_rental.services.setup import demo
 from frappe_rental.tests.test_staff_app import make_user
 
 

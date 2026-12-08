@@ -8,7 +8,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.rental.presets import icons
 from frappe_rental.rental.presets import industries as data
-from frappe_rental.services import calendars, industry_presets
+from frappe_rental.services.core import calendars
+from frappe_rental.services.setup import industry_presets
 from frappe_rental.tests.test_availability import make_type, make_unit
 
 
@@ -90,7 +91,7 @@ class TestCalendarImports(FrappeTestCase):
 		frappe.db.set_single_value("Rental Settings", "extra_calendar", "Coptic")
 		self.assertEqual(calendars.get_mode(), "Coptic")
 		self.assertIn("Thout", calendars.date_with_calendar("2025-09-11"))
-		from frappe_rental.services import user_prefs
+		from frappe_rental.services.core import user_prefs
 
 		user_prefs.save({"extra_calendar": "None"})
 		self.assertEqual(calendars.get_mode(), "")

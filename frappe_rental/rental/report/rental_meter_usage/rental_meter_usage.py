@@ -2,7 +2,7 @@
 
 from frappe import _
 
-from frappe_rental.services import metering
+from frappe_rental.services.machines import metering
 
 
 def execute(filters=None):

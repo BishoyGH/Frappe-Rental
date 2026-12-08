@@ -4,7 +4,8 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import pii, self_checkin
+from frappe_rental.services.core import self_checkin
+from frappe_rental.services.setup import pii
 
 
 @frappe.whitelist(methods=["POST"])

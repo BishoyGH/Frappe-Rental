@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.rental.report.rental_report_pack import rental_report_pack
-from frappe_rental.services import desk_cards, print_layouts, report_packs
+from frappe_rental.services.operations import desk_cards, report_packs
+from frappe_rental.services.setup import print_layouts
 
 
 class TestDeskFit(FrappeTestCase):

@@ -12,7 +12,7 @@ Customers are Website Users with no desk rights. Every portal and checkout metho
 
 ## Staff
 
-Every desk and staff-app method checks `frappe.has_permission`. The role matrix lives in `services/permissions.py`. Alert rules need write access to Rental Settings.
+Every desk and staff-app method checks `frappe.has_permission`. The role matrix lives in `services/setup/permissions.py`. Alert rules need write access to Rental Settings.
 
 ## HTTP verbs and CSRF
 

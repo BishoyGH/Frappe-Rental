@@ -6,9 +6,9 @@ from frappe.utils import now_datetime, random_string
 
 from frappe_rental.api import availability as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import availability as av
-from frappe_rental.services import search as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import availability as av
+from frappe_rental.services.core import search as svc
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def make(doctype, key, name, **kw):

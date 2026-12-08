@@ -4,8 +4,8 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_perm
-from frappe_rental.services import search as search_service
-from frappe_rental.services import timeline as timeline_service
+from frappe_rental.services.core import search as search_service
+from frappe_rental.services.core import timeline as timeline_service
 
 
 def _check():

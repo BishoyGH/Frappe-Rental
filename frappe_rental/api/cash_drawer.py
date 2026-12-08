@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import cash_drawer
+from frappe_rental.services.billing import cash_drawer
 
 
 def _allowed(ptype: str = "write") -> None:

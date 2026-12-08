@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.services import availability, provider
+from frappe_rental.services.core import availability
+from frappe_rental.services.machines import provider
 from frappe_rental.tests import test_erpnext_sync as t16
 
 MONDAY = "2026-03-02"  # a Monday

@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import health as api
-from frappe_rental.services import db_maintenance, health
+from frappe_rental.services.operations import health
+from frappe_rental.services.setup import db_maintenance
 
 
 class TestHealth(FrappeTestCase):

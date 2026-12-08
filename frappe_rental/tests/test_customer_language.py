@@ -6,7 +6,8 @@ from unittest import mock
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import customer_language, events
+from frappe_rental.services.core import customer_language
+from frappe_rental.services.operations import events
 from frappe_rental.tests.utils import make_customer
 
 
@@ -46,9 +47,9 @@ class TestCustomerLanguage(FrappeTestCase):
 				yield
 
 		with (
-			mock.patch("frappe_rental.services.customer_language.using", spy),
+			mock.patch("frappe_rental.services.core.customer_language.using", spy),
 			mock.patch(
-				"frappe_rental.services.staff_alerts.dispatch",
+				"frappe_rental.services.core.staff_alerts.dispatch",
 				lambda log: seen.update(staff=frappe.local.lang),
 			),
 		):

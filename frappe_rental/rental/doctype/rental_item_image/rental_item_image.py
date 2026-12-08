@@ -2,7 +2,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-from frappe_rental.services import media
+from frappe_rental.services.core import media
 
 
 class RentalItemImage(Document):

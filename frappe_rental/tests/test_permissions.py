@@ -1,9 +1,9 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services.modules import MODULES
-from frappe_rental.services.permissions import MATRIX, PERMS
-from frappe_rental.services.setup import ROLES, create_roles
+from frappe_rental.services.setup.modules import MODULES
+from frappe_rental.services.setup.permissions import MATRIX, PERMS
+from frappe_rental.services.setup.setup import ROLES, create_roles
 
 ROLES_UNDER_TEST = ROLES  # admin, manager, agent, provider, accountant, customer
 

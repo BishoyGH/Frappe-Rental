@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import hr_load
+from frappe_rental.services.operations import hr_load
 
 
 @frappe.whitelist(methods=["GET", "POST"])

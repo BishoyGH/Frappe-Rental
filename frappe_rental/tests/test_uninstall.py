@@ -9,9 +9,9 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.install import after_install
-from frappe_rental.services import uninstall
-from frappe_rental.services.custom_fields import CUSTOM_FIELDS
-from frappe_rental.services.setup import ROLES
+from frappe_rental.services.setup import uninstall
+from frappe_rental.services.setup.custom_fields import CUSTOM_FIELDS
+from frappe_rental.services.setup.setup import ROLES
 
 
 class TestUninstall(FrappeTestCase):

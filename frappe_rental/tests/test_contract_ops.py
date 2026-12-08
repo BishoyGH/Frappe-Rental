@@ -7,18 +7,10 @@ import frappe
 from frappe.utils import flt
 
 from frappe_rental.api import contract_ops as api
-from frappe_rental.services import (
-	amendment_requests,
-	clause_versions,
-	contract_bulk,
-	contracts,
-	credit,
-	escalation,
-	overdue_risk,
-	provider_payouts,
-	sla,
-	visits,
-)
+from frappe_rental.services.billing import overdue_risk, provider_payouts
+from frappe_rental.services.contracts import amendment_requests, clause_versions, contract_bulk, contracts
+from frappe_rental.services.core import credit
+from frappe_rental.services.operations import escalation, sla, visits
 from frappe_rental.tests import test_calloff as t43
 from frappe_rental.tests import test_provider as t45
 from frappe_rental.tests.test_contracts import make_contract, make_template

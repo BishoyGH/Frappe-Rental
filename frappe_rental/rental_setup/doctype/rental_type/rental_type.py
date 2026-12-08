@@ -1,7 +1,7 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import rental_type as rental_type_service
-from frappe_rental.services import stay_rules
+from frappe_rental.services.core import rental_type as rental_type_service
+from frappe_rental.services.core import stay_rules
 
 
 class RentalType(Document):

@@ -5,7 +5,9 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import nowdate
 
 from frappe_rental.api import system as api
-from frappe_rental.services import availability, job_monitor, lock_monitor, translations
+from frappe_rental.services.core import availability
+from frappe_rental.services.operations import job_monitor, lock_monitor
+from frappe_rental.services.setup import translations
 from frappe_rental.tests.test_staff_alerts import staff_user
 
 

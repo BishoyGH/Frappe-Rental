@@ -6,8 +6,8 @@ from frappe.utils import random_string
 
 from frappe_rental.api import public as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import public_site as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import public_site as svc
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def make(doctype, key, name, **kw):

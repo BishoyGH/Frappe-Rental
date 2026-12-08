@@ -5,7 +5,8 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 
 from frappe_rental.permissions import require_roles
-from frappe_rental.services import health, magic_link, two_factor
+from frappe_rental.services.operations import health
+from frappe_rental.services.setup import magic_link, two_factor
 
 LIMIT = 60  # per IP per minute
 

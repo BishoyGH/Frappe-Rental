@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import unit as api
-from frappe_rental.services import availability, out_of_service
+from frappe_rental.services.core import availability, out_of_service
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
 

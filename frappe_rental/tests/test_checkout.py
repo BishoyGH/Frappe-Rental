@@ -3,8 +3,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import checkout as svc
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import checkout as svc
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def make(doctype, key, name, **kw):
@@ -181,7 +181,7 @@ class TestCheckout(FrappeTestCase):
 
 	def test_add_on_shop_after_booking(self):
 		from frappe_rental.api import portal as portal_api
-		from frappe_rental.services import billable_events
+		from frappe_rental.services.billing import billable_events
 
 		item = self.item()
 		out = self.guest_start(item)

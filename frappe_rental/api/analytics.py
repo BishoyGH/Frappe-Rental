@@ -4,7 +4,8 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import analytics, contract_profit, maintenance_costs
+from frappe_rental.services.contracts import contract_profit
+from frappe_rental.services.operations import analytics, maintenance_costs
 
 
 def _need(doctype: str) -> None:

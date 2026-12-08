@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import metering
+from frappe_rental.services.machines import metering
 
 
 class RentalMeterReading(Document):
@@ -9,6 +9,6 @@ class RentalMeterReading(Document):
 
 
 def on_doctype_update():
-	from frappe_rental.services import indexes
+	from frappe_rental.services.setup import indexes
 
 	indexes.apply("Rental Meter Reading")

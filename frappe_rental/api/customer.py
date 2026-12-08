@@ -4,7 +4,9 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in
-from frappe_rental.services import consent, customer360, customer_settings, gdpr
+from frappe_rental.services.contracts import consent
+from frappe_rental.services.core import customer360, customer_settings
+from frappe_rental.services.setup import gdpr
 
 
 @frappe.whitelist(methods=["GET", "POST"])

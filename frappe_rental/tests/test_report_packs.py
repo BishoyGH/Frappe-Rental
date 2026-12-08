@@ -5,7 +5,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate
 
 from frappe_rental.api import report_packs as api
-from frappe_rental.services import industry_presets, report_packs
+from frappe_rental.services.operations import report_packs
+from frappe_rental.services.setup import industry_presets
 from frappe_rental.tests.test_guarding import guard, post
 from frappe_rental.tests.test_staff_alerts import staff_user
 
@@ -96,7 +97,7 @@ class TestReportPacks(FrappeTestCase):
 		self.assertGreaterEqual(values["guarding.open_incidents"], 1)
 
 	def test_machine_utilisation_lists_metered_units(self):
-		from frappe_rental.services import metering
+		from frappe_rental.services.machines import metering
 
 		unit = frappe.get_all(
 			"Rental Unit", filters={"is_group": 0, "status": ["!=", "Retired"]}, pluck="name", limit=1

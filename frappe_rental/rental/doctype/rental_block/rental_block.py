@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import availability
+from frappe_rental.services.core import availability
 
 
 class RentalBlock(Document):

@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import referrals
+from frappe_rental.services.core import referrals
 
 
 class RentalReferral(Document):

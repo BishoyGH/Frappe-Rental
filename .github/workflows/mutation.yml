@@ -82,7 +82,7 @@ jobs:
           cd ~/bench/apps/frappe_rental
           limit="${{ github.event.inputs.limit || '25' }}"
           run() { # module under mutation, its tests
-            python scripts/mutation_check.py --target "frappe_rental/services/$1.py" --limit "$limit" --min-score 60 \
+            python scripts/mutation_check.py --target "frappe_rental/services/core/$1.py" --limit "$limit" --min-score 60 \
               --runner "cd ~/bench && bench --site test.localhost run-tests --app frappe_rental --module frappe_rental.tests.$2"
           }
           status=0

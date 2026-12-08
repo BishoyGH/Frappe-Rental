@@ -1,7 +1,7 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import price_audit
-from frappe_rental.services import rate_card as rate_card_service
+from frappe_rental.services.billing import price_audit
+from frappe_rental.services.core import rate_card as rate_card_service
 
 
 class RentalRateCard(Document):

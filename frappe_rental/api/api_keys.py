@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_admin
-from frappe_rental.services import api_keys, secret_rotation
+from frappe_rental.services.setup import api_keys, secret_rotation
 
 
 @frappe.whitelist(methods=["GET", "POST"])

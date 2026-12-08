@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, flt, nowdate, random_string
 
-from frappe_rental.services import time_entry, timesheets, visit_parts
+from frappe_rental.services.contracts import time_entry, timesheets
+from frappe_rental.services.machines import visit_parts
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_provider as t45
 

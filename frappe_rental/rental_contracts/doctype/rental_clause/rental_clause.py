@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import clause_versions, terms
+from frappe_rental.services.contracts import clause_versions, terms
 
 
 class RentalClause(Document):

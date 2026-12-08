@@ -7,8 +7,8 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import availability, search, search_cache
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import availability, search, search_cache
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests.utils import make_customer
 
 
@@ -75,7 +75,7 @@ class TestSearchCache(FrappeTestCase):
 				"lines": [{"rental_item": self.item.name, "rental_unit": self.unit.name}],
 			}
 		).insert()
-		from frappe_rental.services import lifecycle
+		from frappe_rental.services.core import lifecycle
 
 		lifecycle.place_hold(doc)
 		self.assertEqual(self.run_search(day), [])

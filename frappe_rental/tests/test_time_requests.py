@@ -6,7 +6,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe_rental.api import booking_messages as msg_api
 from frappe_rental.api import time_requests as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.setup.setup import create_defaults
 from frappe_rental.tests import test_portal as t37
 
 

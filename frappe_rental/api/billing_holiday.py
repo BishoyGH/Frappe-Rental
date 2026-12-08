@@ -3,7 +3,7 @@
 import frappe
 
 from frappe_rental.permissions import require_staff
-from frappe_rental.services import billing_holiday
+from frappe_rental.services.billing import billing_holiday
 
 
 @frappe.whitelist(methods=["POST"])

@@ -5,7 +5,8 @@ from unittest import mock
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import esign, rtl
+from frappe_rental.services.contracts import esign
+from frappe_rental.services.setup import rtl
 from frappe_rental.tests.test_contracts import make_contract
 from frappe_rental.tests.utils import make_customer
 

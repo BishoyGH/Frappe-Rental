@@ -3,7 +3,7 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import seed_profiles
+from frappe_rental.services.setup import seed_profiles
 
 
 class TestSeedProfiles(FrappeTestCase):

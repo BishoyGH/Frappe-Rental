@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import payment_plans as service
+from frappe_rental.services.contracts import payment_plans as service
 
 
 def _need(ptype: str) -> None:

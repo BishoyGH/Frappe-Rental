@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import contracts
+from frappe_rental.services.contracts import contracts
 
 
 class RentalContract(Document):

@@ -1,6 +1,6 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import payment_plans
+from frappe_rental.services.contracts import payment_plans
 
 
 class RentalPaymentPlan(Document):

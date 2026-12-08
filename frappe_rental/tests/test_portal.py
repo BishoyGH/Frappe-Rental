@@ -7,8 +7,8 @@ from frappe.utils import random_string
 from frappe_rental.api import booking as booking_api
 from frappe_rental.api import portal as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import checkout, portal
-from frappe_rental.services.setup import create_defaults
+from frappe_rental.services.core import checkout, portal
+from frappe_rental.services.setup.setup import create_defaults
 
 
 def make(doctype, key, name, **kw):
@@ -88,7 +88,7 @@ class TestPortal(FrappeTestCase):
 		self.assertEqual(frappe.db.get_value("Rental Booking", a, "status"), "Hold")
 
 	def test_customer_sees_their_payment_plan_read_only(self):
-		from frappe_rental.services import payment_plans
+		from frappe_rental.services.contracts import payment_plans
 
 		item = self.item()
 		user, name = self.customer_booking(item, "2027-07-01")

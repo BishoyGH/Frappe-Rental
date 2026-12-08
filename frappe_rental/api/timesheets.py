@@ -4,8 +4,9 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_signed_in, require_staff
-from frappe_rental.services import time_entry, timesheets, visit_parts
-from frappe_rental.services.idempotency import idempotent
+from frappe_rental.services.contracts import time_entry, timesheets
+from frappe_rental.services.machines import visit_parts
+from frappe_rental.services.setup.idempotency import idempotent
 
 
 def _signed_in() -> None:

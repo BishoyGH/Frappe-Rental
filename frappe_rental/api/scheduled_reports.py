@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import scheduled_reports as sr
+from frappe_rental.services.operations import scheduled_reports as sr
 
 
 def _can(ptype: str, name: str | None = None):

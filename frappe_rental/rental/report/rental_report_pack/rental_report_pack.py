@@ -3,7 +3,7 @@
 import frappe
 from frappe import _
 
-from frappe_rental.services import report_packs
+from frappe_rental.services.operations import report_packs
 
 _TYPES = {"Int": "Int", "Float": "Float", "Currency": "Currency", "Date": "Date", "Percent": "Percent"}
 

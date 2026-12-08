@@ -2,7 +2,7 @@ import frappe
 from frappe.model.naming import make_autoname
 from frappe.website.website_generator import WebsiteGenerator
 
-from frappe_rental.services import rental_item as rental_item_service
+from frappe_rental.services.core import rental_item as rental_item_service
 
 
 class RentalItem(WebsiteGenerator):
@@ -27,6 +27,6 @@ class RentalItem(WebsiteGenerator):
 	def get_context(self, context):
 		context.no_cache = 1
 		context.rental_type = frappe.get_cached_doc("Rental Type", self.rental_type)
-		from frappe_rental.services.public_site import item_context
+		from frappe_rental.services.core.public_site import item_context
 
 		context.update(item_context(self))

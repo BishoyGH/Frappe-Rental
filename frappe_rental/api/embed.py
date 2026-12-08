@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 
 from frappe_rental.permissions import require_admin
-from frappe_rental.services import embed
+from frappe_rental.services.core import embed
 
 
 @frappe.whitelist(methods=["GET", "POST"])

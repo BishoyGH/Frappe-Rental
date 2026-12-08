@@ -6,14 +6,14 @@ import os
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services import demo
+from frappe_rental.services.setup import demo
 
 
 class TestFullDemo(FrappeTestCase):
 	def test_every_preset_and_idempotent(self):
 		out = demo.make_full_demo()
 		presets = json.load(
-			open(os.path.join(os.path.dirname(demo.__file__), "..", "rental", "presets", "types.json"))
+			open(os.path.join(os.path.dirname(demo.__file__), "..", "..", "rental", "presets", "types.json"))
 		)
 		names = [p["type_name"] for p in (presets if isinstance(presets, list) else presets["types"])]
 		for name in names:

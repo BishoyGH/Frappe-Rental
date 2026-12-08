@@ -4,7 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.api import approvals as api
-from frappe_rental.services import approvals, deposits
+from frappe_rental.services.contracts import approvals
+from frappe_rental.services.core import deposits
 from frappe_rental.tests.test_staff_alerts import staff_user
 
 

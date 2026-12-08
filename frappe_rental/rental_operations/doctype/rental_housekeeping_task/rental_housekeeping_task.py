@@ -1,6 +1,7 @@
 from frappe.model.document import Document
 
-from frappe_rental.services import housekeeping, inspections
+from frappe_rental.services.core import inspections
+from frappe_rental.services.operations import housekeeping
 
 
 class RentalHousekeepingTask(Document):
@@ -15,6 +16,6 @@ class RentalHousekeepingTask(Document):
 
 
 def on_doctype_update():
-	from frappe_rental.services import indexes
+	from frappe_rental.services.setup import indexes
 
 	indexes.apply("Rental Housekeeping Task")

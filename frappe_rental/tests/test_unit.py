@@ -4,7 +4,7 @@ from frappe.utils import random_string
 
 from frappe_rental.api.unit import lookup
 from frappe_rental.compat.erpnext import ensure_setup_complete
-from frappe_rental.services import unit as svc
+from frappe_rental.services.core import unit as svc
 
 
 def make_type(mode):
