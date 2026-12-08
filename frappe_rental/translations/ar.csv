@@ -1259,3 +1259,8 @@ Our staff will take the deposit and confirm your booking.,سيستلم فريق�
 "Not a rental webhook","ليس ويب هوك إيجار"
 "Send rental events to Zapier, n8n or your own system. Each delivery is signed: check the X-Frappe-Webhook-Signature header (base64 HMAC-SHA256 of the body) with your secret.","أرسل أحداث الإيجار إلى Zapier أو n8n أو نظامك. كل تسليم موقّع: تحقق من ترويسة X-Frappe-Webhook-Signature (‏HMAC-SHA256 بصيغة base64 لجسم الطلب) باستخدام سرّك."
 "Unknown report format","صيغة تقرير غير معروفة"
+"Allocated","المخصص"
+"Choose a report","اختر تقريراً"
+"Mode of payment","طريقة الدفع"
+"Receipt","إيصال"
+"Received from","مستلم من"

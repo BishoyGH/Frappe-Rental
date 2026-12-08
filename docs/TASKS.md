@@ -38,9 +38,9 @@ Phase 3: modules
 - [x] **A019** Split the single `Rental` module into about 8 (Rental, Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup): `modules.txt`, each DocType's `module`, one workspace per module with shortcuts and number cards, custom fields `module` value. Align with the SPA sidebar groups. Tests on both versions.
 
 Phase 4: Desk fit
-- [ ] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source).
-- [ ] **A021** Desk form buttons on Booking, Contract and Handover (confirm, invoice, hand over) calling the same services as the SPA.
-- [ ] **A022** Print Formats for invoices, receipts and the handover form where the three bundled layouts do not cover them.
+- [x] **A020** Report packs as native Script Reports, Number Cards and Dashboard Charts (the registry stays the source). One Script Report `Rental Report Pack` (pick the report), one Custom Number Card per KPI and a Revenue Dashboard Chart, created on migrate by `services/desk_cards.py`.
+- [x] **A021** Desk form buttons on Booking, Contract and Handover (confirm, invoice, hand over) calling the same services as the SPA. Booking: Hold, Confirm, Create Invoice; Contract: Countersign, Invoice Due Charges (new `api.contract.invoice_due`); Handover: Hand over.
+- [x] **A022** Print Formats for invoices, receipts and the handover form where the three bundled layouts do not cover them. Added `Rental Invoice` (Sales Invoice) and `Rental Receipt` (Payment Entry); the handover form already existed.
 
 Phase 5: code structure
 - [ ] **A023** Group `services/` (190 files) into subpackages matching the modules, with temporary re-export shims; update `hooks.py`, docs, tests and the OpenAPI generator.

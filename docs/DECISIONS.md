@@ -201,3 +201,5 @@ Phases 0-3 give a sellable MVP (about 22 weeks) with one or two developers; the 
 
 ## Module split (A019)
 The app has 8 modules: Rental (booking, items, units, rates, locations), Rental Contracts, Rental Billing, Rental Operations, Rental Guarding, Rental Cleaning, Rental Machines and Meters, Rental Setup. Each has a workspace with shortcuts and a card per DocType; the list lives in `services/modules.py` and `modules.txt` (tested to match). Reports, print formats and custom fields on ERPNext DocTypes stay in the `Rental` module. `docs/PLAN.md` paths under `rental/doctype` now follow the module folders.
+
+- **Desk fit (A020-A022).** The report-pack registry stays the source: Desk gets one generic Script Report (`Rental Report Pack`), Custom Number Cards (one per KPI) and a Dashboard Chart created idempotently on migrate, rather than one report file per registry entry (41 would drift from the registry). Desk buttons are thin JS calling the same whitelisted methods as the staff app.
