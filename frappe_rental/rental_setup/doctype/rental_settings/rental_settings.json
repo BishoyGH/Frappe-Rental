@@ -18,6 +18,7 @@
   "deposit_liability_account",
   "late_fee_income_account",
   "damage_recovery_account",
+  "accounts_advanced_section",
   "deposit_forfeiture_income_account",
   "write_off_account",
   "write_off_limit",
@@ -51,8 +52,6 @@
   "timesheet_approval_required",
   "unbilled_hours_days",
   "timesheet_rates",
-  "staffing_section",
-  "handovers_per_staff_per_day",
   "calendar_section",
   "extra_calendar",
   "calendar_overrides",
@@ -65,7 +64,8 @@
   {
    "fieldname": "privacy_section",
    "fieldtype": "Section Break",
-   "label": "Privacy"
+   "label": "Privacy",
+   "collapsible": 0
   },
   {
    "fieldname": "id_retention_days",
@@ -137,7 +137,8 @@
   {
    "fieldname": "accounts_section",
    "fieldtype": "Section Break",
-   "label": "Accounts"
+   "label": "Accounts",
+   "collapsible": 0
   },
   {
    "fieldname": "rental_income_account",
@@ -204,7 +205,8 @@
   {
    "fieldname": "payments_section",
    "fieldtype": "Section Break",
-   "label": "Online payments"
+   "label": "Online payments",
+   "collapsible": 0
   },
   {
    "fieldname": "price_rounding",
@@ -222,7 +224,8 @@
   {
    "fieldname": "alerts_section",
    "fieldtype": "Section Break",
-   "label": "Staff alerts"
+   "label": "Staff alerts",
+   "collapsible": 1
   },
   {
    "fieldname": "daily_digest",
@@ -240,7 +243,8 @@
   {
    "fieldname": "webhooks_section",
    "fieldtype": "Section Break",
-   "label": "Chat webhooks"
+   "label": "Chat webhooks",
+   "collapsible": 1
   },
   {
    "fieldname": "chat_webhook_url",
@@ -263,7 +267,8 @@
   {
    "fieldname": "credit_section",
    "fieldtype": "Section Break",
-   "label": "Customer credit"
+   "label": "Customer credit",
+   "collapsible": 1
   },
   {
    "fieldname": "auto_apply_credit",
@@ -275,7 +280,8 @@
   {
    "fieldname": "anomaly_section",
    "fieldtype": "Section Break",
-   "label": "Anomaly alerts"
+   "label": "Anomaly alerts",
+   "collapsible": 1
   },
   {
    "fieldname": "anomaly_discount_pct",
@@ -316,7 +322,8 @@
   {
    "fieldname": "timesheet_section",
    "fieldtype": "Section Break",
-   "label": "Timesheets"
+   "label": "Timesheets",
+   "collapsible": 1
   },
   {
    "fieldname": "timesheet_approval_required",
@@ -338,21 +345,10 @@
    "description": "Most specific row wins: contract, then provider, then rental type, then a row with none of them."
   },
   {
-   "fieldname": "staffing_section",
-   "fieldtype": "Section Break",
-   "label": "Staffing"
-  },
-  {
-   "fieldname": "handovers_per_staff_per_day",
-   "fieldtype": "Int",
-   "label": "Handovers one staff member can do per day",
-   "default": "8",
-   "description": "Used by the Staff load page to compare handovers due with staff on duty."
-  },
-  {
    "fieldname": "calendar_section",
    "fieldtype": "Section Break",
-   "label": "Calendars"
+   "label": "Calendars",
+   "collapsible": 1
   },
   {
    "fieldname": "extra_calendar",
@@ -375,9 +371,23 @@
    "description": "One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates."
   },
   {
+   "fieldname": "archive_with_invoices",
+   "fieldtype": "Check",
+   "label": "Archive bookings that have paid invoices",
+   "default": "0",
+   "description": "Settled invoices and orders stay where they are; their names are kept in the archive row."
+  },
+  {
+   "fieldname": "accounts_advanced_section",
+   "fieldtype": "Section Break",
+   "label": "More Accounts and Limits",
+   "collapsible": 1
+  },
+  {
    "fieldname": "line_text_section",
    "fieldtype": "Section Break",
-   "label": "Invoice line text"
+   "label": "Invoice line text",
+   "collapsible": 1
   },
   {
    "fieldname": "rent_line_template",
@@ -390,13 +400,6 @@
    "fieldtype": "Small Text",
    "label": "Over-use line text",
    "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
-  },
-  {
-   "fieldname": "archive_with_invoices",
-   "fieldtype": "Check",
-   "label": "Archive bookings that have paid invoices",
-   "default": "0",
-   "description": "Settled invoices and orders stay where they are; their names are kept in the archive row."
   }
  ],
  "issingle": 1,

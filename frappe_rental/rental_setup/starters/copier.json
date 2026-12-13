@@ -1,0 +1,55 @@
+{
+ "title": "Copier",
+ "rental_types": [
+  {
+   "type_name": "Copier Black and White",
+   "mode": "Contract",
+   "time_unit": "Month",
+   "identification_mode": "Serial",
+   "pricing_mode": "Metered",
+   "requires_contract": 1,
+   "meter_unit": "Pages",
+   "meter_kind": "Black and White",
+   "recurring_billing": 1,
+   "billing_period": "Month",
+   "visit_every_days": 90,
+   "label_unit": "Machine",
+   "label_customer": "Client",
+   "handover_checklist": [
+    {
+     "check": "Counter reading recorded",
+     "applies_to": "Both"
+    },
+    {
+     "check": "Test page printed",
+     "applies_to": "Check-out"
+    }
+   ]
+  },
+  {
+   "type_name": "Copier Colour",
+   "mode": "Contract",
+   "time_unit": "Month",
+   "identification_mode": "Serial",
+   "pricing_mode": "Metered",
+   "requires_contract": 1,
+   "meter_unit": "Pages",
+   "meter_kind": "Colour",
+   "recurring_billing": 1,
+   "billing_period": "Month",
+   "visit_every_days": 90,
+   "label_unit": "Machine",
+   "label_customer": "Client",
+   "handover_checklist": [
+    {
+     "check": "Counter reading recorded",
+     "applies_to": "Both"
+    },
+    {
+     "check": "Test page printed",
+     "applies_to": "Check-out"
+    }
+   ]
+  }
+ ]
+}

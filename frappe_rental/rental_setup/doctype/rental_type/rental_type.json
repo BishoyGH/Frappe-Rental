@@ -8,7 +8,9 @@
   "type_name",
   "mode",
   "time_unit",
+  "time_step",
   "identification_mode",
+  "pricing_mode",
   "column_break_1",
   "min_duration",
   "max_duration",
@@ -34,19 +36,24 @@
   "custom_fields_section",
   "custom_fields",
   "billing_section",
+  "recurring_billing",
+  "billing_period",
   "billing_plan",
   "enable_deferred_revenue",
   "metering_section",
   "meter_unit",
+  "meter_kind",
   "column_break_meter",
   "included_allowance",
   "overage_rate",
+  "visit_section",
+  "visit_template",
+  "visit_every_days",
   "checklist_section",
   "handover_checklist",
-  "industry_section",
-  "industry",
-  "category",
-  "terminology",
+  "labels_section",
+  "label_unit",
+  "label_customer",
   "print_section",
   "booking_print_format",
   "handover_print_format",
@@ -89,7 +96,8 @@
    "fieldname": "identification_mode",
    "fieldtype": "Select",
    "label": "Identification Mode",
-   "options": "None\nAsset\nSerial\nBatch\nPooled"
+   "options": "None\nAsset\nSerial\nBatch\nPooled\nPerson",
+   "description": "How a single unit is told apart: by serial number, pooled quantity, or a person (guard, cleaner)."
   },
   {
    "fieldname": "column_break_1",
@@ -154,7 +162,8 @@
   {
    "fieldname": "steps_section",
    "fieldtype": "Section Break",
-   "label": "Required Steps"
+   "label": "Steps",
+   "collapsible": 1
   },
   {
    "default": "0",
@@ -195,7 +204,8 @@
   {
    "fieldname": "accounting_section",
    "fieldtype": "Section Break",
-   "label": "Accounting"
+   "label": "Accounting",
+   "collapsible": 1
   },
   {
    "fieldname": "tax_template",
@@ -225,7 +235,8 @@
   {
    "fieldname": "custom_fields_section",
    "fieldtype": "Section Break",
-   "label": "Custom Fields"
+   "label": "Custom Fields",
+   "collapsible": 1
   },
   {
    "fieldname": "custom_fields",
@@ -285,7 +296,8 @@
   {
    "fieldname": "checklist_section",
    "fieldtype": "Section Break",
-   "label": "Handover Checklist"
+   "label": "Handover Checklist",
+   "collapsible": 1
   },
   {
    "fieldname": "handover_checklist",
@@ -295,34 +307,10 @@
    "description": "Copied onto each new handover of this type"
   },
   {
-   "fieldname": "industry_section",
-   "fieldtype": "Section Break",
-   "label": "Industry",
-   "collapsible": 1
-  },
-  {
-   "fieldname": "industry",
-   "fieldtype": "Data",
-   "label": "Industry",
-   "read_only": 1,
-   "description": "Set when installed from an industry preset"
-  },
-  {
-   "fieldname": "category",
-   "fieldtype": "Data",
-   "label": "Category",
-   "read_only": 1
-  },
-  {
-   "fieldname": "terminology",
-   "fieldtype": "Small Text",
-   "label": "Terminology (JSON)",
-   "description": "Words for this industry, e.g. {\"unit\": \"Room\", \"customer\": \"Guest\"}"
-  },
-  {
    "fieldname": "print_section",
    "fieldtype": "Section Break",
-   "label": "Print layouts"
+   "label": "Print layouts",
+   "collapsible": 1
   },
   {
    "fieldname": "booking_print_format",
@@ -345,7 +333,8 @@
   {
    "fieldname": "line_mapping_section",
    "fieldtype": "Section Break",
-   "label": "Invoice mapping and line text"
+   "label": "Invoice mapping and line text",
+   "collapsible": 1
   },
   {
    "fieldname": "rent_item",
@@ -372,6 +361,77 @@
    "fieldtype": "Small Text",
    "label": "Over-use line text",
    "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
+  },
+  {
+   "fieldname": "time_step",
+   "fieldtype": "Int",
+   "label": "Step",
+   "default": "1",
+   "description": "Smallest bookable step in billing units, e.g. 30 with Minute."
+  },
+  {
+   "fieldname": "pricing_mode",
+   "fieldtype": "Select",
+   "label": "Pricing",
+   "options": "Per Time Unit\nFlat Fee\nPer Use\nMetered",
+   "default": "Per Time Unit"
+  },
+  {
+   "fieldname": "meter_kind",
+   "fieldtype": "Select",
+   "label": "Meter Kind",
+   "options": "\nColour\nBlack and White\nOther",
+   "description": "One counter per machine. A copier that prints both colours is two units, one per kind."
+  },
+  {
+   "fieldname": "visit_section",
+   "fieldtype": "Section Break",
+   "label": "Visits",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "visit_template",
+   "fieldtype": "Link",
+   "options": "Project Template",
+   "label": "Visit Template",
+   "description": "Tasks created for each visit (technician check, cleaning round, guard patrol)."
+  },
+  {
+   "fieldname": "visit_every_days",
+   "fieldtype": "Int",
+   "label": "Visit Every (days)"
+  },
+  {
+   "fieldname": "recurring_billing",
+   "fieldtype": "Check",
+   "label": "Bill Recurringly",
+   "default": "0"
+  },
+  {
+   "fieldname": "billing_period",
+   "fieldtype": "Select",
+   "options": "Month\nQuarter\nYear\nWeek",
+   "default": "Month",
+   "label": "Billing Period",
+   "depends_on": "recurring_billing"
+  },
+  {
+   "fieldname": "labels_section",
+   "fieldtype": "Section Break",
+   "label": "Label Words",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "label_unit",
+   "fieldtype": "Data",
+   "label": "Word for Unit",
+   "description": "e.g. Hall, Car, Machine, Post"
+  },
+  {
+   "fieldname": "label_customer",
+   "fieldtype": "Data",
+   "label": "Word for Customer",
+   "description": "e.g. Guest, Tenant, Client"
   }
  ],
  "links": [],

@@ -39,6 +39,10 @@ doc_events = {
 			"frappe_rental.services.billing.split_billing.invoice_on_cancel",
 		],
 	},
+	"Location": {
+		"validate": "frappe_rental.services.core.location.validate",
+		"after_insert": "frappe_rental.services.core.location.after_insert",
+	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
 	"Communication": {"after_insert": "frappe_rental.services.operations.inbound_email.on_communication"},
 	"Item": {"on_update": "frappe_rental.services.core.rental_item.item_on_update"},

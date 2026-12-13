@@ -31,7 +31,7 @@ def execute(filters=None):
 			"fieldname": "location",
 			"label": _("Location"),
 			"fieldtype": "Link",
-			"options": "Rental Location",
+			"options": "Location",
 			"width": 140,
 		},
 		{"fieldname": "booked_hours", "label": _("Booked hours"), "fieldtype": "Float", "width": 120},

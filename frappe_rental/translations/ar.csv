@@ -373,3 +373,26 @@ Allocated,المخصص
 Mode of payment,طريقة الدفع
 Receipt,إيصال
 Received from,مستلم من
+Unknown starter setup: {0},إعداد البداية غير معروف: {0}
+Import Starter Setup,استيراد إعداد البداية
+Starter,إعداد البداية
+Import,استيراد
+"Created: {0}",تم الإنشاء: {0}
+Hall,قاعة
+Car,سيارة
+Tool Pool,مجموعة معدات
+Copier Black and White,ماكينة تصوير أبيض وأسود
+Copier Colour,ماكينة تصوير ملوّن
+Guard Post,موقع حراسة
+Cleaning Site,موقع نظافة
+Step,الخطوة
+Meter Kind,نوع العداد
+Visit Template,قالب الزيارة
+Visit Every (days),زيارة كل (أيام)
+Bill Recurringly,فوترة دورية
+Billing Period,فترة الفوترة
+Label Words,كلمات التسمية
+Word for Unit,كلمة للوحدة
+Word for Customer,كلمة للعميل
+More Accounts and Limits,حسابات وحدود إضافية
+Rental Type,نوع التأجير

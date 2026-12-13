@@ -1,0 +1,34 @@
+{
+ "title": "Car",
+ "rental_types": [
+  {
+   "type_name": "Car",
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Serial",
+   "pricing_mode": "Metered",
+   "requires_deposit": 1,
+   "requires_contract": 1,
+   "requires_checkin": 1,
+   "requires_return_inspection": 1,
+   "meter_unit": "Km",
+   "included_allowance": 200,
+   "label_unit": "Car",
+   "label_customer": "Driver",
+   "handover_checklist": [
+    {
+     "check": "Fuel level",
+     "applies_to": "Both"
+    },
+    {
+     "check": "Scratches and dents",
+     "applies_to": "Both"
+    },
+    {
+     "check": "Spare tyre and tools",
+     "applies_to": "Both"
+    }
+   ]
+  }
+ ]
+}

@@ -87,9 +87,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Rental Location",
+   "label": "Location",
    "link_count": 0,
-   "link_to": "Rental Location",
+   "link_to": "Location",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -212,8 +212,8 @@
    "type": "DocType"
   },
   {
-   "label": "Rental Location",
-   "link_to": "Rental Location",
+   "label": "Location",
+   "link_to": "Location",
    "type": "DocType"
   },
   {

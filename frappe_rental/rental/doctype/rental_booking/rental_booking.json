@@ -94,7 +94,7 @@
    "fieldname": "location",
    "fieldtype": "Link",
    "label": "Location",
-   "options": "Rental Location",
+   "options": "Location",
    "in_standard_filter": 1
   },
   {

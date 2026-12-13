@@ -1,0 +1,21 @@
+{
+ "title": "Tool Pool",
+ "rental_types": [
+  {
+   "type_name": "Tool Pool",
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Pooled",
+   "allow_quantity": 1,
+   "requires_deposit": 1,
+   "requires_return_inspection": 1,
+   "label_unit": "Tool",
+   "handover_checklist": [
+    {
+     "check": "Tool complete and clean",
+     "applies_to": "Both"
+    }
+   ]
+  }
+ ]
+}

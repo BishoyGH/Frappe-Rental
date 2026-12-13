@@ -1,6 +1,6 @@
 """Demo data (T21, T59): items, units and customers for the presets, built in code.
 
-`make_demo` covers Device and Apartment (used by tests).
+`make_demo` covers Device and Apartment (types from the hidden ``demo`` starter file; used by tests).
 
 ``make_demo`` is idempotent: running it again creates nothing new. Bookings are optional, because the
 acceptance scenarios create their own.
@@ -11,42 +11,9 @@ from frappe.utils import add_days, getdate, now_datetime
 
 from frappe_rental.compat.erpnext import enable_serial_numbers, ensure_setup_complete
 from frappe_rental.services.setup.setup import create_defaults
+from frappe_rental.services.setup.starters import import_starter
 
 LOCATION = "Demo Cairo"
-TYPES = [
-	{
-		"type_name": "Device",
-		"mode": "Resource",
-		"time_unit": "Day",
-		"identification_mode": "Serial",
-		"requires_deposit": 1,
-		"requires_checkin": 1,
-		"requires_return_inspection": 1,
-		"buffer_after": 60,
-		"custom_fields": [
-			{"applies_to": "Rental Item", "label": "Brand", "fieldname": "brand", "fieldtype": "Data"}
-		],
-	},
-	{
-		"type_name": "Apartment",
-		"mode": "Resource",
-		"time_unit": "Month",
-		"identification_mode": "None",
-		"requires_deposit": 1,
-		"requires_contract": 1,
-		"requires_checkin": 1,
-		"requires_return_inspection": 1,
-		"custom_fields": [
-			{"applies_to": "Rental Item", "label": "Bedrooms", "fieldname": "bedrooms", "fieldtype": "Int"},
-			{
-				"applies_to": "Rental Item",
-				"label": "Area (sqm)",
-				"fieldname": "area_sqm",
-				"fieldtype": "Float",
-			},
-		],
-	},
-]
 CARDS = {"Demo Device Daily": ("Day", 630), "Demo Apartment Monthly": ("Month", 16000)}
 ITEMS = {
 	"Demo Sony A7 IV kit": ("Device", "Demo Device Daily", ["CAM-014", "CAM-009", "CAM-021"]),
@@ -58,12 +25,10 @@ CUSTOMERS = ("Demo Nile Studios", "Demo Sara Mahmoud")
 def make_demo(with_bookings: bool = False) -> dict:
 	company = ensure_setup_complete()
 	create_defaults()
-	for preset in TYPES:
-		if not frappe.db.exists("Rental Type", preset["type_name"]):
-			frappe.get_doc({"doctype": "Rental Type", **preset}).insert(ignore_permissions=True)  # demo data
+	import_starter("demo")
 	currency = frappe.db.get_value("Company", company, "default_currency")
-	if not frappe.db.exists("Rental Location", LOCATION):
-		frappe.get_doc({"doctype": "Rental Location", "location_name": LOCATION, "company": company}).insert()
+	if not frappe.db.exists("Location", LOCATION):
+		frappe.get_doc({"doctype": "Location", "location_name": LOCATION, "rental_company": company}).insert()
 	for card, (unit, rate) in CARDS.items():
 		if not frappe.db.exists("Rental Rate Card", card):
 			frappe.get_doc(

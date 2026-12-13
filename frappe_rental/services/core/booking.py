@@ -51,10 +51,10 @@ def _set_defaults(doc, rtype) -> None:
 		doc.preferences = frappe.db.get_value("Customer", doc.customer, "rental_preferences")
 	settings = frappe.get_cached_doc("Rental Settings")
 	if doc.location and not doc.company:
-		doc.company = frappe.db.get_value("Rental Location", doc.location, "company")
+		doc.company = frappe.db.get_value("Location", doc.location, "rental_company")
 	doc.company = doc.company or settings.default_company
 	if doc.location and not doc.cost_center:
-		doc.cost_center = frappe.db.get_value("Rental Location", doc.location, "cost_center")
+		doc.cost_center = frappe.db.get_value("Location", doc.location, "rental_cost_center")
 	if not doc.currency and doc.company:
 		doc.currency = frappe.get_cached_value("Company", doc.company, "default_currency")
 	doc.price_list = doc.price_list or settings.default_price_list
@@ -163,7 +163,7 @@ def _quote_lines(doc, coupon_pct: float) -> list[tuple]:
 		doc.rental_type, doc.from_datetime, doc.to_datetime, None if doc.is_new() else doc.name
 	)
 	customer_group = frappe.db.get_value("Customer", doc.customer, "customer_group")
-	timezone = doc.location and frappe.db.get_value("Rental Location", doc.location, "timezone")
+	timezone = doc.location and frappe.db.get_value("Location", doc.location, "rental_timezone")
 	out = []
 	for line in doc.lines:
 		card = load_rate_card(_rate_card_for(line))

@@ -6,6 +6,8 @@ are stored in Rental Settings and read from there by the rest of the app.
 
 import frappe
 
+from frappe_rental.compat.erpnext import enable_serial_numbers
+
 ROLES = (
 	"Rental Admin",
 	"Rental Manager",
@@ -35,6 +37,7 @@ def create_defaults() -> None:
 	from frappe_rental.services.core.rental_type import ensure_accounting_dimension
 
 	ensure_accounting_dimension()
+	enable_serial_numbers()
 	company = frappe.db.get_value("Company", {}, "name", order_by="creation asc")
 	if company:
 		create_company_defaults(company)

@@ -11,10 +11,17 @@ import frappe
 import pyqrcode
 from frappe import _
 
-IDENTITY_FIELDS = ("serial_no", "batch_no", "asset")
+IDENTITY_FIELDS = ("serial_no", "batch_no", "asset", "employee")
 # Which identity field each mode requires; other identity fields must be empty.
-MODE_REQUIRES = {"None": None, "Asset": "asset", "Serial": "serial_no", "Batch": "batch_no", "Pooled": None}
-UNIQUE_FIELDS = ("serial_no", "asset", "barcode")
+MODE_REQUIRES = {
+	"None": None,
+	"Asset": "asset",
+	"Serial": "serial_no",
+	"Batch": "batch_no",
+	"Pooled": None,
+	"Person": "employee",
+}
+UNIQUE_FIELDS = ("serial_no", "asset", "employee", "barcode")
 
 
 def validate_unit(doc) -> None:
