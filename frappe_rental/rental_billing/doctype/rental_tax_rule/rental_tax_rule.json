@@ -56,7 +56,7 @@
    "fieldname": "location",
    "fieldtype": "Link",
    "label": "Location",
-   "options": "Rental Location",
+   "options": "Location",
    "in_list_view": 1,
    "description": "Leave empty to match any location."
   },

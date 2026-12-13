@@ -23,6 +23,12 @@ GRANTS: dict[str, dict[str, str]] = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Location": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 	"Webhook": {"Rental Admin": "rwcd"},
 	"Webhook Request Log": {"Rental Admin": "r"},
 }

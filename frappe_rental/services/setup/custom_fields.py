@@ -35,6 +35,40 @@ def _line_fields(after):
 
 
 CUSTOM_FIELDS = {
+	"Location": [
+		{
+			"fieldname": "rental_section",
+			"label": "Rental",
+			"fieldtype": "Section Break",
+			"insert_after": "is_group",
+			"collapsible": 1,
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_company",
+			"label": "Company",
+			"fieldtype": "Link",
+			"options": "Company",
+			"insert_after": "rental_section",
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_timezone",
+			"label": "Timezone",
+			"fieldtype": "Data",
+			"insert_after": "rental_company",
+			"description": "Dates are stored in UTC and shown in this timezone.",
+			"module": "Rental",
+		},
+		{
+			"fieldname": "rental_cost_center",
+			"label": "Cost Center",
+			"fieldtype": "Link",
+			"options": "Cost Center",
+			"insert_after": "rental_timezone",
+			"module": "Rental",
+		},
+	],
 	"Issue": [
 		_link("rental_booking", "Rental Booking", "Rental Booking", "customer", in_standard_filter=1),
 		_link("rental_unit", "Rental Unit", "Rental Unit", "rental_booking"),
@@ -195,10 +229,20 @@ CUSTOM_FIELDS = {
 	"Item": [
 		_link("rental_item", "Rental Item", "Rental Item", "item_name"),
 		{
+			"fieldname": "rental_type",
+			"label": "Rental Type",
+			"fieldtype": "Link",
+			"options": "Rental Type",
+			"insert_after": "rental_item",
+			"in_standard_filter": 1,
+			"module": "Rental",
+			"description": "Set this to offer the item for rent. Its Rental Type decides how it is booked, priced and handed over.",
+		},
+		{
 			"fieldname": "rental_spare_part",
 			"label": "Rental spare part or consumable",
 			"fieldtype": "Check",
-			"insert_after": "rental_item",
+			"insert_after": "rental_type",
 			"module": "Rental",
 			"description": "Shown on the Spare parts page; used on maintenance tasks and visits",
 		},

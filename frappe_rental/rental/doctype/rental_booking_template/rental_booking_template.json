@@ -35,7 +35,7 @@
    "fieldname": "location",
    "fieldtype": "Link",
    "label": "Location",
-   "options": "Rental Location"
+   "options": "Location"
   },
   {
    "fieldname": "duration_hours",

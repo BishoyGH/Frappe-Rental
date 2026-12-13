@@ -1,0 +1,28 @@
+{
+ "title": "Hall",
+ "rental_types": [
+  {
+   "type_name": "Hall",
+   "mode": "Resource",
+   "time_unit": "Hour",
+   "time_step": 1,
+   "identification_mode": "None",
+   "requires_deposit": 1,
+   "requires_checkin": 1,
+   "requires_return_inspection": 1,
+   "buffer_after": 60,
+   "label_unit": "Hall",
+   "label_customer": "Client",
+   "handover_checklist": [
+    {
+     "check": "Chairs and tables count",
+     "applies_to": "Both"
+    },
+    {
+     "check": "Lights and AC switched off",
+     "applies_to": "Return"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "title": "Cleaning Site",
+ "rental_types": [
+  {
+   "type_name": "Cleaning Site",
+   "mode": "Service",
+   "time_unit": "Month",
+   "identification_mode": "None",
+   "requires_contract": 1,
+   "recurring_billing": 1,
+   "billing_period": "Month",
+   "visit_every_days": 1,
+   "label_unit": "Site",
+   "label_customer": "Client",
+   "handover_checklist": [
+    {
+     "check": "Keys and access received",
+     "applies_to": "Check-out"
+    }
+   ]
+  }
+ ]
+}

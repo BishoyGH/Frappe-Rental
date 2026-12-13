@@ -1,0 +1,48 @@
+{
+ "title": "Demo",
+ "hidden": 1,
+ "rental_types": [
+  {
+   "type_name": "Device",
+   "mode": "Resource",
+   "time_unit": "Day",
+   "identification_mode": "Serial",
+   "requires_deposit": 1,
+   "requires_checkin": 1,
+   "requires_return_inspection": 1,
+   "buffer_after": 60,
+   "custom_fields": [
+    {
+     "applies_to": "Rental Item",
+     "label": "Brand",
+     "fieldname": "brand",
+     "fieldtype": "Data"
+    }
+   ]
+  },
+  {
+   "type_name": "Apartment",
+   "mode": "Resource",
+   "time_unit": "Month",
+   "identification_mode": "None",
+   "requires_deposit": 1,
+   "requires_contract": 1,
+   "requires_checkin": 1,
+   "requires_return_inspection": 1,
+   "custom_fields": [
+    {
+     "applies_to": "Rental Item",
+     "label": "Bedrooms",
+     "fieldname": "bedrooms",
+     "fieldtype": "Int"
+    },
+    {
+     "applies_to": "Rental Item",
+     "label": "Area (sqm)",
+     "fieldname": "area_sqm",
+     "fieldtype": "Float"
+    }
+   ]
+  }
+ ]
+}

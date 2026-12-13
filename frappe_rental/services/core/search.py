@@ -210,7 +210,7 @@ def _free_qty(unit, rows, window) -> float:
 
 
 def _prices(items, start, end, qty, location) -> dict:
-	timezone = location and frappe.db.get_value("Rental Location", location, "timezone")
+	timezone = location and frappe.db.get_value("Location", location, "rental_timezone")
 	precision = booking_service._precision(None)
 	out = {}
 	for item in items:
