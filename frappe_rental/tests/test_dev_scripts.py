@@ -179,8 +179,8 @@ class TestWalkthroughScripts(unittest.TestCase):
 			],
 		}
 		text = wt.render(data)
-		self.assertIn("# Video: Demo", text)
-		self.assertIn("![Page](img/demo-01.png)", text)
+		self.assertIn('title: "Video: Demo"', text)
+		self.assertIn("![Page](/Frappe-Rental/walkthrough-img/demo-01.png)", text)
 		self.assertEqual(text.count("\n| "), 4)  # header, divider and two scenes
 		self.assertEqual(wt.seconds("Done."), 2)  # one word plus the pause, rounded
 		self.assertGreater(wt.seconds("word " * 70), wt.seconds("word " * 7))
