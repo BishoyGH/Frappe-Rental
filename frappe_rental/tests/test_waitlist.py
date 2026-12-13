@@ -1,7 +1,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.api import waitlist as api
 from frappe_rental.services.core import lifecycle, waitlist
 from frappe_rental.services.setup import demo
 
@@ -80,13 +79,3 @@ class TestWaitlist(FrappeTestCase):
 		entry = waitlist.add(self.customer, self.item, "2029-08-03 10:00", "2029-08-05 10:00")
 		waitlist.expire(now="2029-08-04 00:00")
 		self.assertEqual(frappe.db.get_value(waitlist.DOCTYPE, entry, "status"), "Cancelled")
-
-	def test_api_requires_permission(self):
-		frappe.set_user("Guest")
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.add(self.customer, self.item, START, END)
-			with self.assertRaises(frappe.PermissionError):
-				api.substitutes(self.item, START, END)
-		finally:
-			frappe.set_user("Administrator")

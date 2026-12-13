@@ -20,11 +20,7 @@ The tutorials cover the normal day. This page covers what goes wrong, or surpris
 
 ## Availability and capacity
 
-**The unit looks free in Availability but the booking is refused.** Buffers before and after each booking (cleaning, transport), *Blocks* and contract allocations all take time that the bare booking dates do not show. Open the Calendar: blocks are red, contract allocations show against the customer. Ask for different dates, or remove the Block.
-
 **Two people book the last unit at the same moment.** One wins. The other sees a clear message and is offered substitutes: other units of the same item that are free for the same dates, and the waitlist.
-
-**More booked than you own (overbooking).** For pooled stock such as 10 chairs, an item type can allow an overbook percentage (10 units at 20% accept 12). **Rentals > Overbooked** lists the days where the load goes above the real quantity and suggests other units for each booking. Nothing moves by itself: staff choose.
 
 **A unit breaks while future bookings depend on it.** Flag the unit out of service: an open-ended maintenance Block starts from the moment you choose, the unit's status becomes *Maintenance*, and every held or confirmed booking that needs it gets a comment so staff can reassign. Running it twice only reports. Clearing the flag ends the block.
 
@@ -38,13 +34,7 @@ The tutorials cover the normal day. This page covers what goes wrong, or surpris
 
 **Extend, shorten or reprice after invoicing.** Posted invoices are never edited. Extending adds rows; shortening or an early return rebuilds the rows not yet billed and issues a **Credit Note** for anything over-billed. Look at the *Changes* tab to see what happened.
 
-**Two bookings should be one, or one should be two.** *Split or merge* on a held booking does this without losing history.
-
-**Cancelling.** The refund is decided by the cancellation policy and the notice given. The tier with the largest threshold that the notice still meets applies, and exactly at the threshold the tier applies. The preview you see before accepting is exactly what will be settled. If you cancel on the provider's side the customer gets everything back, no fee. With no policy the refund is full.
-
 ## Returns, damage and deposits
-
-**The unit comes back damaged.** Record it on **Deposit & damage**. Damage is deducted from the deposit; the unit can be blocked until repaired. A deposit can be collected, applied to an invoice, refunded, or kept as forfeited income.
 
 **Part of the deposit is kept.** Refund the rest. Each movement is a journal entry, so your accountant can see it.
 
@@ -52,15 +42,9 @@ The tutorials cover the normal day. This page covers what goes wrong, or surpris
 
 **The return is late.** After the grace period the late fee is queued and joins the next invoice; the booking shows as overdue on the Dashboard and the Today board.
 
-**No connection at the counter.** Handovers work offline; changes are sent when the connection returns. Check the booking afterwards if two people worked on it.
-
 ## Money
 
-**The customer pays in another currency.** Use *Quote in another currency* on the booking. The rate is locked with the quote, so what you promised is what is converted.
-
 **An invoice must not be edited.** It never is. Use a credit note and a new invoice, or a billable event on the next invoice.
-
-**Tiny unpaid balances.** Use **Billing and cash > Write off**. Over the limit, the write-off needs a manager in **Approvals**.
 
 **The same job runs twice.** Billing rows are invoiced once, even when the daily job runs again. Calls that create records accept an idempotency key, so a retry from another system does not create a second booking.
 
@@ -78,41 +62,6 @@ The tutorials cover the normal day. This page covers what goes wrong, or surpris
 
 **A contract unit is swapped.** The old row closes and a new one opens; billing adjusts from the swap date.
 
-## Specialist businesses
-
-### Printers and copiers
-
-- **Colour and mono on one contract** have separate rent, allowance and over-use rate per machine. An empty value uses the contract's.
-- **Over-use is billed after the period ends**, on the invoice, never on the Sales Order.
-- **A pooled allowance** gives one charge for the whole contract; the *Per machine* layout then has nothing to split it by. Use per-machine terms for that.
-- **A placeholder is misspelled** in the invoice line text: it is printed as typed so the mistake is visible, and the Machines page warns while you type.
-- **A part is not mapped** to a stock Item: it cannot be issued on a visit. Map it, or press *Make Item*.
-
-### Meters
-
-- **A reading goes backwards or jumps too far** and is sent to *To review* instead of being billed.
-- **The meter rolls over or is replaced.** Use swap or reset on the meter; the history is kept and usage continues correctly.
-- **A reading is missing** at period end: the app estimates, and alerts you about missed and near-limit readings.
-
-### Security guarding
-
-- **A licence expires** and the guard cannot be rostered; alerts arrive before the date.
-- **A post is not fully staffed.** The shortfall takes a percentage off the monthly bill as a credit line.
-- **A guard cannot check in** because there is no signal: check-in works offline and is sent later.
-- **Night, holiday and overtime** have their own premiums on the bill.
-
-### Cleaning
-
-- **A visit is missed** and an alert is raised; plan a replacement visit from **Today**.
-- **A client scores 2 or less**: this counts as a complaint.
-- **Extra visits and deep cleans** have their own rate and are billed with the month.
-
 ## People and access
-
-**A user can open a screen but not a record.** Screens follow ERPNext permissions. Check the user's Rental role in the Desk, then the document's permissions.
-
-**A provider should not see other people's bookings.** Give the *Rental Provider* role only; they see their own schedule and jobs.
-
-**An action needs a manager.** Refunds and write-offs above the limit go to **Approvals**; the manager approves or rejects.
 
 **An item you retired still appears in old bookings.** That is correct: old bookings keep their items. Disable the item or move old bookings to **Archive** rather than deleting.

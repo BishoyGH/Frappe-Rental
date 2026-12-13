@@ -4,8 +4,7 @@ Versions follow semantic versioning. Schema changes ship as DocType JSON, so `be
 
 ## Unreleased
 
-- Industry presets: 158 ready-made Rental Types in 15 categories (cars to coworking to medical equipment), with deposit rules, terms, custom fields and handover checklists. Rental Types gain Minute, Year and Use time units, more meter units, a handover checklist and terminology. An Industries page in the staff app (Setup) lets you search, filter and install presets. See `the retired industries note`.
-- Native Frappe onboarding: Module Onboarding "Rental" with seven Create Entry steps (type, rate card, item, units, booking, staff alert, contract) shown on the Rental workspace, completion kept in step with the data however records are created, and a Getting started page in the staff app.
+- Native-first rewrite, step R1: removed the Growth pack (gift cards, loyalty, referrals, reviews, wishlist, promo codes, quotes), the niche wizard, Industries, Template gallery and all industry presets, the Cleaning, Guarding, Machines and Meters and Housekeeping modules, maintenance plans and inspections, the nine report pages and the report builder, the whole `frappe_rental.api` surface, the customer portal and public site, e-signature by link, magic links, API keys, the staff app screens and their e2e specs, screenshots and manual chapters. The engine (availability, rate card, pricing, proration, cancellation) and the compat layer stay for the next steps. The state before is tagged `legacy-v0`.
 
 ## 1.0.0
 

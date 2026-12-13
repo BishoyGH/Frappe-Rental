@@ -1,7 +1,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.api import payment_plan as api
 from frappe_rental.services.contracts import payment_plans
 from frappe_rental.services.setup import demo
 from frappe_rental.tests.utils import make_customer
@@ -64,10 +63,3 @@ class TestPaymentPlans(FrappeTestCase):
 		self.assertEqual(
 			frappe.db.count("Rental Event Log", {"event": "payment_reminder", "reference_name": name}), 1
 		)
-
-	def test_api(self):
-		booking = self.booking("2029-09-20 10:00", "2029-09-22 10:00")
-		plan = api.create_plan(booking, 2, "2029-09-01")["plan"]
-		self.assertEqual(api.for_booking(booking)["name"], plan)
-		self.assertEqual(api.mark_instalment_paid(plan, 1)["status"], "Active")
-		self.assertEqual(api.cancel_plan(plan)["status"], "Cancelled")

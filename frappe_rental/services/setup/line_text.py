@@ -1,7 +1,7 @@
 """Line text and item mapping for rent and over-use invoice lines (F300, F301).
 
 Sales Order and invoice lines get their description from a template with placeholders in curly braces, for example
-``{unit} ({brand} {model}) {period}``. The template is looked up from the most specific place: the contract, then the
+``{unit} ({model}) {period}``. The template is looked up from the most specific place: the contract, then the
 Rental Type, then Rental Settings; with none set, the built-in text of each line is kept, so nothing changes until
 someone writes a template. A placeholder with no value on that line is replaced by nothing, and a name the line does
 not know is left as typed, so a typing mistake is visible on the invoice and in the preview (``unknown``).
@@ -27,10 +27,8 @@ def placeholders(kind: str) -> list[dict]:
 	common = [
 		("unit", _("Unit or machine"), "KM-0412"),
 		("item", _("Rental item"), "Kyocera TASKalfa 3253ci"),
-		("brand", _("Brand"), "Kyocera"),
 		("model", _("Model"), "TASKalfa 3253ci"),
 		("serial", _("Serial number"), "VKK1234567"),
-		("print_type", _("Print type"), _("Colour")),
 		("contract", _("Contract"), "RC-2026-0007"),
 		("customer", _("Customer"), "Delta Trading"),
 		("site", _("Site"), "Maadi branch"),
@@ -119,18 +117,13 @@ def item_for(kind: str, contract: str | None = None, rental_type: str | None = N
 def unit_facts(unit: str | None) -> dict:
 	if not unit:
 		return {}
-	row = frappe.db.get_value(
-		"Rental Unit", unit, ["unit_name", "brand", "model_name", "serial_no", "print_type"], as_dict=True
-	)
+	row = frappe.db.get_value("Rental Unit", unit, ["unit_name", "model_name", "serial_no"], as_dict=True)
 	if not row:
 		return {"unit": unit}
-	brand = row.brand and (frappe.db.get_value("Rental Brand", row.brand, "brand_name") or row.brand)
 	return {
 		"unit": row.unit_name or unit,
-		"brand": brand or "",
 		"model": row.model_name or "",
 		"serial": row.serial_no or "",
-		"print_type": _(row.print_type) if row.print_type else "",
 	}
 
 

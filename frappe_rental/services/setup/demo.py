@@ -1,6 +1,6 @@
 """Demo data (T21, T59): items, units and customers for the presets, built in code.
 
-`make_demo` covers Device and Apartment (used by tests); `make_full_demo` adds every other preset.
+`make_demo` covers Device and Apartment (used by tests).
 
 ``make_demo`` is idempotent: running it again creates nothing new. Bookings are optional, because the
 acceptance scenarios create their own.
@@ -10,10 +10,43 @@ import frappe
 from frappe.utils import add_days, getdate, now_datetime
 
 from frappe_rental.compat.erpnext import enable_serial_numbers, ensure_setup_complete
-from frappe_rental.services.core import rental_type
 from frappe_rental.services.setup.setup import create_defaults
 
 LOCATION = "Demo Cairo"
+TYPES = [
+	{
+		"type_name": "Device",
+		"mode": "Resource",
+		"time_unit": "Day",
+		"identification_mode": "Serial",
+		"requires_deposit": 1,
+		"requires_checkin": 1,
+		"requires_return_inspection": 1,
+		"buffer_after": 60,
+		"custom_fields": [
+			{"applies_to": "Rental Item", "label": "Brand", "fieldname": "brand", "fieldtype": "Data"}
+		],
+	},
+	{
+		"type_name": "Apartment",
+		"mode": "Resource",
+		"time_unit": "Month",
+		"identification_mode": "None",
+		"requires_deposit": 1,
+		"requires_contract": 1,
+		"requires_checkin": 1,
+		"requires_return_inspection": 1,
+		"custom_fields": [
+			{"applies_to": "Rental Item", "label": "Bedrooms", "fieldname": "bedrooms", "fieldtype": "Int"},
+			{
+				"applies_to": "Rental Item",
+				"label": "Area (sqm)",
+				"fieldname": "area_sqm",
+				"fieldtype": "Float",
+			},
+		],
+	},
+]
 CARDS = {"Demo Device Daily": ("Day", 630), "Demo Apartment Monthly": ("Month", 16000)}
 ITEMS = {
 	"Demo Sony A7 IV kit": ("Device", "Demo Device Daily", ["CAM-014", "CAM-009", "CAM-021"]),
@@ -25,7 +58,9 @@ CUSTOMERS = ("Demo Nile Studios", "Demo Sara Mahmoud")
 def make_demo(with_bookings: bool = False) -> dict:
 	company = ensure_setup_complete()
 	create_defaults()
-	rental_type.install_presets()
+	for preset in TYPES:
+		if not frappe.db.exists("Rental Type", preset["type_name"]):
+			frappe.get_doc({"doctype": "Rental Type", **preset}).insert(ignore_permissions=True)  # demo data
 	currency = frappe.db.get_value("Company", company, "default_currency")
 	if not frappe.db.exists("Rental Location", LOCATION):
 		frappe.get_doc({"doctype": "Rental Location", "location_name": LOCATION, "company": company}).insert()
@@ -51,7 +86,6 @@ def make_demo(with_bookings: bool = False) -> dict:
 						"rental_type": rtype,
 						"rate_card": card,
 						"location": LOCATION,
-						"is_published": 1,
 					}
 				)
 				.insert()
@@ -194,141 +228,3 @@ PRESET_ITEMS = {
 	# Vehicle units are identified by an ERPNext Asset: link your own Assets to units.
 	"Vehicle": ("Demo Toyota Corolla", "Demo Daily", [], {}),
 }
-SCHEDULE = "Demo working hours"
-BATCH_ITEM = "DEMO-DRILL"
-TEMPLATE = "Demo maintenance terms"
-
-
-def make_full_demo(with_bookings: bool = False) -> dict:
-	"""``make_demo`` plus an item (and units where they need no ERPNext asset) for every preset,
-	working hours for providers, and an active maintenance contract with quarterly visits."""
-	out = make_demo(with_bookings=with_bookings)
-	company = frappe.db.get_value("Rental Location", LOCATION, "company")
-	currency = frappe.db.get_value("Company", company, "default_currency")
-	for card, (unit, rate) in EXTRA_CARDS.items():
-		if not frappe.db.exists("Rental Rate Card", card):
-			frappe.get_doc(
-				{
-					"doctype": "Rental Rate Card",
-					"card_name": card,
-					"currency": currency,
-					"rates": [{"time_unit": unit, "rate": rate}],
-				}
-			).insert()
-	schedule = _schedule()
-	units = {}
-	for rtype, (name, card, unit_names, extra) in PRESET_ITEMS.items():
-		if not frappe.db.exists("Rental Type", rtype):
-			continue
-		item = frappe.db.get_value("Rental Item", {"item_name": name})
-		if not item:
-			item = (
-				frappe.get_doc(
-					{
-						"doctype": "Rental Item",
-						"item_name": name,
-						"rental_type": rtype,
-						"rate_card": card,
-						"location": LOCATION,
-						"is_published": 1,
-					}
-				)
-				.insert()
-				.name
-			)
-		out["items"][rtype] = item
-		for unit_name in unit_names:
-			existing = frappe.db.get_value("Rental Unit", {"unit_name": unit_name, "rental_item": item})
-			if existing:
-				units[rtype] = existing
-				continue
-			fields = {
-				"doctype": "Rental Unit",
-				"unit_name": unit_name,
-				"rental_item": item,
-				"location": LOCATION,
-			}
-			if extra.get("quantity_available"):
-				fields["quantity_available"] = extra["quantity_available"]
-			if extra.get("batch"):
-				fields["batch_no"] = _batch(f"DEMO-{unit_name}")
-			if extra.get("provider"):
-				fields.update({"unit_type": "Provider", "working_hours": schedule})
-			units[rtype] = frappe.get_doc(fields).insert().name
-	out["units"] = units
-	out["contract"] = _maintenance_contract(out["customers"][0], company)
-	return out
-
-
-def _schedule() -> str:
-	if not frappe.db.exists("Rental Schedule", SCHEDULE):
-		frappe.get_doc(
-			{
-				"doctype": "Rental Schedule",
-				"schedule_name": SCHEDULE,
-				"slot_minutes": 60,
-				"slots": [
-					{"weekday": d, "from_time": "09:00:00", "to_time": "17:00:00"}
-					for d in ("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday")
-				],
-			}
-		).insert()
-	return SCHEDULE
-
-
-def _batch(batch_id: str) -> str:
-	if not frappe.db.exists("Item", BATCH_ITEM):
-		from frappe_rental.services.core.rental_item import _item_group, _stock_uom
-
-		frappe.get_doc(
-			{
-				"doctype": "Item",
-				"item_code": BATCH_ITEM,
-				"item_name": "Demo hammer drill",
-				"item_group": _item_group(),
-				"stock_uom": _stock_uom(),
-				"is_stock_item": 1,
-				"has_batch_no": 1,
-			}
-		).insert()
-	if not frappe.db.exists("Batch", batch_id):
-		frappe.get_doc({"doctype": "Batch", "batch_id": batch_id, "item": BATCH_ITEM}).insert()
-	return batch_id
-
-
-def _maintenance_contract(customer: str, company: str) -> str:
-	"""An active one-year AC maintenance contract with quarterly visits (once)."""
-	from frappe_rental.services.contracts import contracts
-
-	existing = frappe.db.get_value("Rental Contract", {"customer": customer, "visit_frequency": "Quarterly"})
-	if existing:
-		return existing
-	if not frappe.db.exists("Rental Terms Template", TEMPLATE):
-		frappe.get_doc(
-			{
-				"doctype": "Rental Terms Template",
-				"template_name": TEMPLATE,
-				"body": "<p>AC maintenance for {{ customer.customer_name }} from {{ contract.start_date }}.</p>",
-			}
-		).insert()
-	start = getdate(now_datetime()).replace(day=1)
-	doc = frappe.get_doc(
-		{
-			"doctype": "Rental Contract",
-			"customer": customer,
-			"company": company,
-			"rental_type": "Maintenance",
-			"start_date": start,
-			"end_date": add_days(start.replace(year=start.year + 1), -1),
-			"terms_template": TEMPLATE,
-			"visit_frequency": "Quarterly",
-			"sla_response_hours": 4,
-			"sla_resolution_hours": 48,
-			"auto_renew": 1,
-			"renewal_term_months": 12,
-			"notice_period_days": 30,
-		}
-	).insert()
-	contracts.send_for_signature(doc)
-	contracts.activate(doc, "Demo customer", countersigned_by="Administrator")
-	return doc.name

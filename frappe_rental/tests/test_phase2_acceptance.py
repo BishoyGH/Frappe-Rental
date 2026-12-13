@@ -17,9 +17,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, random_string
 
-from frappe_rental.api import booking as booking_api
-from frappe_rental.services.billing import erpnext_sync, invoicing
-from frappe_rental.services.core import damage, deposits, lifecycle
+from frappe_rental.services.billing import invoicing
+from frappe_rental.services.core import lifecycle
 from frappe_rental.services.setup import demo
 
 
@@ -140,52 +139,3 @@ class TestPhase2Acceptance(FrappeTestCase):
 			len(frappe.get_all("Sales Invoice", filters={"rental_booking": doc.name, "docstatus": ["<", 2]})),
 			4,
 		)
-
-	def test_hotel_stay(self):
-		rtype, item, unit = self.make_type("Night", 80)
-		doc = self.booking(rtype, item, "2027-04-10 15:00", "2027-04-13 11:00")
-		self.assertAlmostEqual(flt(doc.net_total), 240, places=2)
-		lifecycle.place_hold(doc)
-		doc.submit()
-		invoice = erpnext_sync.make_sales_invoice(doc, submit=True)
-		self.assert_balanced(invoice)
-		booking_api.checkout(doc.name)
-		booking_api.checkin(doc.name)
-		self.assertEqual(frappe.db.get_value("Rental Booking", doc.name, "status"), "Returned")
-		self.assertEqual(frappe.db.get_value("Rental Unit", unit, "status"), "Available")
-
-	def test_damage_with_deposit_refund(self):
-		rule = frappe.get_doc(
-			{
-				"doctype": "Rental Deposit Rule",
-				"rule_name": f"T32 {random_string(5)}",
-				"deposit_type": "Fixed",
-				"amount": 500,
-				"refundable": 1,
-			}
-		).insert()
-		rtype, item, unit = self.make_type("Day", 100, requires_deposit=1, deposit_rule=rule.name)
-		doc = self.booking(rtype, item, "2027-05-03 10:00", "2027-05-05 10:00")
-		self.assertAlmostEqual(flt(doc.deposit_required), 500, places=2)
-		lifecycle.place_hold(doc)
-		dep = frappe.db.get_value("Rental Deposit", {"rental_booking": doc.name})
-		cash = frappe.get_cached_value("Company", self.company, "default_cash_account")
-		collected = deposits.collect(dep, 500, cash_account=cash)
-		doc.reload()
-		doc.submit()
-		booking_api.checkout(doc.name)
-		booking_api.checkin(doc.name, lines=[{"rental_unit": unit, "condition": "Damaged"}])
-		report = frappe.db.get_value("Rental Damage Report", {"rental_booking": doc.name})
-		damage.approve(report, 150)
-		applied = damage.settle(report, "Deposit")
-		refunded = deposits.refund(dep, cash_account=cash)
-		d = frappe.get_doc("Rental Deposit", dep)
-		self.assertAlmostEqual(flt(d.amount_applied), 150, places=2)
-		self.assertAlmostEqual(flt(d.amount_refunded), 350, places=2)
-		self.assertAlmostEqual(flt(d.balance_held), 0, places=2)
-		liability = d.liability_account
-		net = 0
-		for je in (collected, applied, refunded):
-			self.assert_balanced(je)
-			net += sum(flt(r.credit) - flt(r.debit) for r in self.gl(je) if r.account == liability)
-		self.assertAlmostEqual(net, 0, places=2)

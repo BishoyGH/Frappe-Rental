@@ -1,2 +1,1 @@
-frontend/src/pages/HandoversPage.vue autofocus
-frontend/src/pages/SetupList.vue autofocus
+

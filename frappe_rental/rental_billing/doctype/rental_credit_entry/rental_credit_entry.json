@@ -34,7 +34,7 @@
    "fieldname": "kind",
    "fieldtype": "Select",
    "label": "Kind",
-   "options": "Manual\nRefund\nGift Card\nLoyalty\nReferral\nApplied\nExpired\nAdjustment",
+   "options": "Manual\nRefund\nApplied\nExpired\nAdjustment",
    "default": "Manual",
    "in_list_view": 1
   },

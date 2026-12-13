@@ -13,29 +13,19 @@ from frappe.utils import add_to_date, cint, get_datetime, now_datetime
 ALERT_EVENTS = (
 	"damage_reported",
 	"sla_breached",
-	"housekeeping_overdue",
 	"overdue",
 	"contract_signed",
 	"contract_notice",
 	"unit_document_expiring",
 	"issue_reported",
-	"meter_near_limit",
-	"meter_reading_missed",
-	"guard_licence_expiring",
-	"guard_absent",
-	"incident_reported",
-	"cleaning_visit_missed",
-	"cleaning_low_score",
 )
 
 REFERENCES = (
 	"Rental Damage Report",
 	"Rental Contract",
-	"Rental Housekeeping Task",
 	"Rental Booking",
 	"Rental Unit",
 	"Issue",
-	"Rental Cleaning Visit",
 )
 
 DEFAULT_RULES = (
@@ -43,8 +33,6 @@ DEFAULT_RULES = (
 	("damage_reported", "Rental Admin"),
 	("sla_breached", "Rental Manager"),
 	("sla_breached", "Rental Admin"),
-	("housekeeping_overdue", "Rental Manager"),
-	("housekeeping_overdue", "Rental Agent"),
 	("overdue", "Rental Manager"),
 	("overdue", "Rental Agent"),
 	("contract_signed", "Rental Manager"),
@@ -53,17 +41,6 @@ DEFAULT_RULES = (
 	("unit_document_expiring", "Rental Agent"),
 	("issue_reported", "Rental Manager"),
 	("issue_reported", "Rental Agent"),
-	("meter_near_limit", "Rental Manager"),
-	("meter_reading_missed", "Rental Manager"),
-	("meter_reading_missed", "Rental Agent"),
-	("guard_licence_expiring", "Rental Manager"),
-	("guard_absent", "Rental Manager"),
-	("guard_absent", "Rental Agent"),
-	("incident_reported", "Rental Manager"),
-	("incident_reported", "Rental Agent"),
-	("cleaning_visit_missed", "Rental Manager"),
-	("cleaning_visit_missed", "Rental Agent"),
-	("cleaning_low_score", "Rental Manager"),
 )
 
 
@@ -72,19 +49,11 @@ def subject(event: str, log) -> str:
 	return {
 		"damage_reported": _("Damage reported: {0}"),
 		"sla_breached": _("SLA breached on contract {0}"),
-		"housekeeping_overdue": _("Housekeeping overdue: {0}"),
 		"overdue": _("Return overdue: booking {0}"),
 		"contract_signed": _("Contract signed: {0}"),
 		"contract_notice": _("Contract notice period started: {0}"),
 		"unit_document_expiring": _("Unit document expiring: {0}"),
 		"issue_reported": _("Issue reported by a customer: {0}"),
-		"meter_near_limit": _("Contract {0} is near its meter allowance"),
-		"meter_reading_missed": _("Meter reading overdue on contract {0}"),
-		"guard_licence_expiring": _("Guard certificate expiring: {0}"),
-		"guard_absent": _("Guard did not check in: shift {0}"),
-		"incident_reported": _("Security incident reported: {0}"),
-		"cleaning_visit_missed": _("Cleaning visit missed: {0}"),
-		"cleaning_low_score": _("Low cleaning score: {0}"),
 	}[event].format(ref)
 
 

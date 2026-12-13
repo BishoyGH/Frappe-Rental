@@ -28,8 +28,6 @@ DOCTYPES = (
 	"Rental Booking",
 	"Rental Handover",
 	"Rental Damage Report",
-	"Rental Housekeeping Task",
-	"Rental Meter Reading",
 )
 
 

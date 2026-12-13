@@ -2,7 +2,6 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
-from frappe_rental.api import booking as api
 from frappe_rental.compat import erpnext as compat
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services.billing import erpnext_sync
@@ -159,18 +158,6 @@ class TestErpnextSync(FrappeTestCase):
 		self.assertEqual(erpnext_sync.make_sales_order(doc), doc.sales_order)
 		self.assertEqual(frappe.db.count("Sales Order", {"rental_booking": doc.name}), 1)
 
-	def test_invoice_matches_and_is_idempotent(self):
-		doc = self.booking()
-		state = api.make_invoice(doc.name)
-		si = frappe.get_doc("Sales Invoice", state["sales_invoice"])
-		self.assertEqual(si.docstatus, 1)
-		self.assertEqual(si.rental_booking, doc.name)
-		self.assertEqual(flt2(si.grand_total), flt2(doc.grand_total))
-		self.assertEqual(flt2(si.net_total), flt2(doc.net_total))
-		self.assertEqual(api.make_invoice(doc.name)["sales_invoice"], si.name)
-		self.assertEqual(frappe.db.count("Sales Invoice", {"rental_booking": doc.name}), 1)
-		self.assertEqual(frappe.db.get_value("Rental Booking", doc.name, "sales_invoice"), si.name)
-
 	def test_quantity_line_totals_match(self):
 		doc = self.booking(taxes=False, submit=False, qty=3, rtype="T16 Pool")
 		doc.submit()
@@ -247,15 +234,6 @@ class TestErpnextSync(FrappeTestCase):
 		self.assertEqual(compat.template_taxes(None), [])
 		if self.tax:
 			self.assertEqual(compat.template_taxes(self.tax)[0]["rate"], 10)
-
-	def test_api_permission(self):
-		doc = self.booking()
-		frappe.set_user("Guest")
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.make_invoice(doc.name)
-		finally:
-			frappe.set_user("Administrator")
 
 
 def flt2(value):

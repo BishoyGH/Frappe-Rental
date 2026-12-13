@@ -39,34 +39,4 @@ One **item** has many **units**. A customer books the item; the app picks a free
 
 ## Where things live
 
-The app has its own screen at **/rental** (the *staff app*) for daily work, and the normal ERPNext **Desk** for accounting and full records. The sidebar of the staff app is grouped:
-
-| Group | What is in it |
-|---|---|
-| (top) | Dashboard, Getting started |
-| Rentals | Today board, Bookings, Calendar, Availability, Quotes, Handovers, Overbooked, Blocks, Mobile today, My jobs |
-| Contracts | Contracts, Bulk contracts, Amendment approvals, Clause library, Contract profit, Review queue, Unit expiry, Document verification |
-| Billing and cash | Billing calendar, Cash drawer, Write off, Deferred revenue, Overdue risk, Provider payouts, Gift cards, Approvals, Accounting export |
-| Catalog | Items, Units, Customers, Reviews, Customer issues, Spare parts, Machines, Meters |
-| Pricing | Rate cards, Rate rules, Pricing rules, Demand pricing, Seasons, Bulk price, Price changes, Price simulator, Price vs demand |
-| Staff and services | Time entry, Time requests, Guarding, Cleaning, Staff load, Housekeeping |
-| Reports | Business reports, Report builder, Margin per unit, Scheduled reports, Activity feed, Audit trail |
-| Setup | Item types, Template gallery, Industries, Booking widget, Email templates, Import data, Webhooks, API access, Notification log, Archive, System status |
-| (bottom) | Help, Settings |
-
-Click a group title to open or close it. The group that holds the current page is always open.
-
-![The sidebar with every group open.](/Frappe-Rental/figures/side-top.en.png)
-
-## The example business
-
-Every tutorial uses **Nile Rentals**, a small company in Cairo. The names and prices are made up, so you can repeat every step on a practice site.
-
-| Item | Units | Price |
-|---|---|---|
-| Canon R6 camera kit | CAM-01, CAM-02, CAM-03 | 600 per day |
-| Epson projector | PRJ-01, PRJ-02 | 250 per day |
-
-Customers: Sara Mahmoud (wedding photographer), Nile Studios (film studio), Omar Khaled (event organiser), Mona Adel (teacher).
-
-> The screenshots come from a practice site whose currency is USD. Your own site shows your own currency.
+The app has its own screen at **/rental** (the *staff app*) and the normal ERPNext **Desk** for accounting and full records. The staff app is being rebuilt on native Frappe and ERPNext documents: for now it shows a home page and the shell (sidebar, theme, language), and the working screens return step by step. See [Native-first decisions](/Frappe-Rental/manual/14-native-swap-decisions/) for what is native and what stays ours.

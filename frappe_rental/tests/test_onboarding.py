@@ -3,7 +3,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.api import alerts as api
 from frappe_rental.services.setup import onboarding
 
 
@@ -28,16 +27,3 @@ class TestOnboarding(FrappeTestCase):
 		onboarding.sync()
 		onboarding.sync()
 		self.assertEqual(frappe.db.get_value("Onboarding Step", "Create a Rental Type", "is_complete"), 1)
-
-	def test_status_api(self):
-		out = api.onboarding()
-		self.assertEqual(out["total"], 7)
-		self.assertEqual({s["doctype"] for s in out["steps"]} & {"Rental Booking"}, {"Rental Booking"})
-
-	def test_status_needs_staff(self):
-		frappe.set_user("Guest")
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.onboarding()
-		finally:
-			frappe.set_user("Administrator")

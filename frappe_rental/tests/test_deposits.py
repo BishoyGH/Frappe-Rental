@@ -2,9 +2,8 @@
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import flt, random_string
+from frappe.utils import flt
 
-from frappe_rental.api import deposit as api
 from frappe_rental.services.core import deposits
 from frappe_rental.tests import test_erpnext_sync as t16
 
@@ -121,18 +120,3 @@ class TestDeposits(FrappeTestCase):
 			deposits.refund(name, 150, cash_account=self.cash)
 		with self.assertRaises(frappe.ValidationError):
 			deposits.collect(name, 0, cash_account=self.cash)
-
-	def test_api_permission(self):
-		name = self.deposit()
-		user = f"t25-{random_string(5)}@example.com"
-		frappe.get_doc(
-			{"doctype": "User", "email": user, "first_name": "T25", "send_welcome_email": 0}
-		).insert(
-			ignore_permissions=True  # test fixture
-		)
-		frappe.set_user(user)
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.settle(name, "forfeit")
-		finally:
-			frappe.set_user("Administrator")

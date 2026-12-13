@@ -1,7 +1,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.api import credit as api
 from frappe_rental.services.core import credit
 from frappe_rental.tests.utils import make_customer
 
@@ -36,22 +35,6 @@ class TestCredit(FrappeTestCase):
 
 	def test_add_once_is_idempotent(self):
 		ref = frappe._dict(doctype="Customer", name=self.customer)
-		self.assertTrue(credit.add_once(self.customer, 20, "Referral", ref))
-		self.assertIsNone(credit.add_once(self.customer, 20, "Referral", ref))
+		self.assertTrue(credit.add_once(self.customer, 20, "Refund", ref))
+		self.assertIsNone(credit.add_once(self.customer, 20, "Refund", ref))
 		self.assertEqual(credit.balance(self.customer), 20)
-
-	def test_statement_and_api(self):
-		credit.add(self.customer, 25, note="goodwill")
-		self.assertEqual(api.balance(self.customer)["balance"], 25)
-		self.assertEqual(api.add_credit(self.customer, 5)["balance"], 30)
-		self.assertEqual(len(api.statement(self.customer)["entries"]), 2)
-		with self.assertRaises(frappe.ValidationError):
-			api.add_credit(self.customer, -1)
-
-	def test_guest_and_other_customer_refused(self):
-		frappe.set_user("Guest")
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.balance(self.customer)
-		finally:
-			frappe.set_user("Administrator")

@@ -27,7 +27,6 @@
   "price_list",
   "coupon_code",
   "guests",
-  "promo_code",
   "rental_package",
   "quote_currency",
   "exchange_rate",
@@ -203,12 +202,6 @@
    "fieldtype": "Link",
    "label": "Coupon Code",
    "options": "Coupon Code"
-  },
-  {
-   "fieldname": "promo_code",
-   "fieldtype": "Link",
-   "label": "Promo Code",
-   "options": "Rental Promo Code"
   },
   {
    "fieldname": "rental_package",

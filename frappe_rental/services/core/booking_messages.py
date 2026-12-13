@@ -9,9 +9,6 @@ Reading a thread marks the other side's messages read.
 import frappe
 from frappe import _
 
-from frappe_rental.services.core import checkout
-from frappe_rental.services.operations import events
-
 DOCTYPE = "Rental Booking Message"
 MAX_LENGTH = 1000
 MAX_PER_BOOKING = 100
@@ -54,19 +51,6 @@ def _rows(booking_name: str, other_side: str) -> list[dict]:
 	for name in unread:
 		frappe.db.set_value(DOCTYPE, name, "read_by_other", 1, update_modified=False)
 	return rows
-
-
-def customer_send(booking_name: str, body: str) -> dict:
-	booking = checkout.own_booking(booking_name)
-	with checkout._as_system():
-		doc = _add(booking, "Customer", body)
-		events.emit("booking_message_received", doc)
-	return {"name": doc.name}
-
-
-def customer_thread(booking_name: str) -> list[dict]:
-	booking = checkout.own_booking(booking_name)
-	return _rows(booking.name, "Staff")
 
 
 def staff_send(booking_name: str, body: str) -> dict:

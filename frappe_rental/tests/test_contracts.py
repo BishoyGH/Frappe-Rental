@@ -111,3 +111,10 @@ class TestContracts(FrappeTestCase):
 		booking = frappe._dict(rental_contract=doc.name, billing_plan=[], rental_type=None)
 		self.assertEqual(billing.resolve_plan(booking)["frequency"], "Quarterly")
 		self.assertEqual(contracts.for_booking(booking), doc.name)
+
+
+def active(**kw):
+	doc = make_contract(**kw)
+	contracts.send_for_signature(doc)
+	contracts.activate(doc, "Jane Customer", countersigned_by="Administrator")
+	return doc

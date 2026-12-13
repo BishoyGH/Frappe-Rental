@@ -9,7 +9,6 @@ import frappe
 from frappe import _
 from frappe.utils import date_diff, flt, getdate, nowdate
 
-from frappe_rental.services.core import checkout
 from frappe_rental.services.operations import events
 
 BUCKETS = (("current", None, 0), ("1_30", 1, 30), ("31_60", 31, 60), ("61_90", 61, 90), ("over_90", 91, None))
@@ -75,13 +74,6 @@ def statement(customer: str, as_of=None) -> dict:
 		"buckets": {k: flt(v, 2) for k, v in totals.items()},
 		"total_outstanding": flt(sum(flt(r.outstanding_amount) for r in rows), 2),
 	}
-
-
-def mine() -> list[dict]:
-	"""Statements for every customer the signed-in user acts for (read as the system, scoped by customer)."""
-	customers = checkout.my_customers()
-	with checkout._as_system():
-		return [statement(c) for c in customers]
 
 
 def send_reminders(as_of=None, stages=STAGES) -> int:

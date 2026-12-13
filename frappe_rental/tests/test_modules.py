@@ -41,4 +41,3 @@ class TestModules(FrappeTestCase):
 			if link.link_type == "DocType"
 		}
 		self.assertIn("Rental Contract", linked)
-		self.assertIn("Rental Guard", linked)

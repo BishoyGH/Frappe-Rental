@@ -3,7 +3,7 @@
 App `frappe_rental` extending ERPNext, supporting **Frappe and ERPNext v15 and v16** with one codebase. Generic rental engine: anything can be rented (resources and services).
 
 ## Where the docs live
-All documentation is the user manual on the website, in `website/src/content/docs/manual/` (English only), plus generated `videos/` (`scripts/walkthrough_scripts.py`) and the screen gallery. There are no Markdown docs elsewhere and no engineering docs. After a UI change update the manual, retake figures with `scripts/docs_figures.mjs` (needs a demo site seeded by `frappe_rental.tests.docs_data.seed`) and screens with `scripts/docs_shots.mjs`. The website build fails when a sidebar entry is missing from the screen reference. Rules for v15 and v16 are the section below.
+All documentation is the user manual on the website, in `website/src/content/docs/manual/` (English only). There are no Markdown docs elsewhere and no engineering docs. The manual is being rewritten with the app (native-first rewrite, steps R1 to R8); after a UI change update the manual. The website build fails when a sidebar entry is missing from the screen reference. Rules for v15 and v16 are the section below.
 
 ## How to work a task
 - Work one small, well-scoped task at a time. The backlog is the owner's list in the project, not a file in the repo.
