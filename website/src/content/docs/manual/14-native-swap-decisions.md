@@ -1,0 +1,41 @@
+---
+title: "Native-first decisions (R0 spike)"
+sidebar:
+  order: 14
+---
+
+Before the native-first rewrite, each candidate swap was prototyped on real Frappe and ERPNext **v15 (15.130)** and **v16 (16.65)** benches. Every prototype saved and passed on both versions unless noted. Verdicts: **fits** (use native as is), **fits with extension** (native plus custom fields, hooks or a small helper), **keep ours** (native cannot express it).
+
+| Rental need | Native candidate | Verdict | Reason |
+|---|---|---|---|
+| Rentable kind and rate list | Item, Item Price per UOM (Hour, Day, Week, Month) | Fits with extension | Item Price per UOM gives period rates. No minimum duration or deposit, so those stay on our Rental Type and Rate Card. |
+| Unit (one physical machine, guard post, room) | Item with Serial No | Fits with extension | Serial No saved with Item on v15 and v16. On v16 it first needs Stock Settings, Enable Serial and Batch No for Item, switched on, so setup must do that (compat helper, feature-detected). Availability and status fields stay ours as custom fields. |
+| Unit as fixed asset | Asset | Keep ours (use Serial No) | Asset requires category, purchase date and depreciation data a renter does not have. Link an Asset only for owners who already track one. |
+| Service visit | Task | Fits | Task saved with start, end, status, priority, expected and actual time, Issue and Project links. Assignee is the native ToDo. Extra fields (meter reading, customer signature) as custom fields. |
+| Instalment plan on a contract | Payment Schedule on Sales Order | Fits with extension | Four monthly rows saved on the Sales Order. Native makes one invoice per order, not one per row, so a small scheduled service creates each invoice from its row (idempotent). |
+| Rate cards and customer prices | Pricing Rule | Fits with extension | Rate by customer group, date window and quantity tier saved. It has no hour, day, week period logic. Rate Card keeps the period maths and writes a plain rate onto the contract line, which Pricing Rule can override per customer. |
+| Recurring billing | Subscription | Keep ours | Subscription saved and activates, but its plan has one fixed quantity and rate per period, with no usage overage and no proration from the real handover date. We keep the billing service, creating native Sales Invoices. |
+| Where stock is held vs where it is deployed | Warehouse and Location | Fits with extension | See below. |
+| Meter (one counter per machine) | none | Keep ours | The only native meter-like doctype is Asset Maintenance Log. Nothing holds black-and-white and colour channels per machine. One small Meter Reading DocType. |
+| Lines supplied after signing | Sales Order, Update Items | Fits | Adding a line by saving a submitted order is blocked. The native Update Items action (`update_child_qty_rate`) adds a line to a submitted order on both versions. Requested, Sourcing and Assigned stay as a custom status on the line. |
+| Extra fields on contract lines | Custom Field on Sales Order Item | Fits | Unit link, meter channel and rent start date as custom fields shipped as fixtures. |
+
+## Where stock is held and where it is deployed
+
+Bishoy's rule: the goods leave from a warehouse, but are supplied to a location. Both are native and are tied together like this.
+
+- **Warehouse** says where a unit is held in stock and moves out of (Stock Entry or Delivery Note). A Serial No already carries a warehouse field.
+- **Location** says where the unit is deployed (customer site, branch, post). Serial No also has a location field on v15 and v16, and the tree structure of Location lets a site sit under a branch.
+- A line on the rental contract carries both: a Warehouse (source) and a Location (deployment). The unit's current Location is updated at handover and cleared at return.
+
+No custom Rental Location DocType is needed.
+
+## Online access
+
+The online access pack (portal, public site, magic links, e-sign, API) is removed completely. There is no pack, no stub and nothing planned for it.
+
+## What this means for the next steps
+
+- No new DocType is needed for Item, unit, visit, rate list or contract lines.
+- Our own DocTypes stay only for Rental Type, Rate Card, Meter Reading, the availability engine and the billing run.
+- A compat helper is needed for the v16 Serial and Batch No setting.
