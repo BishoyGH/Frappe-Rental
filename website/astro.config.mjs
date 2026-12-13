@@ -8,14 +8,13 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Frappe Rental',
-      description: 'Step-by-step guides for the Frappe Rental app.',
+      description: 'The Frappe Rental manual: concepts, step-by-step tutorials, billing, and reference.',
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/BishoyGH/Frappe-Rental' }],
       sidebar: [
-        { label: 'Start here', items: [{ slug: 'index' }, { slug: 'install' }] },
-        { label: 'Step-by-step course', autogenerate: { directory: 'course' } },
-        { label: 'Guides', autogenerate: { directory: 'guides' } },
+        { label: 'Start here', items: [{ slug: 'index' }] },
+        { label: 'Manual', autogenerate: { directory: 'manual' } },
         { label: 'Video scripts', autogenerate: { directory: 'videos' } },
-        { label: 'Reference', autogenerate: { directory: 'reference' } },
+        { label: 'Screens', autogenerate: { directory: 'screens' } },
       ],
     }),
   ],

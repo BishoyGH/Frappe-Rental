@@ -1,6 +1,6 @@
 // Video walkthrough source (F217). Each test is one short video: it drives the real app and, at every step, saves a
 // screenshot and the narration to walkthrough/<id>/steps.json. `python scripts/walkthrough_scripts.py` turns those into
-// the narration scripts in docs/guide/walkthroughs/ (with timings), so a recording always matches the current screens.
+// the narration scripts in website/src/content/docs/videos/ (with timings), so a recording always matches the current screens.
 // Re-runnable: the booking flow picks a new date each run. Run: `npx playwright test walkthrough.spec.js`, then the script.
 import fs from 'node:fs'
 import { expect, test } from '@playwright/test'

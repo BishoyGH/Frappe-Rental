@@ -54,15 +54,6 @@ class TestSecurity(FrappeTestCase):
 				self.assertIn("rate_limit", decs, f"{name} allows guests without a rate limit")
 		self.assertEqual(guests, GUEST_METHODS)
 
-	def test_pentest_checklist_lists_every_guest_method(self):
-		"""F180: docs/SECURITY.md must cover each guest endpoint, so a new one is not missed in a release check."""
-		doc = API.parent.parent / "docs" / "SECURITY.md"
-		if not doc.exists():  # an installed copy has no docs folder
-			self.skipTest("docs/SECURITY.md not in this checkout")
-		text = doc.read_text()
-		for name in GUEST_METHODS:
-			self.assertIn(f"`{name}`", text, f"{name} is missing from docs/SECURITY.md")
-
 	def test_every_method_names_its_http_verbs_and_changes_need_post(self):
 		changing = (
 			"cancel",

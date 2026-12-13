@@ -90,7 +90,7 @@ jinja = {
 # Other apps may append dotted paths to fn(request, result) -> result to adjust quotes.
 rental_pricing_hooks = []
 
-# Handlers called with (event, log) each time a rental event fires (see docs/EVENTS.md).
+# Handlers called with (event, log) each time a rental event fires (see the retired events note).
 rental_event_handlers = [
 	"frappe_rental.services.core.loyalty.on_event",
 	"frappe_rental.services.core.referrals.on_event",

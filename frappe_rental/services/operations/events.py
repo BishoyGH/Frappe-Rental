@@ -6,7 +6,7 @@ event fire once, however often the code path runs. Integrations hook in three wa
 - Python: apps list handlers under ``rental_event_handlers`` in their ``hooks.py``; each gets ``(event, log)``.
 - Frappe Notification on Rental Event Log, event "New", condition ``doc.event == "booking_confirmed"``.
   Default templates for the common events ship disabled (see ``install_notifications``).
-- Frappe Webhook on Rental Event Log, doc event ``after_insert``. The payload is documented in docs/EVENTS.md.
+- Frappe Webhook on Rental Event Log, doc event ``after_insert``. The payload is documented in the retired events note.
 """
 
 import json
@@ -107,7 +107,7 @@ def emit(event: str, doc, key: str | None = None, extra: dict | None = None) -> 
 
 
 def payload(event: str, doc, extra: dict | None = None) -> dict:
-	"""The documented, stable payload shape (docs/EVENTS.md)."""
+	"""The documented, stable payload shape (the retired events note)."""
 	out = {
 		"event": event,
 		"doctype": doc.doctype,

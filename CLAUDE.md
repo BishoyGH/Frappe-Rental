@@ -2,18 +2,14 @@
 
 App `frappe_rental` extending ERPNext, supporting **Frappe and ERPNext v15 and v16** with one codebase. Generic rental engine: anything can be rented (resources and services).
 
-## Source of truth (read before any task)
-1. `docs/COMPATIBILITY.md` (v15 and v16 rules) overrides every "Frappe v15" mention elsewhere.
-2. `docs/DECISIONS.md`, `docs/INVOICING.md`, `docs/CONTRACTS.md` override `docs/PLAN.md` where they differ.
-3. `docs/PLAN.md` for the data model, ERPNext map, roles and API reference. `docs/CHECKPOINT.md` is the short status page.
-4. `docs/TASKS.md` is the ordered backlog. Work one task at a time, in order, unless a task says otherwise.
+## Where the docs live
+All documentation is the user manual on the website, in `website/src/content/docs/manual/` (English only), plus generated `videos/` (`scripts/walkthrough_scripts.py`) and the screen gallery. There are no Markdown docs elsewhere and no engineering docs. After a UI change update the manual, retake figures with `scripts/docs_figures.mjs` (needs a demo site seeded by `frappe_rental.tests.docs_data.seed`) and screens with `scripts/docs_shots.mjs`. The website build fails when a sidebar entry is missing from the screen reference. Rules for v15 and v16 are the section below.
 
 ## How to work a task
-- Pick the first unchecked task whose dependencies are done. Do only that task.
+- Work one small, well-scoped task at a time. The backlog is the owner's list in the project, not a file in the repo.
 - Branch `task/<id>-<slug>` from `develop`. One PR per task, small and reviewable. Title `T<id>: <summary>`.
-- Tick the task in `docs/TASKS.md` in the same PR and note anything deferred.
 - Definition of done: acceptance criteria met, tests written and passing **on both v15 and v16**, `ruff` and pre-commit clean, CI matrix green, docs updated, no TODOs left without a linked task.
-- If the plan is ambiguous or a decision is missing, stop and ask; record the answer in `docs/DECISIONS.md`.
+- If the plan is ambiguous or a decision is missing, stop and ask.
 
 ## Version compatibility rules (v15 and v16)
 - Code must work unchanged on both majors. Do not write anything that only one supports.
@@ -58,4 +54,4 @@ bench --site rental.localhost run-tests --app frappe_rental
 ruff check . && ruff format --check .
 cd frontend && yarn && yarn dev | yarn build
 ```
-Create one bench per supported major (see `docs/DEV.md`, task T00B) and run tests on both.
+Create one bench per supported major (see `website/src/content/docs/reference/dev.md`, task T00B) and run tests on both.

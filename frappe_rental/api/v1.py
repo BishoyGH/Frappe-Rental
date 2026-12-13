@@ -1,4 +1,4 @@
-"""Public REST API v1 (F148). Callers send ``X-Rental-Api-Key``; see docs/API.md and ``v1.openapi``.
+"""Public REST API v1 (F148). Callers send ``X-Rental-Api-Key``; see the retired api note and ``v1.openapi``.
 
 Every call runs as the user the key was made for, inside that user's permissions, and is metered.
 """

@@ -1,4 +1,4 @@
-"""Rental Contract core (T40, docs/CONTRACTS.md D7): structured terms, lifecycle, snapshot, amendments.
+"""Rental Contract core (T40, the retired contracts note D7): structured terms, lifecycle, snapshot, amendments.
 
 Lifecycle: Draft -> In Review -> Awaiting Signature -> Active -> (Suspended) -> Ending -> Ended |
 Terminated | Renewed. Moves go through `transition()`, which checks the allowed map below.

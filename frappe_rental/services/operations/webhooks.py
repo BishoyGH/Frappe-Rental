@@ -5,7 +5,7 @@ dispatch code. We add one custom field, ``rental_events`` (empty = all events), 
 
 - checks the URL (https, public host) and the event names,
 - writes the Webhook's own ``condition`` from the event list and a JSON body template
-  ``{"id", "event", "created", "data"}`` (``data`` is the documented event payload, docs/EVENTS.md),
+  ``{"id", "event", "created", "data"}`` (``data`` is the documented event payload, the retired events note),
 - turns on Frappe's signing when a secret is set (header ``X-Frappe-Webhook-Signature``, base64 HMAC-SHA256 of the body).
 
 Frappe tries each request three times and keeps every try in **Webhook Request Log**, which the staff page shows.
