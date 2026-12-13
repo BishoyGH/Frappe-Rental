@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Flaky-test ledger (F209).
 
-``record`` reads a test log on stdin, finds failed tests, and adds one line per failure to ``docs/FLAKY.md`` with
+``record`` reads a test log on stdin, finds failed tests, and adds one line per failure to ``website/src/content/docs/reference/flaky.md`` with
 the Frappe major and the date. A test that failed and then passed on a re-run of the same commit is flaky: record
 the failed run's log with ``--rerun-passed``. ``report`` lists tests ordered by how often they were recorded, so
 the worst offenders get fixed first. Test ids are read from three log shapes: Frappe/unittest (``FAIL: test_x
@@ -17,7 +17,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-LEDGER = Path(__file__).resolve().parent.parent / "docs/FLAKY.md"
+LEDGER = Path(__file__).resolve().parent.parent / "website/src/content/docs/reference/flaky.md"
 HEADER = (
 	"# Flaky tests\n\nWritten by `scripts/flaky_tracker.py`. One row per recorded failure that passed on re-run. "
 	"Fix a test, then leave its rows as history.\n\n| Date | Major | Test |\n| --- | --- | --- |\n"

@@ -1,7 +1,7 @@
 """Helpers that several services repeated verbatim (A024).
 
 Only helpers whose bodies were identical live here. Same-named private helpers with different behaviour
-(`_check`, `_rows`, `_precision`, `_company`, `_post`) stay in their service; see `docs/DECISIONS.md`.
+(`_check`, `_rows`, `_precision`, `_company`, `_post`) stay in their service; see `website/src/content/docs/reference/decisions.md`.
 """
 
 import frappe
