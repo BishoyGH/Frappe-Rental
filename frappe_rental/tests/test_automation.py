@@ -6,7 +6,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.services.operations import automation, chat_webhooks, events
-from frappe_rental.tests.test_contract_views import active
+from frappe_rental.tests.test_contracts import active
 from frappe_rental.tests.test_staff_alerts import staff_user, unread
 
 

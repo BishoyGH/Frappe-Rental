@@ -36,10 +36,8 @@ EVENTS = (
 	"contract_ended",
 	"damage_reported",
 	"sla_breached",
-	"housekeeping_overdue",
 	"unit_document_expiring",
 	"pre_arrival",
-	"review_requested",
 	"contract_milestone",
 	"anomaly_detected",
 	"issue_reported",
@@ -48,16 +46,7 @@ EVENTS = (
 	"rent_escalation_notice",
 	"approval_requested",
 	"approval_decided",
-	"time_request_made",
-	"time_request_decided",
 	"booking_message_received",
-	"meter_near_limit",
-	"meter_reading_missed",
-	"guard_licence_expiring",
-	"guard_absent",
-	"incident_reported",
-	"cleaning_visit_missed",
-	"cleaning_low_score",
 	"renewal_requested",
 	"renewal_decided",
 )
@@ -196,10 +185,6 @@ TEMPLATES = {
 	"pre_arrival": (
 		"Rental: arriving soon",
 		"Your booking {{ doc.reference_name }} starts tomorrow. Please bring your ID and booking reference.",
-	),
-	"review_requested": (
-		"Rental: how was it",
-		"Thanks for renting with us. Tell us how booking {{ doc.reference_name }} went.",
 	),
 	"deposit_requested": ("Rental: deposit due", "A deposit is due for booking {{ doc.reference_name }}."),
 }

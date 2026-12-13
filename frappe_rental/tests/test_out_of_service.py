@@ -3,7 +3,6 @@
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.api import unit as api
 from frappe_rental.services.core import availability, out_of_service
 from frappe_rental.tests import test_erpnext_sync as t16
 from frappe_rental.tests import test_handover as t27
@@ -21,22 +20,6 @@ class TestOutOfService(FrappeTestCase):
 
 	def setUp(self):
 		frappe.set_user("Administrator")
-
-	def test_flag_blocks_unit_and_comments_on_future_bookings(self):
-		booking, unit = self.book("None", start="2031-07-01 10:00", end="2031-07-03 10:00")
-		found = api.bookings_needing_unit(unit.name)
-		self.assertEqual([b.name for b in found], [booking.name])
-		out = api.flag_out_of_service(unit.name, "Recall notice", "2031-06-01 00:00:00")
-		self.assertTrue(out["created"])
-		self.assertEqual([b.name for b in out["affected"]], [booking.name])
-		self.assertEqual(frappe.db.get_value("Rental Unit", unit.name, "status"), "Maintenance")
-		comments = frappe.get_all(
-			"Comment",
-			filters={"reference_doctype": "Rental Booking", "reference_name": booking.name},
-			pluck="content",
-		)
-		self.assertTrue([c for c in comments if "Recall notice" in c])
-		self.assertFalse(availability.is_available(unit.name, "2031-08-01 10:00:00", "2031-08-02 10:00:00"))
 
 	def test_flag_twice_reuses_block_and_comments_once(self):
 		booking, unit = self.book("None", start="2031-09-01 10:00", end="2031-09-03 10:00")

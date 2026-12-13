@@ -2,9 +2,9 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
-from frappe_rental.api.unit import lookup
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services.core import unit as svc
+from frappe_rental.services.core.unit import find_unit
 
 
 def make_type(mode):
@@ -89,30 +89,14 @@ class TestRentalUnit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			unit("None", quantity_available=5).insert()
 
-	def test_lookup_by_any_identifier(self):
+	def test_find_unit_by_any_identifier(self):
 		sn = f"T08-SN-{random_string(5)}"
 		raw("Serial No", sn, serial_no=sn)
-		imei = random_string(15)
-		doc = unit("Serial", serial_no=sn, external_ids=[{"id_type": "IMEI", "id_value": imei}]).insert()
-		for ident in (doc.name, sn, imei, frappe.db.get_value("Rental Unit", doc.name, "barcode")):
-			self.assertEqual(lookup(ident)["name"], doc.name)
-		self.assertIsNone(lookup("no-such-id"))
-		with self.assertRaises(frappe.ValidationError):
-			lookup("  ")
-
-	def test_external_id_unique(self):
-		plate = random_string(8)
-		unit("None", external_ids=[{"id_type": "Plate", "id_value": plate}]).insert()
-		with self.assertRaises(frappe.ValidationError):
-			unit("None", external_ids=[{"id_type": "Plate", "id_value": plate}]).insert()
-
-	def test_lookup_needs_permission(self):
-		frappe.set_user("Guest")
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				lookup("anything")
-		finally:
-			frappe.set_user("Administrator")
+		doc = unit("Serial", serial_no=sn).insert()
+		for ident in (doc.name, sn, frappe.db.get_value("Rental Unit", doc.name, "barcode")):
+			self.assertEqual(find_unit(ident), doc.name)
+		self.assertIsNone(find_unit("no-such-id"))
+		self.assertIsNone(find_unit("  "))
 
 	def test_parent_unit_tree(self):
 		building = unit("None", is_group=1).insert()

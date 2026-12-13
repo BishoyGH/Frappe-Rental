@@ -24,9 +24,7 @@
   "quantity_available",
   "warehouse",
   "employee",
-  "commission_percent",
   "supplier",
-  "working_hours",
   "documents_section",
   "warranty_expiry",
   "service_contract_expiry",
@@ -35,10 +33,7 @@
   "registration_expiry",
   "purchase_cost",
   "calendar_sync_section",
-  "ical_import_url",
-  "ical_token",
   "external_ids_section",
-  "external_ids",
   "lft",
   "rgt",
   "old_parent",
@@ -50,8 +45,6 @@
   "sold_on",
   "resale_value",
   "machine_section",
-  "print_type",
-  "brand",
   "model_name"
  ],
  "fields": [
@@ -193,23 +186,9 @@
    "options": "Supplier"
   },
   {
-   "fieldname": "working_hours",
-   "fieldtype": "Link",
-   "label": "Working Hours",
-   "options": "Rental Schedule",
-   "depends_on": "eval:doc.unit_type==\"Provider\"",
-   "description": "Bookings must fall inside these hours"
-  },
-  {
    "fieldname": "external_ids_section",
    "fieldtype": "Section Break",
    "label": "External Identifiers"
-  },
-  {
-   "fieldname": "external_ids",
-   "fieldtype": "Table",
-   "label": "External IDs",
-   "options": "Rental Unit Identifier"
   },
   {
    "fieldname": "lft",
@@ -239,20 +218,6 @@
    "fieldname": "calendar_sync_section",
    "fieldtype": "Section Break",
    "label": "Calendar sync"
-  },
-  {
-   "fieldname": "ical_import_url",
-   "fieldtype": "Data",
-   "label": "Import iCal URL",
-   "description": "An https calendar feed (Airbnb, Booking.com, Google). Its events block this unit."
-  },
-  {
-   "fieldname": "ical_token",
-   "fieldtype": "Data",
-   "label": "Export iCal Token",
-   "read_only": 1,
-   "hidden": 1,
-   "no_copy": 1
   },
   {
    "fieldname": "documents_section",
@@ -326,30 +291,9 @@
    "read_only": 1
   },
   {
-   "fieldname": "commission_percent",
-   "fieldtype": "Percent",
-   "label": "Commission (%)",
-   "description": "Kept by the business from this provider's bookings in payouts",
-   "depends_on": "eval:doc.unit_type=='Provider'"
-  },
-  {
    "fieldname": "machine_section",
    "fieldtype": "Section Break",
    "label": "Machine"
-  },
-  {
-   "fieldname": "print_type",
-   "fieldtype": "Select",
-   "label": "Print type",
-   "options": "\nMono\nColour",
-   "description": "Black and white or colour machines; a contract can price them differently",
-   "in_list_view": 0
-  },
-  {
-   "fieldname": "brand",
-   "fieldtype": "Link",
-   "label": "Brand",
-   "options": "Rental Brand"
   },
   {
    "fieldname": "model_name",

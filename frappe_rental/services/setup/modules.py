@@ -5,8 +5,5 @@ MODULES = [
 	"Rental Contracts",
 	"Rental Billing",
 	"Rental Operations",
-	"Rental Guarding",
-	"Rental Cleaning",
-	"Rental Machines and Meters",
 	"Rental Setup",
 ]

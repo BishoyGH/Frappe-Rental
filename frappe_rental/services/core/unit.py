@@ -39,28 +39,6 @@ def validate_unit(doc) -> None:
 				frappe.throw(
 					_("{0} {1} is already used by unit {2}").format(_label(doc, field), value, other)
 				)
-	_validate_external_ids(doc)
-
-
-def _validate_external_ids(doc) -> None:
-	seen = set()
-	for row in doc.external_ids or []:
-		key = (row.id_type.strip().lower(), row.id_value.strip())
-		if key in seen:
-			frappe.throw(_("Row {0}: duplicate identifier {1}").format(row.idx, row.id_value))
-		seen.add(key)
-		other = frappe.db.get_value(
-			"Rental Unit Identifier",
-			{
-				"id_type": row.id_type,
-				"id_value": row.id_value,
-				"parent": ["!=", doc.name],
-				"parenttype": "Rental Unit",
-			},
-			"parent",
-		)
-		if other:
-			frappe.throw(_("Identifier {0} is already used by unit {1}").format(row.id_value, other))
 
 
 def set_default_barcode(doc) -> None:
@@ -79,9 +57,7 @@ def find_unit(identifier: str) -> str | None:
 		name = frappe.db.get_value("Rental Unit", {field: identifier}, "name")
 		if name:
 			return name
-	return frappe.db.get_value(
-		"Rental Unit Identifier", {"id_value": identifier, "parenttype": "Rental Unit"}, "parent"
-	)
+	return None
 
 
 def qr_data_uri(value: str, scale: int = 4) -> str:

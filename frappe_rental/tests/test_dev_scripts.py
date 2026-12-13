@@ -165,22 +165,3 @@ class TestA11yLint(unittest.TestCase):
 		if not lint.SRC.exists():  # an installed copy has no frontend sources
 			self.skipTest("frontend sources not present")
 		self.assertEqual(lint.main([]), 0)
-
-
-class TestWalkthroughScripts(unittest.TestCase):
-	def test_script_has_a_row_per_scene_with_timings(self):
-		wt = load("walkthrough_scripts")
-		data = {
-			"id": "demo",
-			"title": "Demo",
-			"steps": [
-				{"image": "01.png", "show": "Page", "say": "One two three four five six seven."},
-				{"image": "02.png", "show": "Next", "say": "Done."},
-			],
-		}
-		text = wt.render(data)
-		self.assertIn('title: "Video: Demo"', text)
-		self.assertIn("![Page](/Frappe-Rental/walkthrough-img/demo-01.png)", text)
-		self.assertEqual(text.count("\n| "), 4)  # header, divider and two scenes
-		self.assertEqual(wt.seconds("Done."), 2)  # one word plus the pause, rounded
-		self.assertGreater(wt.seconds("word " * 70), wt.seconds("word " * 7))

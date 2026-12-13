@@ -31,89 +31,6 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
-	"Rental Housekeeping Task": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Provider": "rw",
-	},
-	"Rental Inspection Template": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-	},
-	"Rental Guard": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Post Billing": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Cleaning Crew": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Cleaning Site": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Cleaning Visit": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Cleaning Billing": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Post": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Shift": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Incident": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Guard Equipment": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Meter": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Meter Reading": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
 	"Rental Damage Report": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
@@ -185,18 +102,6 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
-	"Rental Brand": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Part Preset": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
 	"Rental Charge": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "r",
@@ -245,12 +150,6 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
-	"Rental Provider Payout": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
 	"Rental Occupancy Rule": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
@@ -287,28 +186,10 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
-	"Rental Timer": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
 	"Rental Stay Change": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Visit Part": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Time Request": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 	"Rental Booking Message": {
@@ -317,27 +198,9 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
-	"Rental API Key": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "r",
-	},
-	"Rental API Usage": {
-		"Rental Admin": "r",
-		"Rental Manager": "r",
-	},
-	"Rental Secret Rotation": {
-		"Rental Admin": "r",
-		"Rental Manager": "r",
-	},
 	"Rental Booking Archive": {
 		"Rental Admin": "r",
 		"Rental Manager": "r",
-	},
-	"Rental Maintenance Plan": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
 	},
 	"Rental Automation Rule": {
 		"Rental Admin": "rwcd",
@@ -349,12 +212,6 @@ MATRIX = {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Promo Code": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
 	"Rental Cancellation Policy": {
@@ -389,13 +246,6 @@ MATRIX = {
 		"Rental Accountant": "r",
 		"Rental Provider": "r",
 	},
-	"Rental Schedule": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-		"Rental Provider": "r",
-	},
 	"Rental Settings": {
 		"System Manager": "rwc",
 		"Rental Admin": "rwc",
@@ -408,40 +258,10 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
-	"Rental Gift Card": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Loyalty Entry": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Referral": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
 	"Rental Payment Plan": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Quote": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Review": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
 }

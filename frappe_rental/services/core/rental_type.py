@@ -1,8 +1,6 @@
 """Rental Type logic (T06): custom field sync, presets and the Accounting Dimension."""
 
-import json
 import re
-from pathlib import Path
 
 import frappe
 from frappe import _
@@ -13,7 +11,6 @@ FIELDNAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 # Doctypes that custom fields may target. Only those that exist are synced, so this works before
 # Rental Item, Unit and Booking are added by later tasks.
 CUSTOM_FIELD_TARGETS = ("Rental Item", "Rental Unit", "Rental Booking")
-PRESET_FILE = Path(__file__).resolve().parent.parent.parent / "rental" / "presets" / "types.json"
 DIMENSION_LABEL = "Rental Item Type"
 
 
@@ -72,17 +69,6 @@ def _last_field(doctype: str) -> str | None:
 		f.fieldname for f in meta.fields if f.fieldtype not in ("Section Break", "Column Break", "Tab Break")
 	]
 	return fields[-1] if fields else None
-
-
-def install_presets() -> list[str]:
-	"""Create the bundled Rental Types that do not exist yet. Returns names created."""
-	created = []
-	for preset in json.loads(PRESET_FILE.read_text()):
-		if frappe.db.exists("Rental Type", preset["type_name"]):
-			continue
-		frappe.get_doc({"doctype": "Rental Type", **preset}).insert(ignore_permissions=True)  # bundled data
-		created.append(preset["type_name"])
-	return created
 
 
 def ensure_accounting_dimension() -> None:

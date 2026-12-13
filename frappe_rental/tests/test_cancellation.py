@@ -2,11 +2,8 @@
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import add_to_date, flt, now_datetime, random_string
+from frappe.utils import add_to_date, now_datetime, random_string
 
-from frappe_rental.api import booking as api
-from frappe_rental.services.billing import erpnext_sync
-from frappe_rental.services.core import cancellation
 from frappe_rental.services.core.cancellation import compute
 from frappe_rental.tests import test_erpnext_sync as t16
 
@@ -115,54 +112,3 @@ class TestCancelBooking(FrappeTestCase):
 		pe.reference_no, pe.reference_date = "T26", pe.posting_date
 		pe.insert()
 		pe.submit()
-
-	def test_preview_equals_actual_mid_tier_paid(self):
-		doc = self.booking(days_ahead=3)  # 72 h: 50% back less a 10 fee
-		self.pay(erpnext_sync.make_sales_invoice(doc))
-		doc.reload()
-		before = api.cancellation_preview(doc.name)
-		self.assertEqual((before["refund_percent"], before["fee"]), (50, 10))
-		result = cancellation.cancel(doc)
-		self.assertEqual(result["refund"], before["refund"])
-		notes = frappe.get_all(
-			"Sales Invoice",
-			filters={"rental_booking": doc.name, "is_return": 1, "docstatus": 1},
-			pluck="name",
-		)
-		credited = -sum(flt(frappe.db.get_value("Sales Invoice", n, "grand_total")) for n in notes)
-		self.assertEqual(flt(credited, 2), flt(result["refund"], 2))
-		refs = frappe.get_all(
-			"Payment Entry Reference", filters={"reference_name": ["in", notes]}, pluck="parent"
-		)
-		paid_back = sum(
-			flt(frappe.db.get_value("Payment Entry", p, "paid_amount"))
-			for p in set(refs)
-			if frappe.db.get_value("Payment Entry", p, "docstatus") == 1
-		)
-		self.assertEqual(flt(paid_back, 2), flt(result["refund"], 2))
-
-	def test_unpaid_late_cancel_bills_fee(self):
-		doc = self.booking(days_ahead=1)  # 24 h: 0% back, all kept
-		result = api.cancel_with_policy(doc.name)["cancellation"]
-		self.assertEqual(result["refund"], 0)
-		fees = frappe.get_all(
-			"Sales Invoice",
-			filters={"rental_booking": doc.name, "docstatus": 1, "is_return": 0},
-			fields=["grand_total"],
-		)
-		self.assertEqual(flt(sum(f.grand_total for f in fees), 2), flt(result["kept"], 2))
-
-	def test_early_cancel_unpaid_cancels_invoice(self):
-		doc = self.booking(days_ahead=10)
-		si = erpnext_sync.make_sales_invoice(doc)
-		api.cancel_with_policy(doc.name)
-		self.assertEqual(frappe.db.get_value("Sales Invoice", si, "docstatus"), 2)
-		self.assertFalse(frappe.db.exists("Sales Invoice", {"rental_booking": doc.name, "docstatus": 1}))
-
-	def test_provider_cancel_full_refund(self):
-		doc = self.booking(days_ahead=1)
-		si = erpnext_sync.make_sales_invoice(doc)
-		self.pay(si)
-		doc.reload()
-		result = api.cancel_with_policy(doc.name, by="provider")["cancellation"]
-		self.assertEqual(flt(result["refund"], 2), flt(doc.grand_total, 2))

@@ -7,8 +7,7 @@ def after_migrate():
 
 
 def after_install(only_if_changed: bool = False):
-	from frappe_rental.services.machines import machines
-	from frappe_rental.services.operations import desk_cards, events
+	from frappe_rental.services.operations import events
 	from frappe_rental.services.setup import custom_fields, native_perms, onboarding, print_layouts
 
 	custom_fields.install(only_if_changed=only_if_changed)
@@ -17,8 +16,6 @@ def after_install(only_if_changed: bool = False):
 	events.install_notifications()
 	print_layouts.install()
 	onboarding.sync()
-	machines.install_catalogue()
-	desk_cards.sync()
 
 
 def company_after_insert(doc, method=None):

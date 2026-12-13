@@ -65,13 +65,6 @@ class TestRentalType(FrappeTestCase):
 				],
 			)
 
-	def test_presets_install_and_are_idempotent(self):
-		svc.install_presets()
-		first = frappe.db.count("Rental Type")
-		self.assertGreaterEqual(first, 8)
-		self.assertEqual(svc.install_presets(), [])
-		self.assertEqual(frappe.db.count("Rental Type"), first)
-
 	def test_accounting_dimension(self):
 		svc.ensure_accounting_dimension()
 		svc.ensure_accounting_dimension()

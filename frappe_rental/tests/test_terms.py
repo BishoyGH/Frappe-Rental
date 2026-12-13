@@ -4,7 +4,6 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
-from frappe_rental.api import terms as api
 from frappe_rental.services.contracts import terms
 from frappe_rental.tests.utils import make_customer
 
@@ -98,7 +97,3 @@ class TestTerms(FrappeTestCase):
 		general = self.template([], language=language("en"))
 		self.assertTrue(terms.template_for("Nonexistent Type", "en"))
 		self.assertTrue(general.name)
-
-	def test_preview_api(self):
-		tpl = self.template([clause("P", "<p>{{ billing_plan.frequency }}</p>")])
-		self.assertIn("Monthly", api.preview(tpl.name)["html"])

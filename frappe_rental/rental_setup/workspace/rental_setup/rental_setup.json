@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Setup</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental API Key\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental API Usage\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Automation Rule\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Availability Cache\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Booking Archive\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Dashboard Layout\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Setup\", \"col\": 12}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Setup</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Automation Rule\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Availability Cache\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Booking Archive\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Dashboard Layout\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Setup\", \"col\": 12}}]",
  "creation": "2026-12-07 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -41,16 +41,6 @@
  "sequence_id": 37.0,
  "shortcuts": [
   {
-   "label": "Rental API Key",
-   "link_to": "Rental API Key",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental API Usage",
-   "link_to": "Rental API Usage",
-   "type": "DocType"
-  },
-  {
    "label": "Rental Automation Rule",
    "link_to": "Rental Automation Rule",
    "type": "DocType"
@@ -80,28 +70,6 @@
    "link_count": 12,
    "onboard": 0,
    "type": "Card Break"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental API Key",
-   "link_count": 0,
-   "link_to": "Rental API Key",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental API Usage",
-   "link_count": 0,
-   "link_to": "Rental API Usage",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
   },
   {
    "dependencies": "",
@@ -176,17 +144,6 @@
    "label": "Rental Season",
    "link_count": 0,
    "link_to": "Rental Season",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Secret Rotation",
-   "link_count": 0,
-   "link_to": "Rental Secret Rotation",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

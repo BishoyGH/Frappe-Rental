@@ -1,7 +1,7 @@
 """Credit balance on a customer account (F043).
 
 One ledger, Rental Credit Entry: positive rows add credit (a manual goodwill credit, a refund kept as credit,
-a redeemed gift card, loyalty points, a referral reward) and negative rows use it. The balance is the sum, so
+a refund kept as credit) and negative rows use it. The balance is the sum, so
 it can be audited and never edited in place. A debit can never take the balance below zero.
 """
 
@@ -10,7 +10,7 @@ from frappe import _
 from frappe.utils import flt
 
 DOCTYPE = "Rental Credit Entry"
-KINDS = ("Manual", "Refund", "Gift Card", "Loyalty", "Referral", "Applied", "Expired", "Adjustment")
+KINDS = ("Manual", "Refund", "Applied", "Expired", "Adjustment")
 
 
 def validate_credit_entry(doc) -> None:

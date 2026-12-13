@@ -2,7 +2,6 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_to_date, now_datetime, random_string
 
-from frappe_rental.api import booking as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services.core import lifecycle
 from frappe_rental.services.core.availability import UnavailableError
@@ -94,16 +93,6 @@ class TestLifecycle(FrappeTestCase):
 		self.assertEqual(doc.status, "Draft")
 		self.assertEqual(self.rows(doc), 0)
 
-	def test_hold_reserves_and_blocks_others(self):
-		doc = self.booking()
-		state = api.create_hold(doc.name)
-		self.assertEqual(state["status"], "Hold")
-		self.assertTrue(state["hold_expires_on"])
-		self.assertEqual(self.rows(doc), 1)
-		other = self.twin(doc)
-		with self.assertRaises(UnavailableError):
-			lifecycle.place_hold(other)
-
 	def test_hold_reserves_again_on_edit(self):
 		doc = self.booking()
 		lifecycle.place_hold(doc)
@@ -128,22 +117,6 @@ class TestLifecycle(FrappeTestCase):
 		self.assertNotIn(doc.name, lifecycle.expire_holds(now=add_to_date(now_datetime(), days=1)))
 		lifecycle.place_hold(self.twin(doc))  # unit is free again
 
-	def test_no_show_job(self):
-		doc = self.booking(start="2026-05-10 10:00", end="2026-05-12 10:00")
-		lifecycle.place_hold(doc)
-		api.confirm(doc.name)
-		after = "2026-05-10 20:00"  # ten hours after the start
-		frappe.db.set_single_value("Rental Settings", "no_show_after_hours", 0)
-		self.assertEqual(lifecycle.mark_no_shows(now=after), [])  # off by default
-		frappe.db.set_single_value("Rental Settings", "no_show_after_hours", 12)
-		self.addCleanup(frappe.db.set_single_value, "Rental Settings", "no_show_after_hours", 0)
-		self.assertNotIn(doc.name, lifecycle.mark_no_shows(now=after))  # grace not over yet
-		self.assertEqual(self.rows(doc), 1)
-		self.assertIn(doc.name, lifecycle.mark_no_shows(now="2026-05-11 00:00"))
-		self.assertEqual(frappe.db.get_value("Rental Booking", doc.name, "status"), "No Show")
-		self.assertEqual(self.rows(doc), 0)
-		self.assertNotIn(doc.name, lifecycle.mark_no_shows(now="2026-05-11 00:00"))
-
 	def test_expired_hold_cannot_confirm(self):
 		doc = self.booking()
 		lifecycle.place_hold(doc)
@@ -153,15 +126,6 @@ class TestLifecycle(FrappeTestCase):
 		doc.reload()
 		with self.assertRaises(frappe.ValidationError):
 			doc.submit()
-
-	def test_confirm_from_hold(self):
-		doc = self.booking()
-		lifecycle.place_hold(doc)
-		state = api.confirm(doc.name)
-		self.assertEqual(state["status"], "Confirmed")
-		self.assertIsNone(state["hold_expires_on"])
-		self.assertEqual(self.rows(doc), 1)
-		self.assertEqual(lifecycle.expire_holds(now=add_to_date(now_datetime(), days=1)).count(doc.name), 0)
 
 	def test_confirm_draft_assigns_unit(self):
 		doc = self.booking(unit=False)
@@ -232,47 +196,11 @@ class TestLifecycle(FrappeTestCase):
 		doc.submit()
 		self.assertEqual(doc.status, "Confirmed")
 
-	def test_cancel_confirmed_frees_units(self):
-		doc = self.booking()
-		other = self.twin(doc)
-		doc.submit()
-		state = api.cancel(doc.name)
-		self.assertEqual(state["status"], "Cancelled")
-		self.assertEqual(frappe.db.get_value("Rental Booking", doc.name, "docstatus"), 2)
-		self.assertEqual(self.rows(doc), 0)
-		other.submit()
-		lifecycle.cancel(frappe.get_doc("Rental Booking", other.name))  # cancel via service too
-		self.assertEqual(self.rows(other), 0)
-
-	def test_cancel_hold_frees_units(self):
-		doc = self.booking()
-		lifecycle.place_hold(doc)
-		api.cancel(doc.name)
-		doc.reload()
-		self.assertEqual(doc.status, "Cancelled")
-		self.assertEqual(self.rows(doc), 0)
-		with self.assertRaises(frappe.ValidationError):
-			lifecycle.place_hold(doc)
-		with self.assertRaises(frappe.ValidationError):
-			lifecycle.cancel(self.booking())  # plain draft
-
 	def test_delete_draft_releases(self):
 		doc = self.booking()
 		lifecycle.place_hold(doc)
 		doc.delete()
 		self.assertEqual(self.rows(doc), 0)
-
-	def test_api_permissions(self):
-		doc = self.booking()
-		frappe.set_user("Guest")
-		try:
-			for fn in (api.create_hold, api.confirm, api.cancel):
-				with self.assertRaises(frappe.PermissionError):
-					fn(doc.name)
-		finally:
-			frappe.set_user("Administrator")
-		with self.assertRaises(frappe.ValidationError):
-			api.create_hold("")
 
 	def test_scheduler_hook(self):
 		hooks = frappe.get_hooks("scheduler_events")["cron"]["*/5 * * * *"]

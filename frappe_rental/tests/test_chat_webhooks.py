@@ -6,7 +6,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.services.operations import chat_webhooks, events
-from frappe_rental.tests.test_contract_views import active
+from frappe_rental.tests.test_contracts import active
 
 URL = "https://hooks.slack.com/services/T000/B000/XXXX"
 

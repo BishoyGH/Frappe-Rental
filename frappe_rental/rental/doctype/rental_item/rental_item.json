@@ -12,8 +12,6 @@
   "column_break_1",
   "item_code",
   "image",
-  "is_published",
-  "route",
   "description_section",
   "description",
   "media_section",
@@ -77,20 +75,6 @@
    "fieldtype": "Attach Image",
    "label": "Image",
    "hidden": 1
-  },
-  {
-   "fieldname": "is_published",
-   "fieldtype": "Check",
-   "label": "Published",
-   "default": "0",
-   "in_list_view": 1
-  },
-  {
-   "fieldname": "route",
-   "fieldtype": "Data",
-   "label": "Route",
-   "no_copy": 1,
-   "unique": 1
   },
   {
    "fieldname": "description_section",
@@ -208,9 +192,5 @@
  "title_field": "item_name",
  "show_title_field_in_link": 1,
  "search_fields": "item_name,rental_type",
- "image_field": "image",
- "has_web_view": 1,
- "is_published_field": "is_published",
- "allow_guest_to_view": 1,
- "route": "rentals"
+ "image_field": "image"
 }

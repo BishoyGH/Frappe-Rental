@@ -79,17 +79,6 @@ class TestRentalItem(FrappeTestCase):
 		svc.sync_from_item(item)  # flagged: no-op
 		svc.sync_from_item(frappe._dict(name="NO-SUCH", flags=frappe._dict(), get=lambda f: None))
 
-	def test_unpublish_hides_page(self):
-		# Route resolution only: rendering needs built website assets, which test sites may lack.
-		from frappe.website.page_renderers.document_page import DocumentPage
-
-		doc = make_rental_item(is_published=1)
-		self.assertTrue(doc.route.startswith("rentals/"))
-		self.assertTrue(DocumentPage(doc.route).can_render())
-		doc.is_published = 0
-		doc.save()
-		self.assertFalse(DocumentPage(doc.route).can_render())
-
 	def test_type_custom_field_shows_in_form(self):
 		frappe.get_doc(
 			{

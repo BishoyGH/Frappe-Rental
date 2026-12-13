@@ -20,7 +20,6 @@ from frappe_rental.services.core import (
 	stay_rules,
 	tax_rules,
 )
-from frappe_rental.services.core import promo as promo_service
 
 # Rental Type time units that pricing knows under another name.
 TYPE_UNIT_TO_PRICING = {"Night": "Day"}
@@ -119,20 +118,6 @@ def apply_pricing(doc) -> None:
 	if agreed:
 		coupon_pct = demand_pricing.combine(coupon_pct, agreed)
 	manual = [c for c in doc.charges or [] if c.is_manual]
-	if doc.get("promo_code"):
-		# first pass without the promo gives the base a fixed amount is turned into a percent of
-		base = sum(
-			flt(r["base_amount"]) - flt(r["discount_amount"]) for _line, r in _quote_lines(doc, coupon_pct)
-		)
-		promo = promo_service.check(
-			doc.promo_code,
-			rental_type=doc.rental_type,
-			on_date=doc.from_datetime,
-			amount=base,
-			booking=None if doc.is_new() else doc.name,
-		)
-		promo_pct = promo_service.percent_for(promo, base)
-		coupon_pct = 100 * (1 - (1 - coupon_pct / 100) * (1 - promo_pct / 100))
 	auto = []
 	rounding_rule = rounding.current_rule()
 	for line, result in _quote_lines(doc, coupon_pct):

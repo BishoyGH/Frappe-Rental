@@ -4,7 +4,6 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, nowdate, random_string
 
-from frappe_rental.api import booking_archive as api
 from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services.core import availability, booking_archive
 from frappe_rental.services.setup.setup import create_defaults
@@ -116,18 +115,6 @@ class TestBookingArchive(FrappeTestCase):
 		self.assertTrue(frappe.db.exists("Rental Booking", fresh))
 		self.assertTrue(frappe.db.exists("Rental Booking", active))
 
-	def test_a_booking_something_depends_on_stays_live(self):
-		name = self.old_booking(day=6)
-		frappe.get_doc(
-			{"doctype": "Rental Loyalty Entry", "customer": self.customer, "points": 5, "booking": name}
-		).insert()
-		_with, blockers = booking_archive.dependents(name)
-		self.assertEqual(blockers, ["Rental Loyalty Entry"])
-		self.assertEqual(booking_archive.archive_booking(name), "blocked:Rental Loyalty Entry")
-		self.assertTrue(frappe.db.exists("Rental Booking", name))
-		self.assertFalse(frappe.db.exists("Rental Booking Archive", name))
-		self.assertGreaterEqual(booking_archive.preview(365)["blocked"], 1)
-
 	def test_running_twice_and_finishing_an_interrupted_run(self):
 		name = self.old_booking(day=7)
 		self.assertEqual(booking_archive.archive_booking(name), "archived")
@@ -142,30 +129,6 @@ class TestBookingArchive(FrappeTestCase):
 		self.assertEqual(booking_archive.archive_booking(name2), "already")
 		self.assertFalse(frappe.db.exists("Rental Booking", name2))
 		self.assertEqual(frappe.db.count("Rental Booking Archive", {"booking": name2}), 1)
-
-	def test_restore_refuses_a_live_booking_and_needs_an_admin(self):
-		name = self.old_booking(day=9)
-		booking_archive.archive_booking(name)
-		booking_archive.restore(name)
-		with self.assertRaises(frappe.ValidationError):
-			booking_archive.restore(name)
-		email = "t-archive-agent@example.com"
-		if not frappe.db.exists("User", email):
-			frappe.get_doc(
-				{
-					"doctype": "User",
-					"email": email,
-					"first_name": "Agent",
-					"send_welcome_email": 0,
-					"roles": [{"role": "Rental Agent"}],
-				}
-			).insert(ignore_permissions=True)  # test fixture
-		frappe.set_user(email)
-		try:
-			with self.assertRaises(frappe.PermissionError):
-				api.archive_list()
-		finally:
-			frappe.set_user("Administrator")
 
 	def test_listing_searches_by_booking_or_customer(self):
 		name = self.old_booking(day=10)

@@ -1,149 +1,46 @@
-A deposit of {0} confirms this booking.,يتم تأكيد هذا الحجز بدفع عربون قدره {0}.
-A deposit of {0} is due.,مطلوب عربون قدره {0}.
-A drawn signature must be an image,يجب أن يكون التوقيع المرسوم صورة
-A valid email is required,مطلوب بريد إلكتروني صالح
 All,الكل
-An account with this email exists. Sign in to continue.,يوجد حساب بهذا البريد الإلكتروني. سجّل الدخول للمتابعة.
-Anywhere,أي مكان
 Back,رجوع
 Book,احجز
-Book {0},احجز {0}
-Booked with us before?,هل حجزت لدينا من قبل؟
 Booking,الحجز
-Booking as {0},الحجز باسم {0}
-Booking cancelled,تم إلغاء الحجز
-Booking not found,الحجز غير موجود
-Booking {0} is confirmed.,تم تأكيد الحجز {0}.
-Browse rentals,تصفح الإيجارات
-Browse what you can rent and check the price.,تصفح ما يمكنك استئجاره وتحقق من السعر.
-Cancel booking,إلغاء الحجز
-Change dates,تغيير التواريخ
-Choose an item on the rentals page first.,اختر عنصراً من صفحة الإيجارات أولاً.
-Choose dates in the future,اختر تواريخ في المستقبل
-Choose your dates,اختر تواريخك
-Code sent,تم إرسال الرمز
 Confirm booking,تأكيد الحجز
 Continue,متابعة
 Countersigned by,وقّعه من الطرف الآخر
 Customer,العميل
-Dates changed,تم تغيير التواريخ
-Document not found,المستند غير موجود
-Documents,المستندات
-Download signed contract,تنزيل العقد الموقّع
 Email,البريد الإلكتروني
-Email me a code,أرسل لي رمزاً بالبريد
-Extras must be a list,يجب أن تكون الإضافات قائمة
 From,من
-Full name,الاسم الكامل
 Guests,الضيوف
-Hold my booking,احجز لي مؤقتاً
-Invalid webhook signature,توقيع الويب هوك غير صالح
-Invoice not found,الفاتورة غير موجودة
 Invoices,الفواتير
-Keep booking,الإبقاء على الحجز
 Location,الموقع
-Log in to see your bookings,سجّل الدخول لرؤية حجوزاتك
-Missing webhook signature,توقيع الويب هوك مفقود
-Month must look like 2026-05,يجب أن يكون الشهر بصيغة 2026-05
-More,المزيد
 My bookings,حجوزاتي
-My contracts,عقودي
-Name and signature are required,الاسم والتوقيع مطلوبان
-Need a visit? Describe the problem,تحتاج إلى زيارة؟ صف المشكلة
-No bookings yet.,لا توجد حجوزات بعد.
-No contracts yet.,لا توجد عقود بعد.
-No extras for this item.,لا توجد إضافات لهذا العنصر.
 Not available for these dates,غير متاح في هذه التواريخ
 Not permitted,غير مسموح
-Nothing is due for this booking,لا يوجد مبلغ مستحق لهذا الحجز
-Nothing matches. Try other dates or filters.,لا توجد نتائج. جرّب تواريخ أو عوامل تصفية أخرى.
-Online payment is not set up. Contact us to pay.,الدفع الإلكتروني غير مفعّل. تواصل معنا للدفع.
-Only a held booking can be changed. Cancel and book again instead.,يمكن تغيير الحجز المؤقت فقط. ألغِ الحجز واحجز من جديد.
 Paid,مدفوع
 Phone,الهاتف
 Quantity,الكمية
 Rentals,الإيجارات
-Request a new signing code,اطلب رمز توقيع جديداً
-Request sent. We will be in touch.,تم إرسال الطلب. سنتواصل معك.
-Request service,اطلب خدمة
 Save,حفظ
 Search,بحث
-Set the payment clearing account in Rental Settings,حدد حساب تسوية الدفع في إعدادات التأجير
 Sign,وقّع
-Sign by typing your name or drawing,وقّع بكتابة اسمك أو بالرسم
 Sign in,تسجيل الدخول
-Sign in to see your bookings.,سجّل الدخول لرؤية حجوزاتك.
-Sign in to see your contracts.,سجّل الدخول لرؤية عقودك.
-Sign this contract,وقّع هذا العقد
 Signatures,التوقيعات
-Signed PDF failed for {0},فشل إنشاء ملف PDF الموقّع للعقد {0}
-Signed contract {0},العقد الموقّع {0}
 Signed on,تاريخ التوقيع
-Signing code from your email,رمز التوقيع من بريدك الإلكتروني
-Something went wrong,حدث خطأ ما
 Tax,الضريبة
 Terms,الشروط
-Thank you. Your signature is recorded.,شكراً لك. تم تسجيل توقيعك.
-The customer has not signed yet,لم يوقّع العميل بعد
-The signing code is wrong,رمز التوقيع غير صحيح
-This booking can no longer be cancelled online,لم يعد بالإمكان إلغاء هذا الحجز عبر الإنترنت
-This booking can no longer be confirmed,لم يعد بالإمكان تأكيد هذا الحجز
-This booking has nothing to sign,لا يوجد ما يتطلب التوقيع في هذا الحجز
-This contract is not waiting for a signature,هذا العقد لا ينتظر توقيعاً
-This item is not available,هذا العنصر غير متاح
-This releases your held dates. Nothing is charged.,سيؤدي هذا إلى تحرير التواريخ المحجوزة. لن يتم تحصيل أي مبلغ.
 To,إلى
 Total,الإجمالي
 Type,النوع
-Type your full name to sign,اكتب اسمك الكامل للتوقيع
-Unknown payment purpose,غرض دفع غير معروف
-Visits and service,الزيارات والخدمة
-We hold this booking until {0}.,نحتفظ بهذا الحجز حتى {0}.
-We keep {0} under the cancellation policy.,نحتفظ بمبلغ {0} وفق سياسة الإلغاء.
-Webhook signature is too old,توقيع الويب هوك قديم جداً
-What is covered,ما الذي يشمله
-"Yes, cancel",نعم، ألغِ
-You cannot sign for {0},لا يمكنك التوقيع عن {0}
-You get back {0}.,ستسترد {0}.
 You need a Rental role to open the rental app.,تحتاج إلى دور في التأجير لفتح تطبيق التأجير.
-You signed. We will countersign shortly.,لقد وقّعت. سنوقّع نحن قريباً.
-Your code is {0}. It expires in {1} minutes.,رمزك هو {0}. تنتهي صلاحيته خلال {1} دقيقة.
-Your details are not valid,بياناتك غير صالحة
-Your name is required,الاسم مطلوب
-Your signing code for {0},رمز التوقيع الخاص بك للعقد {0}
 on,في
 open-ended,مفتوح المدة
-{0} cannot be booked online yet: it has no terms template,لا يمكن حجز {0} عبر الإنترنت بعد: لا يوجد له قالب شروط
-{0} for booking {1},{0} للحجز {1}
-{0} is not offered for this item,{0} غير متاحة لهذا العنصر
-{0} must be JSON,يجب أن يكون {0} بصيغة JSON
-{0} must be an object,يجب أن يكون {0} كائناً
-{0} results,{0} نتيجة
-Action failed,فشل الإجراء
-Activity,النشاط
 Add,إضافة
-Add field,إضافة حقل
-Add item,إضافة عنصر
-Add rule,إضافة قاعدة
-Add unit,إضافة وحدة
-"Add your own fields to items, units or bookings of this type.",أضف حقولك الخاصة إلى العناصر أو الوحدات أو الحجوزات من هذا النوع.
-Added presets: {0},تمت إضافة القوالب: {0}
-All presets are already installed.,جميع القوالب مثبّتة بالفعل.
-All types,كل الأنواع
 Amendments,التعديلات
 Amount,المبلغ
 Any,أي
-Applied / refunded / kept,مطبّق / مسترد / محتفظ به
 Applies to,ينطبق على
 Approve,اعتماد
-Approved amount,المبلغ المعتمد
-Approved {0},تم اعتماد {0}
 Availability,التوفر
-Basis,الأساس
 Billing plan,خطة الفوترة
-Booking {0} held,تم حجز {0} مؤقتاً
 Bookings,الحجوزات
-Bookings under this contract,الحجوزات ضمن هذا العقد
 Breached,متجاوز
 Calendar,التقويم
 Cancel,إلغاء
@@ -151,158 +48,64 @@ Check-out,تسليم
 Clear,مسح
 Close,إغلاق
 Collect,تحصيل
-Columns,الأعمدة
 Condition,الحالة
 Confirm,تأكيد
 Contracts,العقود
-Could not book,تعذّر الحجز
-Could not load booking,تعذّر تحميل الحجز
-Could not load bookings,تعذّر تحميل الحجوزات
-Could not load the calendar,تعذّر تحميل التقويم
-Could not move the booking,تعذّر نقل الحجز
-Could not price this booking,تعذّر تسعير هذا الحجز
-Could not save,تعذّر الحفظ
-Could not save the booking,تعذّر حفظ الحجز
 Countersign,توقيع الطرف الآخر
 Create,إنشاء
-Create invoice,إنشاء فاتورة
 Custom fields,حقول مخصصة
 Damage,الضرر
 Deposit,العربون
-Drag across empty days to book. Drag a draft or held booking to move it.,اسحب عبر الأيام الفارغة للحجز. اسحب حجزاً مسودة أو مؤقتاً لنقله.
 Due,مستحق
 Event,الحدث
-Field name,اسم الحقل
-Fields of this item type,حقول هذا النوع من العناصر
 Find,بحث
 Fixed,ثابت
 Free,متاح
-From deposit,من العربون
-Group: customer,التجميع: العميل
-Group: location,التجميع: الموقع
-Group: none,التجميع: بلا
-Group: status,التجميع: الحالة
-Group: type,التجميع: النوع
-Hand out {0},تسليم {0}
-Hand units out and take them back on the Handovers screen.,سلّم الوحدات واستلمها من شاشة التسليم والاستلام.
 Handovers,التسليم والاستلام
 Held,محجوز مؤقتاً
 History,السجل
 Hold,حجز مؤقت
-Hold expires,ينتهي الحجز المؤقت
 In-app,داخل التطبيق
-Install presets,تثبيت القوالب
 Invoice,فاتورة
 Invoiced,مفوتر
 Item,عنصر
 Item type,نوع العنصر
 Items,العناصر
-Items of this type,عناصر هذا النوع
 Keep,إبقاء
 Label,التسمية
-Late {0} min,متأخر {0} دقيقة
-Linked,مرتبط
-Load more,تحميل المزيد
-Location: all,الموقع: الكل
-Location: any,الموقع: أي
-Mark read,تعليم كمقروء
-Moved {0},تم نقل {0}
-Must equal {0},يجب أن يساوي {0}
-My alerts,تنبيهاتي
 Net,الصافي
 New,جديد
 New booking,حجز جديد
-New {0},{0} جديد
 Next,التالي
 No,لا
-No alerts yet.,لا توجد تنبيهات بعد.
-No billing plan on this contract.,لا توجد خطة فوترة لهذا العقد.
-No bookings match these filters.,لا توجد حجوزات تطابق عوامل التصفية.
-No contracts.,لا توجد عقود.
-No damage reported.,لم يُبلّغ عن أي ضرر.
-No deposit on this booking.,لا يوجد عربون لهذا الحجز.
-No open booking found for {0},لم يُعثر على حجز مفتوح لـ {0}
-No units match these filters.,لا توجد وحدات تطابق عوامل التصفية.
-No visits.,لا توجد زيارات.
-None yet.,لا شيء بعد.
-Not needed,غير مطلوب
-Not set,غير محدد
 Notes,ملاحظات
-Nothing allocated.,لا شيء مخصص.
-Nothing due.,لا شيء مستحق.
-Nothing here yet.,لا شيء هنا بعد.
-Nothing is free for that period.,لا يوجد شيء متاح في تلك الفترة.
-Nothing linked yet.,لا شيء مرتبط بعد.
-Nothing to hand over for this booking.,لا يوجد ما يُسلَّم في هذا الحجز.
 Notifications,الإشعارات
-"One per line, use |",واحد في كل سطر، استخدم |
 One-off,مرة واحدة
-Open handover,فتح التسليم
 Options,الخيارات
-"Pick a customer, dates and an item to see the price.",اختر عميلاً وتواريخ وعنصراً لرؤية السعر.
-Pick all,اختيار الكل
-Pick dates and search to see free units with their price.,اختر التواريخ وابحث لرؤية الوحدات المتاحة وأسعارها.
 Plan,الخطة
 Planned,مخطط
 Previous,السابق
 Price,السعر
 Qty,الكمية
-Quick book,حجز سريع
 Rate,السعر
 Received,المستلم
 Refund,استرداد
-Release hold,إلغاء الحجز المؤقت
 Remove,إزالة
 Rental,التأجير
-Req.,مطلوب
 Required,مطلوب
 Return,إرجاع
 Role,الدور
-Save and hold,حفظ وحجز مؤقت
-Save draft,حفظ المسودة
-Save schedule,حفظ الجدول
 Saved,تم الحفظ
-"Scan a booking, barcode or serial",امسح حجزاً أو باركود أو رقماً تسلسلياً
-Scanned,تم المسح
-Schedule saved,تم حفظ الجدول
-Search ID or customer,ابحث بالرقم أو العميل
-Search contract or customer,ابحث عن عقد أو عميل
-Search customers,ابحث عن العملاء
-Search failed,فشل البحث
 Select,اختيار
-Send for signature,إرسال للتوقيع
-Serial / barcode,الرقم التسلسلي / الباركود
 Settings,الإعدادات
-Sort order,ترتيب الفرز
-Sort: ID,الفرز: الرقم
-Sort: created,الفرز: تاريخ الإنشاء
-Sort: from,الفرز: من
-Sort: to,الفرز: إلى
-Sort: total,الفرز: الإجمالي
 Source,المصدر
-Staff are alerted in the app by role. Turn on email for the roles that should also get a message.,يتم تنبيه الموظفين داخل التطبيق حسب الدور. فعّل البريد الإلكتروني للأدوار التي يجب أن تتلقى رسالة أيضاً.
-Status: any,الحالة: أي
-Summary,الملخص
-Take back {0},استلام {0}
 Taxes,الضرائب
-Terms are written when the contract is sent for signature.,تُكتب الشروط عند إرسال العقد للتوقيع.
-To hand out,للتسليم
-To take back,للاستلام
 Today,اليوم
-Total {0},الإجمالي {0}
-Type: all,النوع: الكل
-Type: any,النوع: أي
 Unit,الوحدة
-Unit (optional),الوحدة (اختياري)
 Units,الوحدات
-Write off,شطب
 Yes,نعم
 days,أيام
 months,أشهر
-{0} can only move to another unit of the same item,يمكن نقل {0} إلى وحدة أخرى من العنصر نفسه فقط
-{0} is not free for those days,{0} غير متاح في تلك الأيام
-{0} of {1},{0} من {1}
-{0} saved,تم حفظ {0}
 Dates,التواريخ
 Extras,الإضافات
 Details,البيانات
@@ -327,12 +130,10 @@ Booked,محجوز
 Missed,فائتة
 Damage reported,الإبلاغ عن ضرر
 SLA breached,تجاوز مستوى الخدمة
-Housekeeping overdue,تأخر التنظيف
 Return overdue,تأخر الإرجاع
 Contract signed,تم توقيع العقد
 Contract notice period,فترة إشعار العقد
 Getting started,البدء
-{0} of {1} steps done,اكتملت {0} من {1} خطوات
 The Rental module is all set up!,تم إعداد وحدة التأجير بالكامل!
 Let's Set Up Rental.,لنبدأ إعداد التأجير.
 Start,ابدأ
@@ -343,456 +144,134 @@ Add Rental Units,إضافة وحدات تأجير
 Create your first Booking,إنشاء أول حجز
 Set up a Staff Alert,إعداد تنبيه للموظفين
 Create a Contract,إنشاء عقد
-Rental {0},تأجير {0}
 Arrivals today,وصول اليوم
 Departures today,مغادرة اليوم
 Overdue returns,مرتجعات متأخرة
 Rental: daily digest,التأجير: الملخص اليومي
-Log in to save items,سجّل الدخول لحفظ العناصر
 The period must end on or after its start,يجب أن تنتهي الفترة في تاريخ بدايتها أو بعده
 "The change date must fall inside the period, after its first day",يجب أن يقع تاريخ التغيير داخل الفترة وبعد يومها الأول
-Only a confirmed or running booking can be extended,يمكن تمديد الحجز المؤكد أو الجاري فقط
-The new end must be after the current end,يجب أن تكون النهاية الجديدة بعد النهاية الحالية
-More extras,إضافات أخرى
-Recommended for your booking,موصى به لحجزك
-Apply code,تطبيق الرمز
 Comment,التعليق
-Convert to credit,تحويل إلى رصيد
 Credit balance,رصيد الحساب
-Credit statement,كشف الرصيد
-Friends who rented: {0}. Earned: {1},الأصدقاء الذين استأجروا: {0}. المكتسب: {1}
-Gift card added to your credit,تمت إضافة بطاقة الهدية إلى رصيدك
-Got a friend's code?,هل لديك رمز صديق؟
-Loyalty points,نقاط الولاء
-My account,حسابي
-No credit movements yet,لا توجد حركات رصيد بعد
-Points,النقاط
-Points converted to credit,تم تحويل النقاط إلى رصيد
-Rating,التقييم
-Redeem,استبدال
-Redeem a gift card,استبدال بطاقة هدية
-Refer a friend,ادعُ صديقًا
-Referral code applied,تم تطبيق رمز الإحالة
-Send review,إرسال التقييم
-Share your code. You get {0} credit after their first rental.,شارك رمزك. تحصل على رصيد {0} بعد أول عملية تأجير لصديقك.
-Sign in to see your credit and points.,سجّل الدخول لعرض رصيدك ونقاطك.
-Thank you for your review,شكرًا على تقييمك
-Thanks. Your review will show once we have checked it.,شكرًا. سيظهر تقييمك بعد مراجعته.
 Title,العنوان
-Use points as credit,استخدام النقاط كرصيد
-Worth {0},قيمتها {0}
-XXXX-XXXX-XXXX,XXXX-XXXX-XXXX
-Your review,تقييمك
 {0} out of 5,{0} من 5
-Accept quote,قبول عرض السعر
-Add-ons,إضافات
-Added. It will be on your next invoice.,تمت الإضافة. ستظهر في فاتورتك القادمة.
 Applied to invoice {0},طُبّق على الفاتورة {0}
-Decline,رفض
 Deposit waiver,إعفاء من التأمين
 Gift card cancelled,تم إلغاء بطاقة الهدية
-Paid {0} of {1}. Still to pay {2}.,المدفوع {0} من {1}. المتبقي {2}.
 Payment plan,خطة الدفع
-Quote declined,تم رفض عرض السعر
-Review and accept this quote,راجع عرض السعر ووافق عليه
-Thank you. Your booking is confirmed.,شكرًا لك. تم تأكيد حجزك.
-This quote is no longer open. Ask us for a new one.,عرض السعر هذا لم يعد متاحًا. اطلب منا عرضًا جديدًا.
-This quote link is not valid,رابط عرض السعر هذا غير صالح
 Undo,تراجع
-We hold these dates for you until {0}.,نحجز هذه التواريخ لك حتى {0}.
-You declined this quote.,لقد رفضت عرض السعر هذا.
-Your quote,عرض السعر الخاص بك
-Pay a non-refundable fee of {0}% of the rental instead of a deposit.,ادفع رسماً غير مسترد قدره {0}٪ من قيمة الإيجار بدلاً من التأمين.
-Waive the security deposit,الإعفاء من مبلغ التأمين
-Document type,نوع المستند
-Document uploaded. We will check it soon.,تم رفع المستند. سنراجعه قريباً.
-Expires on,تاريخ الانتهاء
-My documents,مستنداتي
-No documents uploaded yet.,لم يتم رفع أي مستندات بعد.
-Report a problem,الإبلاغ عن مشكلة
-Send report,إرسال البلاغ
-Thank you. We have been told and will get back to you.,شكراً لك. تم إبلاغنا وسنعاود التواصل معك.
 Upload,رفع
-What is wrong?,ما المشكلة؟
-Early check-in or late check-out,تسجيل دخول مبكر أو مغادرة متأخرة
 Messages,الرسائل
-Draw your signature first,ارسم توقيعك أولاً
-Plain language: bigger text and simple explanations,لغة مبسطة: نص أكبر وشروحات سهلة
-Show full version with photos,عرض النسخة الكاملة مع الصور
-Sign by drawing instead,التوقيع بالرسم بدلاً من ذلك
 "Step 1. Choose the day and time you want to start, and the day and time you want to give it back.",الخطوة 1. اختر يوم ووقت البدء، ويوم ووقت الإرجاع.
-Step 2. Tick anything extra you would like. You can skip this step.,الخطوة 2. اختر أي إضافات تريدها. يمكنك تخطي هذه الخطوة.
-Step 3. Tell us who you are. We keep your booking for a short time until you confirm it.,الخطوة 3. عرّفنا بنفسك. نحتفظ بحجزك لفترة قصيرة حتى تؤكده.
-Step 4. Read the rules below. Type your full name to agree to them.,الخطوة 4. اقرأ الشروط أدناه. اكتب اسمك الكامل للموافقة عليها.
-"Step 5. Check the price and dates, then confirm.",الخطوة 5. راجع السعر والتواريخ ثم أكّد.
-About {0},حوالي {0}
-Same as the booking,نفس عملة الحجز
-Show the price in,اعرض السعر بعملة
-This is a guide. You are charged in {0}.,هذا السعر تقريبي. سيتم الخصم بعملة {0}.
-Unknown currency,عملة غير معروفة
 Allowance,الرصيد
 Hours,الساعات
-Hours worked,ساعات العمل
 h,س
 left,المتبقي
 A message about your booking,رسالة بخصوص حجزك
-Cannot be confirmed,لا يمكن التأكد منها
-Check a signed contract,التحقق من عقد موقّع
 Check this document at,تحقق من هذا المستند على
-Check your copy,تحقق من نسختك
 Contract,العقد
 Countersigned,تم التوقيع المقابل
 Countersigned on,تاريخ التوقيع المقابل
 Customer signed,وقّع العميل
 Inbound booking email failed,تعذّر استلام بريد الحجز
-Our stored copy,النسخة المحفوظة لدينا
 Reply to this email to answer us.,ردّ على هذا البريد للتواصل معنا.
 Signed by,وقّع بواسطة
 Terms fingerprint (SHA-256),بصمة الشروط (SHA-256)
-This is a genuine signed contract.,هذا عقد موقّع وأصلي.
-This page confirms who signed a contract and when. Drop your PDF to check that it is the exact file that was signed.,تؤكد هذه الصفحة من وقّع العقد ومتى. أسقط ملف PDF الخاص بك للتأكد من أنه الملف نفسه الذي تم توقيعه.
-Unchanged since signing,دون تغيير منذ التوقيع
 Verification,التحقق
-We could not confirm this contract. Check the address printed on the document.,تعذّر التأكد من هذا العقد. راجع العنوان المطبوع على المستند.
-Your copy is different from the signed file.,نسختك تختلف عن الملف الموقّع.
-Your copy is identical to the signed file.,نسختك مطابقة للملف الموقّع.
-Add a photo,أضف صورة
-Choose a document to upload,اختر مستندًا لرفعه
 Skip to content,انتقل إلى المحتوى
 Main menu,القائمة الرئيسية
-Upload a file,رفع ملف
-Photo proof,إثبات بالصورة
 CSV file,ملف CSV
-Script snippet,مقتطف السكربت
-Iframe snippet,مقتطف الإطار
 Results,النتائج
-Items you hand over and take back.,أصناف تسلّمها للعميل وتستلمها منه.
-A service you deliver.,خدمة تقدّمها للعميل.
-Priced per {0}.,السعر لكل {0}.
 hour,ساعة
 day,يوم
 week,أسبوع
 month,شهر
 night,ليلة
 use,استخدام
-Deposit of {0}% taken at booking.,عربون {0}% وقت الحجز.
-No deposit.,بدون عربون.
-A contract is required.,لازم عقد.
-{0} extra details on each item.,{0} بيانات إضافية لكل صنف.
-A handover checklist of {0} steps.,قائمة تسليم من {0} خطوات.
-Terms and conditions made of {0} ready clauses.,شروط وأحكام جاهزة من {0} بنود.
-What you get,إيه اللي هتاخده
 Coptic,قبطي
 Hijri,هجري
 Hijri + Coptic,هجري + قبطي
 "Extra calendar beside dates: none, Hijri, Coptic or both",تقويم إضافي بجانب التاريخ: بدون أو هجري أو قبطي أو الاتنين
 Coptic and Egyptian calendar,التقويم القبطي والمصري
-"Feasts, fasts, public holidays and school terms for a year. Dates follow the Orthodox Easter rule; correct any date in Rental Settings under Calendar overrides. Add them as seasons for pricing, or block units on the chosen days.",الأعياد والأصوام والإجازات الرسمية والفصول الدراسية في السنة. التواريخ بحسب قاعدة عيد القيامة الأرثوذكسي؛ صحّح أي تاريخ من إعدادات الإيجار في تصحيحات التقويم. ضيفها مواسم للتسعير، أو اقفل الوحدات في الأيام المختارة.
 Year,السنة
 Show,عرض
-Add all as seasons,إضافة الكل كمواسم
-Block units on selected days,قفل الوحدات في الأيام المختارة
 Feast,عيد
 Fast,صوم
-Public holiday,إجازة رسمية
 School term,فصل دراسي
 corrected,معدّل
-"{0} blocks added, {1} already there, {2} bookings clash",تمت إضافة {0} قفل، و{1} موجود قبل كده، و{2} حجز متعارض
-Ready-made kinds of rental. Open What you get on a card to see what installing it creates before you choose it.,أنواع إيجار جاهزة. افتح إيه اللي هتاخده على أي كارت عشان تشوف هيتعمل إيه قبل ما تختاره.
-"Date ranges for pricing and closing days: high season, holidays, feasts, fasts and school terms.",فترات للتسعير وأيام الإقفال: الموسم العالي والإجازات والأعياد والأصوام والفصول الدراسية.
-A booking name is required,اسم الحجز مطلوب
-A booking with at least one line is required,يلزم حجز فيه بند واحد على الأقل
-Add credit,إضافة رصيد
-Add part,إضافة قطعة غيار
-Add payer,إضافة طرف دافع
-Adjust points,تعديل النقاط
-Adjust points (negative removes),تعديل النقاط (الرقم السالب يخصم)
 Amount must be greater than zero,يجب أن يكون المبلغ أكبر من صفر
 Balance,الرصيد
-Booking {0} has no submitted invoice to pay,الحجز {0} ليس له فاتورة معتمدة للدفع
 Booking {0} not found,الحجز {0} غير موجود
-Cancel plan,إلغاء الخطة
-Cancelled by must be customer or provider,يجب أن يكون الإلغاء من العميل أو مقدم الخدمة
-Category is not valid,التصنيف غير صحيح
 Change,تغيير
-Changes must be valid JSON,يجب أن تكون التغييرات بصيغة JSON صحيحة
-Choose between 1 and {0} bookings,اختر من حجز واحد إلى {0} حجوزات
-Choose presets or a category to remove,اختر قوالب أو مجموعة للحذف
 Choose which lines to move,اختر البنود المراد نقلها
-Contract not found,العقد غير موجود
 Contrast,التباين
-Create plan,إنشاء خطة
-"Credit, points and referrals",الرصيد والنقاط والإحالات
-Damage report {0} not found,تقرير التلف {0} غير موجود
 Data,البيانات
 Date,التاريخ
-Deposit {0} not found,العربون {0} غير موجود
-Difference,الفرق
 Digits: 0123 or ٠١٢٣,الأرقام: 0123 أو ٠١٢٣
-Discard,تجاهل
 Draw your signature above,ارسم توقيعك في الأعلى
-Each line must be an object,يجب أن يكون كل بند بيانات صحيحة
-Enter a tag,اكتب وسمًا
 Every,كل
 Fee,رسوم
 Files cannot be attached to this document type,لا يمكن إرفاق ملفات بهذا النوع من المستندات
-Filters,الفلاتر
-Filters must be an object,يجب أن تكون الفلاتر بيانات صحيحة
-First due,أول استحقاق
-Friends referred: {0}. Earned: {1},الأصدقاء المُحالون: {0}. المكسب: {1}
 High contrast,تباين عالٍ
-Hold the phone near the tag…,قرّب الموبايل من الوسم…
-Identifier is required,المعرّف مطلوب
 Instalments,الأقساط
-Invoice {0} is already paid,الفاتورة {0} مدفوعة بالفعل
-Issue now,صرف الآن
-Item switched,تم تبديل القطعة
-"Items must be a list of {rental_item, qty}","يجب أن تكون القطع قائمة من {rental_item, qty}"
-Items must be a non-empty list of objects,يجب أن تكون القطع قائمة غير فارغة
-Language is not valid,اللغة غير صحيحة
-Limits cannot be negative,لا يمكن أن تكون الحدود سالبة
 Line,بند
 Lite,خفيف
-Log in to leave a review,سجّل الدخول لكتابة تقييم
-Log in to log time,سجّل الدخول لتسجيل الوقت
-Log in to manage your documents,سجّل الدخول لإدارة مستنداتك
-Log in to redeem a gift card,سجّل الدخول لاستخدام بطاقة الهدية
-Log in to report an issue,سجّل الدخول للإبلاغ عن مشكلة
-Log in to see your contracts,سجّل الدخول لمشاهدة عقودك
-Log in to see your credit,سجّل الدخول لمشاهدة رصيدك
-Log in to see your points,سجّل الدخول لمشاهدة نقاطك
-Log in to see your referral link,سجّل الدخول لمشاهدة رابط الإحالة
-Log in to see your statement,سجّل الدخول لمشاهدة كشف حسابك
-Log in to send a message,سجّل الدخول لإرسال رسالة
-Log in to send a request,سجّل الدخول لإرسال طلب
 Looks good,تمام
 "Low-bandwidth mode: no images, no animation",وضع الإنترنت الضعيف: بدون صور وبدون حركة
-Mark paid,تسجيل كمدفوع
-Mark up a photo,الكتابة على صورة
-Measures,المقاييس
 Message,رسالة
 Motion,الحركة
 Move,نقل
-"Move the guest to another unit, or switch to a different item, in the middle of a stay. The booking, its invoices and its dates stay as they are.",انقل الضيف إلى وحدة أخرى أو بدّل القطعة في منتصف الإقامة. يبقى الحجز وفواتيره ومواعيده كما هي.
-Move to another unit,النقل إلى وحدة أخرى
-NFC is not available or was not allowed,خاصية NFC غير متاحة أو لم يتم السماح بها
-New item,قطعة جديدة
-New unit,وحدة جديدة
-No changes during this stay.,لا توجد تغييرات خلال هذه الإقامة.
-No files yet.,لا توجد ملفات بعد.
-No invoices yet.,لا توجد فواتير بعد.
-No messages yet.,لا توجد رسائل بعد.
-No parts used yet.,لم تُستخدم قطع غيار بعد.
-No price difference.,لا يوجد فرق في السعر.
-Not found,غير موجود
 Note,ملاحظة
-Note (optional),ملاحظة (اختياري)
-Nothing found,لا يوجد نتائج
 Outstanding,المتبقي
 Part,قطعة غيار
-Parts used on visits for this booking. When a part is issued it leaves stock and is added to the next invoice.,قطع الغيار المستخدمة في زيارات هذا الحجز. عند صرف القطعة تخرج من المخزون وتُضاف إلى الفاتورة التالية.
 Payer,الدافع
-Payer reference,مرجع الدافع
-Product tour,جولة تعريفية
 Reason,السبب
-Record voice note,تسجيل ملاحظة صوتية
 Reduce motion,تقليل الحركة
-Referral code,كود الإحالة
-Rental is locked,التطبيق مقفول
 Request,طلب
-Retry now,أعد المحاولة الآن
-Rows must be a list of objects,يجب أن تكون الصفوف قائمة بيانات صحيحة
-Save marked photo,حفظ الصورة بعد الكتابة عليها
-Save payers,حفظ الدافعين
-Scan with camera,مسح بالكاميرا
-"Search bookings, customers, units, items",ابحث في الحجوزات والعملاء والوحدات والقطع
-Search on {0} is not allowed,البحث في {0} غير مسموح
 Send,إرسال
-Send request,إرسال الطلب
 "Settle by Deposit, Invoice or Write-off",التسوية بالعربون أو بالفاتورة أو بالإعدام
 Share %,النسبة %
-Share percent,نسبة الحصة
-"Share the bill between several payers, for example a company and the employee. Each payer gets their own invoice for their share.",قسّم الفاتورة بين أكثر من دافع، مثلًا الشركة والموظف. كل دافع يحصل على فاتورة بحصته.
-Show the difference,عرض الفرق
 Signature area. Draw your signature with your finger or mouse.,مكان التوقيع. ارسم توقيعك بإصبعك أو بالماوس.
 Skip,تخطي
-Some changes are waiting to be sent.,بعض التغييرات في انتظار الإرسال.
-Split the amount into instalments the customer pays over time.,قسّم المبلغ إلى أقساط يدفعها العميل على مدى الوقت.
 Status,الحالة
-Step {0} of {1},الخطوة {0} من {1}
-Stop recording,إيقاف التسجيل
 Switch,تبديل
-Tap an NFC tag,المس وسم NFC
-That did not work. Try again.,لم تنجح العملية. حاول مرة أخرى.
-That tag could not be read. Try again.,تعذرت قراءة الوسم. حاول مرة أخرى.
-"The booking has been invoiced, so the payers can no longer change.",تمت فوترة الحجز، فلا يمكن تغيير الدافعين.
-The camera is not available,الكاميرا غير متاحة
-The column mapping is not valid,ربط الأعمدة غير صحيح
-The guest gets {0} in credit.,يحصل الضيف على رصيد {0}.
-The guest has been moved.,تم نقل الضيف.
-The guest pays {0} more.,يدفع الضيف {0} إضافية.
-The item has been switched.,تم تبديل القطعة.
-The microphone is not available,الميكروفون غير متاح
 Their reference (PO),مرجعهم (أمر الشراء)
 Theme,المظهر
-This document has no rental print layout,هذا المستند ليس له تصميم طباعة
 Time,الوقت
-Total {0}%,الإجمالي {0}%
-Turn the lock off,إيقاف القفل
-Unit moved,تم نقل الوحدة
-Unknown bulk action,إجراء جماعي غير معروف
-Unknown calendar,تقويم غير معروف
-Unknown kind of event,نوع مناسبة غير معروف
-Unknown print format,تصميم طباعة غير معروف
 Unknown rule kind,نوع قاعدة غير معروف
-Unknown settlement {0},تسوية غير معروفة {0}
-Unknown status,حالة غير معروفة
-Unlock,فتح القفل
-Upgrade or downgrade,ترقية أو تخفيض
-Use your fingerprint or face to continue.,استخدم بصمتك أو وجهك للمتابعة.
 Warehouse,المخزن
 When,متى
-You are offline. Changes are kept on this device and sent when you are back online.,أنت غير متصل. التغييرات محفوظة على جهازك وستُرسل عند عودة الاتصال.
-keys must be a list of event keys,يجب أن تكون المفاتيح قائمة مفاتيح مناسبات
-keys must be a list of preset keys,يجب أن تكون المفاتيح قائمة مفاتيح قوالب
-units must be a list of unit names,يجب أن تكون الوحدات قائمة أسماء وحدات
-{0} cannot be imported,لا يمكن استيراد {0}
-{0} is not valid JSON,{0} ليست بصيغة JSON صحيحة
-{0} waiting,{0} في الانتظار
-Add a sample item with a sample price,إضافة قطعة تجريبية بسعر تجريبي
-Added {0} missing items to installed types,تمت إضافة {0} عنصرًا ناقصًا إلى الأنواع المثبتة
-All categories,كل المجموعات
-Before you install,قبل التثبيت
 Category,المجموعة
-Click again to remove,اضغط مرة أخرى للحذف
-Could not load industries,تعذر تحميل المجالات
-Could not load the preview,تعذر تحميل المعاينة
-Deposit {0}%,عربون {0}%
-Everything is up to date,كل شيء محدّث
 Groups,المجموعات
 Industries,المجالات
-Install failed,فشل التثبيت
-Install selected,تثبيت المحدد
-Install these,تثبيت هذه
 Installed,مثبّت
-Installed {0} industries,تم تثبيت {0} مجال
-No industries match.,لا يوجد مجال مطابق.
-"Pick the kinds of rental you offer. Each one sets up a rental type with its details, deposit, terms and handover checklist. Types you already have are never changed.",اختر أنواع التأجير التي تقدمها. كل نوع يجهّز نوع تأجير بتفاصيله والعربون والشروط وقائمة التسليم. الأنواع الموجودة عندك لا تتغير أبدًا.
 Preview,معاينة
-Remove failed,فشل الحذف
-Remove unused,حذف غير المستخدم
-"Removed {0}, kept {1} that are in use",تم حذف {0} وإبقاء {1} لأنها مستخدمة
 Resource,مورد
-Search industries,بحث في المجالات
-Select all shown,تحديد كل المعروض
 Service,خدمة
-Update failed,فشل التحديث
-Update installed,تحديث المثبّت
 {0} industries,{0} مجال
-{0} installed in this view,{0} مثبّتة في هذا العرض
-"{0} new types, {1} ready clauses, {2} extra details, {3} checklist steps. {4} already installed and left as they are.",{0} أنواع جديدة و{1} بنود جاهزة و{2} تفاصيل إضافية و{3} خطوات في قائمة التسليم. {4} مثبّتة بالفعل وتُترك كما هي.
-Book again,احجز مرة أخرى
-Could not book again,تعذر الحجز مرة أخرى
-Could not print,تعذرت الطباعة
-Could not save the template,تعذر حفظ القالب
 Create draft,إنشاء مسودة
 Customer 360,ملف العميل الكامل
 Description,الوصف
 Merge,دمج
-Merge another booking into this one,دمج حجز آخر في هذا الحجز
-Move lines to a new booking,نقل بنود إلى حجز جديد
-New end,النهاية الجديدة
-New start,البداية الجديدة
 Print,طباعة
-Same customer and items. A unit that is busy on the new dates is left empty.,نفس العميل ونفس القطع. الوحدة المشغولة في المواعيد الجديدة تُترك فارغة.
-Save as template,حفظ كقالب
-Save template,حفظ القالب
-Saved as {0},تم الحفظ باسم {0}
 Split,فصل
-Split or merge,فصل أو دمج
-Template name,اسم القالب
-"Works on draft and held bookings. Merging needs the same customer, type and dates.",يعمل على المسودات والحجوزات المحجوزة مؤقتًا. الدمج يحتاج نفس العميل والنوع والمواعيد.
 or,أو
-It has rental items,عليه قطع للتأجير
-Other records use it,سجلات أخرى تستخدمه
-Unknown industry preset: {0},قالب مجال غير معروف: {0}
-A meter with readings cannot be deleted. Retire it instead.,لا يمكن حذف عداد له قراءات. أوقف استخدامه بدلاً من ذلك.
-Above the allowance by,أعلى من الحد المسموح بـ
-Add meter,إضافة عداد
-Add reading,إضافة قراءة
-Contract {0} is near its meter allowance,العقد {0} قريب من حد استهلاك العداد
-Enter the last reading before the reset,أدخل آخر قراءة قبل إعادة الضبط
-Enter the meter reading,أدخل قراءة العداد
 Estimate,تقدير
 Estimated,تقديرية
-Estimated reading added,تمت إضافة قراءة تقديرية
-"Jumped {0}, more than the {1} allowed",قفزت القراءة {0} وهو أكثر من المسموح {1}
 Kind,النوع
-Largest believable jump,أكبر زيادة مقبولة
-Last reading,آخر قراءة
-Lower than the last reading ({0}),أقل من آخر قراءة ({0})
-Meter added,تمت إضافة العداد
-Meter not found,العداد غير موجود
-Meter of {0},عداد {0}
-Meter reading overdue on contract {0},قراءة العداد متأخرة في العقد {0}
-Meter replaced. History is kept.,تم استبدال العداد. السجل محفوظ.
-Meter reset. Earlier use is kept.,تمت إعادة ضبط العداد. الاستهلاك السابق محفوظ.
-Meter use,استهلاك العداد
-"Meter use {0} to {1}: {2} to {3} {4}, allowance {5}, extra {6}",استهلاك العداد من {0} إلى {1}: من {2} إلى {3} {4}، المسموح {5}، الزيادة {6}
-Meter {0} belongs to another unit,العداد {0} تابع لوحدة أخرى
-Meter {0} is already replaced or retired,العداد {0} تم استبداله أو إيقافه بالفعل
-Meter {0} is no longer in use,العداد {0} لم يعد مستخدماً
-Meters,العدادات
 Meter,عداد
-"Meters count how much a unit is used: hours run, km, pages, kWh. Add a meter to a unit, then take readings at hand-over or here. Usage above the contract allowance is billed as extra.",العدادات تقيس مقدار استخدام الوحدة: ساعات التشغيل أو الكيلومترات أو الصفحات أو الكيلوواط. أضف عداداً للوحدة ثم سجّل القراءات عند التسليم أو هنا. الاستهلاك الأعلى من حد العقد يُحاسب كزيادة.
-New reading,قراءة جديدة
-New value after swap or reset,القيمة الجديدة بعد الاستبدال أو إعادة الضبط
-No contract counts its allowance over a period yet. Set an allowance period on a contract to see its use here.,لا يوجد عقد يحسب حده على فترة بعد. حدّد فترة للحد في العقد لترى استهلاكه هنا.
-No meters yet.,لا توجد عدادات بعد.
-Nothing waits for review.,لا شيء ينتظر المراجعة.
-Only a manager can decide on a flagged reading,المدير وحده يقرر في القراءة المعلّمة
-Please send a reading,من فضلك أرسل قراءة
 Reading,القراءة
-Reading accepted,تم قبول القراءة
-Reading rejected,تم رفض القراءة
-Reading saved,تم حفظ القراءة
-Readings overdue,قراءات متأخرة
-Replace meter,استبدال العداد
-Replaced by,استُبدل بـ
-Rollover,دورة كاملة
-Rollover limit,حد الدورة
-"Saved. It waits in ""To review"" before it counts.","تم الحفظ. تنتظر في ""للمراجعة"" قبل أن تُحتسب."
-Send reading,إرسال القراءة
-Start value,قيمة البداية
-Thank you. We will check this reading before it counts.,شكراً لك. سنراجع هذه القراءة قبل احتسابها.
-Thank you. Your reading is recorded.,شكراً لك. تم تسجيل قراءتك.
-The start value is above the rollover limit,قيمة البداية أعلى من حد الدورة
-"These readings went down, or jumped more than expected. They do not count until a manager accepts them.",هذه القراءات نقصت أو زادت أكثر من المتوقع. لا تُحتسب حتى يقبلها المدير.
-This contract counts its allowance per booking,هذا العقد يحسب الحد لكل حجز
-This reading is not waiting for review,هذه القراءة لا تنتظر المراجعة
 To review,للمراجعة
-Two readings are needed to estimate,يلزم قراءتان للتقدير
-Unit of measure,وحدة القياس
-You are close to your allowance.,أنت قريب من الحد المسموح.
 days ago,يوم مضى
-estimated,تقديرية
-last reading,آخر قراءة
-{0} already has an active {1} meter. Replace it instead.,{0} لديها عداد {1} يعمل بالفعل. استبدله بدلاً من ذلك.
 Period,الفترة
 Used,المستخدم
 Extra,الزيادة
-To bill,للمحاسبة
 Open,فتح
 Accept,قبول
 Reject,رفض
 Usage,الاستهلاك
-Distance,المسافة
 Pages,الصفحات
-Energy,الطاقة
-Water,المياه
 Count,العدد
 Other,أخرى
-Replaced,مستبدل
 Retired,متوقف
 Approved,مقبولة
 Pending,قيد المراجعة
@@ -800,467 +279,97 @@ Rejected,مرفوضة
 Weekly,أسبوعياً
 Monthly,شهرياً
 Quarterly,ربع سنوياً
-Reset,إعادة ضبط
-From reading,من قراءة
-To reading,إلى قراءة
-Meter readings,قراءات العدادات
-"Read the meters on this visit. Hours are billed from the time entry and extra use from the readings, never both.","اقرأ العدادات في هذه الزيارة. تُحاسب الساعات من تسجيل الوقت والاستهلاك الزائد من القراءات، ولا يُحاسب الاثنان معاً."
-Meter {0} is not on a live booking of this contract,العداد {0} ليس على حجز قائم في هذا العقد
-With time entry,مع تسجيل وقت
-A shift that was worked cannot be cancelled,لا يمكن إلغاء وردية تم العمل فيها
-A {0} hour post has no {1} shift,موقع الحراسة {0} ساعة ليس فيه وردية {1}
-Add guard,إضافة فرد حراسة
-Add post,إضافة موقع
 Assign,تعيين
-Build roster,عمل الجدول
-Certificates ending soon,شهادات قاربت على الانتهاء
-Check in,تسجيل حضور
-Check in before checking out,سجّل الحضور قبل الانصراف
-Check out,تسجيل انصراف
-Checked in,تم تسجيل الحضور
 Checked out,تم تسجيل الانصراف
-Choose a different guard,اختر فرد حراسة آخر
-Choose a guard,اختر فرد حراسة
-Choose a post,اختر موقعًا
-Choose between 1 and 62 days,اختر من يوم واحد إلى 62 يومًا
 Day,نهاري
-Equipment,العهدة
-Equipment issued,تم تسليم العهدة
-Equipment returned,تم استلام العهدة
-"Fill a post for several days at once. Guards with a valid licence are taken in turn, nobody works two shifts at the same time or seven days running. Run it again any time: only empty slots are added.",املأ جدول موقع لعدة أيام مرة واحدة. بيتم اختيار أفراد الحراسة اللي ترخيصهم ساري بالدور، ومفيش حد بيشتغل وردية على وردية ولا سبعة أيام ورا بعض. تقدر تعيد التشغيل في أي وقت: بيتضاف الخانات الفاضية بس.
-Guard added,تمت إضافة فرد الحراسة
-Guard certificate expiring: {0},شهادة فرد حراسة قاربت على الانتهاء: {0}
-Guard changed,تم تغيير فرد الحراسة
-Guard did not check in: shift {0},فرد الحراسة لم يسجل حضوره: الوردية {0}
-Guard not found,فرد الحراسة غير موجود
-Guarding,الحراسة
 Guards,أفراد الحراسة
-Guards per day shift,عدد الأفراد في الوردية النهارية
-Guards per night shift,عدد الأفراد في الوردية الليلية
-Incident reported,تم تسجيل الحادث
-Incidents,الحوادث
-It cannot come back before it was issued,لا يمكن إرجاعها قبل تاريخ تسليمها
-Licence,الترخيص
-Licence expires,انتهاء الترخيص
-Lost,مفقودة
-Medical fitness,اللياقة الطبية
-Medical fitness expires,انتهاء اللياقة الطبية
-No incidents.,لا توجد حوادث.
-No posts yet. Add one in the Posts tab.,لا توجد مواقع بعد. أضف موقعًا من تبويب المواقع.
-Nobody yet,لم يُعيَّن أحد
-Only an active guard can be issued equipment,لا تُسلَّم العهدة إلا لفرد حراسة ساري
-Overtime this week,ساعات إضافية هذا الأسبوع
 Post,الموقع
-Post added,تمت إضافة الموقع
-Post instructions,تعليمات الموقع
-Post log,سجل الموقع
-Posts,المواقع
-Quantity must be at least 1,الكمية لا تقل عن 1
-"Radio, uniform, torch",جهاز لاسلكي، زي، كشاف
 Replace,استبدال
 Report,تسجيل
-Roster,الجدول
-Rotate guards,تدوير الأفراد
-Say what happened,اكتب ما حدث
-"Security guarding: who stands at which post, shift by shift. Add your guards with their licence dates, add the posts you guard, then build the roster. Check-in works offline and is sent when the phone is back online.",حراسة المنشآت: مين واقف في أي موقع وفي أي وردية. أضف أفراد الحراسة بتواريخ تراخيصهم، وأضف المواقع اللي بتحرسها، وبعدين اعمل الجدول. تسجيل الحضور بيشتغل من غير إنترنت وبيتبعت أول ما الموبايل يرجع أونلاين.
-Security incident reported: {0},تم تسجيل حادث أمني: {0}
-Security incidents,الحوادث الأمنية
 Serial number,الرقم المسلسل
-Severity,الخطورة
-Share with client,مشاركة مع العميل
-Shared with the client,تمت المشاركة مع العميل
-Shift length (hours),مدة الوردية (ساعات)
-Short by,عجز
-The contract belongs to another customer,العقد يخص عميلًا آخر
-The guard is {0},حالة فرد الحراسة: {0}
-The number of guards cannot be negative,عدد الأفراد لا يمكن أن يكون سالبًا
-The post has no customer to share this with,الموقع ليس له عميل للمشاركة معه
-The post is closed,الموقع مغلق
-The shift belongs to another post,الوردية تخص موقعًا آخر
-This shift has no guard to check in,لا يوجد فرد حراسة لتسجيل حضوره في هذه الوردية
-This shift is already {0},هذه الوردية حالتها بالفعل {0}
-Too early. Check in from {0} minutes before the shift.,الوقت مبكر. سجّل الحضور قبل الوردية بـ {0} دقيقة.
-Training certificate,شهادة التدريب
-Training certificate expires,انتهاء شهادة التدريب
-Unknown condition,حالة غير معروفة
-Unknown severity,درجة خطورة غير معروفة
 What happened,ماذا حدث
 covering,بديل عن
-hour shifts,ساعة للوردية
 hours,ساعات
-min late,دقيقة تأخير
-shifts added,وردية تمت إضافتها
-still need a guard,ما زالت تحتاج فرد حراسة
-{0} cannot be rostered: {1},{0} لا يمكن وضعه في الجدول: {1}
-{0} expired on {1},{0} انتهى في {1}
-{0} has no date,{0} بدون تاريخ
-"{0} is on shift {1} at that time or has less than {2} hours of rest",{0} في الوردية {1} في نفس الوقت أو راحته أقل من {2} ساعات
-{0} still holds equipment. Take it back first.,{0} ما زال معه عهدة. استلمها أولًا.
-{0} would have no rest day in the week of {1},{0} لن يكون له يوم راحة في الأسبوع الذي يبدأ {1}
-{0} {1} is already issued,{0} {1} مُسلَّم بالفعل
-Absent,غائب
-Evening,مسائي
 Night,ليلي
 Left,ترك العمل
 Guard,فرد حراسة
-Shift leader,قائد وردية
-Supervisor,مشرف أمن
 Low,منخفضة
 Medium,متوسطة
 High,عالية
-Critical,حرجة
 Photo,صورة
-Add brand,إضافة ماركة
-Add model,إضافة موديل
 Allowance for {0},الحصة لـ {0}
-Already renewed as {0}.,تم التجديد بالفعل برقم {0}.
 Brand,الماركة
-Brand (Arabic),الماركة (بالعربي)
-Brand added,تمت إضافة الماركة
-Brand {0} exists already,الماركة {0} موجودة بالفعل
-Brands and models,الماركات والموديلات
 Colour,ألوان
 ERPNext Item,صنف ERPNext
-"Each part is issued from stock as an ERPNext Item. Type the Item code of the part you already stock, or make an Item with one click. Mapped parts can be used on visits and tasks.",كل قطعة غيار بتتصرف من المخزن كصنف في ERPNext. اكتب كود الصنف اللي عندك للقطعة، أو اعمل صنف جديد بضغطة واحدة. القطع المربوطة تتستخدم في الزيارات والمهام.
 End reading,قراءة النهاية
-Enter the brand name,اكتب اسم الماركة
-Enter the model name,اكتب اسم الموديل
 Extra use,الاستخدام الزائد
-First model (optional),أول موديل (اختياري)
 Invoice line text,نص بند الفاتورة
-Item code,كود الصنف
-Item {0} does not exist,الصنف {0} غير موجود
-Item {0} made and mapped,تم إنشاء الصنف {0} وربطه
-Machines,الماكينات
-Make Item,إنشاء صنف
 Meter unit,وحدة العدّاد
 Model,الموديل
-Model added,تمت إضافة الموديل
-Mono,أبيض وأسود
 New prices set at renewal of {0}: {1},أسعار جديدة اتحددت عند تجديد {0}: {1}
-Over-use line (extra copies),بند الاستخدام الزائد (الصفحات الزيادة)
 Over-use rate,سعر الاستخدام الزائد
 Over-use rate for {0},سعر الاستخدام الزائد لـ {0}
 "Over-use {period}: {start_reading} to {end_reading} {meter_unit}, allowance {allowance}, extra {extra}",استخدام زائد {period}: من {start_reading} إلى {end_reading} {meter_unit}، الحصة {allowance}، الزيادة {extra}
 Period from,الفترة من
 Period to,الفترة إلى
-Pick the brand and model on a machine and its print type (colour or black and white) is filled in. Add your own brand or model any time.,اختار الماركة والموديل على الماكينة ونوع الطباعة (ألوان أو أبيض وأسود) بيتملي لوحده. تقدر تضيف ماركة أو موديل بتاعك في أي وقت.
 Placeholders,المتغيّرات
-Preview the next term and set the new prices for each machine before you renew. Rent follows the indexation; allowance and over-use rates stay as they are unless you change them.,شوف المدة الجاية وحدد الأسعار الجديدة لكل ماكينة قبل ما تجدد. الإيجار بيتبع نسبة الزيادة، والحصة وسعر الصفحة الزيادة بيفضلوا زي ما هم إلا لو غيرتهم.
 Prices cannot be negative,الأسعار لا يمكن أن تكون بالسالب
-Print type,نوع الطباعة
-Print type is Mono or Colour,نوع الطباعة أبيض وأسود أو ألوان
-"Printer and copier setup: the brands and models you rent out, the spare parts and the ERPNext Item each one is issued as, and the text on invoice lines.",إعداد الطابعات والماكينات: الماركات والموديلات اللي بتأجرها، وقطع الغيار وصنف ERPNext اللي بتتصرف بيه كل واحدة، ونص بنود الفاتورة.
 Rate per unit,السعر للوحدة
-Renew with these prices,جدد بالأسعار دي
 Rent for {0},الإيجار لـ {0}
 Rent line,بند الإيجار
 Rental item,صنف التأجير
 Site,الموقع
 Standard,عادي
-Start from the built-in wording,ابدأ من الصياغة الجاهزة
 Start reading,قراءة البداية
 Unit or machine,الوحدة أو الماكينة
 Unknown line kind {0},نوع البند {0} غير معروف
-Unknown placeholders,متغيّرات غير معروفة
-Unknown placeholders: {0},متغيّرات غير معروفة: {0}
 Used in the period,المستخدم في الفترة
-"Write the text of an invoice line once, with placeholders in curly braces. A contract or a rental type can use its own text; this one is the default for all rentals and subscriptions. Leave it empty to keep the built-in text.",اكتب نص بند الفاتورة مرة واحدة بمتغيّرات بين أقواس معقوصة. العقد أو نوع التأجير ممكن يكون له نصه الخاص، وده النص الافتراضي لكل الإيجارات والاشتراكات. سيبه فاضي عشان يفضل النص الجاهز.
 {0} cannot be changed at renewal,{0} لا يمكن تغييره عند التجديد
-{0} has {1} already,{0} فيها {1} بالفعل
 Per machine,فاتورة لكل ماكينة
 Rent and over copies separate,فاتورة للإيجار وفاتورة للصفحات الزيادة
 Combined,فاتورة واحدة مجمعة
-Toner,تونر
-Ink,حبر
-Drum,درام
-Fuser,فيوزر
-Roller,رولر
-Belt,سير
-Waste container,علبة مخلفات
 Developer,ديفيلوبر
-Maintenance kit,طقم صيانة
 Both,الاتنين
 Renewal,التجديد
 Current,الحالي
-Proposed,المقترح
 Rent,الإيجار
 Invoice layout,شكل الفواتير
 Rent Item,صنف الإيجار
 Over-use Item,صنف الاستخدام الزائد
 Term (months),المدة (بالشهور)
 Indexation (%),نسبة الزيادة (%)
-For machines,للماكينات
-Models,الموديلات
-", night and holiday premium {0}",، علاوة الليل والعطلات {0}
-", overtime {0}",، عمل إضافي {0}
-", shortfall credit -{0} for {1} unfilled shifts",، خصم النقص -{0} عن {1} ورديات غير مغطاة
-"A finished month is billed once on the contract of the site: the monthly rate, the rate per square metre, or the hours worked, plus extra visits and deep cleans.",يُحاسَب الشهر المنتهي مرة واحدة على عقد الموقع: السعر الشهري أو سعر المتر المربع أو ساعات العمل، مضافًا إليها الزيارات الإضافية والتنظيف العميق.
-Add crew,إضافة طاقم
-Add site,إضافة موقع
-Area (square metres),المساحة (متر مربع)
-Bill this period,حاسب هذه الفترة
 Billing,الفوترة
-Billing basis,أساس الفوترة
-Billing per square metre needs the area of the site,الفوترة بالمتر المربع تحتاج إلى مساحة الموقع
-Checklist (one line per task),قائمة المهام (سطر لكل مهمة)
-Choose a crew,اختر طاقمًا
-Choose a day of the month from 1 to 31,اختر يومًا من الشهر من 1 إلى 31
-Choose a site,اختر موقعًا
-Choose between 1 and {0} days,اختر من 1 إلى {0} يومًا
 Cleaning,النظافة
-Cleaning visit missed: {0},زيارة نظافة فائتة: {0}
-Cleaning visits,زيارات النظافة
-"Cleaning visits for your clients. Add a crew, add each site with its area, visit pattern and rate, then plan the visits. Finish a visit with the hours and supplies used, ask the client to score it, and bill the month.",زيارات النظافة لعملائك. أضف طاقمًا، ثم أضف كل موقع بمساحته ونمط زياراته وسعره، ثم خطط الزيارات. أنهِ الزيارة بالساعات والمواد المستخدمة، واطلب من العميل تقييمها، ثم حاسب الشهر.
-"Cleaning {0}, {1} to {2}: {3}",نظافة {0}، من {1} إلى {2}: {3}
-Crew,الطاقم
-Crew added,تمت إضافة الطاقم
-Crew name,اسم الطاقم
-Crews,الطواقم
 Day of month,يوم الشهر
-Deep clean,تنظيف عميق
-Deep cleans,عمليات التنظيف العميق
-Extra visit,زيارة إضافية
-Extra visits,الزيارات الإضافية
-Finish visit,إنهاء الزيارة
-"Guarding {0}, {1} to {2}: {3} shifts {4}",حراسة {0}، من {1} إلى {2}: {3} ورديات {4}
-Hours cannot be negative,لا يمكن أن تكون الساعات سالبة
-Link the post to a contract before billing it,اربط النقطة بعقد قبل محاسبتها
-Link the site to a contract before billing it,اربط الموقع بعقد قبل محاسبته
-Low cleaning score: {0},تقييم نظافة منخفض: {0}
-Low scores,تقييمات منخفضة
-Margin before wages,الهامش قبل الأجور
-Members (separate with commas),الأعضاء (افصل بينهم بفاصلة)
-Missed visits,زيارات فائتة
-Monthly rate,السعر الشهري
-"Name the weekdays of the visits, for example Mon,Wed","حدد أيام الزيارات، مثل Mon,Wed"
-Net to bill,الصافي للمحاسبة
-Night and holiday premium,علاوة الليل والعطلات
-Night premium %,علاوة الليل %
-No visits on this day. Plan visits in the Sites tab.,لا توجد زيارات في هذا اليوم. خطط الزيارات من تبويب المواقع.
-No visits yet.,لا توجد زيارات بعد.
-Only a finished period can be billed,لا تُحاسَب إلا فترة منتهية
-Only a finished visit can be scored,لا يُقيَّم إلا زيارة منتهية
 Overtime,عمل إضافي
-Overtime premium %,علاوة العمل الإضافي %
-"Overtime {0}, week of {1}: {2} hours",عمل إضافي {0}، أسبوع {1}: {2} ساعات
-Per hour,بالساعة
-Per shift,بالوردية
-Period billed,تمت محاسبة الفترة
-Plan 14 days,خطط 14 يومًا
-Quality,الجودة
-Quality score,تقييم الجودة
-Quantity cannot be negative,لا يمكن أن تكون الكمية سالبة
-Quantity or hours,الكمية أو الساعات
-Regular,المعتاد
-Save score,حفظ التقييم
-Score saved,تم حفظ التقييم
-Set the rate of the post first,حدد سعر النقطة أولًا
-Shortfall credit,خصم النقص
-Shortfall credit %,خصم النقص %
 Site,الموقع
-Site added,تمت إضافة الموقع
-Sites,المواقع
-"Soap, scrubber",صابون، ماكينة تنظيف
-Supplies and machines,المواد والماكينات
-Supply or machine,مادة أو ماكينة
-The area cannot be negative,لا يمكن أن تكون المساحة سالبة
-The score is from 1 to 5,التقييم من 1 إلى 5
-The site cannot end before it starts,لا يمكن أن ينتهي الموقع قبل أن يبدأ
-The site is closed,الموقع مغلق
-This visit was cancelled,تم إلغاء هذه الزيارة
-Unfilled shifts: {0},ورديات غير مغطاة: {0}
-Unit cost,تكلفة الوحدة
-Unknown visit kind,نوع زيارة غير معروف
-Visit finished,تم إنهاء الزيارة
 Weekdays,أيام الأسبوع
-"Worked shifts are billed per finished month, once, on the contract of the post. Night and holiday premium and overtime are added. Every place the post promised but nobody filled is taken off as a shortfall credit.",تُحاسَب الورديات المنفذة عن كل شهر منتهٍ مرة واحدة على عقد النقطة، مع إضافة علاوة الليل والعطلات والعمل الإضافي. وكل مكان وعدت به النقطة ولم يشغله أحد يُخصم كخصم نقص.
-shifts worked,ورديات منفذة
-unfilled shifts,ورديات غير مغطاة
-visits planned,زيارات مخططة
-{0} deep cleans,{0} عمليات تنظيف عميق
-{0} extra visits,{0} زيارات إضافية
-{0} hours at {1},{0} ساعات بسعر {1}
-{0} m2 at {1},{0} م² بسعر {1}
-Absences and replacements,الغياب والبدلاء
-Absent today,الغائبون اليوم
 Active bookings,الحجوزات النشطة
-Active meters,العدادات النشطة
-Active sites,المواقع النشطة
-Arrivals in the next 7 days,الوصول خلال 7 أيام
-Average score,متوسط التقييم
 Billed,المفوتر
-Billed against shifts worked,المفوتر مقابل الورديات المنفذة
-Billed amount,المبلغ المفوتر
 Booked hours,الساعات المحجوزة
-Bookings in the next 7 days,الحجوزات خلال 7 أيام
-Cleaning companies,شركات النظافة
-Coming arrivals (next 30 days),الوصول القادم (30 يوماً)
-Coming bookings (next 30 days),الحجوزات القادمة (30 يوماً)
-Complaints,الشكاوى
-Contracts near their limit,عقود قاربت حدها
 Cost,التكلفة
-Coverage against required,التغطية مقابل المطلوب
-Covered %,نسبة التغطية %
-Covered by a replacement,تمت تغطيته ببديل
 Currency,العملة
-Damage cost by unit,تكلفة التلفيات لكل وحدة
 Damage reports,تقارير التلف
-Days absent,أيام الغياب
-Days ago,منذ أيام
-Days left,الأيام المتبقية
-Done %,المنجز %
-Equipment and tools,المعدات والأدوات
-"Halls, rooms and events",القاعات والغرف والمناسبات
-High or critical,عالية أو حرجة
 Hours overdue,ساعات التأخير
-"Housing, stays and storage",السكن والإقامة والتخزين
-Incidents by post,الحوادث لكل موقع حراسة
-Late arrivals,التأخر في الحضور
-Licences expiring (30 days),تراخيص تنتهي (30 يوماً)
-"Licences, training and medical expiring",تراخيص وتدريب وفحص طبي تنتهي
-"Low scores, last 30 days",تقييمات منخفضة، آخر 30 يوماً
-Machines and printers,الماكينات والطابعات
-Margin,الهامش
-Margin per site (before wages),الهامش لكل موقع (قبل الأجور)
-Measured in,وحدة القياس
-"Missed visits, last 30 days",زيارات فائتة، آخر 30 يوماً
-Open incidents,حوادث مفتوحة
-Oldest due date,أقدم تاريخ استحقاق
-Outstanding invoices,فواتير غير مسددة
-Over-use to bill,استهلاك زائد للفوترة
-Overtime hours,ساعات العمل الإضافي
-Overtime over the weekly limit,العمل الإضافي فوق الحد الأسبوعي
-Places filled,الأماكن المشغولة
-Places filled today,الأماكن المشغولة اليوم
-Places required,الأماكن المطلوبة
-Planned or done,مخطط أو منفذ
-Quality score by site,تقييم الجودة لكل موقع
 Readings due,قراءات مستحقة
-Receivables by customer,المستحقات لكل عميل
-Registration and insurance expiring,ترخيص وتأمين ينتهيان
-Rental type,نوع الإيجار
 Revenue,الإيراد
-Revenue by type,الإيراد حسب النوع
 Revenue this month,إيراد هذا الشهر
-Security guarding,الحراسة الأمنية
-Services and subscriptions,الخدمات والاشتراكات
-Shifts billed,الورديات المفوترة
-Shifts worked,الورديات المنفذة
 Starts,يبدأ
 State,الحالة
-Still open,لا تزال مفتوحة
-Supplies cost,تكلفة المستلزمات
-Supplies cost by site,تكلفة المستلزمات لكل موقع
-Top customers,أفضل العملاء
-Unfilled,غير مشغول
-Usage against allowance,الاستهلاك مقابل الحد المسموح
-Use per machine,الاستخدام لكل ماكينة
-Used %,المستخدم %
 Utilisation %,نسبة الاستخدام %
-Utilisation by unit,الاستخدام لكل وحدة
-Utilisation of metered machines,استخدام الماكينات المقاسة
-"Utilisation, last 30 days",الاستخدام، آخر 30 يوماً
-Vehicles and boats,المركبات والقوارب
-Visits done,الزيارات المنفذة
-Visits done against planned,الزيارات المنفذة مقابل المخططة
-Visits scored,الزيارات المقيّمة
-Visits today,زيارات اليوم
-Warranty and service contract ending,ضمان وعقد صيانة ينتهيان
-Was due,كان مستحقاً
-Week ending,الأسبوع المنتهي
 What,ماذا
-Whole business,النشاط كله
-Business reports,تقارير النشاط
-Choose a period of at most {0} days,اختر فترة لا تزيد عن {0} يوماً
-Coverage is shown for at most 92 days,تُعرض التغطية لفترة 92 يوماً كحد أقصى
-Expiring,ينتهي قريباً
-Forget saved period,حذف الفترة المحفوظة
-"Last 7 days, saved",آخر 7 أيام، محفوظة
-No reports are available for your role.,لا توجد تقارير متاحة لدورك.
-No rows for this period.,لا توجد بيانات لهذه الفترة.
-Period saved for this report.,تم حفظ الفترة لهذا التقرير.
-"Ready-made reports and figures for the kinds of business you installed. A pack appears when you install its industry and hides when you remove it. Pick a period, run a report, save the period for next time, or export it as CSV.",تقارير وأرقام جاهزة لأنواع النشاط التي ثبّتّها. تظهر الحزمة عند تثبيت نشاطها وتختفي عند إزالته. اختر فترة وشغّل التقرير واحفظ الفترة للمرة القادمة أو صدّره بصيغة CSV.
-Save this period,حفظ هذه الفترة
-Saved period removed.,تم حذف الفترة المحفوظة.
-The start date must not be after the end date,يجب ألا يكون تاريخ البداية بعد تاريخ النهاية
-This pack is not switched on for your industries,هذه الحزمة غير مفعّلة لأنشطتك
-This report is not switched on for your industries,هذا التقرير غير مفعّل لأنشطتك
-Unknown report {0},تقرير غير معروف {0}
-An incident at {0} on {1} was shared with you.,تمت مشاركة حادثة في {0} بتاريخ {1} معك.
-Archive bookings that have paid invoices too,أرشفة الحجوزات التي لها فواتير مدفوعة أيضًا
-"Archive finished bookings after (days, 0 = off)",أرشفة الحجوزات المنتهية بعد (أيام، 0 = متوقف)
-Choose the supplies warehouse of {0} for {1},اختر مخزن المستلزمات للموقع {0} للصنف {1}
-Choose which report packs show on the Business reports page. The core pack is always on.,اختر حزم التقارير التي تظهر في صفحة تقارير الأعمال. الحزمة الأساسية مفعّلة دائمًا.
-"Cleaning complaint, visit {0}",شكوى نظافة، الزيارة {0}
-"Cleaning supplies, visit {0}",مستلزمات النظافة، الزيارة {0}
-Cleaning visit {0},زيارة نظافة {0}
-Employee ID (hours go to a Timesheet),رقم الموظف (تُسجَّل الساعات في سجل الوقت)
-"Guarding {0}, shift {1}",حراسة {0}، الوردية {1}
-Incident at {0},حادثة في {0}
-Open rate rules,فتح قواعد الأسعار
-Own rate (empty = the post rate),سعره الخاص (فارغ = سعر الموقع)
-"Reports, archive and hourly rates",التقارير والأرشيف وأسعار الساعة
-Save options,حفظ الخيارات
-Score {0} of 5 at {1} on {2}. {3},التقييم {0} من 5 في {1} بتاريخ {2}. {3}
-Stock item (optional),صنف مخزني (اختياري)
-Unknown report pack: {0},حزمة تقارير غير معروفة: {0}
-"What an hour of work costs is set per contract, provider or rental type.",تُحدَّد تكلفة ساعة العمل لكل عقد أو مزوّد أو نوع تأجير.
-{0} is paid {1} a shift or hour instead of {2},{0} يُحاسَب بـ {1} للوردية أو الساعة بدلًا من {2}
-{0} shift at {1},وردية {0} في {1}
-Approve selected,اعتماد المحدد
-Ask to renew,طلب التجديد
-Contract profit,ربحية العقود
-Decide at most {0} requests at once,يمكن البتّ في {0} طلبًا كحد أقصى دفعة واحدة
-Edit at most {0} requests at once,يمكن تعديل {0} طلبًا كحد أقصى دفعة واحدة
 Everything,الكل
-Everything waiting for a manager in one place. Tick several and approve or reject them together.,كل ما ينتظر المدير في مكان واحد. حدّد عدة طلبات واعتمدها أو ارفضها معًا.
-Month by month,شهرًا بشهر
-Months (optional),عدد الأشهر (اختياري)
-Nothing is waiting for review.,لا شيء بانتظار المراجعة.
 Only a manager can decide on a renewal request,المدير وحده يبتّ في طلب التجديد
 Only a manager can edit renewal requests,المدير وحده يعدّل طلبات التجديد
 Only a running contract can be renewed,لا يُجدَّد إلا العقد السارٍ
-Photo of the meter,صورة العدّاد
-Pick at least one request,اختر طلبًا واحدًا على الأقل
-Reject selected,رفض المحدد
-Renew for the usual term,تجديد للمدة المعتادة
-Renew for {0} months,تجديد لمدة {0} أشهر
-Renew this contract,جدّد هذا العقد
-Renewal term for selected (months),مدة التجديد للمحدد (بالأشهر)
-Review queue,قائمة المراجعة
-Say why the requests are rejected,اذكر سبب رفض الطلبات
-Send the photo as a JPG or PNG picture,أرسل الصورة بصيغة JPG أو PNG
-Set term,تحديد المدة
-Thank you. We will answer your renewal request soon.,شكرًا لك. سنردّ على طلب التجديد قريبًا.
 This contract is already renewed,هذا العقد مُجدَّد بالفعل
-Unknown kind of request,نوع طلب غير معروف
-"What each contract earned, less the parts and the wages it used. Revenue is invoiced; parts are stock issued and cleaning supplies; wages are guard shifts worked.",ما حققه كل عقد بعد خصم قطع الغيار والأجور التي استهلكها. الإيراد هو المفوتر؛ والقطع هي المخزون المصروف ومستلزمات التنظيف؛ والأجور هي ورديات الحراسة المنفذة.
-{0} decided,تم البتّ في {0}
-{0} updated,تم تحديث {0}
-"{0}: reading {1} {2} ({3})",{0}: قراءة {1} {2} ({3})
-Contract change,تعديل عقد
 Renewal,تجديد
 Meter reading,قراءة عدّاد
-Refund or discount,استرداد أو خصم
-Billing and cash,الفوترة والنقدية
-Staff and services,الموظفون والخدمات
 Pricing,التسعير
-Catalog,الكتالوج
 Setup,الإعداد
 Log in to continue,سجّل الدخول للمتابعة
-Alert escalation,تصعيد التنبيهات
-Due {0},المستحق {0}
-Our staff will take the deposit and confirm your booking.,سيستلم فريقنا العربون ويؤكد حجزك.
-"A report schedule can only run as yourself","لا يمكن تشغيل جدولة التقرير إلا باسمك"
-"Add a title","أضف عنوانًا"
-"Frequency must be Daily, Weekly or Monthly","يجب أن يكون التكرار يوميًا أو أسبوعيًا أو شهريًا"
-"Not a rental report schedule","ليست جدولة تقرير إيجار"
-"Not a rental webhook","ليس ويب هوك إيجار"
-"Send rental events to Zapier, n8n or your own system. Each delivery is signed: check the X-Frappe-Webhook-Signature header (base64 HMAC-SHA256 of the body) with your secret.","أرسل أحداث الإيجار إلى Zapier أو n8n أو نظامك. كل تسليم موقّع: تحقق من ترويسة X-Frappe-Webhook-Signature (‏HMAC-SHA256 بصيغة base64 لجسم الطلب) باستخدام سرّك."
-"Unknown report format","صيغة تقرير غير معروفة"
-"Allocated","المخصص"
-"Choose a report","اختر تقريراً"
-"Mode of payment","طريقة الدفع"
-"Receipt","إيصال"
-"Received from","مستلم من"
+Not a rental webhook,ليس ويب هوك إيجار
+Allocated,المخصص
+Mode of payment,طريقة الدفع
+Receipt,إيصال
+Received from,مستلم من

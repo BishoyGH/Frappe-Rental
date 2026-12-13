@@ -13,8 +13,6 @@ export default defineConfig({
       sidebar: [
         { label: 'Start here', items: [{ slug: 'index' }] },
         { label: 'Manual', autogenerate: { directory: 'manual' } },
-        { label: 'Video scripts', autogenerate: { directory: 'videos' } },
-        { label: 'Screens', autogenerate: { directory: 'screens' } },
       ],
     }),
   ],

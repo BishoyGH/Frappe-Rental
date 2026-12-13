@@ -10,7 +10,7 @@ or cancelled and whose Sales Orders are completed, closed or cancelled is archiv
 they are (they are accounting records) and their names are kept in the archive row under ``kept``.
 
 A booking is archived only when nothing else depends on it: any record that links to it and is not in
-``WITH_BOOKING`` (an invoice, sales order, project, contract visit, cash entry, loyalty entry, referral, quote,
+``WITH_BOOKING`` (an invoice, sales order, project, contract visit, cash entry,
 a later amendment...) keeps it live. Links are found from the DocType metadata, so a DocType added later blocks
 archiving by default. Event log rows and attachments are not links and stay as they are.
 
@@ -34,16 +34,11 @@ WITH_BOOKING = (
 	"Rental Booking Message",
 	"Rental Damage Report",
 	"Rental Handover",
-	"Rental Meter Reading",
 	"Rental Deposit",
 	"Rental Billable Event",
 	"Rental Stay Change",
-	"Rental Visit Part",
 	"Rental Payment Plan",
 	"Rental Check In",
-	"Rental Review",
-	"Rental Time Request",
-	"Rental Housekeeping Task",
 	"Rental Waitlist Entry",
 )
 ROLES = {"Rental Admin", "System Manager"}

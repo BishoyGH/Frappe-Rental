@@ -70,9 +70,6 @@ def export(customer: str) -> dict:
 			filters={"customer": customer},
 			fields=["amount", "kind", "note", "creation"],
 		),
-		"reviews": frappe.get_all(
-			"Rental Review", filters={"customer": customer}, fields=["rating", "title", "comment", "creation"]
-		),
 	}
 
 
@@ -88,7 +85,7 @@ def erase(customer: str) -> dict:
 		frappe.throw(
 			_("Cannot erase {0}: open bookings {1}").format(customer, ", ".join(open_bookings)),
 		)
-	done = {"contacts": 0, "check_ins": 0, "reviews": 0}
+	done = {"contacts": 0, "check_ins": 0}
 	for c in _contacts(customer):
 		frappe.delete_doc(
 			"Contact", c, ignore_permissions=True, force=True
@@ -98,9 +95,6 @@ def erase(customer: str) -> dict:
 		retention.purge_check_in(name)
 		frappe.db.set_value("Rental Check In", name, {"signed_by": None, "signer_ip": None})
 		done["check_ins"] += 1
-	for name in frappe.get_all("Rental Review", filters={"customer": customer}, pluck="name"):
-		frappe.db.set_value("Rental Review", name, {"title": None, "comment": None})
-		done["reviews"] += 1
 	for name in frappe.get_all("Rental Booking", filters={"customer": customer}, pluck="name"):
 		frappe.db.set_value("Rental Booking", name, "preferences", None, update_modified=False)
 	frappe.db.set_value(
