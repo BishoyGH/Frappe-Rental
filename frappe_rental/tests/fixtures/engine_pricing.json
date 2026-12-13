@@ -1,0 +1,338 @@
+[
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 20,
+     "time_unit": "Hour"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 1: Hour @ 20, priority 0",
+   "base_amount": 40.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 40.0,
+   "net_total": 40.0,
+   "qty": 1.0,
+   "rate": 20.0,
+   "tax_amount": 0.0,
+   "time_unit": "Hour",
+   "units": 2.0
+  },
+  "name": "hour started",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-02 10:20"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 20,
+     "time_unit": "Hour"
+    }
+   ],
+   "rounding_mode": "Pro-rata"
+  },
+  "expected": {
+   "applied_rule": "row 1: Hour @ 20, priority 0",
+   "base_amount": 30.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 30.0,
+   "net_total": 30.0,
+   "qty": 1.0,
+   "rate": 20.0,
+   "tax_amount": 0.0,
+   "time_unit": "Hour",
+   "units": 1.5
+  },
+  "name": "hour prorata",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-02 10:30"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 100,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 30,
+     "time_unit": "Day"
+    }
+   ],
+   "rounding_mode": "Minimum charge"
+  },
+  "expected": {
+   "applied_rule": "row 1: Day @ 30, priority 0",
+   "base_amount": 100.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 100.0,
+   "net_total": 100.0,
+   "qty": 1.0,
+   "rate": 30.0,
+   "tax_amount": 0.0,
+   "time_unit": "Day",
+   "units": 1.0417
+  },
+  "name": "day min charge",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-03 10:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 250,
+     "time_unit": "Week"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 1: Week @ 250, priority 0",
+   "base_amount": 1500.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 217.5,
+   "grand_total": 1462.05,
+   "net_total": 1282.5,
+   "qty": 2.0,
+   "rate": 250.0,
+   "tax_amount": 179.55,
+   "time_unit": "Week",
+   "units": 3.0
+  },
+  "name": "week discounts and tax",
+  "request": {
+   "coupon_discount_pct": 5,
+   "from_datetime": "2026-03-02 09:00",
+   "group_discount_pct": 10,
+   "qty": 2,
+   "tax_rate": 14,
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-20 09:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 900,
+     "time_unit": "Month"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 1: Month @ 900, priority 0",
+   "base_amount": 1800.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 1800.0,
+   "net_total": 1800.0,
+   "qty": 1.0,
+   "rate": 900.0,
+   "tax_amount": 0.0,
+   "time_unit": "Month",
+   "units": 2.0
+  },
+  "name": "month crossing february",
+  "request": {
+   "from_datetime": "2026-01-31 09:00",
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-01 09:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 100,
+     "time_unit": "Day"
+    },
+    {
+     "idx": 2,
+     "min_units": 7,
+     "rate": 80,
+     "time_unit": "Day"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 2: Day @ 80, units 7.0-open, priority 0",
+   "base_amount": 800.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 800.0,
+   "net_total": 800.0,
+   "qty": 1.0,
+   "rate": 80.0,
+   "tax_amount": 0.0,
+   "time_unit": "Day",
+   "units": 10.0
+  },
+  "name": "tiered stay",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-12 09:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 100,
+     "time_unit": "Day"
+    },
+    {
+     "idx": 2,
+     "priority": 1,
+     "rate": 150,
+     "season": "Summer",
+     "time_unit": "Day"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 2: Day @ 150, season=Summer, priority 1",
+   "base_amount": 450.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 450.0,
+   "net_total": 450.0,
+   "qty": 1.0,
+   "rate": 150.0,
+   "tax_amount": 0.0,
+   "time_unit": "Day",
+   "units": 3.0
+  },
+  "name": "season row",
+  "request": {
+   "from_datetime": "2026-07-02 09:00",
+   "seasons": {
+    "Summer": [
+     "2026-06-01",
+     "2026-08-31"
+    ]
+   },
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-07-05 09:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 100,
+     "time_unit": "Day"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 1: Day @ 60.0, priority 0",
+   "base_amount": 120.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 120.0,
+   "net_total": 120.0,
+   "qty": 1.0,
+   "rate": 60.0,
+   "tax_amount": 0.0,
+   "time_unit": "Day",
+   "units": 2.0
+  },
+  "name": "contract override",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "rate_overrides": [
+    {
+     "rate": 60,
+     "time_unit": "Day"
+    }
+   ],
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-04 09:00"
+  }
+ },
+ {
+  "card": {
+   "currency": "USD",
+   "minimum_charge": 0,
+   "rates": [
+    {
+     "idx": 1,
+     "rate": 100,
+     "time_unit": "Day"
+    }
+   ],
+   "rounding_mode": "Per started unit"
+  },
+  "expected": {
+   "applied_rule": "row 1: Day @ 100, priority 0, demand +20%",
+   "base_amount": 120.0,
+   "charges": [],
+   "currency": "USD",
+   "discount_amount": 0.0,
+   "grand_total": 120.0,
+   "net_total": 120.0,
+   "qty": 1.0,
+   "rate": 100.0,
+   "tax_amount": 0.0,
+   "time_unit": "Day",
+   "units": 1.0
+  },
+  "name": "demand markup",
+  "request": {
+   "from_datetime": "2026-03-02 09:00",
+   "markup_pct": 20,
+   "timezone": "Africa/Cairo",
+   "to_datetime": "2026-03-03 09:00"
+  }
+ }
+]

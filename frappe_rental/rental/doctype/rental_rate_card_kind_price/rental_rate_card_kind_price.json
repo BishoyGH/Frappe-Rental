@@ -1,0 +1,22 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["kind", "rate", "overage_rate"],
+ "fields": [
+  {"fieldname": "kind", "fieldtype": "Data", "in_list_view": 1, "label": "Machine Kind", "reqd": 1,
+   "description": "For example Black and white, Colour"},
+  {"fieldname": "rate", "fieldtype": "Currency", "in_list_view": 1, "label": "Default Price", "reqd": 1},
+  {"fieldname": "overage_rate", "fieldtype": "Currency", "in_list_view": 1, "label": "Price per Extra Unit"}
+ ],
+ "istable": 1,
+ "modified": "2026-12-14 00:00:00.000000",
+ "module": "Rental",
+ "name": "Rental Rate Card Kind Price",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

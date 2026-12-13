@@ -3,6 +3,7 @@ from frappe.tests.utils import FrappeTestCase
 from frappe.utils import random_string
 
 from frappe_rental.compat.erpnext import ensure_setup_complete
+from frappe_rental.services.core import rate_card
 from frappe_rental.services.core.rate_card import find_overlap
 from frappe_rental.services.setup.setup import create_defaults
 
@@ -173,3 +174,47 @@ class TestRateCardDoctypes(FrappeTestCase):
 		self.assertTrue(frappe.get_meta("Rental Type").has_field("deposit_rule"))
 		self.assertTrue(frappe.get_meta("Rental Type").has_field("cancellation_policy"))
 		self.assertTrue(frappe.get_meta("Rental Item").has_field("rate_card"))
+
+
+class TestKindPricesAndOverage(TestRateCardDoctypes):
+	"""R031: default price per machine kind, and overage priced as tiers."""
+
+	def test_kind_prices_saved_and_looked_up(self):
+		doc = self.card(
+			[{"time_unit": "Month", "rate": 100}],
+			kind_prices=[
+				{"kind": "Colour", "rate": 0.5, "overage_rate": 0.7},
+				{"kind": "Black and white", "rate": 0.1},
+			],
+		).insert()
+		card = doc.as_dict()
+		self.assertEqual(rate_card.default_price(card, " colour "), 0.5)
+		self.assertIsNone(rate_card.default_price(card, "Plotter"))
+
+	def test_duplicate_kind_and_tier_rejected(self):
+		with self.assertRaises(frappe.ValidationError):
+			self.card(
+				[{"time_unit": "Day", "rate": 1}],
+				kind_prices=[{"kind": "Colour", "rate": 1}, {"kind": "colour", "rate": 2}],
+			).insert()
+		with self.assertRaises(frappe.ValidationError):
+			self.card(
+				[{"time_unit": "Day", "rate": 1}],
+				overage_tiers=[{"from_qty": 0, "rate": 1}, {"from_qty": 0, "rate": 2}],
+			).insert()
+
+	def test_overage_charge_is_graduated(self):
+		tiers = [{"from_qty": 1000, "rate": 0.03}, {"from_qty": 0, "rate": 0.05}]
+		self.assertEqual(rate_card.overage_charge(tiers, 0), 0)
+		self.assertEqual(rate_card.overage_charge(tiers, 400), 20)
+		self.assertEqual(rate_card.overage_charge(tiers, 1500), 65)
+		self.assertEqual(rate_card.overage_charge([{"from_qty": 100, "rate": 1}], 50), 0)
+		self.assertEqual(rate_card.overage_charge([], 50), 0)
+
+	def test_overage_never_decreases(self):
+		tiers = [{"from_qty": 0, "rate": 0.05}, {"from_qty": 500, "rate": 0.01}]
+		last = 0
+		for qty in range(0, 2000, 37):
+			now = rate_card.overage_charge(tiers, qty)
+			self.assertGreaterEqual(now, last)
+			last = now

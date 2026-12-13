@@ -17,7 +17,7 @@ Frappe Rental lets you **rent out anything that has a time range**: a camera for
 | **Item type** | The rules for a kind of rental: billing unit, buffers, deposit, cancellation. | Camera: billed per day, deposit required |
 | **Item** | What the customer sees and books. | Canon R6 camera kit |
 | **Unit** | One real thing you own, or one provider. | CAM-01, CAM-02, CAM-03 |
-| **Rate card** | The price list: rates per hour, day, week, month, with seasons and discounts. | EGP 600 per day |
+| **Rate card** | The price list: rates per hour, day, week, month, with seasons and discounts. It can also hold a default price per machine kind (for example colour and black and white) and overage tiers. The price is copied onto the order line, so you can change it per customer. | EGP 600 per day |
 
 One **item** has many **units**. A customer books the item; the app picks a free unit. Nobody types a price: the rate card works it out.
 

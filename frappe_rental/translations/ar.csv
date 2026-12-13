@@ -396,3 +396,7 @@ Word for Unit,كلمة للوحدة
 Word for Customer,كلمة للعميل
 More Accounts and Limits,حسابات وحدود إضافية
 Rental Type,نوع التأجير
+Machine kind {0} is listed twice,النوع {0} مذكور مرتين
+Overage tier {0}: quantity and price cannot be negative,شريحة الزيادة {0}: الكمية والسعر لا يمكن أن يكونا سالبين
+Row {0}: prices cannot be negative,الصف {0}: الأسعار لا يمكن أن تكون سالبة
+Two overage tiers start at {0},شريحتان للزيادة تبدآن عند {0}
