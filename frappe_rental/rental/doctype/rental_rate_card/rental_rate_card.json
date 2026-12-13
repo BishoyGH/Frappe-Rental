@@ -13,7 +13,11 @@
   "rates_section",
   "rates",
   "charges_section",
-  "charges"
+  "charges",
+  "kind_prices_section",
+  "kind_prices",
+  "overage_section",
+  "overage_tiers"
  ],
  "fields": [
   {
@@ -75,6 +79,29 @@
    "fieldtype": "Table",
    "label": "Charges",
    "options": "Rental Rate Card Charge"
+  },
+  {
+   "fieldname": "kind_prices_section",
+   "fieldtype": "Section Break",
+   "label": "Default price per machine kind"
+  },
+  {
+   "fieldname": "kind_prices",
+   "fieldtype": "Table",
+   "label": "Prices by Kind",
+   "options": "Rental Rate Card Kind Price"
+  },
+  {
+   "fieldname": "overage_section",
+   "fieldtype": "Section Break",
+   "label": "Overage"
+  },
+  {
+   "fieldname": "overage_tiers",
+   "fieldtype": "Table",
+   "label": "Overage Tiers",
+   "options": "Rental Overage Tier",
+   "description": "Each tier's price applies to units above its From Qty, until the next tier starts"
   }
  ],
  "links": [],
