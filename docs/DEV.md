@@ -143,3 +143,7 @@ Run `scripts/cloud-bench.sh setup 16` once (and `15`), then `scripts/cloud-bench
 
 ## Layout of `services/`
 `frappe_rental/services/<group>/<module>.py`, one group per app module (`core`, `contracts`, `billing`, `operations`, `guarding`, `cleaning`, `machines`, `setup`). Put a new service in the group of the module it belongs to. Helpers shared by several services go in `services/_common.py`. Preset and report-pack group data is in `frappe_rental/rental/presets/data/`.
+
+## Docs website
+
+`website/` is an Astro Starlight site published to GitHub Pages by `.github/workflows/website.yml`. `npm run sync` regenerates its pages from `docs/`, `screens/` and `website/content/course`. Run `cd website && npm ci && npm run dev`. Changes under `website/` do not trigger app CI.

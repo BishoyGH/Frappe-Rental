@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+public/figures
+public/screens
+public/walkthrough-img
+src/content/docs/course
+src/content/docs/guides
+src/content/docs/videos
+src/content/docs/reference
