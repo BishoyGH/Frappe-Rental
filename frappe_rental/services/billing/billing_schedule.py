@@ -1,4 +1,4 @@
-"""Billing schedule generator (T22, website/src/content/docs/reference/invoicing.md D6). Pure: no database or frappe imports.
+"""Billing schedule generator (T22, the retired invoicing note D6). Pure: no database or frappe imports.
 
 `generate(plan, start, end, total, ...)` turns a Rental Billing Plan (as a dict) into schedule rows
 `{period_from, period_to, invoice_date, amount}`. Dates are `datetime.date`, `period_to` inclusive.

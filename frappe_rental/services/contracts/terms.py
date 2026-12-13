@@ -1,4 +1,4 @@
-"""Clause library and terms templates (T39, website/src/content/docs/reference/contracts.md D7).
+"""Clause library and terms templates (T39, the retired contracts note D7).
 
 A Rental Terms Template is an introduction plus an ordered list of Rental Clauses. Rendering runs
 Frappe's sandboxed Jinja over each part with merge fields (customer, contract, booking, units,

@@ -1,6 +1,6 @@
 # OWASP ZAP scan of a throw-away site (F180): a baseline scan of the public pages and an API scan of docs/openapi.json.
 # Heavy (full bench build), so weekly and on demand, never on pull requests. Fails only on FAIL rules; warnings are in
-# the artifact. Accepted rules: ci/zap-rules.tsv. Checklist for the manual part: website/src/content/docs/reference/security.md (Penetration-test checklist).
+# the artifact. Accepted rules: ci/zap-rules.tsv. Checklist for the manual part: the retired security note (Penetration-test checklist).
 name: ZAP scan
 on:
   schedule:

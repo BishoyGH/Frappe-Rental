@@ -24,5 +24,5 @@ Frappe Rental is a rental engine for ERPNext. It rents resources and services, t
 | Manage users, settings and accounting | [Settings, roles and administration](/Frappe-Rental/manual/10-admin/) |
 | Connect another system | [API and website widget](/Frappe-Rental/manual/11-api/) |
 | Find a screen | [Screen reference](/Frappe-Rental/manual/12-screen-reference/) |
+| Handle the unusual: late returns, damage, overbooking, changes after invoicing | [Edge cases](/Frappe-Rental/manual/13-edge-cases/) |
 
-The manual is also available in Arabic: use the language menu at the top.

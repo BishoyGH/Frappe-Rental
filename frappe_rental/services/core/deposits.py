@@ -10,7 +10,7 @@ Every money movement is a Journal Entry tagged with `rental_deposit` and listed 
 
 Journal Entries are used instead of Payment Entry so the liability account needs no party type
 (Payment Entry wants a receivable or payable account for a Customer, and its advance-account options
-differ between ERPNext v15 and v16; see D-deposit-journal in website/src/content/docs/reference/decisions.md). Every call checks
+differ between ERPNext v15 and v16; see D-deposit-journal in the retired decisions note). Every call checks
 the held balance under a row lock, so two settlements cannot spend the same money.
 """
 

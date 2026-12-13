@@ -1,4 +1,4 @@
-// The manual (src/content/docs/manual and ar/manual) is written here and is the only copy.
+// The manual (src/content/docs/manual, English) is written here and is the only copy.
 // This script adds the generated screen gallery and checks the manual
 // against the staff app: every sidebar entry of frontend/src/nav.js must appear in the English screen reference.
 import fs from 'node:fs'
