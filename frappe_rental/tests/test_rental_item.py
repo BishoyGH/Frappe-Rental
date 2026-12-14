@@ -105,7 +105,7 @@ class TestRentalItem(FrappeTestCase):
 		if frappe.db.exists("Rental Type", "T07 Boat"):
 			frappe.delete_doc("Rental Type", "T07 Boat", force=True)
 		frappe.db.commit()
-		frappe.clear_cache(doctype="Rental Item")
+		frappe.clear_cache(doctype="Item")
 
 	def test_type_custom_field_shows_in_form(self):
 		self._drop_boat_type()  # a leftover from an interrupted run must not break this one

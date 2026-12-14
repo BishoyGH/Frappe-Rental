@@ -152,7 +152,6 @@ class TestHandover(HandoverCase):
 			}
 		).insert()
 		receipt.submit()
-		frappe.db.set_value("Rental Item", item, "item_code", stock_item)
 		frappe.db.set_value("Rental Unit", units[0], "warehouse", shelf)
 		frappe.db.set_single_value("Rental Settings", "rented_out_warehouse", out_wh)
 		location = frappe.get_doc(
