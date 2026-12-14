@@ -23,8 +23,8 @@ const stamp = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10)
     if (title) await page.getByText(title).first().waitFor()
     await page.waitForTimeout(400)
   }
-  for (const [p, name] of [['/', 'today'], ['/calendar', 'calendar'], ['/availability', 'availability'], ['/orders', 'orders'],
-    ['/handover', 'handover'], ['/visits', 'visits'], ['/inbox', 'inbox'], ['/catalogue', 'catalogue'], ['/reports', 'reports'], ['/settings', 'settings']]) {
+  for (const [p, name] of [['/', 'today'], ['/calendar', 'calendar'], ['/availability', 'availability'],
+    ['/handover', 'handover'], ['/inbox', 'inbox'],  ['/settings', 'settings']]) {
     await go(p)
     await shot(name)
   }

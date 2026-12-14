@@ -11,12 +11,8 @@ const SCREENS = [
   ['/calendar', 'calendar'],
   ['/availability', 'availability'],
   ['/book', 'book'],
-  ['/orders', 'orders'],
   ['/handover', 'handover'],
   ['/inbox', 'inbox'],
-  ['/visits', 'visits'],
-  ['/catalogue', 'catalogue'],
-  ['/reports', 'reports'],
   ['/settings', 'settings'],
 ]
 

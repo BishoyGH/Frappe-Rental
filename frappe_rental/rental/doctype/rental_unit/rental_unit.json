@@ -70,7 +70,8 @@
    "label": "Rental Type",
    "options": "Rental Type",
    "fetch_from": "rental_item.rental_type",
-   "read_only": 1
+   "read_only": 1,
+   "in_standard_filter": 1
   },
   {
    "fieldname": "identification_mode",
@@ -103,7 +104,8 @@
    "fieldtype": "Link",
    "label": "Location",
    "options": "Location",
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "in_list_view": 1
   },
   {
    "fieldname": "parent_rental_unit",

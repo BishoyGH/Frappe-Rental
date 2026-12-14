@@ -14,9 +14,9 @@ export const sections = [
     title: 'Orders',
     open: true,
     items: [
-      { label: 'Orders', route: 'Orders', icon: 'file-text' },
+      { label: 'Orders', href: '/app/rental-order', icon: 'file-text' },
       { label: 'Handover', route: 'Handover', icon: 'package' },
-      { label: 'Visits', route: 'Visits', icon: 'clock' },
+      { label: 'Visits', href: '/app/task?rental_order=%5B%22is%22%2C%22set%22%5D', icon: 'clock' },
       { label: 'Inbox', route: 'Inbox', icon: 'layers' },
     ],
   },
@@ -24,8 +24,9 @@ export const sections = [
     title: 'Manage',
     open: true,
     items: [
-      { label: 'Catalogue', route: 'Catalogue', icon: 'box' },
-      { label: 'Reports', route: 'Reports', icon: 'badge-dollar-sign' },
+      { label: 'Items', href: '/app/rental-item', icon: 'box' },
+      { label: 'Units', href: '/app/rental-unit', icon: 'tag' },
+      { label: 'Reports', href: '/app/rental', icon: 'badge-dollar-sign' },
       { label: 'Settings', route: 'Settings', icon: 'settings' },
     ],
   },

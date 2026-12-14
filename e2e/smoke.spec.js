@@ -56,7 +56,7 @@ test.describe('staff screens', () => {
     await page.goto('/rental')
     await expect(page.getByTestId('sidebar')).toBeVisible()
     await expect(page.getByTestId('page-title')).toHaveText('Today')
-    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(11) // the 11 screens; Desk is in the user menu
+    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(12) // 8 screens plus the native lists; Desk is in the user menu
     await shot(page, 'today')
   })
 
@@ -82,9 +82,8 @@ test.describe('staff screens', () => {
   })
 
   test('orders list, handover out and back', async ({ page }) => {
-    await open(page, '/orders', 'Orders')
-    await page.getByTestId('orders-search').fill(seed.order)
-    await expect(page.getByTestId('order-table')).toContainText(seed.order)
+    await page.goto(`/app/rental-order?name=${seed.order}`) // the native list view
+    await expect(page.getByText(seed.order).first()).toBeVisible({ timeout: 20000 })
     await shot(page, 'orders')
     await page.goto(`/rental/handover?order=${seed.order}`)
     await expect(page.getByText(seed.unit.name).first()).toBeVisible()
@@ -99,9 +98,6 @@ test.describe('staff screens', () => {
     ['/calendar', 'Calendar', 'calendar'],
     ['/availability', 'Availability', 'availability'],
     ['/inbox', 'Inbox', 'inbox'],
-    ['/visits', 'Visits', 'visits'],
-    ['/catalogue', 'Catalogue', 'catalogue'],
-    ['/reports', 'Reports', 'reports'],
     ['/settings', 'Settings', 'settings'],
   ]) {
     test(`screen ${title} loads without errors`, async ({ page }) => {
