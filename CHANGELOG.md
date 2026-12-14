@@ -6,6 +6,8 @@ Versions follow semantic versioning. Schema changes ship as DocType JSON, so `be
 
 - Native-first rewrite, step R1: removed the Growth pack (gift cards, loyalty, referrals, reviews, wishlist, promo codes, quotes), the niche wizard, Industries, Template gallery and all industry presets, the Cleaning, Guarding, Machines and Meters and Housekeeping modules, maintenance plans and inspections, the nine report pages and the report builder, the whole `frappe_rental.api` surface, the customer portal and public site, e-signature by link, magic links, API keys, the staff app screens and their e2e specs, screenshots and manual chapters. The engine (availability, rate card, pricing, proration, cancellation) and the compat layer stay for the next steps. The state before is tagged `legacy-v0`.
 
+- Native-first rewrite, step R6: the staff app is rebuilt as 11 screens (Today, Calendar, Availability, New booking in three steps, Orders, Handover, Visits, Inbox, Catalogue, Reports, Settings) plus the order page, on a new small `frappe_rental.api`. The Rental workspace gains Active Orders and Charges To Approve cards and links to the six Script Reports. No customer portal or public site.
+
 ## 1.0.0
 
 First stable release. Runs unchanged on Frappe and ERPNext v15 and v16.
