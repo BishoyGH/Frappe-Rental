@@ -439,7 +439,7 @@ Use the buttons on the order to change its status,استخدم أزرار الأ
 {0} orders can only end on: {1},أوامر {0} لا تنتهي إلا في: {1}
 {0} orders can only start on: {1},أوامر {0} لا تبدأ إلا في: {1}
 {0} orders must be held before they are confirmed,يجب حجز أوامر {0} قبل تأكيدها
-{0} orders need signed terms before they are confirmed,تحتاج أوامر {0} إلى شروط موقعة قبل التأكيد
+{0} orders need signed terms before they are confirmed. Record the signature first.,تحتاج أوامر {0} إلى شروط موقعة قبل التأكيد. سجّل التوقيع أولاً.
 {0} orders starting {1} allow at most {2} days,أوامر {0} التي تبدأ في {1} تسمح بحد أقصى {2} يوماً
 {0} orders starting {1} need at least {2} days,أوامر {0} التي تبدأ في {1} تحتاج إلى {2} يوماً على الأقل
 {0} was already renewed as {1},تم تجديد {0} سابقاً باسم {1}
@@ -1163,3 +1163,4 @@ Low-bandwidth mode,وضع النطاق المنخفض
 None,لا شيء
 Switch to Desk,التبديل إلى سطح المكتب
 User menu,قائمة المستخدم
+This order needs the customer's signature. Record it now and confirm?,يحتاج هذا الأمر إلى توقيع العميل. هل تسجّله الآن وتؤكد؟

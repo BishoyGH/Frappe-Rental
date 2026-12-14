@@ -192,6 +192,9 @@ def orders(status: str | None = None, q: str | None = None, limit: int = 100) ->
 def order(name: str) -> dict:
 	doc = _order(name, "read")
 	data = doc.as_dict()
+	data["requires_contract"] = (
+		frappe.get_cached_value("Rental Type", doc.rental_type, "requires_contract") or 0
+	)
 	data["lines"] = [
 		{
 			k: row.get(k)
