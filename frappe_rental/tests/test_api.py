@@ -105,6 +105,6 @@ class TestApi(OrderCase):
 			frappe.set_user("Administrator")
 
 	def test_search_link(self):
-		self.assertTrue(api.search_link("Rental Item", self.item[:4]))
+		self.assertTrue(api.search_link("Item", self.item[:4]))
 		with self.assertRaises(frappe.PermissionError):
 			api.search_link("User", "a")

@@ -427,8 +427,8 @@ Rental deposit {0}: {1} for order {2},وديعة الإيجار {0}: {1} للأ�
 Rental renewal failed for {0},فشل تجديد الإيجار للأمر {0}
 Return overdue: order {0},تأخر الإرجاع: الأمر {0}
 Row {0}: an assigned line needs a unit,الصف {0}: البند المعيّن يحتاج إلى وحدة
-Row {0}: choose a Rental Item,الصف {0}: اختر صنف إيجار
-"Row {0}: choose a Rental Item with an Item, or set the Rent Item on {1}",الصف {0}: اختر صنف إيجار له صنف، أو حدد صنف الإيجار في {1}
+Row {0}: choose a rental Item,الصف {0}: اختر صنف إيجار
+"Row {0}: choose an Item, or set the Rent Item on {1}",الصف {0}: اختر صنفاً، أو حدد صنف الإيجار في {1}
 Row {0}: dates must fall inside the order period,الصف {0}: يجب أن تقع التواريخ ضمن مدة الأمر
 "Row {0}: say what is asked for: an item, a kind or a model",الصف {0}: حدد المطلوب: صنف أو نوع أو طراز
 "Row {0}: set a rate, or choose a Rental Item with a rate card",الصف {0}: حدد سعراً أو اختر صنف إيجار له بطاقة أسعار

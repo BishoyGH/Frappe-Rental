@@ -26,7 +26,7 @@ def validate_definition(doc) -> None:
 	if not rows or len(rows) > MAX_LINES:
 		frappe.throw(_("A template needs between 1 and {0} lines").format(MAX_LINES))
 	for row in rows:
-		if not isinstance(row, dict) or not frappe.db.exists("Rental Item", row.get("rental_item")):
+		if not isinstance(row, dict) or not frappe.db.exists("Item", row.get("rental_item")):
 			frappe.throw(_("Every template line needs a valid Rental Item"))
 		if flt(row.get("qty", 1)) <= 0:
 			frappe.throw(_("Quantity must be above zero"))

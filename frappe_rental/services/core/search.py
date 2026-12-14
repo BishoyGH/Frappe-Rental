@@ -19,7 +19,7 @@ from frappe.utils import flt, get_datetime
 from frappe_rental.services.core import availability, pricing, search_cache
 from frappe_rental.services.orders import quoting
 
-ITEM_FILTER_FIELDS = ("rental_type", "location", "is_published", "capacity_people")
+ITEM_FILTER_FIELDS = ("rental_type", "rental_location", "capacity_people")
 
 
 def search(
@@ -126,7 +126,7 @@ def calendar(year: int, month: int, rental_unit: str | None = None, rental_item:
 
 
 def _candidate_units(rental_type, rental_item, location, filters, unit=None) -> list:
-	unit_t, item_t = frappe.qb.DocType("Rental Unit"), frappe.qb.DocType("Rental Item")
+	unit_t, item_t = frappe.qb.DocType("Rental Unit"), frappe.qb.DocType("Item")
 	query = (
 		frappe.qb.from_(unit_t)
 		.join(item_t)
@@ -153,7 +153,7 @@ def _candidate_units(rental_type, rental_item, location, filters, unit=None) -> 
 		query = query.where(item_t.rental_type == rental_type)
 	if location:
 		query = query.where(
-			(unit_t.location == location) | (unit_t.location.isnull() & (item_t.location == location))
+			(unit_t.location == location) | (unit_t.location.isnull() & (item_t.rental_location == location))
 		)
 	for field, value in (filters or {}).items():
 		if field not in ITEM_FILTER_FIELDS:
@@ -214,7 +214,7 @@ def _prices(items, start, end, qty, location) -> dict:
 	precision = quoting.precision()
 	out = {}
 	for item in items:
-		card_name = frappe.db.get_value("Rental Item", item, "rate_card")
+		card_name = frappe.db.get_value("Item", item, "rate_card")
 		if not card_name:
 			continue
 		try:

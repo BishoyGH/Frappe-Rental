@@ -23,6 +23,13 @@ GRANTS: dict[str, dict[str, str]] = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Item": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+		"Rental Provider": "r",
+	},
 	"Location": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",

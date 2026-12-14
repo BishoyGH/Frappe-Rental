@@ -25,7 +25,11 @@ def make_type(mode):
 def make_item(mode):
 	return (
 		frappe.get_doc(
-			{"doctype": "Rental Item", "item_name": f"T08 {mode} item", "rental_type": make_type(mode)}
+			{
+				"doctype": "Item",
+				"item_name": f"T08 {mode} item {frappe.generate_hash(length=5)}",
+				"rental_type": make_type(mode),
+			}
 		)
 		.insert()
 		.name

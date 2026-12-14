@@ -143,7 +143,7 @@ def _validate_line(doc, line, rtype) -> None:
 	if line.rental_unit and not line.rental_item:
 		line.rental_item = frappe.db.get_value("Rental Unit", line.rental_unit, "rental_item")
 	if line.rental_item:
-		item_type = frappe.db.get_value("Rental Item", line.rental_item, "rental_type")
+		item_type = frappe.db.get_value("Item", line.rental_item, "rental_type")
 		if item_type != doc.rental_type:
 			frappe.throw(
 				_("Row {0}: {1} is a {2}, not a {3}").format(
@@ -176,4 +176,4 @@ def _validate_request(line) -> None:
 		if not (line.rental_item or line.kind or line.model):
 			frappe.throw(_("Row {0}: say what is asked for: an item, a kind or a model").format(line.idx))
 	elif not line.rental_item:
-		frappe.throw(_("Row {0}: choose a Rental Item").format(line.idx))
+		frappe.throw(_("Row {0}: choose a rental Item").format(line.idx))

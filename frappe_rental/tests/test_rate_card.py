@@ -173,7 +173,7 @@ class TestRateCardDoctypes(FrappeTestCase):
 	def test_links_on_type_and_item(self):
 		self.assertTrue(frappe.get_meta("Rental Type").has_field("deposit_rule"))
 		self.assertTrue(frappe.get_meta("Rental Type").has_field("cancellation_policy"))
-		self.assertTrue(frappe.get_meta("Rental Item").has_field("rate_card"))
+		self.assertTrue(frappe.get_meta("Item").has_field("rate_card"))
 
 
 class TestKindPricesAndOverage(TestRateCardDoctypes):

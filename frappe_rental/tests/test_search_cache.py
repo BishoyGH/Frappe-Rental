@@ -35,7 +35,7 @@ class TestSearchCache(FrappeTestCase):
 		make("Rental Type", "type_name", "T181 Type", mode="Resource", time_unit="Hour")
 		cls.item = frappe.get_doc(
 			{
-				"doctype": "Rental Item",
+				"doctype": "Item",
 				"item_name": f"T181 {random_string(6)}",
 				"rental_type": "T181 Type",
 				"rate_card": "T181 Card",

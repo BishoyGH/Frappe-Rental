@@ -21,24 +21,20 @@ def make_type(name="T06 Gear", fields=None, **kw):
 
 class TestRentalType(FrappeTestCase):
 	def test_custom_fields_created_on_target_doctype(self):
-		# Rental Item arrives in T07; until then use an existing doctype to exercise the sync.
 		doc = make_type(
 			fields=[
 				{
-					"applies_to": "Rental Item",
+					"applies_to": "Item",
 					"label": "Megapixels",
 					"fieldname": "t06_megapixels",
 					"fieldtype": "Int",
 				},
-				{"applies_to": "Rental Item", "label": "Lens", "fieldname": "t06_lens", "fieldtype": "Data"},
+				{"applies_to": "Item", "label": "Lens", "fieldname": "t06_lens", "fieldtype": "Data"},
 			]
 		)
-		touched = svc.sync_custom_fields(doc, targets=("Rental Item",))
-		if frappe.db.exists("DocType", "Rental Item"):
-			self.assertEqual(sorted(touched), ["t06_lens", "t06_megapixels"])
-			self.assertEqual(svc.sync_custom_fields(doc), touched)  # idempotent
-		else:
-			self.assertEqual(touched, [])
+		touched = svc.sync_custom_fields(doc, targets=("Item",))
+		self.assertEqual(sorted(touched), ["t06_lens", "t06_megapixels"])
+		self.assertEqual(svc.sync_custom_fields(doc), touched)  # idempotent
 
 	def test_sync_creates_real_custom_fields(self):
 		doc = make_type(
@@ -60,9 +56,7 @@ class TestRentalType(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			make_type(
 				name="T06 Bad",
-				fields=[
-					{"applies_to": "Rental Item", "label": "B", "fieldname": "Bad Name", "fieldtype": "Data"}
-				],
+				fields=[{"applies_to": "Item", "label": "B", "fieldname": "Bad Name", "fieldtype": "Data"}],
 			)
 
 	def test_accounting_dimension(self):

@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental</b></span>\", \"col\": 12}}, {\"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"Rental\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Units\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Published Rental Items\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Orders\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Charges To Approve\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Returns\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue This Month\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Deposits Held\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Order\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Item\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Settings\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Rate Card\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Orders\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Pricing and Policies\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental</b></span>\", \"col\": 12}}, {\"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"Rental\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Units\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Rental Items\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Orders\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Charges To Approve\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Returns\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Revenue This Month\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Deposits Held\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Order\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Items\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Settings\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Rate Card\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Orders\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Pricing and Policies\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
  "creation": "2026-11-25 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -98,9 +98,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Rental Item",
+   "label": "Rental Items",
    "link_count": 0,
-   "link_to": "Rental Item",
+   "link_to": "Item",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -253,8 +253,8 @@
    "number_card_name": "Available Units"
   },
   {
-   "label": "Published Rental Items",
-   "number_card_name": "Published Rental Items"
+   "label": "Rental Items",
+   "number_card_name": "Rental Items"
   },
   {
    "label": "Active Orders",
@@ -307,9 +307,11 @@
    "type": "DocType"
   },
   {
-   "label": "Rental Item",
-   "link_to": "Rental Item",
-   "type": "DocType"
+   "label": "Rental Items",
+   "link_to": "Item",
+   "type": "DocType",
+   "doc_view": "List",
+   "stats_filter": "{\"rental_type\": [\"is\", \"set\"]}"
   },
   {
    "label": "Rental Unit",

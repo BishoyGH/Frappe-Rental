@@ -37,7 +37,7 @@
    "fieldname": "rental_item",
    "fieldtype": "Link",
    "label": "Rental Item",
-   "options": "Rental Item",
+   "options": "Item",
    "in_list_view": 1
   },
   {

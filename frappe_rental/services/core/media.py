@@ -43,7 +43,7 @@ def embed_url(url: str) -> str:
 
 def gallery_media(doc) -> list[dict]:
 	out = []
-	for row in doc.images or []:
+	for row in doc.rental_images or []:
 		if not row.image:
 			continue
 		kind = row.get("media_type") or "Image"

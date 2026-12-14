@@ -136,13 +136,13 @@ class TestHandover(HandoverCase):
 
 	def test_tool_stock_leaves_a_warehouse_and_is_supplied_to_a_location(self):
 		"""A real Stock Entry moves one serial-less tool from the shelf to the rented-out warehouse and back."""
-		from frappe_rental.tests.utils import make_item as make_stock_item
 
 		rtype = self.make_type()
 		order, item, units = self.confirmed(rtype, self.make_card())
 		shelf = self.warehouse("Shelf")
 		out_wh = self.warehouse("Rented Out")
-		stock_item = make_stock_item(is_stock_item=1, rate=50)
+		stock_item = item
+		frappe.db.set_value("Item", item, "is_stock_item", 1)
 		receipt = frappe.get_doc(
 			{
 				"doctype": "Stock Entry",
@@ -152,7 +152,6 @@ class TestHandover(HandoverCase):
 			}
 		).insert()
 		receipt.submit()
-		frappe.db.set_value("Rental Item", item, "item_code", stock_item)
 		frappe.db.set_value("Rental Unit", units[0], "warehouse", shelf)
 		frappe.db.set_single_value("Rental Settings", "rented_out_warehouse", out_wh)
 		location = frappe.get_doc(

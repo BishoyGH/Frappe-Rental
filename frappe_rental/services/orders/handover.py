@@ -203,7 +203,7 @@ def _stock_row(doc, row, out: bool) -> dict | None:
 	unit = frappe.db.get_value(
 		"Rental Unit", row.rental_unit, ["warehouse", "serial_no", "rental_item"], as_dict=True
 	)
-	item_code = frappe.db.get_value("Rental Item", unit.rental_item, "item_code")
+	item_code = unit.rental_item
 	if not item_code or not frappe.db.get_value("Item", item_code, "is_stock_item"):
 		return None
 	warehouse = doc.warehouse or unit.warehouse

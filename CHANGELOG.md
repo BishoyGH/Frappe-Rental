@@ -2,6 +2,10 @@
 
 Versions follow semantic versioning. Schema changes ship as DocType JSON, so `bench migrate` is the whole upgrade.
 
+## Unreleased
+
+- Phase 3: the Rental Item DocType is merged into the ERPNext Item (custom fields and tables on Item, `rental_item` links now point at Item). No feature dropped; parity table on the decisions page.
+
 ## 2.0.0
 
 The native-first rewrite (steps R0 to R8). The state before is the commit `359b77e` (the planned `legacy-v0` tag could not be pushed). Runs unchanged on Frappe and ERPNext v15 and v16.

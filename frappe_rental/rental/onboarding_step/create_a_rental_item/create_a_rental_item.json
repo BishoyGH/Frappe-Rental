@@ -11,7 +11,7 @@
  "modified_by": "Administrator",
  "name": "Create a Rental Item",
  "owner": "Administrator",
- "reference_document": "Rental Item",
+ "reference_document": "Item",
  "show_full_form": 0,
  "title": "Create a Rental Item",
  "validate_action": 1

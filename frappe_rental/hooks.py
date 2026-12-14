@@ -17,7 +17,6 @@ doc_events = {
 		for dt in (
 			"Rental Type",
 			"Rental Rate Card",
-			"Rental Item",
 			"Rental Unit",
 			"Rental Order",
 			"Rental Alert Rule",
@@ -33,7 +32,11 @@ doc_events = {
 		"after_insert": "frappe_rental.services.core.location.after_insert",
 	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
-	"Item": {"on_update": "frappe_rental.services.core.rental_item.item_on_update"},
+	"Item": {
+		"before_insert": "frappe_rental.services.core.rental_item.before_insert",
+		"before_validate": "frappe_rental.services.core.rental_item.before_validate",
+		"validate": "frappe_rental.services.core.rental_item.validate",
+	},
 }
 
 
@@ -46,7 +49,7 @@ def _also(doctype: str, events: tuple[str, ...], handler: str) -> None:
 
 
 # Anything that changes which units are free invalidates the cached availability searches (F181).
-for _doctype in ("Rental Unit", "Rental Item", "Rental Type", "Rental Availability Cache"):
+for _doctype in ("Rental Unit", "Item", "Rental Type", "Rental Availability Cache"):
 	_also(
 		_doctype,
 		("after_insert", "on_update", "on_trash"),

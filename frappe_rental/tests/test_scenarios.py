@@ -119,9 +119,7 @@ class TestScenarios(HandoverCase):
 class TestSampleData(HandoverCase):
 	def test_seed_is_idempotent_and_books(self):
 		first = sample_data.seed_demo()
-		counts = {
-			d: frappe.db.count(d) for d in ("Rental Type", "Rental Item", "Rental Unit", "Rental Order")
-		}
+		counts = {d: frappe.db.count(d) for d in ("Rental Type", "Item", "Rental Unit", "Rental Order")}
 		second = sample_data.seed_demo()
 		self.assertEqual(counts, {d: frappe.db.count(d) for d in counts})
 		self.assertEqual(len(first["items"]), 6)

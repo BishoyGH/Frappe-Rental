@@ -85,7 +85,11 @@ def booking_options() -> dict:
 	_read("Rental Type")
 	types = frappe.get_list("Rental Type", fields=["name"], order_by="name asc", limit=200)
 	items = frappe.get_list(
-		"Rental Item", fields=["name", "item_name", "rental_type"], order_by="item_name asc", limit=500
+		"Item",
+		filters={"rental_type": ["is", "set"]},
+		fields=["name", "item_name", "rental_type"],
+		order_by="item_name asc",
+		limit=500,
 	)
 	return {"types": [t.name for t in types], "items": items}
 
@@ -129,7 +133,7 @@ def inbox_decide(kind: str, name: str, approve: bool | int = 1, note: str | None
 	frappe.throw(_("Unknown kind"))
 
 
-LINKABLE = ("Customer", "Rental Item", "Rental Unit", "Rental Type", "Location")
+LINKABLE = ("Customer", "Item", "Rental Unit", "Rental Type", "Location")
 
 
 @frappe.whitelist()
