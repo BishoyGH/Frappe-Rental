@@ -39,7 +39,7 @@ import { computed, onMounted, ref } from 'vue'
 import ErrorLine from '../components/ErrorLine.vue'
 import PageHeader from '../components/PageHeader.vue'
 import StatusBadge from '../components/StatusBadge.vue'
-import { api } from '../lib/api'
+import { docCall } from '../lib/api'
 import { fmtDate } from '../lib/format'
 import { __ } from '../lib/translate'
 
@@ -59,7 +59,7 @@ const facts = computed(() => [
 ])
 async function load() {
   try {
-    doc.value = await api('order', { name: props.name })
+    doc.value = await docCall('Rental Order', props.name, 'detail')
   } catch (e) {
     error.value = e?.messages?.join(' ') || e?.message
   }
@@ -67,7 +67,7 @@ async function load() {
 async function act(action) {
   error.value = ''
   try {
-    await api('order_action', { name: props.name, action })
+    await docCall('Rental Order', props.name, action === 'cancel' ? 'cancel_order' : action)
     await load()
   } catch (e) {
     error.value = e?.messages?.join(' ') || e?.message
@@ -84,7 +84,7 @@ async function confirmOrder() {
 }
 async function cancelOrder() {
   try {
-    const p = await api('cancel_preview', { name: props.name })
+    const p = await docCall('Rental Order', props.name, 'cancellation_preview')
     if (p && typeof p === 'object') note.value = `${__('Cancelling')}: ${p.refund ?? ''} ${p.fee ?? ''}`.trim()
     if (!window.confirm(__('Cancel this order?'))) return
   } catch (e) {

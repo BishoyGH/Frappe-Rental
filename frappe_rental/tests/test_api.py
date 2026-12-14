@@ -3,10 +3,16 @@
 import frappe
 
 from frappe_rental import api
+from frappe_rental.rental.doctype.rental_handover.rental_handover import create_and_complete
+from frappe_rental.rental.doctype.rental_order.rental_order import book
 from frappe_rental.services.billing import billable_events
 from frappe_rental.tests.order_fixtures import OrderCase
 
 Y = 2031
+
+
+def order_doc(name):
+	return frappe.get_doc("Rental Order", name)
 
 
 class TestApi(OrderCase):
@@ -16,9 +22,7 @@ class TestApi(OrderCase):
 		self.start, self.end = f"{Y}-03-01 09:00:00", f"{Y}-03-04 09:00:00"
 
 	def book(self, mode="confirm", **kw):
-		return api.book(
-			self.customer, self.rtype, self.start, self.end, rental_item=self.item, mode=mode, **kw
-		)
+		return book(self.customer, self.rtype, self.start, self.end, rental_item=self.item, mode=mode, **kw)
 
 	def test_three_step_flow(self):
 		found = api.availability(self.start, self.end, rental_type=self.rtype)
@@ -28,7 +32,7 @@ class TestApi(OrderCase):
 		self.assertTrue(result["grand_total"])
 		self.assertFalse(api.availability(self.start, self.end, rental_type=self.rtype))
 		self.assertIn(result["name"], [o["name"] for o in api.orders(status="Confirmed")])
-		self.assertEqual(api.order(result["name"])["lines"][0]["rental_item"], self.item)
+		self.assertEqual(order_doc(result["name"]).detail()["lines"][0]["rental_item"], self.item)
 
 	def test_draft_and_hold(self):
 		self.assertEqual(self.book("draft")["status"], "Draft")
@@ -38,15 +42,16 @@ class TestApi(OrderCase):
 		with self.assertRaises(frappe.ValidationError):
 			self.book("nonsense")
 		with self.assertRaises(frappe.ValidationError):
-			api.book(self.customer, self.rtype, self.start, self.end)
+			book(self.customer, self.rtype, self.start, self.end)
 
 	def test_order_actions(self):
 		name = self.book("draft")["name"]
 		with self.assertRaises(frappe.ValidationError):
-			api.order_action(name, "delete")
-		self.assertEqual(api.order_action(name, "confirm")["status"], "Confirmed")
-		self.assertTrue(api.cancel_preview(name) is not None)
-		api.order_action(name, "cancel")
+			order_doc(name).cancel_order("nobody")
+		order_doc(name).confirm()
+		self.assertEqual(frappe.db.get_value("Rental Order", name, "status"), "Confirmed")
+		self.assertTrue(order_doc(name).cancellation_preview() is not None)
+		order_doc(name).cancel_order()
 		self.assertEqual(frappe.db.get_value("Rental Order", name, "status"), "Cancelled")
 
 	def test_today_calendar_and_free_days(self):
@@ -59,14 +64,14 @@ class TestApi(OrderCase):
 
 	def test_handover_out_and_back(self):
 		name = self.book()["name"]
-		form = api.handover_form(name, "Check-out")
+		form = order_doc(name).handover_form("Check-out")
 		self.assertEqual(form["units"][0]["rental_unit"], self.units[0])
-		out = api.handover(name, "Check-out", [{"rental_unit": self.units[0]}], signed_by="Ann")
+		out = create_and_complete(name, "Check-out", [{"rental_unit": self.units[0]}], signed_by="Ann")
 		self.assertEqual(out["status"], "Done")
 		self.assertEqual(frappe.db.get_value("Rental Order", name, "status"), "Active")
-		self.assertTrue(api.handover_form(name, "Return")["units"])
-		api.handover(name, "Return", [{"rental_unit": self.units[0]}])
-		self.assertEqual(len(api.order(name)["handovers"]), 2)
+		self.assertTrue(order_doc(name).handover_form("Return")["units"])
+		create_and_complete(name, "Return", [{"rental_unit": self.units[0]}])
+		self.assertEqual(len(order_doc(name).detail()["handovers"]), 2)
 
 	def test_inbox_charge_approval(self):
 		name = self.book()["name"]

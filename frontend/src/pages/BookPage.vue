@@ -38,7 +38,7 @@ import { useRouter } from 'vue-router'
 import ErrorLine from '../components/ErrorLine.vue'
 import LinkPicker from '../components/LinkPicker.vue'
 import PageHeader from '../components/PageHeader.vue'
-import { api } from '../lib/api'
+import { api, doctypeCall } from '../lib/api'
 import { __ } from '../lib/translate'
 import { localInput, toServer } from '../lib/use'
 
@@ -79,7 +79,7 @@ async function book(mode) {
   error.value = ''
   saving.value = true
   try {
-    const res = await api('book', { customer: customer.value, rental_type: type.value, rental_item: item.value, rental_unit: unit.value?.rental_unit, start: toServer(start.value), end: toServer(end.value), mode })
+    const res = await doctypeCall('Rental Order', 'book', { customer: customer.value, rental_type: type.value, rental_item: item.value, rental_unit: unit.value?.rental_unit, start: toServer(start.value), end: toServer(end.value), mode })
     router.push({ name: 'Order', params: { name: res.name } })
   } catch (e) {
     error.value = e?.messages?.join(' ') || e?.message

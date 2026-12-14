@@ -8,6 +8,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental import api
+from frappe_rental.rental.doctype.rental_order.rental_order import book
 from frappe_rental.services.contracts import terms
 from frappe_rental.tests.order_fixtures import OrderCase
 
@@ -53,7 +54,7 @@ class TestApiInput(OrderCase):
 	def test_cancelled_by_is_validated(self):
 		rtype = self.make_type()
 		item, _units = self.make_item(rtype, self.make_card())
-		made = api.book(
+		made = book(
 			self.customer,
 			rtype,
 			"2031-05-01 09:00:00",
@@ -61,7 +62,10 @@ class TestApiInput(OrderCase):
 			rental_item=item,
 			mode="confirm",
 		)
-		for call in (api.cancel_preview, lambda n, by: api.order_action(n, "cancel", by=by)):
+		for call in (
+			lambda n, by: frappe.get_doc("Rental Order", n).cancellation_preview(by),
+			lambda n, by: frappe.get_doc("Rental Order", n).cancel_order(by),
+		):
 			with self.assertRaises(frappe.ValidationError):
 				call(made["name"], "nobody")
 

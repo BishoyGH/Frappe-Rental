@@ -221,3 +221,53 @@ def _stock_row(doc, row, out: bool) -> dict | None:
 def _move_stock(doc, order, rows: list[dict]) -> None:
 	if rows:
 		doc.stock_entry = compat.stock_transfer(order.company, rows)
+
+
+def form(order, handover_type: str = OUT) -> dict:
+	"""Units a handover of this order can cover, with the checks to tick."""
+	if handover_type not in (OUT, BACK):
+		frappe.throw(_("Choose check-out or return"))
+	units = [
+		{"rental_unit": r.rental_unit, "rental_item": r.rental_item, "handed_over_on": r.handed_over_on}
+		for r in order.lines
+		if r.rental_unit and (r.returned_on is None if handover_type == BACK else not r.handed_over_on)
+	]
+	checks = frappe.get_all(
+		"Rental Type Checklist Item",
+		filters={"parent": order.rental_type, "parenttype": "Rental Type"},
+		fields=["check", "applies_to"],
+		order_by="idx asc",
+	)
+	checks = [c.check for c in checks if c.applies_to in (None, "", "Both", handover_type)]
+	return {"order": order.name, "customer": order.customer_name, "units": units, "checks": checks}
+
+
+def create_and_complete(order_name, handover_type, units, checks, signed_by, signature, notes) -> dict:
+	if not units:
+		frappe.throw(_("Add at least one unit"))
+	doc = frappe.get_doc(
+		{
+			"doctype": "Rental Handover",
+			"rental_order": order_name,
+			"handover_type": handover_type,
+			"signed_by": signed_by,
+			"signature": signature,
+			"notes": notes,
+			"lines": [
+				{
+					"rental_unit": u.get("rental_unit"),
+					"condition": u.get("condition") or "Good",
+					"meter_reading": u.get("meter_reading"),
+					"notes": u.get("notes"),
+				}
+				for u in units
+			],
+		}
+	)
+	doc.insert()
+	for row in doc.checks:
+		if hasattr(row, "done") and row.check in checks:
+			row.done = 1
+	doc.save()
+	doc.complete()
+	return {"name": doc.name, "status": doc.status}
