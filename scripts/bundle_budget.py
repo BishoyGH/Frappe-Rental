@@ -20,7 +20,7 @@ DEFAULT_DIST = ROOT / "frappe_rental/public/frontend/assets"
 def classify(name: str) -> str:
 	if re.match(r"index-[\w-]+\.js$", name):
 		return "entry_gzip_kb"
-	if "vue_vue_type" in name or re.match(r"(vendor|lib)", name):
+	if "vue_vue_type" in name or re.match(r"(vendor|lib|Dropdown)", name):
 		return "shared_chunk_gzip_kb"
 	return "page_chunk_gzip_kb"
 

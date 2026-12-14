@@ -56,27 +56,11 @@
         </template>
       </template>
     </div>
-    <Dropdown :options="userMenu" placement="top-start" class="w-full" data-testid="user-menu">
-      <template #default="{ open }">
-        <button
-          type="button"
-          class="flex w-full items-center gap-2 rounded p-1.5 text-start text-base text-ink-gray-8 hover:bg-surface-gray-2"
-          :class="open && 'bg-surface-gray-2'"
-          :aria-label="__('User menu')"
-          data-testid="user-menu-button"
-        >
-          <Avatar :label="boot.full_name || boot.user" size="md" />
-          <span class="min-w-0 flex-1 truncate">{{ boot.full_name || boot.user }}</span>
-          <LucideChevronsUpDown class="h-4 w-4 text-ink-gray-5" />
-        </button>
-      </template>
-    </Dropdown>
+    <UserMenu :options="userMenu" :name="boot.full_name || boot.user" />
   </aside>
 </template>
 
 <script setup>
-import { Avatar, Dropdown } from 'frappe-ui'
-import LucideChevronsUpDown from '~icons/lucide/chevrons-up-down'
 import { brand } from '../lib/brand'
 import LucideBadgeDollarSign from '~icons/lucide/badge-dollar-sign'
 import LucideChevronRight from '~icons/lucide/chevron-right'
@@ -95,7 +79,7 @@ import LucideSettings from '~icons/lucide/settings'
 import LucideSettings2 from '~icons/lucide/settings-2'
 import LucideTag from '~icons/lucide/tag'
 import LucideUsers from '~icons/lucide/users'
-import { computed, reactive } from 'vue'
+import { computed, defineAsyncComponent, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
@@ -103,6 +87,7 @@ import { cycleCalendar, cycleNumerals, extraCalendar, numerals, highContrast, lo
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 
+const UserMenu = defineAsyncComponent(() => import('./UserMenu.vue'))
 const check = (on) => (on ? '✓ ' : '')
 const userMenu = computed(() => [
   {
