@@ -17,6 +17,7 @@ frappe.ui.form.on("Rental Order", {
 		if (!frm.doc.is_signed && !["Completed", "Cancelled"].includes(status)) add("Record Signature", "sign", {}, "Actions");
 		if (["Confirmed", "Active"].includes(status)) {
 			add("Complete", "complete", {}, "Actions");
+			add("Bill Timesheets", "bill_timesheets", {}, "Actions", __("Timesheet charges queued"));
 			if (frm.doc.end_datetime && !frm.doc.renewed_to) {
 				frm.add_custom_button(__("Renew"), () => run("renew", {}, __("Renewed")), __("Actions"));
 			}

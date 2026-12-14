@@ -38,4 +38,4 @@ One **item** has many **units**. A customer books the item; the app picks a free
 
 ## Where things live
 
-The app has its own screen at **/rental** (the *staff app*) and the normal ERPNext **Desk** for accounting and full records. The staff app is being rebuilt on native Frappe and ERPNext documents: for now it shows a home page and the shell (sidebar, theme, language), and the working screens return step by step. See [Native-first decisions](/Frappe-Rental/manual/14-native-swap-decisions/) for what is native and what stays ours.
+The app has its own screen at **/rental** (the *staff app*: 11 screens and the order page, see the [screen reference](/Frappe-Rental/manual/12-screen-reference/)) and the normal ERPNext **Desk** for accounting and full records. Rental types, rate cards, items and units are set up in the Desk. See [Native-first decisions](/Frappe-Rental/manual/14-native-swap-decisions/) for what is native and what stays ours.

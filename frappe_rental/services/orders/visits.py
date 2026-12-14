@@ -122,6 +122,42 @@ def hours_for(order: str) -> float:
 	return flt(rows[0][0]) if rows else 0.0
 
 
+def bill_timesheets(order: str) -> list[str]:
+	"""Queue the hours of every Timesheet on the order as Timesheet charges (guard posts). Hours are priced at the
+	order's Hour rate (the line's rate when it is billed per hour, else the item's rate card). One charge per
+	Timesheet, so a second run adds nothing."""
+	from frappe_rental.services.billing import billable_events
+	from frappe_rental.services.orders import quoting
+
+	doc = frappe.get_doc("Rental Order", order)
+	rate = 0.0
+	for line in doc.lines:
+		card = quoting.card_for(doc, line) or {}
+		rate = flt(line.rate) if line.time_unit == "Hour" else 0.0
+		rate = rate or next(
+			(flt(r.get("rate")) for r in card.get("rates", []) if r.get("time_unit") == "Hour"), 0.0
+		)
+		if rate:
+			break
+	if not rate:
+		frappe.throw(_("Order {0} has no hourly rate to bill hours at").format(order))
+	made = []
+	for name in frappe.get_all("Timesheet", {"rental_order": order, "docstatus": ["<", 2]}, pluck="name"):
+		ts = frappe.get_doc("Timesheet", name)
+		hours = sum(flt(d.hours) for d in ts.time_logs)
+		if hours > 0:
+			made.append(
+				billable_events.add(
+					order,
+					"Timesheet",
+					flt(hours * rate, 2),
+					description=_("{0} hours worked ({1})").format(hours, name),
+					source=ts,
+				)
+			)
+	return made
+
+
 def complete(task: str, reading: float | None = None, note: str | None = None) -> str:
 	"""Close a visit. A meter reading taken on the visit goes to the machine's meter."""
 	doc = frappe.get_doc("Task", task)

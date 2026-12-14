@@ -23,3 +23,31 @@ The staff app at `/rental` has 11 screens in the sidebar, plus the order page th
 The order page (opened from Orders, Calendar or the Today board) shows lines, money and handovers, with Hold, Confirm, Sign, Handover, Complete and Cancel buttons.
 
 Everything else is done in the ERPNext Desk: the **Rental** workspaces list the rental documents (types, items, units, rate cards, orders, deposits, billable events).
+
+## Figures
+
+![Today](/Frappe-Rental/figures/today.png)
+
+![Calendar](/Frappe-Rental/figures/calendar.png)
+
+![Availability](/Frappe-Rental/figures/availability.png)
+
+![New booking](/Frappe-Rental/figures/book-1.png)
+
+![Orders](/Frappe-Rental/figures/orders.png)
+
+![Order page](/Frappe-Rental/figures/order.png)
+
+![Handover](/Frappe-Rental/figures/handover.png)
+
+![Visits](/Frappe-Rental/figures/visits.png)
+
+![Inbox](/Frappe-Rental/figures/inbox.png)
+
+![Catalogue](/Frappe-Rental/figures/catalogue.png)
+
+![Reports](/Frappe-Rental/figures/reports.png)
+
+![Settings](/Frappe-Rental/figures/settings.png)
+
+The figures are regenerated from a demo site with `scripts/cloud-bench.sh manual 16`.

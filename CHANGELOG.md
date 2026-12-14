@@ -2,7 +2,15 @@
 
 Versions follow semantic versioning. Schema changes ship as DocType JSON, so `bench migrate` is the whole upgrade.
 
-## Unreleased
+## 2.0.0
+
+The native-first rewrite (steps R0 to R8). The state before is the commit `359b77e` (the planned `legacy-v0` tag could not be pushed). Runs unchanged on Frappe and ERPNext v15 and v16.
+
+- Release (R8): the manual is rewritten for the new model, with figures regenerated from a demo site (`scripts/cloud-bench.sh manual 16`), a ten-minute first-booking page and six scenarios (hall by the hour, car by the day with meter overage, tool by the week, copiers monthly with one counter per machine, guard post billed from Timesheets, cleaning site). The decisions page lists what is native and what stays ours, with the reasons.
+- Sample data: `bench --site <site> execute frappe_rental.services.setup.sample_data.seed_demo` creates the six starter setups with rate cards, items, units and a customer, and is safe to run twice.
+- Guard posts: *Bill Timesheets* on an order queues one charge per Timesheet at the hourly rate.
+- The six scenarios run end to end as tests on both versions (`tests/test_scenarios.py`).
+- Counts: 50 DocTypes (29 documents and 21 child tables), 11 staff screens plus the order page, 6 Script Reports, 19 API methods.
 
 - Native-first rewrite, step R1: removed the Growth pack (gift cards, loyalty, referrals, reviews, wishlist, promo codes, quotes), the niche wizard, Industries, Template gallery and all industry presets, the Cleaning, Guarding, Machines and Meters and Housekeeping modules, maintenance plans and inspections, the nine report pages and the report builder, the whole `frappe_rental.api` surface, the customer portal and public site, e-signature by link, magic links, API keys, the staff app screens and their e2e specs, screenshots and manual chapters. The engine (availability, rate card, pricing, proration, cancellation) and the compat layer stay for the next steps. The state before is tagged `legacy-v0`.
 
