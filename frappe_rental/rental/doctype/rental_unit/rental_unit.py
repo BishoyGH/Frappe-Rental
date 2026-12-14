@@ -11,3 +11,9 @@ class RentalUnit(NestedSet):
 
 	def after_insert(self):
 		unit_service.set_default_barcode(self)
+
+
+def on_doctype_update():
+	from frappe_rental.services.setup import indexes
+
+	indexes.apply("Rental Unit")

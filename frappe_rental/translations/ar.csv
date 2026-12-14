@@ -529,3 +529,625 @@ Unknown kind,نوع غير معروف
 Visits,الزيارات
 "What can be rented, and each unit with its status.",ما يمكن تأجيره، وكل وحدة مع حالتها.
 "What starts, ends and is late today, and requests still waiting for a unit.",ما يبدأ وينتهي ويتأخر اليوم، والطلبات التي تنتظر وحدة.
+...,...
+A condition value needs a field,قيمة الشرط تحتاج إلى حقل
+A dashboard layout is a list of tiles,تخطيط لوحة المعلومات عبارة عن قائمة بالبطاقات
+A deposit of {0} is required before confirming; {1} is paid,يلزم تأمين بقيمة {0} قبل التأكيد، والمدفوع {1}
+A discount of {0}% is above the {1}% limit. Ask a manager to approve it first.,الخصم {0}% يتجاوز الحد {1}%. اطلب موافقة المدير أولاً.
+A template needs between 1 and {0} lines,يحتاج القالب إلى سطر واحد على الأقل وحتى {0} سطراً
+A unit or an item is required,مطلوب وحدة أو صنف
+Amount must be more than zero,يجب أن يكون المبلغ أكبر من صفر
+An invoiced event needs its Sales Invoice,الحدث المفوتر يحتاج إلى فاتورة المبيعات الخاصة به
+Apply the deposit to a submitted invoice of {0},طبّق التأمين على فاتورة مُعتمدة للعميل {0}
+Asset,أصل
+Asset cost,تكلفة الأصل
+Calendar event {0},حدث التقويم {0}
+Calendar overrides: cannot read the line “{0}”. Use: key year = 2027-04-30 or key year = 2027-02-01..2027-03-20,تعديلات التقويم: تعذّرت قراءة السطر «{0}». استخدم: مفتاح سنة = 2027-04-30 أو مفتاح سنة = 2027-02-01..2027-03-20
+Calendar overrides: unknown event {0},تعديلات التقويم: حدث غير معروف {0}
+Cancellation fee,رسوم الإلغاء
+Cancellation refund for {0},استرداد الإلغاء للعميل {0}
+Cannot filter on {0},لا يمكن التصفية على {0}
+Charge {0} is listed twice,الرسم {0} مكرر
+Choose Exempt or Use template,اختر معفى أو استخدم القالب
+Choose a role,اختر دوراً
+Choose a year between 1900 and 2099,اختر سنة بين 1900 و2099
+Choose at least one event,اختر حدثاً واحداً على الأقل
+Choose the cash or bank account,اختر حساب النقدية أو البنك
+Choose the income account the deposit is applied to,اختر حساب الإيراد الذي يُطبَّق عليه التأمين
+Choose the {0} this layout is for,اختر {0} الذي يخصه هذا التخطيط
+Choose what needs approval,اختر ما يحتاج إلى موافقة
+Consent updated: {0},تم تحديث الموافقة: {0}
+Could not read the video id from this link,تعذّر استخراج معرّف الفيديو من هذا الرابط
+Customer {0} not found,العميل {0} غير موجود
+Damage reported: {0},تم الإبلاغ عن تلف: {0}
+Deposit account {0} must be a liability account,حساب التأمين {0} يجب أن يكون حساب التزامات
+Deposit {0} is not refundable; forfeit it instead,التأمين {0} غير قابل للاسترداد؛ صادِره بدلاً من ذلك
+Detail,التفاصيل
+Document,المستند
+Due back,موعد الإرجاع
+Duration must be above zero,يجب أن تكون المدة أكبر من صفر
+Each item needs a doctype and a name,كل عنصر يحتاج إلى نوع مستند واسم
+Each person needs a name,كل شخص يحتاج إلى اسم
+End,النهاية
+"Enter a percent between -100 and {0}, not 0",أدخل نسبة بين -100 و{0} وليست صفراً
+Every template line needs a valid Rental Item,كل سطر في القالب يحتاج إلى صنف إيجار صحيح
+Give a reason,اذكر السبب
+Give the rule a name,أعطِ القاعدة اسماً
+Give the season a name,أعطِ الموسم اسماً
+Give the template a name,أعطِ القالب اسماً
+Group,المجموعة
+Hold expired; units released,انتهى الحجز المؤقت؛ تم تحرير الوحدات
+Holiday,عطلة
+Hours in period,الساعات في الفترة
+Imported from {0},مستورد من {0}
+Income account {0} does not belong to company {1},حساب الإيراد {0} لا يتبع الشركة {1}
+Insurance,تأمين
+"Invoice batching must be Weekly, Monthly or empty",تجميع الفواتير يجب أن يكون أسبوعياً أو شهرياً أو فارغاً
+Issue reported by a customer: {0},مشكلة أبلغ عنها العميل: {0}
+Maximum duration for {0} is {1} {2},أقصى مدة لـ {0} هي {1} {2}
+Message not found,الرسالة غير موجودة
+Minimum Charge must be greater than zero for rounding mode Minimum charge,الحد الأدنى للرسوم يجب أن يكون أكبر من صفر في وضع التقريب «حد أدنى للرسوم»
+Minimum duration for {0} is {1} {2},أقل مدة لـ {0} هي {1} {2}
+No translation file for {0},لا يوجد ملف ترجمة للغة {0}
+No unit found for {0},لا توجد وحدة لـ {0}
+Only Rental documents can be pinned,يمكن تثبيت مستندات الإيجار فقط
+Only failed or expired messages can be sent again,يمكن إعادة إرسال الرسائل الفاشلة أو المنتهية فقط
+Only scheduled jobs of this app can be retried here,يمكن إعادة محاولة المهام المجدولة لهذا التطبيق فقط هنا
+"Package {0} is for {1}, not {2}",الباقة {0} مخصصة لـ {1} وليس {2}
+Package {0} is not on offer,الباقة {0} غير معروضة
+People must be a list,يجب أن يكون الأشخاص قائمة
+Percent must be between 0 and 100,يجب أن تكون النسبة بين 0 و100
+Preferences must be an object,يجب أن تكون التفضيلات كائناً
+Price change {0} not found on {1},تغيير السعر {0} غير موجود في {1}
+Quantity Available applies to pooled units only,الكمية المتاحة تنطبق على الوحدات المجمّعة فقط
+Quantity Available must be at least 1 for pooled units,الكمية المتاحة يجب ألا تقل عن 1 للوحدات المجمّعة
+Quantity must be above zero,يجب أن تكون الكمية أكبر من صفر
+ROI %,العائد على الاستثمار %
+Rate card {0} is disabled,بطاقة الأسعار {0} معطلة
+Refunds above {0} need approval from a Rental Manager,الاسترداد فوق {0} يحتاج إلى موافقة مدير الإيجار
+Registration,التسجيل
+Rental invoicing failed for {0},فشل إصدار فاتورة الإيجار لـ {0}
+Rental revenue,إيرادات الإيجار
+Row {0}: Min Units must be below Max Units,الصف {0}: الحد الأدنى للوحدات يجب أن يكون أقل من الحد الأقصى
+Row {0}: To must be after From,الصف {0}: «إلى» يجب أن يكون بعد «من»
+Row {0}: Valid From must be on or before Valid To,الصف {0}: «صالح من» يجب أن يكون قبل «صالح إلى» أو في نفس يومه
+Row {0}: clause {1} is listed twice,الصف {0}: البند {1} مكرر
+Row {0}: duplicate field {1} for {2},الصف {0}: الحقل {1} مكرر لـ {2}
+Row {0}: duplicate tier for {1} hours,الصف {0}: شريحة مكررة لـ {1} ساعة
+Row {0}: enter an embed URL for {1},الصف {0}: أدخل رابط التضمين لـ {1}
+Row {0}: fee cannot be negative,الصف {0}: لا يمكن أن تكون الرسوم سالبة
+"Row {0}: field name must be lowercase letters, digits and underscores",الصف {0}: اسم الحقل يجب أن يتكون من حروف صغيرة وأرقام وشرطات سفلية
+Row {0}: hours cannot be negative,الصف {0}: لا يمكن أن تكون الساعات سالبة
+Row {0}: no free unit of {1},الصف {0}: لا توجد وحدة متاحة من {1}
+Row {0}: quantity must be positive,الصف {0}: يجب أن تكون الكمية موجبة
+Row {0}: rate cannot be negative,الصف {0}: لا يمكن أن يكون السعر سالباً
+Row {0}: refund must be between 0 and 100 percent,الصف {0}: الاسترداد يجب أن يكون بين 0 و100 بالمئة
+Row {0}: unit limits cannot be negative,الصف {0}: حدود الوحدات لا يمكن أن تكون سالبة
+Row {0}: unit {1} belongs to {2},الصف {0}: الوحدة {1} تتبع {2}
+Row {0}: unit {1} is not available for that period,الصف {0}: الوحدة {1} غير متاحة في تلك الفترة
+Row {0}: weekday mask must be 7 digits of 0 or 1 with at least one 1,الصف {0}: قناع أيام الأسبوع يجب أن يكون 7 خانات من 0 أو 1 مع 1 واحدة على الأقل
+Row {0}: {1},الصف {0}: {1}
+Row {0}: {1} does not allow quantities above 1,الصف {0}: {1} لا يسمح بكميات أكبر من 1
+"Row {0}: {1} is a {2}, not a {3}",الصف {0}: {1} هو {2} وليس {3}
+Rows {0} and {1} overlap at the same priority; change the priority or narrow one of them,الصفان {0} و{1} متداخلان بنفس الأولوية؛ غيّر الأولوية أو ضيّق أحدهما
+"Say which role, tag or message the action uses",حدد الدور أو الوسم أو الرسالة التي يستخدمها الإجراء
+Say why the request is rejected,اذكر سبب رفض الطلب
+Season {0}: From must be on or before To,الموسم {0}: «من» يجب أن يكون قبل «إلى» أو في نفس يومه
+Service contract,عقد خدمة
+Set a deposit liability account for {0} in Rental Settings,حدد حساب التزامات التأمين للشركة {0} في إعدادات الإيجار
+Set the Deposit Forfeiture Income account in Rental Settings,حدد حساب إيراد مصادرة التأمين في إعدادات الإيجار
+Someone else with approval rights must decide this request,يجب أن يبت في هذا الطلب شخص آخر لديه صلاحية الموافقة
+Source text and translation are both required,النص الأصلي والترجمة مطلوبان معاً
+Stay rule days cannot be negative,أيام قاعدة الإقامة لا يمكن أن تكون سالبة
+Stay rule minimum cannot exceed its maximum,الحد الأدنى لقاعدة الإقامة لا يمكن أن يتجاوز حدها الأقصى
+Stay rule season ends before it starts,موسم قاعدة الإقامة ينتهي قبل أن يبدأ
+That job has not failed,هذه المهمة لم تفشل
+That text is not one of this app's strings,هذا النص ليس من نصوص هذا التطبيق
+The amount must be more than zero,يجب أن يكون المبلغ أكبر من صفر
+The block ends before it starts,الحجب ينتهي قبل أن يبدأ
+The brand name is at most 60 characters,اسم العلامة التجارية 60 حرفاً كحد أقصى
+The embed URL must start with https://,رابط التضمين يجب أن يبدأ بـ https://
+The hold expired; place a new hold,انتهى الحجز المؤقت؛ أنشئ حجزاً مؤقتاً جديداً
+The logo must be an uploaded file or an https link,الشعار يجب أن يكون ملفاً مرفوعاً أو رابط https
+The rate row of this change no longer exists,صف السعر الخاص بهذا التغيير لم يعد موجوداً
+The season cannot end before it starts,لا يمكن أن ينتهي الموسم قبل أن يبدأ
+The template lines are not valid,أسطر القالب غير صالحة
+The terms version is too long,رقم إصدار الشروط طويل جداً
+The webhook URL must point to a public host,رابط الويب هوك يجب أن يشير إلى مضيف عام
+The webhook URL must start with https://,رابط الويب هوك يجب أن يبدأ بـ https://
+This request was already {0},هذا الطلب سبق أن تم {0}
+To must be after From,«إلى» يجب أن يكون بعد «من»
+Unit document expiring: {0},مستند الوحدة على وشك الانتهاء: {0}
+Unit {0} does not belong to {1},الوحدة {0} لا تتبع {1}
+Unit {0} is already sold,الوحدة {0} مباعة بالفعل
+Unit {0} not found,الوحدة {0} غير موجودة
+Units changed while booking; please try again,تغيّرت الوحدات أثناء الحجز؛ حاول مرة أخرى
+Unknown action {0},إجراء غير معروف {0}
+Unknown alert event {0},حدث تنبيه غير معروف {0}
+Unknown dashboard tile {0},بطاقة لوحة معلومات غير معروفة {0}
+Unknown event {0},حدث غير معروف {0}
+Unknown events: {0},أحداث غير معروفة: {0}
+Unknown language {0},لغة غير معروفة {0}
+Unknown operator {0},معامل غير معروف {0}
+Unknown preference {0},تفضيل غير معروف {0}
+Unknown role {0},دور غير معروف {0}
+Unknown scope {0},نطاق غير معروف {0}
+Unknown strategy {0},استراتيجية غير معروفة {0}
+Unknown timezone: {0},منطقة زمنية غير معروفة: {0}
+Unknown unit {0},وحدة غير معروفة {0}
+"Unknown weekday {0}. Use Mon, Tue, Wed, Thu, Fri, Sat, Sun",يوم أسبوع غير معروف {0}. استخدم Mon وTue وWed وThu وFri وSat وSun
+Unread for {0} hours: {1},غير مقروءة منذ {0} ساعة: {1}
+Use a colour like #2563eb,استخدم لوناً مثل #2563eb
+Version {0} of this clause does not exist,الإصدار {0} من هذا البند غير موجود
+"Videos and tours can be embedded from YouTube, Vimeo, Matterport or Kuula",يمكن تضمين الفيديوهات والجولات من YouTube أو Vimeo أو Matterport أو Kuula
+Warranty,ضمان
+You already have a pending request for this,لديك بالفعل طلب معلق لهذا
+{0} has no audit trail,{0} ليس له سجل تدقيق
+{0} holds {1}; cannot settle {2},{0} يحتفظ بـ {1}؛ لا يمكن تسوية {2}
+{0} is more than the {1} outstanding,{0} أكبر من المتبقي {1}
+{0} is not a valid choice for {1},{0} ليس اختياراً صالحاً لـ {1}
+{0} is not a valid date and time,{0} ليس تاريخاً ووقتاً صالحاً
+{0} is required for identification mode {1},{0} مطلوب لوضع التعريف {1}
+{0} must be empty for identification mode {1},{0} يجب أن يكون فارغاً لوضع التعريف {1}
+{0} {1} is already used by unit {2},{0} {1} مستخدم بالفعل في الوحدة {2}
+0 = no limit,0 = بلا حد
+0 for the first tier,0 للشريحة الأولى
+0 means no maximum,0 تعني بلا حد أقصى
+360 image,صورة 360
+A booking discount above this percent needs an approved request from a Rental Manager or Rental Admin. Leave empty for no limit.,الخصم على الحجز فوق هذه النسبة يحتاج إلى طلب موافق عليه من مدير الإيجار أو مسؤول الإيجار. اتركه فارغاً لبلا حد.
+A bundle price for the lines of this order,سعر مجمّع لأسطر هذا الطلب
+A charge that needs a manager's approval (such as extra pages) stays out of invoices until ticked.,الرسم الذي يحتاج إلى موافقة المدير (مثل الصفحات الإضافية) لا يدخل الفواتير إلا بعد تحديده.
+A customer may pay this percent of the booking instead of leaving a deposit. The fee is not refunded. 0 = not offered,يمكن للعميل دفع هذه النسبة من الحجز بدلاً من التأمين. الرسم غير مسترد. 0 = غير متاح
+Add tag,إضافة وسم
+Added to every line's price when the order renews. The new price starts on the renewal date.,يُضاف إلى سعر كل سطر عند تجديد الطلب. يبدأ السعر الجديد من تاريخ التجديد.
+Alert rules,قواعد التنبيه
+Allow Quantity,السماح بالكمية
+Amenities,وسائل الراحة
+Amenity,وسيلة راحة
+Amount basis,أساس المبلغ
+Amount per period,المبلغ لكل فترة
+An alert still unread after this many hours is repeated to the Rental Managers. 0 turns it off.,التنبيه الذي لم يُقرأ بعد هذا العدد من الساعات يُكرر لمديري الإيجار. 0 يوقفه.
+An https incoming-webhook URL. Leave empty to turn chat notifications off.,رابط ويب هوك وارد بصيغة https. اتركه فارغاً لإيقاف إشعارات الدردشة.
+Anomaly alerts,تنبيهات الشذوذ
+Applied Rule,القاعدة المطبقة
+Applied to charges,يُطبَّق على الرسوم
+Applies Per,يُطبَّق لكل
+Arabic-Indic,أرقام هندية
+Arrival Day,يوم الوصول
+Arrival Days,أيام الوصول
+At check-in,عند الاستلام
+At check-out,عند التسليم
+At confirmation,عند التأكيد
+At end,عند النهاية
+At start date,عند تاريخ البدء
+Auto-renew,تجديد تلقائي
+Billed up to,مفوتر حتى
+Billing Frequency,دورية الفوترة
+Billing Schedule,جدول الفوترة
+Billing Unit,وحدة الفوترة
+Black and White,أبيض وأسود
+Booking-flow upsell,عرض إضافي في الحجز
+Brand Colour,لون العلامة
+Branding,العلامة التجارية
+Buffer After (minutes),فاصل بعد (دقائق)
+Buffer Before (minutes),فاصل قبل (دقائق)
+Busy From,مشغول من
+Busy To,مشغول حتى
+Calendar days from arrival date to departure date; 0 means no minimum,أيام التقويم من تاريخ الوصول إلى المغادرة؛ 0 تعني بلا حد أدنى
+Calendar overrides,تعديلات التقويم
+Calendar period start,بداية فترة التقويم
+Calendar sync,مزامنة التقويم
+Calendars,التقاويم
+Cancellation Policy,سياسة الإلغاء
+Cannot be removed from a contract,لا يمكن إزالته من العقد
+Capacity (people),السعة (أشخاص)
+Caption,التعليق
+Card Name,اسم البطاقة
+Charge,رسم
+Charge Name,اسم الرسم
+Charges,الرسوم
+Chat webhooks,ويب هوك الدردشة
+Checklist,قائمة التحقق
+Clause,بند
+Clauses,البنود
+"Comma separated, must add up to 100, e.g. 50, 50",مفصولة بفواصل، يجب أن يكون مجموعها 100، مثل 50، 50
+Company,الشركة
+Continue until closed,يستمر حتى الإغلاق
+Copied onto each new handover of this type,يُنسخ إلى كل تسليم جديد من هذا النوع
+Counter reading now. Starts the meter at check-out; closes the period on return,قراءة العداد الآن. تبدأ العداد عند التسليم وتغلق الفترة عند الإرجاع
+Counter replaced or reset,تم استبدال العداد أو إعادة ضبطه
+Counts,العدّات
+Credited,مُدرج دائناً
+Custom Fields,حقول مخصصة
+Custom date,تاريخ مخصص
+Custom interval,فترة مخصصة
+Customer Deposits (Rental),تأمينات العملاء (إيجار)
+Customer credit,رصيد العميل
+Cycles,الدورات
+Daily pro-rata,تناسب يومي
+Damage Recovery,تعويض التلف
+Decided By,قرره
+Decided On,تاريخ القرار
+Decision Note,ملاحظة القرار
+Default Price,السعر الافتراضي
+Default plan for bookings of this type (one row).,الخطة الافتراضية لحجوزات هذا النوع (صف واحد).
+Default price per machine kind,السعر الافتراضي لكل نوع ماكينة
+Defaults to Rental Settings deposit liability account,الافتراضي هو حساب التزامات التأمين في إعدادات الإيجار
+Defaults to the unit code,الافتراضي هو كود الوحدة
+Deferred revenue,إيراد مؤجل
+Departure Days,أيام المغادرة
+Deposit Forfeiture Income,إيراد مصادرة التأمين
+Deposit Paid,التأمين المدفوع
+Deposit Required,التأمين المطلوب
+Deposit Rule,قاعدة التأمين
+Deposit Waived,تم إعفاء التأمين
+Discount %,الخصم %
+Discount approval limit (%),حد موافقة الخصم (%)
+Duration Hours,ساعات المدة
+"ERPNext Item on over-use lines (extra copies, km, hours)",صنف ERPNext في أسطر الاستخدام الزائد (نسخ إضافية، كم، ساعات)
+ERPNext Item on rent lines; empty uses the rental item's own Item,صنف ERPNext في أسطر الإيجار؛ الفارغ يستخدم صنف عنصر الإيجار نفسه
+Each returned unit gets a cleaning task and stays in Turnaround until it is done,كل وحدة مُرجعة تحصل على مهمة تنظيف وتبقى قيد التجهيز حتى تنتهي
+"Each tier's price applies to units above its From Qty, until the next tier starts",سعر كل شريحة ينطبق على الوحدات فوق كمية «من» حتى تبدأ الشريحة التالية
+Editable per contract,قابل للتعديل لكل عقد
+Effect,التأثير
+Embed URL (video or 360 tour),رابط التضمين (فيديو أو جولة 360)
+Empty = open-ended,فارغ = مفتوح المدة
+Empty = until further notice,فارغ = حتى إشعار آخر
+Empty = when completed,فارغ = عند الاكتمال
+Empty for contract-level charges,فارغ لرسوم مستوى العقد
+Empty means all year,فارغ يعني طوال العام
+Empty means any weekday,فارغ يعني أي يوم من الأسبوع
+Empty uses the rate card's graduated overage tiers.,الفارغ يستخدم شرائح الزيادة المتدرجة في بطاقة الأسعار.
+Empty: general template,فارغ: قالب عام
+Empty: taken from Rental Settings by type,فارغ: يؤخذ من إعدادات الإيجار حسب النوع
+Empty: the booking total is spread over the periods,فارغ: إجمالي الحجز يُوزع على الفترات
+Ends in .99,ينتهي بـ ‎.99
+Entries,القيود
+Escalate unread alerts after (hours),تصعيد التنبيهات غير المقروءة بعد (ساعات)
+Event Key,مفتاح الحدث
+Event names separated by commas or new lines. Empty means the staff alert events.,أسماء الأحداث مفصولة بفواصل أو أسطر جديدة. الفارغ يعني أحداث تنبيه الموظفين.
+Exempt,معفى
+Expense account debited when staff write off a small unpaid balance.,حساب المصروف المدين عندما يشطب الموظفون رصيداً صغيراً غير مدفوع.
+Extension,تمديد
+External Identifiers,معرّفات خارجية
+External UID,المعرّف الخارجي
+Extra calendar,تقويم إضافي
+Extra use from,الاستخدام الإضافي من
+Extra use is charged from this reading,يُحتسب الاستخدام الإضافي من هذه القراءة
+Field of the document,حقل المستند
+First invoice,الفاتورة الأولى
+First invoice date,تاريخ الفاتورة الأولى
+Fixed amount per period,مبلغ ثابت لكل فترة
+Flat Fee,رسم ثابت
+"For example Black and white, Colour",مثل أبيض وأسود، ملون
+For example Colour or Black and white; the rate card gives the default price for it.,مثل ملون أو أبيض وأسود؛ وبطاقة الأسعار تعطي السعر الافتراضي له.
+Forfeit,مصادرة
+Forfeited,مُصادَر
+Fri,الجمعة
+From Location,من الموقع
+Full first period,الفترة الأولى كاملة
+GB,جيجابايت
+Good,جيد
+Guest,ضيف
+Guest-Time,ضيف-وقت
+Handed Over On,سُلّم في
+Handed over on,سُلّم في
+Handover Checklist,قائمة تحقق التسليم
+Handover print format,نموذج طباعة التسليم
+Held now,محجوز الآن
+Hold Expires On,ينتهي الحجز المؤقت في
+Hold Expiry (minutes),انتهاء الحجز المؤقت (دقائق)
+Hourly rate,سعر الساعة
+Hours Before Start,ساعات قبل البدء
+"How a single unit is told apart: by serial number, pooled quantity, or a person (guard, cleaner).",كيف تُميَّز الوحدة الواحدة: برقم تسلسلي أو كمية مجمّعة أو شخص (حارس، عامل نظافة).
+Identification,التعريف
+Identification Mode,وضع التعريف
+In advance,مقدماً
+In arrears,مؤخراً
+In-app alert,تنبيه داخل التطبيق
+Included Use,الاستخدام المشمول
+Included extras,الإضافات المشمولة
+Included per Booking,المشمول لكل حجز
+Income account,حساب الإيراد
+Insurance Expires,ينتهي التأمين
+Interval unit,وحدة الفترة
+Invoice Item,صنف الفاتورة
+Invoice grouping,تجميع الفواتير
+Invoice mapping and line text,ربط الفاتورة ونص الأسطر
+Invoices billed in advance recognise income over the service period (D5.4),الفواتير المصدرة مقدماً تعترف بالإيراد على مدى فترة الخدمة (D5.4)
+"Jinja merge fields allowed, e.g. {{ customer.customer_name }}",حقول الدمج بصيغة Jinja مسموحة، مثل {{ customer.customer_name }}
+Kept as text so the log survives when a draft is deleted,يُحفظ كنص ليبقى السجل عند حذف المسودة
+Km,كم
+Largest balance one invoice may be written off with the wizard. 0 turns the wizard off.,أكبر رصيد يمكن شطبه لفاتورة واحدة بالمعالج. 0 يوقف المعالج.
+Last Read On,آخر قراءة في
+Last Reading,آخر قراءة
+Late Fee Income,إيراد رسوم التأخير
+Late Return,إرجاع متأخر
+Late fee,رسوم تأخير
+"Leave empty to follow the language: Arabic shows ٠١٢٣, others show 0123. Each person can choose their own in the app.",اتركه فارغاً لاتباع اللغة: العربية تعرض ٠١٢٣ وغيرها تعرض 0123. يمكن لكل شخص اختيار ما يناسبه في التطبيق.
+Leave empty to match any customer.,اتركه فارغاً لمطابقة أي عميل.
+Leave empty to match any group.,اتركه فارغاً لمطابقة أي مجموعة.
+Leave empty to match any location.,اتركه فارغاً لمطابقة أي موقع.
+Leave empty to use the order's period. For a request this is the planned start.,اتركه فارغاً لاستخدام فترة الطلب. وفي الطلب المسبق هو البدء المخطط.
+Liability Account,حساب الالتزامات
+Liability account,حساب الالتزامات
+Lifecycle,دورة الحياة
+Litres,لترات
+"Lowercase letters, digits and underscores",حروف صغيرة وأرقام وشرطات سفلية
+Machine Kind,نوع الماكينة
+"Main button and link colour of the booking pages, for example #2563eb.",لون الأزرار والروابط الرئيسي في صفحات الحجز، مثل #2563eb.
+Makes every event fire once,يجعل كل حدث يُنفذ مرة واحدة
+Max Days,أقصى أيام
+Max Duration (0 = unlimited),أقصى مدة (0 = غير محدودة)
+Max Units,أقصى وحدات
+Media type,نوع الوسائط
+Meter Unit,وحدة العداد
+"Meter units covered by the rent for the whole period, such as pages.",وحدات العداد التي يغطيها الإيجار طوال الفترة، مثل الصفحات.
+Metered,بالعداد
+Metered Usage,الاستخدام بالعداد
+Miles,أميال
+Milestone percents,نسب المراحل
+Milestones,المراحل
+Min Days,أقل أيام
+Min Duration (billing units),أقل مدة (وحدات فوترة)
+Min Units,أقل وحدات
+Minimum Charge,الحد الأدنى للرسوم
+Minimum and maximum stay per season and arrival weekday. Every matching row applies.,الحد الأدنى والأقصى للإقامة لكل موسم ويوم وصول. كل صف مطابق يُطبَّق.
+Minimum charge,حد أدنى للرسوم
+Mode,الوضع
+Model or Role,الطراز أو الدور
+Mon,الاثنين
+"Mon..Sun, 1 = applies",الاثنين..الأحد، 1 = ينطبق
+NFC tag,وسم NFC
+Nearest 1,أقرب 1
+Nearest 10,أقرب 10
+Nearest 5,أقرب 5
+New value,القيمة الجديدة
+"Newline separated values for Select, DocType name for Link",قيم مفصولة بأسطر جديدة لحقل الاختيار، واسم نوع المستند لحقل الرابط
+No end date; it runs until ended or cancelled.,بلا تاريخ انتهاء؛ يستمر حتى ينتهي أو يُلغى.
+Notified,تم الإشعار
+Notified On,تاريخ الإشعار
+Notify role,إشعار دور
+Notify role: the role name. Add tag: the tag. Post to chat: the message text.,إشعار دور: اسم الدور. إضافة وسم: الوسم. نشر في الدردشة: نص الرسالة.
+Occupied,مشغول
+Old value,القيمة القديمة
+One counter per machine,عداد واحد لكل ماكينة
+"One counter per machine. A copier that prints both colours is two units, one per kind.",عداد واحد لكل ماكينة. الآلة التي تطبع بالألوان وبالأبيض والأسود تُعد وحدتين، واحدة لكل نوع.
+"One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates.",واحد في كل سطر: مفتاح سنة = 2027-05-02 أو مفتاح سنة = 2027-02-01..2027-03-20. يصحح تواريخ الأعياد والصيام والفصول الدراسية المحسوبة.
+One-off bills the whole period once. The others bill each period; an open-ended order always needs one.,مرة واحدة تفوتر الفترة كلها دفعة واحدة. والبقية تفوتر كل فترة؛ والطلب المفتوح المدة يحتاج دائماً إلى واحدة منها.
+Online payments,مدفوعات إلكترونية
+Only if (optional),فقط إذا (اختياري)
+Open-ended,مفتوح المدة
+Order Line,سطر الطلب
+Order Print Format,نموذج طباعة الطلب
+Order line,سطر الطلب
+"Ordered list of tiles shown on the dashboard, as saved by the Customise button.",قائمة مرتبة بالبطاقات المعروضة في لوحة المعلومات كما حفظها زر التخصيص.
+Overage,زيادة الاستخدام
+Overage Rate,سعر الزيادة
+Overage Tiers,شرائح الزيادة
+Overbook up to (%),الحجز الزائد حتى (%)
+Overrides Rental Settings rental income account for items of this type,يتجاوز حساب إيراد الإيجار في إعدادات الإيجار لأصناف هذا النوع
+Owner Use,استخدام المالك
+Package includes,تشمل الباقة
+"Pages, hours, km ...",صفحات، ساعات، كم ...
+Parent Unit,الوحدة الأم
+Partly Received,مستلم جزئياً
+Parts,قطع الغيار
+Payload,المحتوى المرسل
+Payment terms,شروط الدفع
+Per Time Unit,لكل وحدة زمنية
+Per Use,لكل استخدام
+Per booking,لكل حجز
+Per contract,لكل عقد
+Per customer per period,لكل عميل لكل فترة
+Per meter unit above the allowance,لكل وحدة عداد فوق المسموح
+Per started unit,لكل وحدة بدأت
+Percent of total,نسبة من الإجمالي
+Period From,الفترة من
+Period To,الفترة إلى
+Period end,نهاية الفترة
+Person,شخص
+Policy Name,اسم السياسة
+Pooled,مجمّع
+Pooled mode only,للوضع المجمّع فقط
+Pooled units only: accept bookings up to this percentage above the available quantity. Overbooked periods are listed with alternatives.,للوحدات المجمّعة فقط: قبول حجوزات حتى هذه النسبة فوق الكمية المتاحة. الفترات المحجوزة بزيادة تُعرض مع بدائل.
+Post to chat,نشر في الدردشة
+Previous Reading,القراءة السابقة
+Price Agreed,السعر متفق عليه
+Price Change at Renewal %,تغيير السعر عند التجديد %
+Price per Extra Unit,السعر لكل وحدة إضافية
+Price rounding,تقريب السعر
+Priced With,سُعّر بواسطة
+Prices by Kind,الأسعار حسب النوع
+Print layouts,نماذج الطباعة
+Privacy,الخصوصية
+Pro-rata,بالتناسب
+Proration,التناسب
+Purchase Cost,تكلفة الشراء
+Purchase date,تاريخ الشراء
+Quarter,ربع سنوي
+Rate Card,بطاقة الأسعار
+Rate card,بطاقة الأسعار
+Rate row,صف السعر
+Rate x elapsed units,السعر × الوحدات المنقضية
+Read On,قُرئ في
+Recommend in booking flow,التوصية في مسار الحجز
+Refund %,الاسترداد %
+Refund approval threshold,حد الموافقة على الاسترداد
+Refundable,قابل للاسترداد
+Refunded,مُسترد
+Refunds above this amount need a Rental Manager or Rental Admin. Leave empty for no limit.,الاسترداد فوق هذا المبلغ يحتاج إلى مدير الإيجار أو مسؤول الإيجار. اتركه فارغاً لبلا حد.
+Registration Expires,ينتهي التسجيل
+"Rendered before the clauses. Merge fields: customer, contract, booking, units, billing_plan, deposit","يُعرض قبل البنود. حقول الدمج: customer, contract, booking, units, billing_plan, deposit"
+Rendered from the template when the order is confirmed; edit before that if needed.,يُنشأ من القالب عند تأكيد الطلب؛ عدّله قبل ذلك عند الحاجة.
+Renew Automatically,تجديد تلقائي
+Renew This Many Days Before the End,التجديد قبل النهاية بهذا العدد من الأيام
+Renewal Term (months),مدة التجديد (شهور)
+Renewed From,مجدد من
+Renewed To,مجدد إلى
+"Rent, meters and billing of a supplied line start here.",يبدأ الإيجار والعدادات والفوترة لسطر مُورَّد من هنا.
+Rental Alert Rule,قاعدة تنبيه الإيجار
+Rental Approval Request,طلب موافقة إيجار
+Rental Attribute Value,قيمة سمة الإيجار
+Rental Automation Rule,قاعدة أتمتة الإيجار
+Rental Availability Cache,ذاكرة توفر الإيجار
+Rental Billable Event,حدث قابل للفوترة
+Rental Billing Plan,خطة فوترة الإيجار
+Rental Block,حجب إيجار
+Rental Booking Template,قالب حجز إيجار
+Rental Cancellation Policy,سياسة إلغاء الإيجار
+Rental Cancellation Tier,شريحة إلغاء الإيجار
+Rental Charge,رسم إيجار
+Rental Clause,بند إيجار
+Rental Clause Version,إصدار بند إيجار
+Rental Dashboard Layout,تخطيط لوحة معلومات الإيجار
+Rental Deposit,تأمين إيجار
+Rental Deposit Entry,قيد تأمين إيجار
+Rental Deposit Rule,قاعدة تأمين إيجار
+Rental Event Log,سجل أحداث الإيجار
+Rental Handover,تسليم إيجار
+Rental Handover Check,فحص تسليم إيجار
+Rental Handover Line,سطر تسليم إيجار
+Rental Income,إيراد الإيجار
+Rental Item,عنصر إيجار
+Rental Item Amenity,وسيلة راحة عنصر الإيجار
+Rental Item Image,صورة عنصر الإيجار
+Rental Item Translation,ترجمة عنصر الإيجار
+Rental Meter,عداد إيجار
+Rental Meter Reading,قراءة عداد إيجار
+Rental Order,طلب إيجار
+Rental Order Line,سطر طلب إيجار
+Rental Order Schedule,جدول طلب إيجار
+Rental Overage Tier,شريحة زيادة إيجار
+Rental Package,باقة إيجار
+Rental Package Extra,إضافة باقة إيجار
+Rental Price Change,تغيير سعر إيجار
+Rental Rate,سعر إيجار
+Rental Rate Card,بطاقة أسعار الإيجار
+Rental Rate Card Charge,رسم بطاقة أسعار الإيجار
+Rental Rate Card Kind Price,سعر نوع في بطاقة أسعار الإيجار
+Rental Season,موسم إيجار
+Rental Stay Rule,قاعدة إقامة إيجار
+Rental Tax Rule,قاعدة ضريبة إيجار
+Rental Terms Template,قالب شروط إيجار
+Rental Terms Template Clause,بند قالب شروط إيجار
+Rental Type Checklist Item,بند قائمة تحقق نوع الإيجار
+Rental Type Custom Field,حقل مخصص لنوع الإيجار
+Rental Unit,وحدة إيجار
+Rental Waitlist Entry,قيد قائمة انتظار الإيجار
+Rental anniversary,ذكرى الإيجار
+Rented Out Warehouse,مخزن المؤجَّر
+Repair Task,مهمة إصلاح
+"Replaces the rental type's tax template, for example one that adds a tourist tax.",يحل محل قالب ضريبة نوع الإيجار، مثل قالب يضيف ضريبة سياحية.
+Request Status,حالة الطلب
+Requested By,طلبه
+Requires Check-in / Handover,يتطلب استلاماً / تسليماً
+Requires Contract,يتطلب عقداً
+Requires Deposit,يتطلب تأميناً
+Requires Return Inspection,يتطلب فحص الإرجاع
+Resale value,قيمة إعادة البيع
+Returned on,أُرجع في
+"Role, tag or message",الدور أو الوسم أو الرسالة
+Rolled back,تم التراجع
+Rounding,التقريب
+Rounds each booking line's price after discounts.,يقرّب سعر كل سطر حجز بعد الخصومات.
+Row Key,مفتاح الصف
+Sales Taxes Template,قالب ضرائب المبيعات
+Salvage value,قيمة الخردة
+Sat,السبت
+"Scan a unit code, barcode or serial number to add it",امسح كود الوحدة أو الباركود أو الرقم التسلسلي لإضافتها
+Season,الموسم
+Season From,الموسم من
+Season Name,اسم الموسم
+Season To,الموسم إلى
+Semi-annual,نصف سنوي
+Serial,تسلسلي
+Service Contract Expires,ينتهي عقد الخدمة
+"Set when the machine, vehicle or person is supplied after signing. Rent starts at handover.",يُحدد عند توريد الماكينة أو المركبة أو الشخص بعد التوقيع. يبدأ الإيجار عند التسليم.
+"Shown after the date in lists, PDFs, emails and the portal. Each person can choose their own in the app.",يظهر بعد التاريخ في القوائم وملفات PDF والرسائل. يمكن لكل شخص اختيار ما يناسبه في التطبيق.
+"Shown first, as a recommended add-on (extras, insurance).",يظهر أولاً كإضافة موصى بها (إضافات، تأمين).
+Shown in the staff app and on the booking pages instead of the app name.,يظهر في تطبيق الموظفين وصفحات الحجز بدلاً من اسم التطبيق.
+Signed By,وقّعه
+Slack or Teams webhook URL,رابط ويب هوك لـ Slack أو Teams
+Small Balance Write-off,شطب الرصيد الصغير
+"Smallest bookable step in billing units, e.g. 30 with Minute.",أصغر خطوة قابلة للحجز بوحدات الفوترة، مثل 30 مع الدقيقة.
+Sold on,بيع في
+Source Row,الصف المصدر
+Source Type,نوع المصدر
+Source type,نوع المصدر
+Sourcing,قيد التوريد
+Space,مساحة
+Specific day of month,يوم محدد من الشهر
+Staff alerts,تنبيهات الموظفين
+Stay Rules,قواعد الإقامة
+Stock Pool,مخزون مجمّع
+Stock leaves this warehouse (defaults to each unit's warehouse),يخرج المخزون من هذا المخزن (الافتراضي مخزن كل وحدة)
+Stop at end date,التوقف عند تاريخ الانتهاء
+Sun,الأحد
+"Tasks created for each visit (technician check, cleaning round, guard patrol).",مهام تُنشأ لكل زيارة (فحص فني، جولة تنظيف، دورية حراسة).
+Template Name,اسم القالب
+Termination,الإنهاء
+Termination fee,رسوم الإنهاء
+The order line this unit fills,سطر الطلب الذي تشغله هذه الوحدة
+The tag's id or text. Tap the tag with a phone on the Handovers page to find the unit.,معرّف الوسم أو نصه. المس الوسم بالهاتف في صفحة التسليمات للعثور على الوحدة.
+Then,ثم
+Thu,الخميس
+Tick when the counter was swapped or rolled over,حدده عند استبدال العداد أو عودته إلى الصفر
+Tick when the rate below was agreed with this customer; it then replaces the rate card.,حدده عند الاتفاق على السعر أدناه مع هذا العميل؛ فيحل محل بطاقة الأسعار.
+Tiers,الشرائح
+Tiles,البطاقات
+Time Unit,الوحدة الزمنية
+Time unit,الوحدة الزمنية
+Times Run,مرات التنفيذ
+Tue,الثلاثاء
+Turnaround,قيد التجهيز
+Turnaround Task on Return,مهمة تجهيز عند الإرجاع
+Type Name,اسم النوع
+Unit Name,اسم الوحدة
+Unit Type,نوع الوحدة
+Unit-Time,وحدة-وقت
+Unit-specific rate,سعر خاص بالوحدة
+Upgrade,ترقية
+Upsell text,نص العرض الإضافي
+Use,استخدام
+Use Hold Step,استخدام خطوة الحجز المؤقت
+Use template,استخدام قالب
+Useful life (years),العمر الإنتاجي (سنوات)
+Valid To,صالح إلى
+Value when installed,القيمة عند التركيب
+Waiting,بالانتظار
+Waiver Fee Percent,نسبة رسوم الإعفاء
+Warranty Expires,ينتهي الضمان
+Warranty and documents,الضمان والمستندات
+Wed,الأربعاء
+Weekday Mask,قناع أيام الأسبوع
+"Weekdays a booking may end, e.g. Sat,Sun. Empty means any day.","أيام الأسبوع التي يمكن أن ينتهي فيها الحجز، مثل Sat,Sun. الفارغ يعني أي يوم."
+"Weekdays a booking may start, e.g. Sat,Sun. Empty means any day.","أيام الأسبوع التي يمكن أن يبدأ فيها الحجز، مثل Sat,Sun. الفارغ يعني أي يوم."
+Western,أرقام غربية
+What the unit cost to buy; used by the total cost of ownership view,تكلفة شراء الوحدة؛ تُستخدم في عرض التكلفة الإجمالية للملكية
+What was asked for when no unit is picked yet.,المطلوب عندما لا تكون وحدة قد اختيرت بعد.
+"When several rules match, the highest priority wins, then the most specific.",عند تطابق عدة قواعد تفوز الأعلى أولوية ثم الأكثر تحديداً.
+When this happens,عندما يحدث هذا
+Where,أين
+Where the rented things are deployed.,أين تُنشر الأشياء المؤجرة.
+Where the units are deployed (defaults to the order's Location),أين تُنشر الوحدات (الافتراضي موقع الطلب)
+Who is alerted for each event. Empty means the defaults.,من يُنبَّه عن كل حدث. الفارغ يعني الافتراضي.
+Write-off,شطب
+Write-off Limit,حد الشطب
+"YouTube, Vimeo or a 360 tour link (https). The image above is the preview.",رابط YouTube أو Vimeo أو جولة 360 (https). الصورة أعلاه هي المعاينة.
+"e.g. Guest, Tenant, Client",مثل ضيف، مستأجر، عميل
+"e.g. Hall, Car, Machine, Post",مثل قاعة، سيارة، ماكينة، موقع حراسة
+contains,يحتوي على
+kWh,كيلوواط ساعة
+Auto,تلقائي
+Light,فاتح
+Dark,داكن
+Desk,المكتب
+Manage,الإدارة
+Work,العمل
+Alignment,المحاذاة
+Changed by,غيّره
+Hour,ساعة
+Quantity Available,الكمية المتاحة
+Tax Template,قالب الضريبة
+Timing,التوقيت

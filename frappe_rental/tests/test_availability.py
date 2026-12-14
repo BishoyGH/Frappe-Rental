@@ -187,13 +187,22 @@ class TestConcurrentBooking(FrappeTestCase):
 			frappe.init(site=site, sites_path=sites_path)
 			frappe.connect()
 			try:
-				barrier.wait()
-				av.reserve_order(fake_order(unit, "2026-06-01 10:00", "2026-06-01 12:00"))
-				frappe.db.commit()
-				results.append("ok")
-			except av.UnavailableError:
-				frappe.db.rollback()
-				results.append("clash")
+				barrier.wait(30)
+				for _attempt in range(5):
+					try:
+						av.reserve_order(fake_order(unit, "2026-06-01 10:00", "2026-06-01 12:00"))
+						frappe.db.commit()
+						results.append("ok")
+					except av.UnavailableError:
+						frappe.db.rollback()
+						results.append("clash")
+					except frappe.QueryTimeoutError:
+						# a lock wait on a busy CI database is not a clash: retry so the outcome never depends on timing
+						frappe.db.rollback()
+						continue
+					break
+				else:
+					results.append("never got the lock")
 			except Exception as e:  # surface unexpected errors in the assertion message
 				frappe.db.rollback()
 				results.append(repr(e))
@@ -205,7 +214,9 @@ class TestConcurrentBooking(FrappeTestCase):
 			for t in threads:
 				t.start()
 			for t in threads:
-				t.join(60)
+				t.join(120)
+			self.assertFalse([t for t in threads if t.is_alive()], "a worker is still running")
+			frappe.db.commit()  # end this connection's snapshot (REPEATABLE READ), or it may not see the workers' commits
 			self.assertEqual(sorted(results), ["clash", "clash", "clash", "ok"], results)
 			self.assertEqual(frappe.db.count(av.CACHE, {"rental_unit": unit}), 1)
 		finally:

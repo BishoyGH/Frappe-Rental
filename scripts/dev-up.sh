@@ -2,7 +2,7 @@
 # One command from a fresh checkout to a running dev site (F205).
 #   scripts/dev-up.sh [15|16]     default 16; inside the dev container it also reads DB_HOST and REDIS_*.
 # Installs the bench CLI when missing, builds a bench with ERPNext and this app (scripts/bench-setup.sh), builds the
-# frontend, loads demo data, then tells you how to start. Safe to run again: every step skips what exists.
+# frontend, then tells you how to start. Safe to run again: every step skips what exists.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAJOR="${1:-${DEV_MAJOR:-16}}"
@@ -27,9 +27,6 @@ command -v uv >/dev/null || pip install --user -q uv
 python3 -c 'import yaml' 2>/dev/null || pip install --user -q pyyaml
 
 "$ROOT/scripts/bench-setup.sh" "$MAJOR" "$BENCH_DIR"
-# F330: demo data goes to its own site, never the test site (tests fail on leftover demo rows)
-"$ROOT/scripts/demo-site.sh" "$MAJOR" "$BENCH_DIR"
-SITE="demo$MAJOR.localhost"
 (cd "$ROOT/frontend" && yarn install --frozen-lockfile && yarn build)
 
 cat <<MSG

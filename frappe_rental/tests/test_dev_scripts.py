@@ -165,3 +165,12 @@ class TestA11yLint(unittest.TestCase):
 		if not lint.SRC.exists():  # an installed copy has no frontend sources
 			self.skipTest("frontend sources not present")
 		self.assertEqual(lint.main([]), 0)
+
+
+class TestDevUp(unittest.TestCase):
+	def test_every_script_dev_up_calls_exists(self):
+		import re
+
+		text = (SCRIPTS / "dev-up.sh").read_text()
+		for name in re.findall(r"\$ROOT/scripts/([\w.-]+)", text):
+			self.assertTrue((SCRIPTS / name).exists(), name)

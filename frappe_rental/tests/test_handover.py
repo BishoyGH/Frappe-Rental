@@ -5,13 +5,11 @@ Rental Type and the data, never the code path.
 """
 
 import json
-from unittest.mock import patch
 
 import frappe
 from frappe.utils import add_to_date, flt, now_datetime, random_string
 
 from frappe_rental.services.orders import (
-	handover,
 	issues,
 	lines,
 	maintenance,
@@ -137,19 +135,49 @@ class TestHandover(HandoverCase):
 			).insert()
 
 	def test_tool_stock_leaves_a_warehouse_and_is_supplied_to_a_location(self):
+		"""A real Stock Entry moves one serial-less tool from the shelf to the rented-out warehouse and back."""
+		from frappe_rental.tests.utils import make_item as make_stock_item
+
 		rtype = self.make_type()
 		order, item, units = self.confirmed(rtype, self.make_card())
+		shelf = self.warehouse("Shelf")
+		out_wh = self.warehouse("Rented Out")
+		stock_item = make_stock_item(is_stock_item=1, rate=50)
+		receipt = frappe.get_doc(
+			{
+				"doctype": "Stock Entry",
+				"stock_entry_type": "Material Receipt",
+				"company": self.company,
+				"items": [{"item_code": stock_item, "qty": 5, "t_warehouse": shelf, "basic_rate": 50}],
+			}
+		).insert()
+		receipt.submit()
+		frappe.db.set_value("Rental Item", item, "item_code", stock_item)
+		frappe.db.set_value("Rental Unit", units[0], "warehouse", shelf)
+		frappe.db.set_single_value("Rental Settings", "rented_out_warehouse", out_wh)
 		location = frappe.get_doc(
 			{"doctype": "Location", "location_name": f"Site {random_string(5)}"}
 		).insert()
-		row = {"item_code": "X", "qty": 1, "s_warehouse": "A", "t_warehouse": "B"}
-		with (
-			patch.object(handover, "_stock_row", return_value=row),
-			patch.object(handover.compat, "stock_transfer", return_value=None) as move,
-		):
-			self.hand(order, [{"rental_unit": units[0]}], location=location.name)
-		move.assert_called_once()
+		doc = self.hand(order, [{"rental_unit": units[0]}], location=location.name)
+		self.assertTrue(doc.stock_entry)
+		self.assertEqual(frappe.db.get_value("Stock Entry", doc.stock_entry, "docstatus"), 1)
+		self.assertEqual(self.on_hand(stock_item, out_wh), 1)
+		self.assertEqual(self.on_hand(stock_item, shelf), 4)
 		self.assertEqual(frappe.db.get_value("Rental Unit", units[0], "location"), location.name)
+		back = self.hand(order, [{"rental_unit": units[0]}], "Return")
+		self.assertTrue(back.stock_entry)
+		self.assertEqual(self.on_hand(stock_item, shelf), 5)
+
+	def warehouse(self, label: str) -> str:
+		name = f"{label} {random_string(5)}"
+		return (
+			frappe.get_doc({"doctype": "Warehouse", "warehouse_name": name, "company": self.company})
+			.insert()
+			.name
+		)
+
+	def on_hand(self, item: str, warehouse: str) -> float:
+		return flt(frappe.db.get_value("Bin", {"item_code": item, "warehouse": warehouse}, "actual_qty"))
 
 	def test_damage_on_return_becomes_an_issue_and_maintenance(self):
 		rtype = self.make_type()

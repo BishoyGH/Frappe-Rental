@@ -30,3 +30,18 @@ class TestIndexes(FrappeTestCase):
 					self.assertTrue(any(all(f in d for f in fields) for d in found), (doctype, fields))
 				else:
 					self.assertIn(",".join(fields), found, doctype)
+
+
+class TestAvailabilityQueryPlan(FrappeTestCase):
+	"""R072: the overlap query behind every availability answer must use an index, not scan the cache."""
+
+	def test_overlap_query_uses_an_index(self):
+		if frappe.db.db_type == "postgres":
+			self.skipTest("plan format differs")
+		plan = frappe.db.sql(
+			"explain select name from `tabRental Availability Cache` where rental_unit = %s"
+			" and busy_from < %s and (busy_to is null or busy_to > %s)",
+			("RU-X", "2031-01-02", "2031-01-01"),
+			as_dict=True,
+		)
+		self.assertTrue(plan[0]["key"], plan)
