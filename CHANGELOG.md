@@ -2,7 +2,15 @@
 
 Versions follow semantic versioning. Schema changes ship as DocType JSON, so `bench migrate` is the whole upgrade.
 
-## Unreleased
+## 2.1.0
+
+Native-first refactor (Phases 0 to 3). No function was dropped; each removal has a parity table on the decisions page.
+
+- Phase 0: error fixes and stabilisation (E01-E07).
+- Phase 1: the staff API moves onto native DocType methods (`run_doc_method`); the flat `api` module keeps only what is not bound to one document.
+- Phase 2: Orders, Visits, Items and Units are native Desk list views and the Reports entry is the Rental workspace; the staff app keeps Today, Calendar, Availability, New booking, Handover, Inbox, Settings and the order page.
+- Phase 3: the Rental Item DocType is merged into the ERPNext Item (custom fields and tables on Item, `rental_item` links now point at Item). The other native candidates were reviewed and kept, with reasons on the decisions page. Removed the unused guest profile and customer settings helpers.
+- Manual refreshed to match: screen reference lists the native views and the Item merge. Figures of the native Desk lists are not included because the build sandbox has no built Desk assets.
 
 - Phase 3: the Rental Item DocType is merged into the ERPNext Item (custom fields and tables on Item, `rental_item` links now point at Item). No feature dropped; parity table on the decisions page.
 - Phase 3 review of the other native candidates: all kept with reasons on the decisions page. Removed the unused guest profile and customer settings helpers.
