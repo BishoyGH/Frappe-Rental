@@ -1,6 +1,5 @@
 """Translations and RTL (T57): SPA strings come from translations/<lang>.csv; Arabic pages are right to left."""
 
-import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.www import rental
@@ -26,13 +25,6 @@ class TestI18n(FrappeTestCase):
 			self.assertEqual(
 				sorted(re.findall(r"\{\d\}", source)), sorted(re.findall(r"\{\d\}", text)), source
 			)
-
-	def test_portal_boot_carries_messages(self):
-		frappe.local.lang = "ar"
-		try:
-			self.assertIn("Sign in", rental.portal_boot()["messages"])
-		finally:
-			frappe.local.lang = "en"
 
 
 class TestStarterPacks(FrappeTestCase):

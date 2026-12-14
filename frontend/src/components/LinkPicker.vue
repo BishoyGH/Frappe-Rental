@@ -1,12 +1,13 @@
 <template>
   <div class="relative">
-    <FormControl
-      :model-value="text"
+    <input :aria-label="placeholder || ''"
+      :value="text"
       type="text"
       :placeholder="placeholder"
       autocomplete="off"
+      class="w-full rounded border border-outline-gray-2 bg-surface-white px-2 py-1.5 text-sm"
       v-bind="$attrs"
-      @update:model-value="onInput"
+      @input="onInput($event.target.value)"
       @focus="open = true; search(text)"
       @blur="close"
     />
@@ -29,7 +30,6 @@
 </template>
 
 <script setup>
-import { FormControl } from 'frappe-ui'
 import { ref, watch } from 'vue'
 import { api } from '../lib/api'
 
@@ -44,7 +44,7 @@ let timer
 
 async function search(txt) {
   try {
-    results.value = await api('booking.search_link', { doctype: props.doctype, txt, rental_item: props.rentalItem })
+    results.value = await api('search_link', { doctype: props.doctype, txt, rental_item: props.rentalItem })
   } catch {
     results.value = []
   }

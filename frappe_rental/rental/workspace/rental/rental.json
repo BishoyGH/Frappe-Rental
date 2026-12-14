@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental</b></span>\", \"col\": 12}}, {\"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"Rental\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Units\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Published Rental Items\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Order\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Item\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Settings\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Rate Card\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Orders\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Pricing and Policies\", \"col\": 4}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental</b></span>\", \"col\": 12}}, {\"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"Rental\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Available Units\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Published Rental Items\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Orders\", \"col\": 4}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Charges To Approve\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Order\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Item\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Unit\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Settings\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Rate Card\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Orders\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Pricing and Policies\", \"col\": 4}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
  "creation": "2026-11-25 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -167,6 +167,80 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Availability",
+   "link_count": 0,
+   "link_to": "Rental Availability",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Occupancy",
+   "link_count": 0,
+   "link_to": "Rental Occupancy",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Revenue",
+   "link_count": 0,
+   "link_to": "Rental Revenue",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Overdue Returns",
+   "link_count": 0,
+   "link_to": "Rental Overdue Returns",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Unit History",
+   "link_count": 0,
+   "link_to": "Rental Unit History",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Rental Asset ROI",
+   "link_count": 0,
+   "link_to": "Rental Asset ROI",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
  "modified": "2026-12-07 22:40:00.000000",
@@ -181,6 +255,14 @@
   {
    "label": "Published Rental Items",
    "number_card_name": "Published Rental Items"
+  },
+  {
+   "label": "Active Orders",
+   "number_card_name": "Active Orders"
+  },
+  {
+   "label": "Charges To Approve",
+   "number_card_name": "Charges To Approve"
   }
  ],
  "owner": "Administrator",

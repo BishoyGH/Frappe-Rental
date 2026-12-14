@@ -474,3 +474,58 @@ Shift,وردية
 Inspection,فحص
 Damaged,تالف
 Missing,مفقود
+Active orders,الطلبات النشطة
+Approval requests,طلبات الموافقة
+Approvals and requests that wait for someone.,موافقات وطلبات تنتظر قراراً.
+Cancel order,إلغاء الطلب
+Cancel this order?,هل تريد إلغاء هذا الطلب؟
+Cancellation policies,سياسات الإلغاء
+Cancelling,الإلغاء
+Catalogue,الكتالوج
+Charges to approve,رسوم بانتظار الموافقة
+Check availability,تحقق من التوفر
+Check units out to the customer or take them back.,سلّم الوحدات للعميل أو استلمها منه.
+Choose,اختر
+"Choose a customer, a type and what is rented",اختر العميل والنوع وما سيتم تأجيره
+Choose check-out or return,اختر التسليم أو الإرجاع
+"Choose draft, hold or confirm",اختر مسودة أو حجز مؤقت أو تأكيد
+Complete,إكمال
+Complete handover,إكمال التسليم
+Deposits held,التأمينات المحتجزة
+Ending today,تنتهي اليوم
+Handover,التسليم
+Inbox,الوارد
+Lines,البنود
+Load,تحميل
+New item,صنف جديد
+Next month,الشهر التالي
+No unit is free for this period,لا توجد وحدة متاحة لهذه الفترة
+Not allowed,غير مسموح
+Nothing,لا شيء
+Nothing here,لا يوجد شيء هنا
+"Numbers at a glance, then the full reports.",الأرقام في لمحة، ثم التقارير الكاملة.
+Open the Rental workspace,افتح مساحة عمل التأجير
+Order {0} was not found,الطلب {0} غير موجود
+Orders,الطلبات
+Pick a period to see which units are free and their price.,اختر فترة لترى الوحدات المتاحة وسعرها.
+Previous month,الشهر السابق
+Rate cards,بطاقات الأسعار
+Rental Settings,إعدادات التأجير
+Rental Types,أنواع التأجير
+Rental Units,وحدات التأجير
+Reports,التقارير
+Running,جارية
+Save draft,حفظ كمسودة
+"Service visits, rounds and shifts linked to an order.",زيارات الخدمة والجولات والورديات المرتبطة بطلب.
+Setup lives in the Desk; these are the shortcuts.,الإعداد في سطح المكتب؛ هذه اختصاراته.
+Someone with approval rights must decide this charge,يجب أن يقرر هذه الرسوم شخص يملك صلاحية الموافقة
+Starting today,تبدأ اليوم
+Terms templates,قوالب الشروط
+This charge is already {0},هذه الرسوم بالفعل {0}
+"Three steps: what, when, confirm.",ثلاث خطوات: ماذا ومتى وتأكيد.
+Unfilled requests,طلبات بلا وحدة
+Unknown action,إجراء غير معروف
+Unknown kind,نوع غير معروف
+Visits,الزيارات
+"What can be rented, and each unit with its status.",ما يمكن تأجيره، وكل وحدة مع حالتها.
+"What starts, ends and is late today, and requests still waiting for a unit.",ما يبدأ وينتهي ويتأخر اليوم، والطلبات التي تنتظر وحدة.
