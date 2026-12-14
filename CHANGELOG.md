@@ -5,6 +5,7 @@ Versions follow semantic versioning. Schema changes ship as DocType JSON, so `be
 ## Unreleased
 
 - Phase 3: the Rental Item DocType is merged into the ERPNext Item (custom fields and tables on Item, `rental_item` links now point at Item). No feature dropped; parity table on the decisions page.
+- Phase 3 review of the other native candidates: all kept with reasons on the decisions page. Removed the unused guest profile and customer settings helpers.
 
 ## 2.0.0
 

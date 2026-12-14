@@ -80,3 +80,25 @@ The own **Rental Item** DocType is gone. An ERPNext **Item** with a **Rental Typ
 | Permissions per rental role | Custom DocPerm rows on Item (`native_perms.GRANTS`) |
 
 An Item made from only a name and a Rental Type gets the name as code, is a non-stock service Item, and gets the default group and UOM. An Item made on the form keeps what the user typed, so a physical machine can be a stock Item and the handover Stock Entry moves it. Fields on orders, units and waitlist entries keep the name `rental_item` and now link to Item. Nothing was dropped. No installed sites exist, so no data patch.
+
+## Phase 3 verdicts for the remaining candidates (N02 to N13)
+
+Each one was checked against the HARD RULE (no function dropped). Where the native document cannot do everything the own one does, the own one stays and the reason is written here. Nothing in this table was deleted except the two unused helpers at the end.
+
+| Candidate | Verdict | Reason |
+|---|---|---|
+| N02 Rate Card, Rate, Season, Stay Rule | Keep | Item Price and Pricing Rule have no per-time-unit tiers, season windows, stay rules or per-kind prices (colour and black-and-white copies). The tier engine in `pricing.py` and `rate_card.py` stays. |
+| N03 Deposit, Deposit Entry, Deposit Rule | Keep | The deposit ledger holds hold, partial refund, forfeit and approval-covered refund against one order. A Payment Entry cannot show the balance still held, so the ledger stays, linked to the Payment Entry. |
+| N04 Billing Plan, Charge, Billable Event | Keep | Payment Schedule on a Sales Order has no meter-driven or renewal-driven lines, proration or consolidated billing runs. Billable Event stays for usage. |
+| N05 Alert Rule, Automation Rule | Keep | A native Notification creates its log against the Rental Event Log, not the order, so the alert feed, the link to the order and the unread escalation would stop working. Alerts already use the native Notification Log. |
+| N06 Approval Request | Keep | A Workflow approves a state change of one document. Our request covers an amount for a reference, may be used once, and is checked when a refund, discount or write-off happens. A Workflow cannot express "covers this amount, then used". |
+| N07 Package, Package Extra | Keep | A Product Bundle holds Items with no fixed price and cannot hold Rental Charges as extras. Our package scales the order lines to one price and lists the included charges. |
+| N08 Tax Rule | Keep | The native Tax Rule has no Rental Location criterion and is applied to Sales documents, not to a Rental Order. The rule picks the template on the order, which then flows into the invoice as normal. |
+| N09 Clause, Terms Template | Keep | Terms and Conditions has no clause library with versions; the order keeps a snapshot of the clause versions signed. |
+| N10 Waitlist Entry, Booking Template | Keep | No native equivalent. |
+| N11 Dashboard Layout, Availability Cache, Event Log | Keep | Layout is per user, per role or global. The cache is the indexed table the availability search joins. The Event Log feeds webhooks and alerts. |
+| N12 Cancellation Policy, Block, Meter, Handover | Keep | No native equivalent. |
+| N13 Custom fields, hooks, Property Setters | Keep, tidy | All fields come from `custom_fields.py` and are created idempotently; there are no Property Setters in the app. |
+| F01 to F04 screen preferences | Keep | Theme, contrast, motion, low data and calendar are browser-only choices that start from the system setting. A server copy would add an API call per page with no gain. `brand.js` and `translate.js` are still used by the shell. |
+
+Two helpers served the removed portal and nothing calls them any more, so they are deleted with their test: `guest_profiles` (saved companions) and `customer_settings` (a wrapper over two Customer fields that the Customer form edits directly). `bulk_price` stays because the price audit test uses it.
