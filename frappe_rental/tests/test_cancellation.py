@@ -1,11 +1,8 @@
-"""Cancellation engine (T26): tier boundaries (pure) and preview equals the posted outcome."""
+"""Cancellation engine (T26): tier boundaries (pure). Cancelling an order is tested in test_order_lines."""
 
-import frappe
 from frappe.tests.utils import FrappeTestCase
-from frappe.utils import add_to_date, now_datetime, random_string
 
 from frappe_rental.services.core.cancellation import compute
-from frappe_rental.tests import test_erpnext_sync as t16
 
 TIERS = [
 	{"hours_before_start": 168, "refund_percent": 100, "fee": 0},
@@ -51,64 +48,3 @@ class TestCompute(FrappeTestCase):
 		self.assertEqual(
 			compute([{"hours_before_start": 0, "refund_percent": 100, "fee": 500}], 1, 100, 100)["kept"], 100
 		)
-
-
-class TestCancelBooking(FrappeTestCase):
-	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
-	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
-
-	@classmethod
-	def setUpClass(cls):
-		super().setUpClass()
-		cls.make_fixtures()
-		if not frappe.db.exists("Rental Cancellation Policy", "T26 Policy"):
-			frappe.get_doc(
-				{"doctype": "Rental Cancellation Policy", "policy_name": "T26 Policy", "tiers": TIERS}
-			).insert()
-		if not frappe.db.exists("Rental Type", "T26 Device"):
-			frappe.get_doc(
-				{
-					"doctype": "Rental Type",
-					"type_name": "T26 Device",
-					"mode": "Resource",
-					"time_unit": "Day",
-					"requires_hold": 0,
-					"cancellation_policy": "T26 Policy",
-				}
-			).insert()
-
-	def booking(self, days_ahead):
-		item = frappe.get_doc(
-			{
-				"doctype": "Rental Item",
-				"item_name": f"T26 {random_string(6)}",
-				"rental_type": "T26 Device",
-				"rate_card": "T16 Card",
-			}
-		).insert()
-		unit = frappe.get_doc(
-			{"doctype": "Rental Unit", "unit_name": f"T26 {random_string(6)}", "rental_item": item.name}
-		).insert()
-		start = add_to_date(now_datetime(), days=days_ahead)
-		doc = frappe.get_doc(
-			{
-				"doctype": "Rental Booking",
-				"customer": self.customer,
-				"rental_type": "T26 Device",
-				"company": self.company,
-				"from_datetime": start,
-				"to_datetime": add_to_date(start, days=2),
-				"lines": [{"rental_item": item.name, "rental_unit": unit.name, "qty": 1}],
-			}
-		).insert()
-		doc.submit()
-		doc.reload()
-		return doc
-
-	def pay(self, si):
-		from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
-
-		pe = get_payment_entry("Sales Invoice", si)
-		pe.reference_no, pe.reference_date = "T26", pe.posting_date
-		pe.insert()
-		pe.submit()

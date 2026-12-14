@@ -13,7 +13,7 @@
  "name": "Rental Revenue",
  "owner": "Administrator",
  "prepared_report": 0,
- "ref_doctype": "Rental Booking",
+ "ref_doctype": "Rental Order",
  "report_name": "Rental Revenue",
  "report_type": "Script Report",
  "roles": [

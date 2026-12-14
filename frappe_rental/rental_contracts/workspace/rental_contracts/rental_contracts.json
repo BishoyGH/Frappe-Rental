@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Contracts</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Contracts\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Amendment Request\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Clause\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Clause Version\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Contract\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Customer Document\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Rate Agreement\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Contracts\", \"col\": 12}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Contracts</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Clause\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Contracts\", \"col\": 12}}]",
  "creation": "2026-12-07 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -15,12 +15,7 @@
  "modified_by": "Administrator",
  "module": "Rental Contracts",
  "name": "Rental Contracts",
- "number_cards": [
-  {
-   "label": "Active Contracts",
-   "number_card_name": "Active Contracts"
-  }
- ],
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
@@ -46,33 +41,8 @@
  "sequence_id": 31.0,
  "shortcuts": [
   {
-   "label": "Rental Amendment Request",
-   "link_to": "Rental Amendment Request",
-   "type": "DocType"
-  },
-  {
    "label": "Rental Clause",
    "link_to": "Rental Clause",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Clause Version",
-   "link_to": "Rental Clause Version",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Contract",
-   "link_to": "Rental Contract",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Customer Document",
-   "link_to": "Rental Customer Document",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Rate Agreement",
-   "link_to": "Rental Rate Agreement",
    "type": "DocType"
   }
  ],
@@ -90,75 +60,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Rental Amendment Request",
-   "link_count": 0,
-   "link_to": "Rental Amendment Request",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Rental Clause",
    "link_count": 0,
    "link_to": "Rental Clause",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Clause Version",
-   "link_count": 0,
-   "link_to": "Rental Clause Version",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Contract",
-   "link_count": 0,
-   "link_to": "Rental Contract",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Customer Document",
-   "link_count": 0,
-   "link_to": "Rental Customer Document",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Rate Agreement",
-   "link_count": 0,
-   "link_to": "Rental Rate Agreement",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Renewal Request",
-   "link_count": 0,
-   "link_to": "Rental Renewal Request",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

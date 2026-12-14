@@ -10,9 +10,9 @@ def execute(filters=None):
 	columns = [
 		{
 			"fieldname": "name",
-			"label": _("Booking"),
+			"label": _("Order"),
 			"fieldtype": "Link",
-			"options": "Rental Booking",
+			"options": "Rental Order",
 			"width": 160,
 		},
 		{
@@ -29,7 +29,7 @@ def execute(filters=None):
 			"options": "Rental Type",
 			"width": 140,
 		},
-		{"fieldname": "to_datetime", "label": _("Due back"), "fieldtype": "Datetime", "width": 160},
+		{"fieldname": "end_datetime", "label": _("Due back"), "fieldtype": "Datetime", "width": 160},
 		{"fieldname": "hours_overdue", "label": _("Hours overdue"), "fieldtype": "Float", "width": 120},
 	]
 	return columns, rows

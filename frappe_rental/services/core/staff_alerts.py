@@ -12,18 +12,14 @@ from frappe.utils import add_to_date, cint, get_datetime, now_datetime
 
 ALERT_EVENTS = (
 	"damage_reported",
-	"sla_breached",
 	"overdue",
-	"contract_signed",
-	"contract_notice",
+	"order_signed",
 	"unit_document_expiring",
 	"issue_reported",
 )
 
 REFERENCES = (
-	"Rental Damage Report",
-	"Rental Contract",
-	"Rental Booking",
+	"Rental Order",
 	"Rental Unit",
 	"Issue",
 )
@@ -31,12 +27,9 @@ REFERENCES = (
 DEFAULT_RULES = (
 	("damage_reported", "Rental Manager"),
 	("damage_reported", "Rental Admin"),
-	("sla_breached", "Rental Manager"),
-	("sla_breached", "Rental Admin"),
 	("overdue", "Rental Manager"),
 	("overdue", "Rental Agent"),
-	("contract_signed", "Rental Manager"),
-	("contract_notice", "Rental Manager"),
+	("order_signed", "Rental Manager"),
 	("unit_document_expiring", "Rental Manager"),
 	("unit_document_expiring", "Rental Agent"),
 	("issue_reported", "Rental Manager"),
@@ -48,10 +41,8 @@ def subject(event: str, log) -> str:
 	ref = log.reference_name
 	return {
 		"damage_reported": _("Damage reported: {0}"),
-		"sla_breached": _("SLA breached on contract {0}"),
-		"overdue": _("Return overdue: booking {0}"),
-		"contract_signed": _("Contract signed: {0}"),
-		"contract_notice": _("Contract notice period started: {0}"),
+		"overdue": _("Return overdue: order {0}"),
+		"order_signed": _("Order signed: {0}"),
 		"unit_document_expiring": _("Unit document expiring: {0}"),
 		"issue_reported": _("Issue reported by a customer: {0}"),
 	}[event].format(ref)

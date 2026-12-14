@@ -5,8 +5,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "rental_booking",
-  "rental_contract",
+  "rental_order",
   "event_type",
   "event_date",
   "description",
@@ -22,14 +21,16 @@
   "hours",
   "hourly_rate",
   "provider",
-  "rental_unit"
+  "rental_unit",
+  "approved",
+  "order_line"
  ],
  "fields": [
   {
-   "fieldname": "rental_booking",
+   "fieldname": "rental_order",
    "fieldtype": "Link",
-   "label": "Booking",
-   "options": "Rental Booking",
+   "label": "Rental Order",
+   "options": "Rental Order",
    "in_list_view": 1,
    "in_standard_filter": 1,
    "description": "Empty for contract-level charges"
@@ -73,7 +74,7 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "rental_booking.currency",
+   "fetch_from": "rental_order.currency",
    "read_only": 1
   },
   {
@@ -81,7 +82,7 @@
    "fieldtype": "Link",
    "label": "Customer",
    "options": "Customer",
-   "fetch_from": "rental_booking.customer",
+   "fetch_from": "rental_order.customer",
    "read_only": 1
   },
   {
@@ -124,13 +125,6 @@
    "read_only": 1
   },
   {
-   "fieldname": "rental_contract",
-   "fieldtype": "Link",
-   "label": "Contract",
-   "options": "Rental Contract",
-   "in_standard_filter": 1
-  },
-  {
    "fieldname": "hours",
    "fieldtype": "Float",
    "label": "Hours",
@@ -153,6 +147,19 @@
    "fieldtype": "Link",
    "label": "Unit",
    "options": "Rental Unit"
+  },
+  {
+   "fieldname": "approved",
+   "fieldtype": "Check",
+   "label": "Approved",
+   "default": "1",
+   "description": "A charge that needs a manager's approval (such as extra pages) stays out of invoices until ticked."
+  },
+  {
+   "fieldname": "order_line",
+   "fieldtype": "Data",
+   "label": "Order Line",
+   "read_only": 1
   }
  ],
  "links": [],

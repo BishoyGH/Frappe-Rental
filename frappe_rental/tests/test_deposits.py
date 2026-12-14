@@ -1,46 +1,45 @@
 """Deposits (T25): GL entries asserted for collection and every settlement path."""
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt
 
 from frappe_rental.services.core import deposits
-from frappe_rental.tests import test_erpnext_sync as t16
+from frappe_rental.tests.order_fixtures import OrderCase
 
 
-class TestDeposits(FrappeTestCase):
-	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
-	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
-	booking = t16.TestErpnextSync.booking
-
+class TestDeposits(OrderCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
-		cls.make_fixtures()
 		settings = frappe.get_single("Rental Settings")
 		cls.liability = settings.deposit_liability_account
 		cls.forfeit_income = settings.deposit_forfeiture_income_account
 		cls.damage = settings.damage_recovery_account
 		cls.cash = frappe.get_cached_value("Company", cls.company, "default_cash_account")
-		if not frappe.db.exists("Rental Deposit Rule", "T25 Fixed"):
-			frappe.get_doc(
-				{
-					"doctype": "Rental Deposit Rule",
-					"rule_name": "T25 Fixed",
-					"deposit_type": "Fixed",
-					"amount": 500,
-					"refundable": 1,
-				}
-			).insert()
-		frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", "T25 Fixed")
+		cls.rule = frappe.get_doc(
+			{
+				"doctype": "Rental Deposit Rule",
+				"rule_name": f"T25 Fixed {frappe.generate_hash(length=5)}",
+				"deposit_type": "Fixed",
+				"amount": 500,
+				"refundable": 1,
+			}
+		).insert()
 
-	@classmethod
-	def tearDownClass(cls):
-		frappe.db.set_value("Rental Type", "T16 Device", "deposit_rule", None)
-		super().tearDownClass()
+	def order(self):
+		rtype = self.make_type(deposit_rule=self.rule.name)
+		item, _ = self.make_item(rtype, self.make_card())
+		start = frappe.utils.add_to_date(frappe.utils.now_datetime(), days=3)
+		return self.make_order(
+			rtype,
+			start,
+			frappe.utils.add_to_date(start, days=2),
+			[{"rental_item": item}],
+			billing_timing="At confirmation",
+		)
 
 	def deposit(self):
-		doc = self.booking(taxes=False)
+		doc = self.order()
 		name = deposits.request(doc)
 		self.assertTrue(name)
 		return name
@@ -52,7 +51,7 @@ class TestDeposits(FrappeTestCase):
 		return {(r.account, flt(r.debit, 2), flt(r.credit, 2)) for r in rows}
 
 	def test_request_is_idempotent_and_emits(self):
-		doc = self.booking(taxes=False)
+		doc = self.order()
 		a = deposits.request(doc)
 		self.assertEqual(deposits.request(doc), a)
 		self.assertEqual(frappe.db.get_value("Rental Deposit", a, "amount_required"), 500)
@@ -67,7 +66,7 @@ class TestDeposits(FrappeTestCase):
 		dep = frappe.get_doc("Rental Deposit", name)
 		self.assertEqual(dep.status, "Held")
 		self.assertEqual(flt(dep.balance_held), 500)
-		self.assertEqual(flt(frappe.db.get_value("Rental Booking", dep.rental_booking, "deposit_paid")), 500)
+		self.assertEqual(flt(frappe.db.get_value("Rental Order", dep.rental_order, "deposit_paid")), 500)
 		self.assertTrue(
 			frappe.db.exists("Rental Event Log", {"event": "deposit_received", "reference_name": name})
 		)
@@ -95,14 +94,12 @@ class TestDeposits(FrappeTestCase):
 		self.assertEqual((dep.status, flt(dep.balance_held), len(dep.entries)), ("Settled", 0, 3))
 
 	def test_apply_to_invoice_reduces_outstanding(self):
-		from frappe_rental.services.billing import erpnext_sync
-
 		name = self.deposit()
 		deposits.collect(name, 500, cash_account=self.cash)
-		booking = frappe.get_doc(
-			"Rental Booking", frappe.db.get_value("Rental Deposit", name, "rental_booking")
-		)
-		si = erpnext_sync.make_sales_invoice(booking)
+		order = frappe.get_doc("Rental Order", frappe.db.get_value("Rental Deposit", name, "rental_order"))
+		order.confirm()
+		order.reload()
+		si = order.schedule[0].sales_invoice
 		before = flt(frappe.db.get_value("Sales Invoice", si, "outstanding_amount"))
 		deposits.apply(name, 100, sales_invoice=si)
 		self.assertEqual(flt(frappe.db.get_value("Sales Invoice", si, "outstanding_amount")), before - 100)

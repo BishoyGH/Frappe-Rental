@@ -11,7 +11,6 @@ from frappe_rental.services.operations.events import TEMPLATES
 from frappe_rental.services.setup import native_perms
 from frappe_rental.services.setup.custom_fields import CUSTOM_FIELDS
 from frappe_rental.services.setup.modules import MODULES
-from frappe_rental.services.setup.print_layouts import DEFAULTS
 from frappe_rental.services.setup.setup import ROLES
 
 
@@ -35,10 +34,6 @@ def remove_all() -> dict:
 		frappe.clear_cache(doctype=doctype)
 	_remove_dimension()
 	removed["permissions"] = native_perms.remove()
-	for name in DEFAULTS:
-		if frappe.db.exists("Print Format", name):
-			frappe.delete_doc("Print Format", name, force=True, ignore_permissions=True)  # uninstall, no user
-			removed["print_formats"] += 1
 	for name, _msg in TEMPLATES.values():
 		if frappe.db.exists("Notification", name):
 			frappe.delete_doc("Notification", name, force=True, ignore_permissions=True)  # uninstall, no user

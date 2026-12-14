@@ -55,34 +55,37 @@ def limits_for(rtype, arrival) -> tuple[int, int]:
 def validate_stay_length(doc, rtype) -> None:
 	if not (rtype.get("stay_rules") or []):
 		return
-	start, end = pricing.local_range({"from_datetime": doc.from_datetime, "to_datetime": doc.to_datetime})
+	start, end = pricing.local_range({"from_datetime": doc.start_datetime, "to_datetime": doc.end_datetime})
 	days = (end.date() - start.date()).days
 	low, high = limits_for(rtype, start.date())
 	if low and days < low:
 		frappe.throw(
-			_("{0} bookings starting {1} need at least {2} days").format(doc.rental_type, start.date(), low)
+			_("{0} orders starting {1} need at least {2} days").format(doc.rental_type, start.date(), low)
 		)
 	if high and days > high:
 		frappe.throw(
-			_("{0} bookings starting {1} allow at most {2} days").format(doc.rental_type, start.date(), high)
+			_("{0} orders starting {1} allow at most {2} days").format(doc.rental_type, start.date(), high)
 		)
 
 
-def validate_booking(doc, rtype) -> None:
+def validate_order(doc, rtype) -> None:
+	"""Fixed-term orders only: an open-ended order has no end day to check."""
+	if not doc.end_datetime:
+		return
 	validate_stay_length(doc, rtype)
 	arrival, departure = parse(rtype.get("arrival_days")), parse(rtype.get("departure_days"))
 	if not (arrival or departure):
 		return
-	start, end = pricing.local_range({"from_datetime": doc.from_datetime, "to_datetime": doc.to_datetime})
+	start, end = pricing.local_range({"from_datetime": doc.start_datetime, "to_datetime": doc.end_datetime})
 	if arrival and DAYS[start.weekday()] not in arrival:
 		frappe.throw(
-			_("{0} bookings can only start on: {1}").format(
+			_("{0} orders can only start on: {1}").format(
 				doc.rental_type, ", ".join(d for d in DAYS if d in arrival)
 			)
 		)
 	if departure and DAYS[end.weekday()] not in departure:
 		frappe.throw(
-			_("{0} bookings can only end on: {1}").format(
+			_("{0} orders can only end on: {1}").format(
 				doc.rental_type, ", ".join(d for d in DAYS if d in departure)
 			)
 		)

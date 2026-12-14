@@ -1,12 +1,12 @@
 """Rental reports and dashboard figures (T30). Read-only queries; every report module calls these.
 
 - revenue: invoiced net revenue (base currency) by rental type and location, from submitted Sales
-  Invoices linked to bookings, credit notes included. It reconciles to the GL: the same invoices'
+  Invoices linked to orders, credit notes included. It reconciles to the GL: the same invoices'
   income-account entries add up to the same total (tested).
 - occupancy / utilisation: booked hours of each unit in a period over the hours in the period,
-  from confirmed bookings (Confirmed, Checked Out, Returned, Closed).
-- overdue returns: bookings still Checked Out after their end.
-- unit history: bookings, handovers, damage reports and blocks of one unit, newest first.
+  from orders that hold a unit (Hold, Confirmed, Active).
+- overdue returns: active orders past their end.
+- unit history: orders and blocks of one unit, newest first.
 - asset ROI: revenue per unit against the linked asset's purchase amount.
 - availability: free units in a window, through the T15 search service.
 """
@@ -14,7 +14,7 @@
 import frappe
 from frappe.utils import add_days, flt, get_datetime, now_datetime
 
-LIVE = ("Confirmed", "Checked Out", "Returned", "Closed")
+LIVE = ("Hold", "Confirmed", "Active")
 
 
 def revenue(from_date, to_date, company=None, group_by="rental_type") -> list[dict]:
@@ -26,7 +26,7 @@ def revenue(from_date, to_date, company=None, group_by="rental_type") -> list[di
 			count(distinct si.name) as invoices
 		from `tabSales Invoice Item` i
 		join `tabSales Invoice` si on si.name = i.parent
-		join `tabRental Booking` b on b.name = si.rental_booking
+		join `tabRental Order` b on b.name = si.rental_order
 		where {conditions}
 		group by b.{group_by} order by revenue desc""",
 		values,
@@ -42,7 +42,7 @@ def revenue_gl_total(from_date, to_date, company=None) -> float:
 		join `tabAccount` a on a.name = g.account and a.root_type = 'Income'
 		where g.is_cancelled = 0 and g.voucher_type = 'Sales Invoice' and g.voucher_no in (
 			select si.name from `tabSales Invoice` si
-			join `tabRental Booking` b on b.name = si.rental_booking
+			join `tabRental Order` b on b.name = si.rental_order
 			where {conditions})""",
 		values,
 	)
@@ -74,12 +74,12 @@ def occupancy(from_datetime, to_datetime, location=None, rental_type=None) -> li
 	booked = {u.name: 0.0 for u in units}
 	if units:
 		rows = frappe.db.sql(
-			"""select l.rental_unit, coalesce(l.from_datetime, b.from_datetime) as f,
-				coalesce(l.to_datetime, b.to_datetime) as t
-			from `tabRental Booking Line` l join `tabRental Booking` b on b.name = l.parent
-			where b.docstatus = 1 and b.status in %(live)s and l.rental_unit in %(units)s
-			and coalesce(l.from_datetime, b.from_datetime) < %(end)s
-			and coalesce(l.to_datetime, b.to_datetime) > %(start)s""",
+			"""select l.rental_unit, coalesce(l.from_datetime, b.start_datetime) as f,
+				coalesce(l.to_datetime, b.end_datetime, %(end)s) as t
+			from `tabRental Order Line` l join `tabRental Order` b on b.name = l.parent
+			where b.status in %(live)s and l.rental_unit in %(units)s
+			and coalesce(l.from_datetime, b.start_datetime) < %(end)s
+			and coalesce(l.to_datetime, b.end_datetime, %(end)s) > %(start)s""",
 			{"live": LIVE, "units": tuple(booked), "start": start, "end": end},
 			as_dict=True,
 		)
@@ -100,47 +100,27 @@ def occupancy(from_datetime, to_datetime, location=None, rental_type=None) -> li
 def overdue_returns(now=None) -> list[dict]:
 	now = get_datetime(now or now_datetime())
 	rows = frappe.get_all(
-		"Rental Booking",
-		filters={"docstatus": 1, "status": "Checked Out", "to_datetime": ["<", now]},
-		fields=["name", "customer", "rental_type", "location", "to_datetime"],
-		order_by="to_datetime asc",
+		"Rental Order",
+		filters={"status": "Active", "end_datetime": ["<", now]},
+		fields=["name", "customer", "rental_type", "location", "end_datetime"],
+		order_by="end_datetime asc",
 	)
 	for r in rows:
-		r["hours_overdue"] = flt((now - get_datetime(r.to_datetime)).total_seconds() / 3600, 1)
+		r["hours_overdue"] = flt((now - get_datetime(r.end_datetime)).total_seconds() / 3600, 1)
 	return rows
 
 
 def unit_history(unit: str) -> list[dict]:
 	events = []
 	for r in frappe.db.sql(
-		"""select b.name, b.customer, b.status, coalesce(l.from_datetime, b.from_datetime) as at
-		from `tabRental Booking Line` l join `tabRental Booking` b on b.name = l.parent
-		where l.rental_unit = %s and b.docstatus < 2""",
+		"""select b.name, b.customer, b.status, coalesce(l.from_datetime, b.start_datetime) as at
+		from `tabRental Order Line` l join `tabRental Order` b on b.name = l.parent
+		where l.rental_unit = %s and b.status != 'Cancelled'""",
 		unit,
 		as_dict=True,
 	):
 		events.append(
-			{"at": r.at, "kind": "Booking", "reference": r.name, "detail": f"{r.customer} ({r.status})"}
-		)
-	for r in frappe.db.sql(
-		"""select h.name, h.handover_type, h.posted_on, h.customer from `tabRental Handover Line` l
-		join `tabRental Handover` h on h.name = l.parent where l.rental_unit = %s and h.docstatus = 1""",
-		unit,
-		as_dict=True,
-	):
-		events.append({"at": r.posted_on, "kind": r.handover_type, "reference": r.name, "detail": r.customer})
-	for r in frappe.get_all(
-		"Rental Damage Report",
-		filters={"rental_unit": unit},
-		fields=["name", "reported_on", "status", "description"],
-	):
-		events.append(
-			{
-				"at": get_datetime(r.reported_on),
-				"kind": "Damage",
-				"reference": r.name,
-				"detail": f"{r.status}: {r.description}",
-			}
+			{"at": r.at, "kind": "Order", "reference": r.name, "detail": f"{r.customer} ({r.status})"}
 		)
 	for r in frappe.get_all(
 		"Rental Block", filters={"rental_unit": unit}, fields=["name", "from_datetime", "reason"]
@@ -179,17 +159,15 @@ def asset_roi(company=None) -> list[dict]:
 
 
 def kpis(company=None, now=None) -> dict:
-	"""Dashboard cards: units by status, live bookings, overdue returns, revenue this month, deposits held."""
+	"""Dashboard cards: units by status, live orders, overdue returns, revenue this month, deposits held."""
 	now = get_datetime(now or now_datetime())
 	month_start = now.replace(day=1).date()
 	units = frappe.db.sql("select status, count(*) as n from `tabRental Unit` group by status", as_dict=True)
 	deposits = frappe.db.sql("select sum(balance_held) from `tabRental Deposit`")[0][0]
 	return {
 		"units": {r.status: r.n for r in units},
-		"active_bookings": frappe.db.count(
-			"Rental Booking", {"docstatus": 1, "status": ["in", ("Confirmed", "Checked Out")]}
-		),
-		"checked_out": frappe.db.count("Rental Booking", {"docstatus": 1, "status": "Checked Out"}),
+		"active_orders": frappe.db.count("Rental Order", {"status": ["in", ("Confirmed", "Active")]}),
+		"active": frappe.db.count("Rental Order", {"status": "Active"}),
 		"overdue_returns": len(overdue_returns(now)),
 		"revenue_this_month": flt(sum(flt(r.revenue) for r in revenue(month_start, now.date(), company))),
 		"deposits_held": flt(deposits),
@@ -197,31 +175,35 @@ def kpis(company=None, now=None) -> dict:
 
 
 def today_board(now=None, location=None, limit=50) -> dict:
-	"""Arrivals, departures and in-house bookings for the dashboard (F089).
+	"""Starts, ends and running orders for the dashboard (F089), plus requests still waiting for a unit.
 
 	Day boundaries are taken from ``now`` as given (callers pass site-local time).
 	"""
+	from frappe_rental.services.orders import lines
+
 	now = get_datetime(now or now_datetime())
 	start = now.replace(hour=0, minute=0, second=0, microsecond=0)
 	end = add_days(start, 1)
-	base = {"docstatus": 1}
+	base = {}
 	if location:
 		base["location"] = location
-	fields = ["name", "customer", "rental_type", "location", "status", "from_datetime", "to_datetime"]
+	fields = ["name", "customer", "rental_type", "location", "status", "start_datetime", "end_datetime"]
 
 	def fetch(extra, order):
 		return frappe.get_all(
-			"Rental Booking", filters={**base, **extra}, fields=fields, order_by=order, limit=limit
+			"Rental Order", filters={**base, **extra}, fields=fields, order_by=order, limit=limit
 		)
 
 	return {
-		"arrivals": fetch(
-			{"status": ["in", ("Confirmed", "Hold")], "from_datetime": ["between", (start, end)]},
-			"from_datetime asc",
+		"starting": fetch(
+			{"status": ["in", ("Confirmed", "Hold")], "start_datetime": ["between", (start, end)]},
+			"start_datetime asc",
 		),
-		"departures": fetch(
-			{"status": "Checked Out", "to_datetime": ["between", (start, end)]}, "to_datetime asc"
+		"ending": fetch(
+			{"status": ["in", ("Confirmed", "Active")], "end_datetime": ["between", (start, end)]},
+			"end_datetime asc",
 		),
-		"in_house": fetch({"status": "Checked Out", "to_datetime": [">=", end]}, "to_datetime asc"),
+		"running": fetch({"status": "Active", "end_datetime": [">=", end]}, "end_datetime asc"),
 		"overdue": overdue_returns(now)[:limit],
+		"unfilled": lines.unfilled()[:limit],
 	}

@@ -5,10 +5,8 @@ Admin other than the requester approves or rejects it (an Admin may decide their
 (``approval_requested``, ``approval_decided``). An approved request is tied to one reference document and an
 amount: ``is_approved`` tells the action it covers, and ``consume`` marks it Used so one approval cannot
 authorise a second refund. Deposit refunds above ``refund_approval_threshold`` already use this (``deposits.refund``
-accepts a covering approval in place of the approver role). A booking whose manual discount is above
-``discount_approval_limit`` percent is refused on save until a covering Discount approval exists (``enforce_discount``),
-and the write-off wizard clears a balance above ``write_off_limit`` only with a covering Write-off approval for that
-invoice, which it uses up (``write_off.write_off``).
+accepts a covering approval in place of the approver role). An order whose manual discount is above
+``discount_approval_limit`` percent is refused on save until a covering Discount approval exists (``enforce_discount``).
 """
 
 import frappe
@@ -43,7 +41,7 @@ def needs_approval(kind: str, amount, roles=None) -> bool:
 
 
 def enforce_discount(doc) -> None:
-	"""Refuse a booking whose largest line discount is over the limit unless an approver's OK covers it."""
+	"""Refuse an order whose largest line discount is over the limit unless an approver's OK covers it."""
 	top = limit("Discount")
 	if top <= 0 or is_approver():
 		return
@@ -51,7 +49,7 @@ def enforce_discount(doc) -> None:
 	if worst <= top:
 		return
 	amount = sum(flt(line.discount_amount) for line in doc.lines)
-	if not doc.is_new() and is_approved("Discount", amount, "Rental Booking", doc.name):
+	if not doc.is_new() and is_approved("Discount", amount, "Rental Order", doc.name):
 		return
 	frappe.throw(
 		_("A discount of {0}% is above the {1}% limit. Ask a manager to approve it first.").format(

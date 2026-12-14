@@ -30,6 +30,13 @@ Bishoy's rule: the goods leave from a warehouse, but are supplied to a location.
 
 No custom Rental Location DocType is needed.
 
+## Rental Order and billing (R4)
+
+- **No Sales Order.** The Rental Order is the contract. A Sales Order would repeat every line and the schedule, and Update Items is not needed because requests live on our line.
+- **Payment Schedule** is used on the Sales Invoice through a Payment Terms Template. The rows that split a contract over time are our own billing schedule on the order, because native makes one invoice per order.
+- **Recurring billing is our own service** creating native Sales Invoices. Subscription has one fixed rate and quantity per period, no overage and no proration from handover.
+- The old booking, contract, payment plan, amendment, cash session and credit helper DocTypes are removed. Their jobs are covered by the order, the billing schedule, native Payment Entry and Journal Entry.
+
 ## Online access
 
 The online access pack (portal, public site, magic links, e-sign, API) is removed completely. There is no pack, no stub and nothing planned for it.

@@ -36,7 +36,6 @@ class TestUninstall(FrappeTestCase):
 	def test_remove_all_then_reinstall(self):
 		after_install()
 		self.assertTrue(frappe.db.exists("Role", ROLES[0]))
-		self.assertTrue(frappe.db.exists("Print Format", "Rental Booking Confirmation"))
 
 		uninstall.before_uninstall()
 		for doctype, fields in CUSTOM_FIELDS.items():
@@ -46,8 +45,7 @@ class TestUninstall(FrappeTestCase):
 				)
 		for role in ROLES:
 			self.assertFalse(frappe.db.exists("Role", role))
-		self.assertFalse(frappe.db.exists("Print Format", "Rental Booking Confirmation"))
-		self.assertFalse(frappe.db.exists("Notification", "Rental: booking confirmed"))
+		self.assertFalse(frappe.db.exists("Notification", "Rental: order confirmed"))
 		for workspace in uninstall.MODULES:
 			self.assertFalse(frappe.db.exists("Workspace", workspace))
 

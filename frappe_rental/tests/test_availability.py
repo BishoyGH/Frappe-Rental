@@ -9,12 +9,12 @@ from frappe_rental.compat.erpnext import ensure_setup_complete
 from frappe_rental.services.core import availability as av
 
 
-def fake_booking(unit, start, end, qty=1, rental_type="T13 Exclusive", item=None):
+def fake_order(unit, start, end, qty=1, rental_type="T13 Exclusive", item=None):
 	return frappe._dict(
-		name=f"T13-BK-{random_string(8)}",
+		name=f"T13-RO-{random_string(8)}",
 		rental_type=rental_type,
-		from_datetime=start,
-		to_datetime=end,
+		start_datetime=start,
+		end_datetime=end,
 		lines=[
 			frappe._dict(
 				idx=1,
@@ -24,6 +24,7 @@ def fake_booking(unit, start, end, qty=1, rental_type="T13 Exclusive", item=None
 				qty=qty,
 				from_datetime=None,
 				to_datetime=None,
+				request_status=None,
 			)
 		],
 	)
@@ -58,7 +59,7 @@ class TestAvailability(FrappeTestCase):
 
 	def test_exclusive_overlap_and_adjacent(self):
 		_, unit = make_unit("T13 Exclusive")
-		av.reserve_booking(fake_booking(unit, "2026-03-02 10:00", "2026-03-02 12:00"))
+		av.reserve_order(fake_order(unit, "2026-03-02 10:00", "2026-03-02 12:00"))
 		self.assertFalse(
 			av.is_available(unit, "2026-03-02 11:00", "2026-03-02 13:00", rental_type="T13 Exclusive")
 		)
@@ -72,13 +73,11 @@ class TestAvailability(FrappeTestCase):
 			av.is_available(unit, "2026-03-02 08:00", "2026-03-02 10:00", rental_type="T13 Exclusive")
 		)
 		with self.assertRaises(av.UnavailableError):
-			av.reserve_booking(fake_booking(unit, "2026-03-02 11:59", "2026-03-02 13:00"))
+			av.reserve_order(fake_order(unit, "2026-03-02 11:59", "2026-03-02 13:00"))
 
 	def test_buffers(self):
 		_, unit = make_unit("T13 Buffered")
-		av.reserve_booking(
-			fake_booking(unit, "2026-03-02 10:00", "2026-03-02 12:00", rental_type="T13 Buffered")
-		)
+		av.reserve_order(fake_order(unit, "2026-03-02 10:00", "2026-03-02 12:00", rental_type="T13 Buffered"))
 		# 12:00 + 60 min after, next start 13:00 - 30 min before = 12:30 -> clash
 		self.assertFalse(
 			av.is_available(unit, "2026-03-02 13:00", "2026-03-02 14:00", rental_type="T13 Buffered")
@@ -89,11 +88,11 @@ class TestAvailability(FrappeTestCase):
 
 	def test_pooled_peak_not_sum(self):
 		_, unit = make_unit("T13 Pooled", quantity_available=10)
-		av.reserve_booking(
-			fake_booking(unit, "2026-03-02 08:00", "2026-03-02 10:00", qty=6, rental_type="T13 Pooled")
+		av.reserve_order(
+			fake_order(unit, "2026-03-02 08:00", "2026-03-02 10:00", qty=6, rental_type="T13 Pooled")
 		)
-		av.reserve_booking(
-			fake_booking(unit, "2026-03-02 10:00", "2026-03-02 12:00", qty=6, rental_type="T13 Pooled")
+		av.reserve_order(
+			fake_order(unit, "2026-03-02 10:00", "2026-03-02 12:00", qty=6, rental_type="T13 Pooled")
 		)
 		# The two bookings never overlap each other, so 4 more fit across the whole morning.
 		self.assertTrue(
@@ -103,13 +102,13 @@ class TestAvailability(FrappeTestCase):
 			av.is_available(unit, "2026-03-02 09:00", "2026-03-02 11:00", qty=5, rental_type="T13 Pooled")
 		)
 		with self.assertRaises(av.UnavailableError):
-			av.reserve_booking(
-				fake_booking(unit, "2026-03-02 09:30", "2026-03-02 09:45", qty=5, rental_type="T13 Pooled")
+			av.reserve_order(
+				fake_order(unit, "2026-03-02 09:30", "2026-03-02 09:45", qty=5, rental_type="T13 Pooled")
 			)
 
 	def test_open_ended(self):
 		_, unit = make_unit("T13 Exclusive")
-		av.reserve_booking(fake_booking(unit, "2026-03-02 10:00", None))
+		av.reserve_order(fake_order(unit, "2026-03-02 10:00", None))
 		self.assertFalse(av.is_available(unit, "2030-01-01 00:00", "2030-01-02 00:00"))
 		self.assertTrue(av.is_available(unit, "2026-03-01 00:00", "2026-03-02 10:00"))
 
@@ -146,18 +145,18 @@ class TestAvailability(FrappeTestCase):
 
 	def test_reserve_is_idempotent_and_assigns_unit(self):
 		item, unit = make_unit("T13 Exclusive")
-		booking = fake_booking(None, "2026-05-01 10:00", "2026-05-01 11:00", item=item)
-		av.reserve_booking(booking)
+		booking = fake_order(None, "2026-05-01 10:00", "2026-05-01 11:00", item=item)
+		av.reserve_order(booking)
 		self.assertEqual(booking.lines[0].rental_unit, unit)
-		av.reserve_booking(booking)  # rerun replaces its own rows instead of clashing
+		av.reserve_order(booking)  # rerun replaces its own rows instead of clashing
 		self.assertEqual(frappe.db.count(av.CACHE, {"source_name": booking.name}), 1)
-		self.assertEqual(av.release("Rental Booking", booking.name), 1)
+		self.assertEqual(av.release("Rental Order", booking.name), 1)
 		self.assertEqual(av.free_units(item, "2026-05-01 10:00", "2026-05-01 11:00"), [unit])
 
 	def test_dst_adjacent_in_utc(self):
 		# Stored values are UTC: Berlin's 2026-03-29 02:00 jump does not create a gap or overlap.
 		_, unit = make_unit("T13 Exclusive")
-		av.reserve_booking(fake_booking(unit, "2026-03-28 23:00", "2026-03-29 01:00"))
+		av.reserve_order(fake_order(unit, "2026-03-28 23:00", "2026-03-29 01:00"))
 		self.assertTrue(av.is_available(unit, "2026-03-29 01:00", "2026-03-29 03:00"))
 		self.assertFalse(av.is_available(unit, "2026-03-29 00:59", "2026-03-29 03:00"))
 
@@ -189,7 +188,7 @@ class TestConcurrentBooking(FrappeTestCase):
 			frappe.connect()
 			try:
 				barrier.wait()
-				av.reserve_booking(fake_booking(unit, "2026-06-01 10:00", "2026-06-01 12:00"))
+				av.reserve_order(fake_order(unit, "2026-06-01 10:00", "2026-06-01 12:00"))
 				frappe.db.commit()
 				results.append("ok")
 			except av.UnavailableError:

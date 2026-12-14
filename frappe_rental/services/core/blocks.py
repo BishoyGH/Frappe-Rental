@@ -1,7 +1,7 @@
 """Blocks from the calendar (F013): take a unit out of use for a period and see what it collides with.
 
 ``create`` adds a Rental Block (the availability engine already honours blocks) and returns the held or
-confirmed bookings that overlap it, so staff can move them. ``remove`` deletes a block.
+confirmed orders that overlap it, so staff can move them. ``remove`` deletes a block.
 """
 
 import frappe
@@ -13,10 +13,11 @@ DOCTYPE = "Rental Block"
 
 def clashes(unit: str, start, end) -> list[dict]:
 	return frappe.db.sql(
-		"""select distinct b.name, b.customer, b.status, b.from_datetime, b.to_datetime
-		from `tabRental Booking` b join `tabRental Booking Line` l on l.parent = b.name
-		where l.rental_unit = %s and b.docstatus < 2 and b.status in ('Hold', 'Confirmed')
-		and b.from_datetime < %s and b.to_datetime > %s order by b.from_datetime""",
+		"""select distinct b.name, b.customer, b.status, b.start_datetime, b.end_datetime
+		from `tabRental Order` b join `tabRental Order Line` l on l.parent = b.name
+		where l.rental_unit = %s and b.status in ('Hold', 'Confirmed', 'Active')
+		and b.start_datetime < %s and (b.end_datetime is null or b.end_datetime > %s)
+		order by b.start_datetime""",
 		(unit, end, start),
 		as_dict=True,
 	)

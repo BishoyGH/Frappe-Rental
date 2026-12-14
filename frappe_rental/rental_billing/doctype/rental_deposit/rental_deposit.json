@@ -5,7 +5,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "rental_booking",
+  "rental_order",
   "customer",
   "company",
   "currency",
@@ -24,10 +24,10 @@
  ],
  "fields": [
   {
-   "fieldname": "rental_booking",
+   "fieldname": "rental_order",
    "fieldtype": "Link",
-   "label": "Booking",
-   "options": "Rental Booking",
+   "label": "Rental Order",
+   "options": "Rental Order",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1
@@ -37,7 +37,7 @@
    "fieldtype": "Link",
    "label": "Customer",
    "options": "Customer",
-   "fetch_from": "rental_booking.customer",
+   "fetch_from": "rental_order.customer",
    "read_only": 1,
    "in_standard_filter": 1
   },
@@ -46,7 +46,7 @@
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company",
-   "fetch_from": "rental_booking.company",
+   "fetch_from": "rental_order.company",
    "read_only": 1
   },
   {
@@ -54,7 +54,7 @@
    "fieldtype": "Link",
    "label": "Currency",
    "options": "Currency",
-   "fetch_from": "rental_booking.currency",
+   "fetch_from": "rental_order.currency",
    "read_only": 1
   },
   {

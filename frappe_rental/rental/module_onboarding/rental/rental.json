@@ -31,16 +31,13 @@
    "step": "Add Rental Units"
   },
   {
-   "step": "Create your first Booking"
+   "step": "Create your first Order"
   },
   {
    "step": "Set up a Staff Alert"
-  },
-  {
-   "step": "Create a Contract"
   }
  ],
- "subtitle": "Item types, rates, items, bookings and more.",
+ "subtitle": "Item types, rates, items, orders and more.",
  "success_message": "The Rental module is all set up!",
  "title": "Let's Set Up Rental."
 }
