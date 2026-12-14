@@ -26,6 +26,15 @@ def _read(doctype: str) -> None:
 	frappe.has_permission(doctype, "read", throw=True)
 
 
+CANCELLED_BY = ("customer", "provider")
+
+
+def _by(by: str) -> str:
+	if by not in CANCELLED_BY:
+		frappe.throw(_("Unknown action"))
+	return by
+
+
 def _order(name: str, ptype: str = "write"):
 	if not name or not frappe.db.exists("Rental Order", name):
 		frappe.throw(_("Order {0} was not found").format(name), frappe.DoesNotExistError)
@@ -220,7 +229,7 @@ def order_action(name: str, action: str, signed_by: str | None = None, by: str =
 	if action == "sign":
 		doc.sign(signed_by)
 	elif action == "cancel":
-		return doc.cancel_order(by)
+		return doc.cancel_order(_by(by))
 	else:
 		getattr(doc, action)()
 	return {"name": name, "status": frappe.db.get_value("Rental Order", name, "status")}
@@ -228,7 +237,7 @@ def order_action(name: str, action: str, signed_by: str | None = None, by: str =
 
 @frappe.whitelist()
 def cancel_preview(name: str, by: str = "customer"):
-	return _order(name, "read").cancellation_preview(by)
+	return _order(name, "read").cancellation_preview(_by(by))
 
 
 @frappe.whitelist()
@@ -264,6 +273,7 @@ def handover(
 ) -> dict:
 	"""Create and complete a handover. `units` rows: rental_unit, condition, meter_reading, notes."""
 	frappe.has_permission("Rental Handover", "create", throw=True)
+	_order(order_name)  # a handover changes the order: the user must be allowed to write it
 	units, checks = frappe.parse_json(units) or [], frappe.parse_json(checks) or []
 	if not units:
 		frappe.throw(_("Add at least one unit"))

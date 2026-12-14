@@ -58,13 +58,24 @@ def is_rtl(language: str | None) -> bool:
 	return bool(language) and language.split("-")[0].lower() in RTL
 
 
+def _escaped(value):
+	"""HTML-escape every string of a merge-field context, so a customer name like `<script>` prints as text."""
+	if isinstance(value, str):
+		return frappe.utils.escape_html(value)
+	if isinstance(value, dict):
+		return frappe._dict({k: _escaped(v) for k, v in value.items()})
+	if isinstance(value, list | tuple):
+		return [_escaped(v) for v in value]
+	return value
+
+
 def render(template: str, context: dict | None = None, clauses: list[dict] | None = None) -> dict:
 	"""Render a template. `clauses` overrides the clause list: [{clause, body?}] (contract overrides).
 
 	Returns {"html", "version", "language", "direction", "clauses": [{clause, title, html}]}.
 	"""
 	doc = frappe.get_doc("Rental Terms Template", template)
-	ctx = frappe._dict(context or {})
+	ctx = _escaped(frappe._dict(context or {}))
 	rows = clauses if clauses is not None else [{"clause": r.clause} for r in doc.clauses]
 	parts, rendered = [], []
 	if doc.body:

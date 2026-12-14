@@ -12,6 +12,8 @@ INDEXES = {
 		["rental_unit", "busy_from", "busy_to"],
 		["source_doctype", "source_name"],
 	],
+	# free_units: the units of one item that are not out of service
+	"Rental Unit": [["rental_item", "status"]],
 	# invoicing job: Planned rows due by date
 	"Rental Order Schedule": [["status", "invoice_date"], ["parent", "status"]],
 	# pending events per booking, leftovers by date, idempotency by source

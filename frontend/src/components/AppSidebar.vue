@@ -121,7 +121,7 @@
       >
         {{ numerals === 'Arabic-Indic' ? '٠١٢' : '012' }}
       </button>
-      <a href="/app" class="text-xs text-ink-gray-5 hover:underline">Desk</a>
+      <a href="/app" class="text-xs text-ink-gray-5 hover:underline">{{ __('Desk') }}</a>
     </div>
   </aside>
 </template>
