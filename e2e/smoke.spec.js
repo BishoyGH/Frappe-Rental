@@ -50,7 +50,7 @@ test.describe('staff screens', () => {
     await page.goto('/rental')
     await expect(page.getByTestId('sidebar')).toBeVisible()
     await expect(page.getByTestId('page-title')).toHaveText('Today')
-    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(12) // 11 screens and the Desk link
+    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(11) // the 11 screens; Desk is in the user menu
     await shot(page, 'today')
   })
 
