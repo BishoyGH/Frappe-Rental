@@ -31,6 +31,10 @@ def on_update(doc) -> None:
 		availability.reserve_order(doc)
 	else:
 		availability.release(SOURCE, doc.name)
+		if doc.status in ("Cancelled", "Completed"):
+			from frappe_rental.services.orders import waitlist
+
+			waitlist.on_release(doc)
 	if doc.status != "Cancelled":
 		deposits.request(doc)
 

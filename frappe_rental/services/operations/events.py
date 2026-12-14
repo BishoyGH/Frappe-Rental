@@ -31,6 +31,8 @@ EVENTS = (
 	"order_renewed",
 	"order_completed",
 	"request_assigned",
+	"waitlist_available",
+	"visit_done",
 	"damage_reported",
 	"unit_document_expiring",
 	"issue_reported",

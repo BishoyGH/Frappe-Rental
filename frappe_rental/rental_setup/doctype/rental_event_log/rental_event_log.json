@@ -19,7 +19,7 @@
    "fieldname": "event",
    "fieldtype": "Select",
    "label": "Event",
-   "options": "order_held\norder_confirmed\norder_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\norder_signed\norder_renewed\norder_completed\nrequest_assigned\ndamage_reported\nunit_document_expiring\nissue_reported\napproval_requested\napproval_decided",
+   "options": "order_held\norder_confirmed\norder_cancelled\nhold_expiring\ninvoice_created\ndeposit_requested\ndeposit_received\nhandover_done\nreturned\noverdue\npayment_reminder\norder_signed\norder_renewed\norder_completed\nrequest_assigned\ndamage_reported\nunit_document_expiring\nissue_reported\napproval_requested\napproval_decided\nwaitlist_available\nvisit_done",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,

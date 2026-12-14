@@ -443,3 +443,34 @@ Use the buttons on the order to change its status,استخدم أزرار الأ
 {0} orders starting {1} allow at most {2} days,أوامر {0} التي تبدأ في {1} تسمح بحد أقصى {2} يوماً
 {0} orders starting {1} need at least {2} days,أوامر {0} التي تبدأ في {1} تحتاج إلى {2} يوماً على الأقل
 {0} was already renewed as {1},تم تجديد {0} سابقاً باسم {1}
+A completed handover cannot be changed,لا يمكن تعديل تسليم مكتمل
+A reading cannot be negative,لا يمكن أن تكون القراءة سالبة
+Add at least one unit,أضف وحدة واحدة على الأقل
+An open-ended order has no length to save,الطلب المفتوح لا توجد له مدة لحفظها
+Hours must be more than zero,يجب أن تكون الساعات أكبر من صفر
+Kind must be Damage or Incident,يجب أن يكون النوع ضررًا أو حادثًا
+"Line {0} has no unit, so there is nothing to read",البند {0} بلا وحدة، فلا يوجد ما يُقرأ
+Maintenance,صيانة
+Meter {0} is retired,العداد {0} متقاعد
+No employee is linked to your user. Choose an employee,لا يوجد موظف مرتبط بمستخدمك. اختر موظفًا
+Order {0} is {1}; hand over confirmed or active orders only,الطلب {0} حالته {1}؛ سلّم الطلبات المؤكدة أو النشطة فقط
+Repair {0},إصلاح {0}
+Row {0}: line {1} is booked on unit {2},الصف {0}: البند {1} محجوز على الوحدة {2}
+Row {0}: unit {1} does not exist,الصف {0}: الوحدة {1} غير موجودة
+Row {0}: {1} fills no line of order {2},الصف {0}: {1} لا يغطي أي بند في الطلب {2}
+Row {0}: {1} is not out on this order,الصف {0}: {1} ليس مسلَّمًا على هذا الطلب
+Say what happened,اذكر ما حدث
+The reading {0} is below the last one ({1}). Tick the box if the counter was replaced,القراءة {0} أقل من آخر قراءة ({1}). فعّل الخانة إذا تم استبدال العداد
+This visit has no unit to read,هذه الزيارة بلا وحدة للقراءة
+Unknown order {0},طلب غير معروف {0}
+Unknown task {0},مهمة غير معروفة {0}
+Unknown user {0},مستخدم غير معروف {0}
+Unknown visit kind {0},نوع زيارة غير معروف {0}
+Visit: {0},زيارة: {0}
+{0}: {1} on return,{0}: {1} عند الإرجاع
+Visit,زيارة
+Repair,إصلاح
+Shift,وردية
+Inspection,فحص
+Damaged,تالف
+Missing,مفقود

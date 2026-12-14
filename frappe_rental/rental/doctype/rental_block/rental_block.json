@@ -9,6 +9,7 @@
   "column_break_1",
   "from_datetime",
   "to_datetime",
+  "task",
   "notes",
   "external_uid"
  ],
@@ -58,6 +59,14 @@
    "label": "External UID",
    "read_only": 1,
    "search_index": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "Repair Task",
+   "options": "Task",
+   "read_only": 1,
    "no_copy": 1
   }
  ],
