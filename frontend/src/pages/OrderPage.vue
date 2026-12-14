@@ -1,5 +1,5 @@
 <template>
-  <PageHeader :title="name" :parent="{ label: __('Orders'), to: { name: 'Orders' } }">
+  <PageHeader :title="name" :parent="{ label: __('Orders'), href: '/app/rental-order' }">
     <template #title-extra><StatusBadge v-if="doc" :status="doc.status" /></template>
     <template v-if="doc">
       <Button v-if="doc.status === 'Draft'" data-testid="act-hold" @click="act('hold')">{{ __('Hold') }}</Button>

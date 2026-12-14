@@ -31,7 +31,7 @@ class TestApi(OrderCase):
 		self.assertEqual(result["status"], "Confirmed")
 		self.assertTrue(result["grand_total"])
 		self.assertFalse(api.availability(self.start, self.end, rental_type=self.rtype))
-		self.assertIn(result["name"], [o["name"] for o in api.orders(status="Confirmed")])
+		self.assertEqual(frappe.db.get_value("Rental Order", result["name"], "status"), "Confirmed")
 		self.assertEqual(order_doc(result["name"]).detail()["lines"][0]["rental_item"], self.item)
 
 	def test_draft_and_hold(self):
@@ -92,10 +92,9 @@ class TestApi(OrderCase):
 		order.confirm()
 		lines.add_request(order, kind="Extra", rental_item=self.item)
 		self.assertTrue(api.inbox()["unfilled"])
-		hub = api.reports_hub()
-		self.assertIn("active_orders", hub["cards"])
-		self.assertIn("items", api.catalogue(self.item[:4]))
-		self.assertIsInstance(api.visits(), list)
+		self.assertEqual(api.card_overdue_returns()["fieldtype"], "Int")
+		self.assertIn("value", api.card_revenue_this_month())
+		self.assertIn("value", api.card_deposits_held())
 
 	def test_permission_denied_for_guest(self):
 		frappe.set_user("Guest")

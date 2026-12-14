@@ -17,17 +17,18 @@
     <div class="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto" data-testid="sidebar-groups">
       <template v-for="section in sections" :key="section.title || section.items[0].route">
         <template v-if="!section.title">
-          <router-link
+          <component
+            :is="item.href ? 'a' : 'router-link'"
             v-for="item in section.items"
-            :key="item.route"
-            :to="{ name: item.route }"
-            :data-tour="item.route.toLowerCase()"
+            :key="item.label"
+            v-bind="item.href ? { href: item.href } : { to: { name: item.route } }"
+            :data-tour="(item.route || item.label).toLowerCase()"
             class="flex items-center gap-2 rounded px-2 py-1.5 text-base text-ink-gray-7 hover:bg-surface-gray-2"
             :class="isActive(item) && 'bg-surface-white font-medium text-ink-gray-9 shadow-sm'"
           >
             <component :is="icons[item.icon]" class="h-4 w-4 text-ink-gray-6" />
             {{ __(item.label) }}
-          </router-link>
+          </component>
         </template>
         <template v-else>
           <button
@@ -41,17 +42,18 @@
             {{ __(section.title) }}
           </button>
           <template v-if="isOpen(section)">
-            <router-link
+            <component
+              :is="item.href ? 'a' : 'router-link'"
               v-for="item in section.items"
-              :key="item.route"
-              :to="{ name: item.route }"
-              :data-tour="item.route.toLowerCase()"
+              :key="item.label"
+              v-bind="item.href ? { href: item.href } : { to: { name: item.route } }"
+              :data-tour="(item.route || item.label).toLowerCase()"
               class="flex items-center gap-2 rounded px-2 py-1.5 ps-5 text-base text-ink-gray-7 hover:bg-surface-gray-2"
               :class="isActive(item) && 'bg-surface-white font-medium text-ink-gray-9 shadow-sm'"
             >
               <component :is="icons[item.icon]" class="h-4 w-4 text-ink-gray-6" />
               {{ __(item.label) }}
-            </router-link>
+            </component>
           </template>
         </template>
       </template>
@@ -107,7 +109,7 @@ const userMenu = computed(() => [
 const modeLabel = { auto: 'Auto', light: 'Light', dark: 'Dark' }
 
 const route = useRoute()
-const isActive = (item) => route.name === item.route || route.meta.section === item.route
+const isActive = (item) => !!item.route && (route.name === item.route || route.meta.section === item.route)
 
 // Open/closed state of the groups, remembered in this browser. The group holding the current page is always open.
 const KEY = 'rental_nav_open'

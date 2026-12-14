@@ -25,7 +25,7 @@ This creates the six starter setups (Hall, Car, Tool Pool, Copier, Guard Post, C
 
 ## 3. Book something (three minutes)
 
-1. Open **/rental** and look at **Today**. The sidebar lists the 11 screens.
+1. Open **/rental** and look at **Today**. The sidebar lists the screens and the native lists.
 2. Open **New booking**.
 3. *What*: choose *Sample Customer*, the type *Hall* and the item *Main hall*. Press **Next**.
 4. *Dates*: pick a start at 18:00 and an end at 22:00 on the same day, three days from now. Press **Check**. The free units and the price from the rate card appear.

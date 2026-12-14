@@ -17,7 +17,7 @@ import { computed } from 'vue'
 
 const props = defineProps({ title: String, parent: Object, hint: String, icon: String })
 const crumbs = computed(() => [
-  ...(props.parent ? [{ label: props.parent.label, route: props.parent.to }] : []),
+  ...(props.parent ? [props.parent.href ? { label: props.parent.label, onClick: () => (window.location.href = props.parent.href) } : { label: props.parent.label, route: props.parent.to }] : []),
   { label: props.title },
 ])
 </script>

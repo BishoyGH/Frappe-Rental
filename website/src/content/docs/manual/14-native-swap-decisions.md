@@ -19,7 +19,7 @@ Before the native-first rewrite, each candidate swap was prototyped on real Frap
 | Meter (one counter per machine) | none | Keep ours | The only native meter-like doctype is Asset Maintenance Log. Nothing holds black-and-white and colour channels per machine. One small Meter Reading DocType. |
 | Lines supplied after signing | Sales Order, Update Items | Fits | Adding a line by saving a submitted order is blocked. The native Update Items action (`update_child_qty_rate`) adds a line to a submitted order on both versions. Requested, Sourcing and Assigned stay as a custom status on the line. |
 | Extra fields on contract lines | Custom Field on Sales Order Item | Fits | Unit link, meter channel and rent start date as custom fields shipped as fixtures. |
-| Staff API (order, handover, booking) | Whitelisted DocType methods | Fits | Order detail, hold, confirm, sign, complete, cancel, cancellation preview, assign unit and handover form are methods on Rental Order, called with `run_doc_method`. Booking is `rental_order.book`, handover is `rental_handover.create_and_complete`. Permission checks come with the document. The flat `api` module keeps only what is not bound to one document: availability, calendar, today, booking options, link search, and the list screens and inbox until the native views replace them (Phase 2). |
+| Staff API (order, handover, booking) | Whitelisted DocType methods | Fits | Order detail, hold, confirm, sign, complete, cancel, cancellation preview, assign unit and handover form are methods on Rental Order, called with `run_doc_method`. Booking is `rental_order.book`, handover is `rental_handover.create_and_complete`. Permission checks come with the document. The flat `api` module keeps only what is not bound to one document: availability, calendar, today, booking options, link search, the inbox, and three Number Card methods. Orders, visits, items, units and reports are native list views and workspace cards (Phase 2); the Inbox stays custom because it joins three lists. |
 
 ## Where stock is held and where it is deployed
 
@@ -49,7 +49,7 @@ No custom Rental Location DocType is needed.
 
 ## Staff app, release and sample data (R6 to R8)
 
-- **The staff app is a thin Vue shell over a small API** (`frappe_rental.api`, 19 methods). Each method checks permission and calls a service. Setup stays in the Desk, where the native forms already do the job, so there is no custom setup UI.
+- **The staff app is a thin Vue shell over a small API** (`frappe_rental.api`). Each method checks permission and calls a service. Setup stays in the Desk, where the native forms already do the job, so there is no custom setup UI.
 - **Reports are native Script Reports** listed in the Rental workspace. Nothing is built in a custom report page.
 - **Guard hours are native Timesheets.** *Bill Timesheets* on the order turns each sheet into a Timesheet charge at the hourly rate (one charge per sheet). Payroll is not touched.
 - **Sample data is code, not fixtures.** `seed_demo` creates the six starters with rate cards, items, units (Serial Nos, Employees) and a customer through the normal documents, so it follows every validation and is safe to run twice.

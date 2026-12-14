@@ -11,14 +11,6 @@ from frappe_rental.services.operations import reports
 from frappe_rental.services.orders import lines
 
 LIVE = ("Hold", "Confirmed", "Active")
-REPORTS = (
-	"Rental Availability",
-	"Rental Occupancy",
-	"Rental Revenue",
-	"Rental Overdue Returns",
-	"Rental Unit History",
-	"Rental Asset ROI",
-)
 
 
 def _read(doctype: str) -> None:
@@ -99,37 +91,6 @@ def booking_options() -> dict:
 
 
 @frappe.whitelist()
-def orders(status: str | None = None, q: str | None = None, limit: int = 100) -> list[dict]:
-	_read("Rental Order")
-	filters = {}
-	if status:
-		filters["status"] = status
-	or_filters = None
-	if q:
-		like = f"%{q.strip()}%"
-		or_filters = [["name", "like", like], ["customer_name", "like", like]]
-	return frappe.get_list(
-		"Rental Order",
-		filters=filters,
-		or_filters=or_filters,
-		fields=[
-			"name",
-			"customer",
-			"customer_name",
-			"rental_type",
-			"status",
-			"start_datetime",
-			"end_datetime",
-			"grand_total",
-			"invoiced_amount",
-			"paid_amount",
-		],
-		order_by="modified desc",
-		limit=min(cint(limit) or 100, 500),
-	)
-
-
-@frappe.whitelist()
 def inbox() -> dict:
 	"""Everything waiting for a decision: approval requests, unapproved charges and unfilled line requests."""
 	_read("Rental Order")
@@ -168,53 +129,6 @@ def inbox_decide(kind: str, name: str, approve: bool | int = 1, note: str | None
 	frappe.throw(_("Unknown kind"))
 
 
-@frappe.whitelist()
-def reports_hub() -> dict:
-	"""Script reports the user may run, plus the numbers on the Rental workspace cards."""
-	_read("Rental Order")
-	available = [
-		r for r in REPORTS if frappe.db.exists("Report", r) and frappe.has_permission("Report", "read", doc=r)
-	]
-	return {"reports": available, "cards": reports.kpis()}
-
-
-@frappe.whitelist()
-def catalogue(q: str | None = None) -> dict:
-	_read("Rental Item")
-	like = f"%{(q or '').strip()}%"
-	items = frappe.get_list(
-		"Rental Item",
-		or_filters=[["name", "like", like], ["item_name", "like", like]],
-		fields=["name", "item_name", "rental_type", "location"],
-		order_by="item_name asc",
-		limit=200,
-	)
-	units = frappe.get_list(
-		"Rental Unit",
-		or_filters=[["name", "like", like], ["unit_name", "like", like]],
-		fields=["name", "unit_name", "rental_item", "rental_type", "status", "location"],
-		order_by="unit_name asc",
-		limit=300,
-	)
-	return {"items": items, "units": units}
-
-
-@frappe.whitelist()
-def visits(status: str | None = None) -> list[dict]:
-	"""Service visits: Tasks linked to a rental order."""
-	frappe.has_permission("Task", "read", throw=True)
-	filters = {"rental_order": ["is", "set"]}
-	if status:
-		filters["status"] = status
-	return frappe.get_list(
-		"Task",
-		filters=filters,
-		fields=["name", "subject", "status", "exp_start_date", "rental_order", "rental_unit", "visit_kind"],
-		order_by="exp_start_date asc",
-		limit=200,
-	)
-
-
 LINKABLE = ("Customer", "Rental Item", "Rental Unit", "Rental Type", "Location")
 
 
@@ -234,3 +148,24 @@ def search_link(doctype: str, txt: str = "", rental_item: str | None = None) -> 
 		limit=20,
 	)
 	return [{"value": r.name, "label": r.get(title) or r.name} for r in rows]
+
+
+@frappe.whitelist()
+def card_overdue_returns() -> dict:
+	"""Number Card (Custom): orders past their end that are still out."""
+	_read("Rental Order")
+	return {"value": len(reports.overdue_returns(now_datetime())), "fieldtype": "Int"}
+
+
+@frappe.whitelist()
+def card_revenue_this_month() -> dict:
+	"""Number Card (Custom): revenue from the first of this month to today."""
+	_read("Rental Order")
+	return {"value": reports.kpis()["revenue_this_month"], "fieldtype": "Currency"}
+
+
+@frappe.whitelist()
+def card_deposits_held() -> dict:
+	"""Number Card (Custom): deposit balances currently held."""
+	_read("Rental Deposit")
+	return {"value": reports.kpis()["deposits_held"], "fieldtype": "Currency"}

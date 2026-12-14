@@ -4,7 +4,7 @@ sidebar:
   order: 12
 ---
 
-The staff app at `/rental` has 11 screens in the sidebar, plus the order page they open. Every screen talks only to `frappe_rental.api` and works on documents that ERPNext already knows (Rental Order, Task, Timesheet, Issue, Customer).
+The staff app at `/rental` has 7 screens of its own (Today, Calendar, Availability, New booking, Handover, Inbox, Settings), plus the order page. Orders, Visits, Items, Units and Reports open the native Desk lists and the Rental workspace from the same sidebar. Every screen talks only to `frappe_rental.api` and works on documents that ERPNext already knows (Rental Order, Task, Timesheet, Issue, Customer).
 
 | Screen | What it is |
 |---|---|
@@ -12,15 +12,22 @@ The staff app at `/rental` has 11 screens in the sidebar, plus the order page th
 | Calendar | A month grid of live orders. Click an order to open it. |
 | Availability | Pick a period and a type: the free units with their price. |
 | New booking | The booking flow in three steps: what (customer, type, item), dates (checked against availability), confirm (save a draft, hold, or confirm). It creates a Rental Order. |
-| Orders | All orders with search and a status filter. |
 | Handover | Check units out to a customer or take them back: condition, meter reading, checklist and signature, on top of Rental Handover. |
-| Visits | Service visits, rounds and shifts: Tasks linked to an order. |
 | Inbox | What waits for a decision: approval requests, unapproved damage and other charges, and unfilled line requests. |
-| Catalogue | Rental items and units with their status. |
-| Reports | Numbers at a glance and links to the Script Reports (availability, occupancy, revenue, overdue returns, unit history, asset ROI) and the Rental workspace. |
 | Settings | Shortcuts to the Desk forms where setup lives. |
 
 The order page (opened from Orders, Calendar or the Today board) shows lines, money and handovers, with Hold, Confirm, Sign, Handover, Complete and Cancel buttons.
+
+Native views that replace the former screens:
+
+| Sidebar entry | Native view |
+|---|---|
+| Orders | Rental Order list: status colours, search, filters, a New booking button |
+| Visits | Task list filtered to tasks linked to an order |
+| Items, Units | Rental Item and Rental Unit lists with status colours and filters |
+| Reports | The Rental workspace: number cards (active orders, overdue returns, revenue this month, deposits held) and the Script Reports |
+
+The Inbox stays a custom screen because it joins three different lists (approval requests, charges, unfilled requests) that no single native list can show.
 
 Everything else is done in the ERPNext Desk: the **Rental** workspaces list the rental documents (types, items, units, rate cards, orders, deposits, billable events).
 
@@ -34,19 +41,11 @@ Everything else is done in the ERPNext Desk: the **Rental** workspaces list the 
 
 ![New booking](/Frappe-Rental/figures/book-1.png)
 
-![Orders](/Frappe-Rental/figures/orders.png)
-
 ![Order page](/Frappe-Rental/figures/order.png)
 
 ![Handover](/Frappe-Rental/figures/handover.png)
 
-![Visits](/Frappe-Rental/figures/visits.png)
-
 ![Inbox](/Frappe-Rental/figures/inbox.png)
-
-![Catalogue](/Frappe-Rental/figures/catalogue.png)
-
-![Reports](/Frappe-Rental/figures/reports.png)
 
 ![Settings](/Frappe-Rental/figures/settings.png)
 
