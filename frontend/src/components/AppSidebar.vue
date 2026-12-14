@@ -56,78 +56,27 @@
         </template>
       </template>
     </div>
-    <div class="flex flex-wrap items-center gap-2 rounded p-1.5 text-sm text-ink-gray-7">
-      <Avatar :label="boot.full_name || boot.user" size="sm" />
-      <span class="truncate">{{ boot.full_name || boot.user }}</span>
-      <button
-        type="button"
-        class="ms-auto rounded px-1.5 py-0.5 text-xs text-ink-gray-6 hover:bg-surface-gray-2"
-        :title="__('Theme')"
-        data-testid="theme-toggle"
-        @click="cycleMode"
-      >
-        {{ __(modeLabel[mode]) }}
-      </button>
-      <button
-        type="button"
-        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
-        :class="highContrast ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
-        :aria-pressed="highContrast"
-        :title="__('High contrast')"
-        data-testid="contrast-toggle"
-        @click="toggleContrast"
-      >
-        {{ __('Contrast') }}
-      </button>
-      <button
-        type="button"
-        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
-        :class="reduceMotion ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
-        :aria-pressed="reduceMotion"
-        :title="__('Reduce motion')"
-        data-testid="motion-toggle"
-        @click="toggleMotion"
-      >
-        {{ __('Motion') }}
-      </button>
-      <button
-        type="button"
-        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
-        :class="lowData ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
-        :aria-pressed="lowData"
-        :title="__('Low-bandwidth mode: no images, no animation')"
-        data-testid="lowdata-toggle"
-        @click="toggleLowData"
-      >
-        {{ __('Lite') }}
-      </button>
-      <button
-        type="button"
-        class="rounded px-1.5 py-0.5 text-xs hover:bg-surface-gray-2"
-        :class="extraCalendar ? 'bg-surface-gray-3 font-medium text-ink-gray-9' : 'text-ink-gray-6'"
-        :title="__('Extra calendar beside dates: none, Hijri, Coptic or both')"
-        data-testid="calendar-toggle"
-        @click="cycleCalendar"
-      >
-        {{ extraCalendar ? calendarNames[extraCalendar] : __('Calendar') }}
-      </button>
-      <button
-        type="button"
-        class="rounded px-1.5 py-0.5 text-xs text-ink-gray-6 hover:bg-surface-gray-2"
-        :title="__('Digits: 0123 or ٠١٢٣')"
-        :aria-label="__('Digits: 0123 or ٠١٢٣')"
-        data-testid="numerals-toggle"
-        @click="cycleNumerals"
-      >
-        {{ numerals === 'Arabic-Indic' ? '٠١٢' : '012' }}
-      </button>
-      <a href="/app" class="text-xs text-ink-gray-5 hover:underline">{{ __('Desk') }}</a>
-    </div>
+    <Dropdown :options="userMenu" placement="top-start" class="w-full" data-testid="user-menu">
+      <template #default="{ open }">
+        <button
+          type="button"
+          class="flex w-full items-center gap-2 rounded p-1.5 text-start text-base text-ink-gray-8 hover:bg-surface-gray-2"
+          :class="open && 'bg-surface-gray-2'"
+          :aria-label="__('User menu')"
+          data-testid="user-menu-button"
+        >
+          <Avatar :label="boot.full_name || boot.user" size="md" />
+          <span class="min-w-0 flex-1 truncate">{{ boot.full_name || boot.user }}</span>
+          <LucideChevronsUpDown class="h-4 w-4 text-ink-gray-5" />
+        </button>
+      </template>
+    </Dropdown>
   </aside>
 </template>
 
 <script setup>
-import { Avatar } from 'frappe-ui'
+import { Avatar, Dropdown } from 'frappe-ui'
+import LucideChevronsUpDown from '~icons/lucide/chevrons-up-down'
 import { brand } from '../lib/brand'
 import LucideBadgeDollarSign from '~icons/lucide/badge-dollar-sign'
 import LucideChevronRight from '~icons/lucide/chevron-right'
@@ -146,7 +95,7 @@ import LucideSettings from '~icons/lucide/settings'
 import LucideSettings2 from '~icons/lucide/settings-2'
 import LucideTag from '~icons/lucide/tag'
 import LucideUsers from '~icons/lucide/users'
-import { reactive } from 'vue'
+import { computed, reactive } from 'vue'
 import { useRoute } from 'vue-router'
 import { boot } from '../boot'
 import { __ } from '../lib/translate'
@@ -154,6 +103,22 @@ import { cycleCalendar, cycleNumerals, extraCalendar, numerals, highContrast, lo
 import { cycleMode, mode } from '../lib/theme'
 import { sections } from '../nav'
 
+const check = (on) => (on ? '✓ ' : '')
+const userMenu = computed(() => [
+  {
+    group: __('Display'),
+    hideLabel: true,
+    items: [
+      { label: `${__('Theme')}: ${__(modeLabel[mode.value])}`, onClick: cycleMode },
+      { label: check(highContrast.value) + __('High contrast'), onClick: toggleContrast },
+      { label: check(reduceMotion.value) + __('Reduce motion'), onClick: toggleMotion },
+      { label: check(lowData.value) + __('Low-bandwidth mode'), onClick: toggleLowData },
+      { label: `${__('Extra calendar')}: ${extraCalendar.value ? calendarNames[extraCalendar.value] : __('None')}`, onClick: cycleCalendar },
+      { label: `${__('Digits')}: ${numerals.value === 'Arabic-Indic' ? '٠١٢' : '012'}`, onClick: cycleNumerals },
+    ],
+  },
+  { group: __('Go to'), hideLabel: true, items: [{ label: __('Switch to Desk'), onClick: () => (window.location.href = '/app') }] },
+])
 const modeLabel = { auto: 'Auto', light: 'Light', dark: 'Dark' }
 
 const route = useRoute()

@@ -3,7 +3,7 @@
     <a href="/app/rental-item/new"><Button>{{ __('New item') }}</Button></a>
   </PageHeader>
   <div class="flex-1 space-y-4 overflow-auto p-4 text-sm">
-    <input v-model="q" type="search" :placeholder="__('Search')" :aria-label="__('Search')" :class="inputClass" data-testid="cat-search" @input="load" />
+    <FormControl v-model="q" type="search" class="max-w-xs" :placeholder="__('Search')" :aria-label="__('Search')" data-testid="cat-search" @input="load" />
     <ErrorLine :message="error" />
     <table class="w-full" data-testid="cat-units">
       <tr v-for="u in data?.units || []" :key="u.name" class="border-t">
@@ -14,13 +14,13 @@
   </div>
 </template>
 <script setup>
-import { Button } from 'frappe-ui'
+import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import ErrorLine from '../components/ErrorLine.vue'
 import PageHeader from '../components/PageHeader.vue'
 import StatusBadge from '../components/StatusBadge.vue'
 import { __ } from '../lib/translate'
-import { inputClass, useApi } from '../lib/use'
+import { useApi } from '../lib/use'
 
 const q = ref('')
 const { data, error, run } = useApi('catalogue')
