@@ -17,6 +17,7 @@ from frappe.utils import cint, flt, get_datetime
 
 from frappe_rental.services.contracts import approvals
 from frappe_rental.services.core import pricing, rate_card, rounding
+from frappe_rental.services.orders import packages
 
 PERIOD_MONTHS = {"Monthly": 1, "Quarterly": 3, "Yearly": 12}
 FREQUENCY_UNIT = {"Weekly": "Week", "Monthly": "Month", "Quarterly": "Month", "Yearly": "Year"}
@@ -233,6 +234,7 @@ def price_order(doc) -> None:
 			continue
 		price_line(doc, line, prec)
 		line.signature = signature(doc, line)
+	packages.apply(doc, prec)
 	doc.net_total = flt(sum(flt(line.amount) for line in doc.lines), prec)
 	doc.total_taxes = flt(doc.net_total * tax_rate(doc.taxes_and_charges) / 100, prec)
 	doc.grand_total = flt(doc.net_total + doc.total_taxes, prec)

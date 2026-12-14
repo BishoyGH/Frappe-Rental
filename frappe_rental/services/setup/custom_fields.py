@@ -193,6 +193,20 @@ CUSTOM_FIELDS = {
 			"description": "Shown on the Spare parts page; used on maintenance tasks and visits",
 		},
 	],
+	"Task": [
+		_link("rental_order", "Rental Order", "Rental Order", "project", in_standard_filter=1),
+		_link("rental_unit", "Rental Unit", "Rental Unit", "rental_order"),
+		{
+			"fieldname": "visit_kind",
+			"label": "Visit Kind",
+			"fieldtype": "Select",
+			"options": "\nVisit\nRepair\nCleaning\nShift\nInspection",
+			"insert_after": "rental_unit",
+			"in_standard_filter": 1,
+			"module": "Rental",
+		},
+	],
+	"Timesheet": [_link("rental_order", "Rental Order", "Rental Order", "customer", in_standard_filter=1)],
 	"Project": [
 		_link("rental_order", "Rental Order", "Rental Order", "customer", search_index=1),
 	],

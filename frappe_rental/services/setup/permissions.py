@@ -43,6 +43,42 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
+	"Rental Handover": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Meter": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
+	"Rental Meter Reading": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Waitlist Entry": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Booking Template": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "rwc",
+		"Rental Accountant": "r",
+	},
+	"Rental Package": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwcd",
+		"Rental Agent": "r",
+		"Rental Accountant": "r",
+	},
 	"Rental Availability Cache": {
 		"Rental Admin": "r",
 		"Rental Manager": "r",

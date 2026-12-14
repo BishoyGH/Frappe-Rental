@@ -42,3 +42,13 @@ A line can be a **request** (kind, model or role, quantity, price, start date) w
 ## Cancellation
 
 The preview shows the fee and the refund under the cancellation policy. Cancelling cancels unpaid invoices, issues credit notes for part-used periods and refunds the deposit as Payment Entries.
+
+## Handover and return
+
+When the customer collects (or you deliver), open a Rental Handover for the order: scan or pick the units, tick the checklist from the Rental Type, take photos and the customer's signature, enter the meter reading, and press Complete. Rent, meters and billing start at that moment, and the order becomes Active. A request line ("two colour copiers") is given the unit you hand over.
+
+On return, make a Return handover. The meter is read and any extra use waits for a manager's approval before it joins the invoice. A unit marked Damaged or Missing becomes an Issue and goes to Maintenance.
+
+## Visits, maintenance and problems
+
+Visits, repairs, cleaning rounds and guard shifts are Tasks linked to the order and the unit. Hours are logged as Timesheets. Take a unit out of service with a block and a repair task; finishing the repair puts it back. If an item is fully booked, add the customer to the Waitlist and they are notified when it frees up. Save an order as a Booking Template to start the next one from it, and use a Package to sell the lines at one price.

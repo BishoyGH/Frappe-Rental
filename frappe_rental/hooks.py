@@ -78,6 +78,8 @@ scheduler_events = {
 		"frappe_rental.services.orders.renewal.run",
 		"frappe_rental.services.orders.lifecycle.complete_ended",
 		"frappe_rental.services.core.unit_expiry.check",
+		"frappe_rental.services.orders.waitlist.daily",
+		"frappe_rental.services.orders.visits.plan_due",
 	],
 }
 

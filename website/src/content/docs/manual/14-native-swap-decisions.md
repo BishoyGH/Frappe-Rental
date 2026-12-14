@@ -37,6 +37,15 @@ No custom Rental Location DocType is needed.
 - **Recurring billing is our own service** creating native Sales Invoices. Subscription has one fixed rate and quantity per period, no overage and no proration from handover.
 - The old booking, contract, payment plan, amendment, cash session and credit helper DocTypes are removed. Their jobs are covered by the order, the billing schedule, native Payment Entry and Journal Entry.
 
+## Handover, visits and service (R5)
+
+- **Rental Handover** (with its units and checklist) is our own DocType. A Delivery Note moves stock but cannot start rent, meters and billing on an order line, take the customer's signature or check a checklist copied from the Rental Type. It calls the order services (`lines.assign`, `lines.start`) so rent starts at handover. Stock still moves natively: a Material Transfer from the unit's Warehouse to the Rented Out warehouse, and the unit is deployed to a Location.
+- **Rental Meter and Rental Meter Reading** stay our own: one counter per machine, readings at handover, at a technician's visit and at the end of a term. Extra use becomes an unapproved Billable Event until a manager approves it. No native DocType holds a counter.
+- **Visits, cleaning rounds and guard shifts are native Tasks** with three custom fields (order, unit, kind). Hours are native Timesheets linked to the Task and the order. Recurring types plan their visits ahead, once per date.
+- **Damage and incidents are native Issues** with the order and unit attached. A damage charge waits for approval like extra use.
+- **Maintenance** is a Rental Block plus a repair Task. When the unit is an Asset, finishing the repair files a native Asset Repair. Asset Maintenance schedules are not used: a renter's units rarely have the asset data it needs, and the Task already carries the date and the person.
+- **Waitlist, booking templates and packages** are small own DocTypes. Nothing native holds "tell this customer when the item frees up", "start an order like that one" or "these lines at one price".
+
 ## Online access
 
 The online access pack (portal, public site, magic links, e-sign, API) is removed completely. There is no pack, no stub and nothing planned for it.
