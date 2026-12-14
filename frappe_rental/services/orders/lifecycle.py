@@ -67,7 +67,11 @@ def confirm(doc) -> None:
 			)
 		)
 	if rtype.requires_contract and not doc.is_signed:
-		frappe.throw(_("{0} orders need signed terms before they are confirmed").format(doc.rental_type))
+		frappe.throw(
+			_("{0} orders need signed terms before they are confirmed. Record the signature first.").format(
+				doc.rental_type
+			)
+		)
 	_freeze_recurring_prices(doc)
 	order.set_status(doc, "Confirmed")
 	doc.hold_expires_on = None

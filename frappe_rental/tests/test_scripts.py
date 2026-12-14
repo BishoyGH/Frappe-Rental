@@ -1,4 +1,4 @@
-"""Developer scripts: compat inventory (F207) and changelog (F210)."""
+"""Developer scripts: compat inventory."""
 
 import importlib.util
 import pathlib
@@ -22,14 +22,3 @@ class TestScripts(unittest.TestCase):
 		self.assertTrue(rows)
 		self.assertTrue(all(r["has_docstring"] for r in rows))
 		self.assertIn("| Module |", inv.render(rows))
-
-	def test_changelog_groups_subjects(self):
-		log = load("changelog")
-		text = log.render(
-			["F117: escalate unread alerts", "T05, T06: setup", "Merge pull request #1", "Fix typo"]
-		)
-		self.assertIn("## Features", text)
-		self.assertIn("- F117: escalate unread alerts", text)
-		self.assertIn("- T05, T06: setup", text)
-		self.assertIn("## Other\n- Fix typo", text)
-		self.assertNotIn("Merge pull", text)

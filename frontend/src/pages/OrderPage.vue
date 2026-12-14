@@ -3,7 +3,7 @@
     <template #title-extra><StatusBadge v-if="doc" :status="doc.status" /></template>
     <template v-if="doc">
       <Button v-if="doc.status === 'Draft'" data-testid="act-hold" @click="act('hold')">{{ __('Hold') }}</Button>
-      <Button v-if="['Draft', 'Hold'].includes(doc.status)" variant="solid" data-testid="act-confirm" @click="act('confirm')">{{ __('Confirm') }}</Button>
+      <Button v-if="['Draft', 'Hold'].includes(doc.status)" variant="solid" data-testid="act-confirm" @click="confirmOrder">{{ __('Confirm') }}</Button>
       <Button v-if="!doc.is_signed && !['Completed', 'Cancelled'].includes(doc.status)" data-testid="act-sign" @click="act('sign')">{{ __('Sign') }}</Button>
       <router-link v-if="['Confirmed', 'Active'].includes(doc.status)" :to="{ name: 'Handover', query: { order: name } }"><Button data-testid="act-handover">{{ __('Handover') }}</Button></router-link>
       <Button v-if="doc.status === 'Active'" data-testid="act-complete" @click="act('complete')">{{ __('Complete') }}</Button>
@@ -72,6 +72,15 @@ async function act(action) {
   } catch (e) {
     error.value = e?.messages?.join(' ') || e?.message
   }
+}
+async function confirmOrder() {
+  // A contract type needs the customer's signature first: offer to record it, then confirm in one go.
+  if (doc.value.requires_contract && !doc.value.is_signed) {
+    if (!window.confirm(__('This order needs the customer\'s signature. Record it now and confirm?'))) return
+    await act('sign')
+    if (error.value) return
+  }
+  await act('confirm')
 }
 async function cancelOrder() {
   try {

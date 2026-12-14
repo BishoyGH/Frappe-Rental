@@ -13,7 +13,16 @@ frappe.ui.form.on("Rental Order", {
 
 		const status = frm.doc.status;
 		if (status === "Draft") add("Hold", "hold", {}, "Actions");
-		if (status === "Draft" || status === "Hold") frm.add_custom_button(__("Confirm"), () => run("confirm", {}, __("Confirmed")));
+		if (status === "Draft" || status === "Hold") frm.add_custom_button(__("Confirm"), () => {
+				// A contract type needs the signature first: record it, then confirm.
+				frappe.db.get_value("Rental Type", frm.doc.rental_type, "requires_contract").then((r) => {
+					if (r.message.requires_contract && !frm.doc.is_signed) {
+						frappe.confirm(__("This order needs the customer's signature. Record it now and confirm?"), () =>
+							run("sign", {}).then(() => run("confirm", {}, __("Confirmed")))
+						);
+					} else run("confirm", {}, __("Confirmed"));
+				});
+			});
 		if (!frm.doc.is_signed && !["Completed", "Cancelled"].includes(status)) add("Record Signature", "sign", {}, "Actions");
 		if (["Confirmed", "Active"].includes(status)) {
 			add("Complete", "complete", {}, "Actions");

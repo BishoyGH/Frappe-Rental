@@ -158,6 +158,9 @@ class TestOrderLifecycle(OrderCase):
 		order = self.make_order(rtype, start, add_to_date(start, days=1), [{"rental_item": item}])
 		with self.assertRaises(frappe.ValidationError):
 			order.confirm()
+		from frappe_rental import api
+
+		self.assertTrue(api.order(order.name)["requires_contract"])  # the screen offers Sign, then Confirm
 		order.sign("Customer Signer")
 		order.reload()
 		self.assertEqual((order.is_signed, order.signed_by), (1, "Customer Signer"))

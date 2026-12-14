@@ -79,7 +79,19 @@ class TestRentalItem(FrappeTestCase):
 		svc.sync_from_item(item)  # flagged: no-op
 		svc.sync_from_item(frappe._dict(name="NO-SUCH", flags=frappe._dict(), get=lambda f: None))
 
+	@staticmethod
+	def _drop_boat_type():
+		"""The type adds a Custom Field (DDL commits the transaction), so rollback cannot undo it: clean by hand."""
+		for field in frappe.get_all("Custom Field", {"fieldname": "t07_length_m"}, pluck="name"):
+			frappe.delete_doc("Custom Field", field, force=True)
+		if frappe.db.exists("Rental Type", "T07 Boat"):
+			frappe.delete_doc("Rental Type", "T07 Boat", force=True)
+		frappe.db.commit()
+		frappe.clear_cache(doctype="Rental Item")
+
 	def test_type_custom_field_shows_in_form(self):
+		self._drop_boat_type()  # a leftover from an interrupted run must not break this one
+		self.addCleanup(self._drop_boat_type)
 		frappe.get_doc(
 			{
 				"doctype": "Rental Type",

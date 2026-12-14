@@ -44,6 +44,8 @@ scripts/cloud-bench.sh frontend      # yarn install + build, ~40s
 ```
 - Run the targeted module(s) you touched on v16 and v15, then the full suite once per batch. Push only when they are green; this replaces fix-by-CI loops.
 - Docs-only changes need no test run.
+- Before pushing UI changes run `scripts/cloud-bench.sh frontend` (lint, build, bundle budget: entry 90 kB gzip).
+- `scripts/dev-up.sh` and `.devcontainer/` need Docker and are not run in CI or the sandbox: treat them as untested.
 - Known local-only difference: `TestConcurrentBooking.test_parallel_bookings_one_wins` can fail here (MariaDB 10.11 vs the 10.6/11.8 in CI); treat CI as the authority for it.
 - JS deps are skipped during bench creation (the proxy blocks codeload.github.com); backend tests do not need them.
 
