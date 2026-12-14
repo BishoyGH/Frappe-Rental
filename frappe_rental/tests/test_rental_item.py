@@ -15,8 +15,9 @@ def make_type(name="T07 Camera", **kw):
 
 
 def make_rental_item(item_name="T07 Canon R5", **kw):
+	item_name = f"{item_name} {frappe.generate_hash(length=5)}"  # a DDL commit in one test keeps its rows
 	return frappe.get_doc(
-		{"doctype": "Rental Item", "item_name": item_name, "rental_type": make_type(), **kw}
+		{"doctype": "Item", "item_name": item_name, "rental_type": make_type(), **kw}
 	).insert()
 
 
@@ -27,28 +28,61 @@ class TestRentalItem(FrappeTestCase):
 		cls.company = ensure_setup_complete()
 		create_defaults()
 
-	def test_save_creates_non_stock_item_with_income_account(self):
+	def test_item_from_name_and_type_is_non_stock_with_income_account(self):
 		doc = make_rental_item(description="Full-frame body")
-		item = frappe.get_doc("Item", doc.item_code)
-		self.assertEqual(item.item_name, "T07 Canon R5")
-		self.assertEqual(item.is_stock_item, 0)
-		self.assertEqual(item.description, "Full-frame body")
+		self.assertTrue(doc.name.startswith("T07 Canon R5"))
+		self.assertEqual(doc.item_code, doc.name)
+		self.assertEqual(doc.is_stock_item, 0)
+		self.assertEqual(doc.description, "Full-frame body")
 		if frappe.db.exists("Item Group", "Rentals"):
-			self.assertEqual(item.item_group, "Rentals")
+			self.assertEqual(doc.item_group, "Rentals")
 		expected = frappe.db.get_single_value("Rental Settings", "rental_income_account")
 		company = frappe.db.get_single_value("Rental Settings", "default_company")
 		if expected:
-			row = next(r for r in item.item_defaults if r.company == company)
+			row = next(r for r in doc.item_defaults if r.company == company)
 			self.assertEqual(row.income_account, expected)
 
-	def test_resave_updates_same_item(self):
+	def test_resave_keeps_one_item(self):
 		doc = make_rental_item()
 		count = frappe.db.count("Item")
 		doc.item_name = "T07 Canon R5 Mk II"
 		doc.save()
 		doc.save()
 		self.assertEqual(frappe.db.count("Item"), count)
-		self.assertEqual(frappe.db.get_value("Item", doc.item_code, "item_name"), "T07 Canon R5 Mk II")
+		self.assertEqual(len([r for r in doc.item_defaults if r.income_account]), len(doc.item_defaults))
+
+	def test_item_without_rental_type_is_untouched(self):
+		item = frappe.get_doc(
+			{
+				"doctype": "Item",
+				"item_code": "T07 Plain",
+				"item_group": svc._item_group(),
+				"stock_uom": svc._stock_uom(),
+			}
+		).insert()
+		self.assertEqual(item.is_stock_item, 1)
+
+	def test_first_image_becomes_item_image(self):
+		doc = make_rental_item(
+			"T07 Pictured", rental_images=[{"image": "/files/a.png"}, {"image": "/files/b.png"}]
+		)
+		self.assertEqual(doc.image, "/files/a.png")
+
+	def test_rental_tables_and_fields_live_on_item(self):
+		meta = frappe.get_meta("Item")
+		for field in (
+			"rental_type",
+			"rental_location",
+			"rate_card",
+			"capacity_people",
+			"rental_images",
+			"rental_amenities",
+			"rental_attributes",
+			"rental_translations",
+		):
+			self.assertTrue(meta.has_field(field), field)
+		doc = make_rental_item("T07 Villa", rental_amenities=[{"amenity": "Pool"}], capacity_people=6)
+		self.assertEqual(doc.rental_amenities[0].amenity, "Pool")
 
 	def test_type_income_account_overrides_settings(self):
 		settings_acc = frappe.db.get_single_value("Rental Settings", "rental_income_account")
@@ -62,22 +96,6 @@ class TestRentalItem(FrappeTestCase):
 		make_type("T07 Override", income_account=other)
 		self.assertEqual(svc.income_account("T07 Override"), other)
 		self.assertEqual(svc.income_account(make_type()), settings_acc)
-
-	def test_item_edit_syncs_back(self):
-		doc = make_rental_item()
-		item = frappe.get_doc("Item", doc.item_code)
-		item.item_name = "Renamed in ERPNext"
-		item.description = "Edited in ERPNext"
-		item.save()
-		doc.reload()
-		self.assertEqual(doc.item_name, "Renamed in ERPNext")
-		self.assertEqual(doc.description, "Edited in ERPNext")
-
-	def test_unrelated_item_is_ignored(self):
-		item = frappe.get_doc("Item", make_rental_item().item_code)
-		item.flags[svc.SYNC_FLAG] = True
-		svc.sync_from_item(item)  # flagged: no-op
-		svc.sync_from_item(frappe._dict(name="NO-SUCH", flags=frappe._dict(), get=lambda f: None))
 
 	@staticmethod
 	def _drop_boat_type():
@@ -100,7 +118,7 @@ class TestRentalItem(FrappeTestCase):
 				"time_unit": "Day",
 				"custom_fields": [
 					{
-						"applies_to": "Rental Item",
+						"applies_to": "Item",
 						"label": "Length",
 						"fieldname": "t07_length_m",
 						"fieldtype": "Float",
@@ -108,6 +126,6 @@ class TestRentalItem(FrappeTestCase):
 				],
 			}
 		).insert()
-		self.assertTrue(frappe.get_meta("Rental Item").has_field("t07_length_m"))
+		self.assertTrue(frappe.get_meta("Item").has_field("t07_length_m"))
 		doc = make_rental_item("T07 Sailboat", t07_length_m=9.5)
-		self.assertEqual(frappe.db.get_value("Rental Item", doc.name, "t07_length_m"), 9.5)
+		self.assertEqual(frappe.db.get_value("Item", doc.name, "t07_length_m"), 9.5)

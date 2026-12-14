@@ -62,7 +62,7 @@ class OrderCase(FrappeTestCase):
 	def make_item(self, rtype: str, card: str | None = None, units: int = 1):
 		item = frappe.get_doc(
 			{
-				"doctype": "Rental Item",
+				"doctype": "Item",
 				"item_name": f"Item {random_string(6)}",
 				"rental_type": rtype,
 				"rate_card": card,

@@ -13,7 +13,7 @@
    "buffer_after": 60,
    "custom_fields": [
     {
-     "applies_to": "Rental Item",
+     "applies_to": "Item",
      "label": "Brand",
      "fieldname": "brand",
      "fieldtype": "Data"
@@ -31,13 +31,13 @@
    "requires_return_inspection": 1,
    "custom_fields": [
     {
-     "applies_to": "Rental Item",
+     "applies_to": "Item",
      "label": "Bedrooms",
      "fieldname": "bedrooms",
      "fieldtype": "Int"
     },
     {
-     "applies_to": "Rental Item",
+     "applies_to": "Item",
      "label": "Area (sqm)",
      "fieldname": "area_sqm",
      "fieldtype": "Float"

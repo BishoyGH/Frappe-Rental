@@ -10,7 +10,7 @@ from frappe_rental.compat.erpnext import create_dimension_fields
 FIELDNAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 # Doctypes that custom fields may target. Only those that exist are synced, so this works before
 # Rental Item, Unit and Order.
-CUSTOM_FIELD_TARGETS = ("Rental Item", "Rental Unit", "Rental Order")
+CUSTOM_FIELD_TARGETS = ("Item", "Rental Unit", "Rental Order")
 DIMENSION_LABEL = "Rental Item Type"
 
 

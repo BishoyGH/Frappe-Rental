@@ -51,7 +51,7 @@ class TestPermissionMatrix(FrappeTestCase):
 
 	def test_workspace_and_cards(self):
 		self.assertTrue(frappe.db.exists("Workspace", "Rental"))
-		for card in ("Available Units", "Published Rental Items"):
+		for card in ("Available Units", "Rental Items"):
 			self.assertTrue(frappe.db.exists("Number Card", card))
 		links = {
 			link.link_to

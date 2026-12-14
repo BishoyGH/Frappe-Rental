@@ -24,7 +24,7 @@ Native views that replace the former screens:
 |---|---|
 | Orders | Rental Order list: status colours, search, filters, a New booking button |
 | Visits | Task list filtered to tasks linked to an order |
-| Items, Units | Rental Item and Rental Unit lists with status colours and filters |
+| Items, Units | Item (rental items) and Rental Unit lists with status colours and filters |
 | Reports | The Rental workspace: number cards (active orders, overdue returns, revenue this month, deposits held) and the Script Reports |
 
 The Inbox stays a custom screen because it joins three different lists (approval requests, charges, unfilled requests) that no single native list can show.

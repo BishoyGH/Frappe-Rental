@@ -61,7 +61,7 @@ def _identity(item: str, rtype: str, unit_name: str) -> dict:
 	"""What a unit of this type must point at: a Serial No (machines, cars), an Employee (guards)."""
 	mode = frappe.db.get_value("Rental Type", rtype, "identification_mode")
 	if mode == "Serial":
-		code = frappe.db.get_value("Rental Item", item, "item_code")
+		code = item
 		serial = f"SN-{unit_name}".replace(" ", "-").upper()
 		if not frappe.db.exists("Serial No", serial):
 			frappe.get_doc(
@@ -99,12 +99,10 @@ def _employee(name: str) -> str:
 
 
 def _item(name: str, rtype: str, card: str, units: int) -> str:
-	item = frappe.db.get_value("Rental Item", {"item_name": name})
+	item = frappe.db.get_value("Item", {"item_name": name, "rental_type": rtype})
 	if not item:
 		item = (
-			frappe.get_doc(
-				{"doctype": "Rental Item", "item_name": name, "rental_type": rtype, "rate_card": card}
-			)
+			frappe.get_doc({"doctype": "Item", "item_name": name, "rental_type": rtype, "rate_card": card})
 			.insert()
 			.name
 		)

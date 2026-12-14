@@ -24,14 +24,11 @@ def service_item(code: str) -> str:
 
 
 def item_code(order, line) -> str:
-	"""The line's Rental Item's Item, else the Rental Type's rent Item (a line supplied after signing)."""
-	code = line.rental_item and frappe.db.get_value("Rental Item", line.rental_item, "item_code")
-	code = code or frappe.db.get_value("Rental Type", order.rental_type, "rent_item")
+	"""The line's Item, else the Rental Type's rent Item (a line supplied after signing)."""
+	code = line.rental_item or frappe.db.get_value("Rental Type", order.rental_type, "rent_item")
 	if not code:
 		frappe.throw(
-			_("Row {0}: choose a Rental Item with an Item, or set the Rent Item on {1}").format(
-				line.idx, order.rental_type
-			)
+			_("Row {0}: choose an Item, or set the Rent Item on {1}").format(line.idx, order.rental_type)
 		)
 	return code
 

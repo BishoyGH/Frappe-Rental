@@ -1,17 +1,15 @@
-"""Rental Item logic (T07): keep the linked ERPNext Item in sync, both ways.
+"""Rental Items are native ERPNext Items with a Rental Type (Phase 3 of the native-first refactor).
 
-Rental Item -> Item on every save (create if missing). Item -> Rental Item for the shared fields
-(name, description, image) when the Item is edited directly in ERPNext. A flag on the Item stops
-the two hooks from calling each other.
+An Item is a rental item when its ``rental_type`` custom field is set. These doc_events keep the Item usable
+without the stock-item setup the Item form asks for: name the code after the item, fill the mandatory group and
+UOM, make it a non-stock service item unless the user chose otherwise, and set the income account of its Rental
+Type. Everything is idempotent.
 """
 
 import frappe
 from frappe import _
 
 from frappe_rental.services.setup.setup import ITEM_GROUP
-
-SHARED_FIELDS = ("item_name", "description", "image")
-SYNC_FLAG = "from_rental_item"
 
 
 def income_account(rental_type: str | None) -> str | None:
@@ -20,45 +18,27 @@ def income_account(rental_type: str | None) -> str | None:
 	return account or frappe.db.get_single_value("Rental Settings", "rental_income_account")
 
 
-def sync_item(doc) -> str:
-	"""Create or update the Item for a Rental Item. Idempotent; returns the item code."""
-	code = doc.item_code or doc.name
-	exists = frappe.db.exists("Item", code)
-	item = frappe.get_doc("Item", code) if exists else frappe.new_doc("Item")
-	if not exists:
-		item.update(
-			{
-				"item_code": code,
-				"item_group": _item_group(),
-				"stock_uom": _stock_uom(),
-				"is_stock_item": 0,
-				"is_sales_item": 1,
-				"include_item_in_manufacturing": 0,
-			}
-		)
-	for field in SHARED_FIELDS:
-		item.set(field, doc.get(field))
-	if item.meta.has_field("rental_item"):
-		item.rental_item = doc.name
-	_set_income_account(item, income_account(doc.rental_type))
-	item.flags[SYNC_FLAG] = True
-	item.save(ignore_permissions=True)  # Item is owned by the Rental Item; the user already passed its check
-	if doc.item_code != item.name:
-		doc.db_set("item_code", item.name, update_modified=False)
-	return item.name
+def before_insert(doc, method=None) -> None:
+	"""An Item made from just a name and a Rental Type (API, sample data, import): code from the name, not stock."""
+	if not doc.get("rental_type") or doc.item_code:
+		return
+	doc.item_code = doc.item_name
+	doc.is_stock_item = 0
 
 
-def sync_from_item(item) -> None:
-	"""Copy shared fields from an Item edited in ERPNext back to its Rental Item."""
-	if item.flags.get(SYNC_FLAG):
+def before_validate(doc, method=None) -> None:
+	if not doc.get("rental_type"):
 		return
-	name = frappe.db.get_value("Rental Item", {"item_code": item.name}, "name")
-	if not name:
+	doc.item_group = doc.item_group or _item_group()
+	doc.stock_uom = doc.stock_uom or _stock_uom()
+
+
+def validate(doc, method=None) -> None:
+	if not doc.get("rental_type"):
 		return
-	current = frappe.db.get_value("Rental Item", name, SHARED_FIELDS, as_dict=True)
-	changed = {f: item.get(f) for f in SHARED_FIELDS if (current.get(f) or None) != (item.get(f) or None)}
-	if changed:
-		frappe.db.set_value("Rental Item", name, changed)
+	if not doc.image and doc.get("rental_images"):
+		doc.image = doc.rental_images[0].image
+	_set_income_account(doc, income_account(doc.rental_type))
 
 
 def _set_income_account(item, account: str | None) -> None:
@@ -88,8 +68,3 @@ def _stock_uom() -> str:
 		or (frappe.db.exists("UOM", "Nos") and "Nos")
 		or frappe.db.get_value("UOM", {}, "name")
 	)
-
-
-def item_on_update(doc, method=None) -> None:
-	"""doc_events hook for Item."""
-	sync_from_item(doc)

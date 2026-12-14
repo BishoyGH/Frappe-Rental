@@ -23,7 +23,7 @@ def execute(filters=None):
 			"fieldname": "rental_item",
 			"label": _("Item"),
 			"fieldtype": "Link",
-			"options": "Rental Item",
+			"options": "Item",
 			"width": 180,
 		},
 		{

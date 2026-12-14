@@ -63,3 +63,20 @@ The online access pack (portal, public site, magic links, e-sign, API) is remove
 - No new DocType is needed for Item, unit, visit, rate list or contract lines.
 - Our own DocTypes stay only for Rental Type, Rate Card, Meter Reading, the availability engine and the billing run.
 - A compat helper is needed for the v16 Serial and Batch No setting.
+
+## Rental Item merged into Item (Phase 3)
+
+The own **Rental Item** DocType is gone. An ERPNext **Item** with a **Rental Type** is a rental item. Parity check before the deletion, field by field:
+
+| Rental Item had | Now on Item |
+|---|---|
+| name, description, image | native `item_name`, `description`, `image` (no more two-way sync) |
+| Rental Type, Rate Card, Capacity | custom fields `rental_type`, `rate_card`, `capacity_people` |
+| Location | custom field `rental_location` |
+| Images and media (image, 360, video with checked embed address) | table `rental_images`; the first image becomes the Item image |
+| Amenities, Attributes, Translations | tables `rental_amenities`, `rental_attributes`, `rental_translations` (renamed because Item already has `attributes`) |
+| Item code link, income account | the Item itself; income account set from the Rental Type or Rental Settings on save |
+| Type custom fields (Applies To "Rental Item") | Applies To "Item" |
+| Permissions per rental role | Custom DocPerm rows on Item (`native_perms.GRANTS`) |
+
+An Item made from only a name and a Rental Type gets the name as code, is a non-stock service Item, and gets the default group and UOM. An Item made on the form keeps what the user typed, so a physical machine can be a stock Item and the handover Stock Entry moves it. Fields on orders, units and waitlist entries keep the name `rental_item` and now link to Item. Nothing was dropped. No installed sites exist, so no data patch.

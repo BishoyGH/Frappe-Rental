@@ -243,7 +243,7 @@ class TestRecurringBilling(OrderCase):
 		order, _ = self.monthly(end=False)
 		order.confirm()
 		card = frappe.get_doc(
-			"Rental Rate Card", frappe.db.get_value("Rental Item", order.lines[0].rental_item, "rate_card")
+			"Rental Rate Card", frappe.db.get_value("Item", order.lines[0].rental_item, "rate_card")
 		)
 		card.rates[0].rate = 999
 		card.save()

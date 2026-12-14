@@ -36,7 +36,6 @@ REVIEWED = {
 	"services/billing/price_audit.py": 1,
 	"services/core/availability.py": 1,
 	"services/core/location.py": 1,
-	"services/core/rental_item.py": 1,
 	"services/core/rental_type.py": 2,
 	"services/operations/events.py": 1,
 	"services/orders/items.py": 1,

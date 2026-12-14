@@ -40,7 +40,7 @@ def make_type(name, **kw):
 
 def make_unit(rtype, **kw):
 	item = frappe.get_doc(
-		{"doctype": "Rental Item", "item_name": f"T13 {random_string(5)}", "rental_type": rtype}
+		{"doctype": "Item", "item_name": f"T13 {random_string(5)}", "rental_type": rtype}
 	).insert()
 	unit = frappe.get_doc(
 		{"doctype": "Rental Unit", "unit_name": f"T13 {random_string(5)}", "rental_item": item.name, **kw}

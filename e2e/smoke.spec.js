@@ -39,7 +39,7 @@ test.describe('staff screens', () => {
     seed.customer = (await post(rq, 'Customer', { customer_name: `Smoke ${RUN}`, customer_type: 'Individual' })).name
     seed.type = (await post(rq, 'Rental Type', { type_name: `Smoke type ${RUN}`, mode: 'Resource', time_unit: 'Day', requires_hold: 0 })).name
     const card = await post(rq, 'Rental Rate Card', { card_name: `Smoke card ${RUN}`, currency: 'USD', rates: [{ time_unit: 'Day', rate: 100 }] })
-    seed.item = await post(rq, 'Rental Item', { item_name: `Smoke item ${RUN}`, rental_type: seed.type, rate_card: card.name })
+    seed.item = await post(rq, 'Item', { item_name: `Smoke item ${RUN}`, rental_type: seed.type, rate_card: card.name })
     seed.unit = await post(rq, 'Rental Unit', { unit_name: `Smoke unit ${RUN}`, rental_item: seed.item.name })
   })
 

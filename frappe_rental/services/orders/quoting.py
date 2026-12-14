@@ -65,10 +65,10 @@ def load_rate_card(name: str) -> dict:
 def card_for(order, line) -> dict | None:
 	"""The line's rate card: its item's. A request that names only a kind uses the card of the first item of
 	the order's type that has a default price for that kind."""
-	name = line.rental_item and frappe.db.get_value("Rental Item", line.rental_item, "rate_card")
+	name = line.rental_item and frappe.db.get_value("Item", line.rental_item, "rate_card")
 	if not name and line.kind:
 		for card in frappe.get_all(
-			"Rental Item",
+			"Item",
 			filters={"rental_type": order.rental_type, "rate_card": ["is", "set"]},
 			pluck="rate_card",
 			order_by="name",

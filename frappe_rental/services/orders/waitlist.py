@@ -46,7 +46,7 @@ def add(
 
 
 def can_serve(entry) -> bool:
-	rental_type = frappe.db.get_value("Rental Item", entry.rental_item, "rental_type")
+	rental_type = frappe.db.get_value("Item", entry.rental_item, "rental_type")
 	if entry.rental_unit:
 		return availability.is_available(
 			entry.rental_unit, entry.from_datetime, entry.to_datetime, entry.qty, rental_type
@@ -101,12 +101,12 @@ def daily() -> None:
 def substitutes(rental_item: str, from_datetime, to_datetime, qty: float = 1, limit: int = 5) -> dict:
 	availability.validate_range(from_datetime, to_datetime)
 	start, end = get_datetime(from_datetime), get_datetime(to_datetime)
-	rental_type = frappe.db.get_value("Rental Item", rental_item, "rental_type")
+	rental_type = frappe.db.get_value("Item", rental_item, "rental_type")
 	units = availability.free_units(rental_item, start, end, qty, rental_type)[:limit]
 	items = []
 	if rental_type:
 		for item in frappe.get_all(
-			"Rental Item",
+			"Item",
 			filters={"rental_type": rental_type, "name": ["!=", rental_item]},
 			fields=["name", "item_name"],
 			order_by="item_name asc",

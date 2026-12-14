@@ -95,7 +95,7 @@ def capacity(unit_doc, overbook: bool = True) -> float:
 		return base
 	pct = frappe.db.get_value(
 		"Rental Type",
-		frappe.db.get_value("Rental Item", unit_doc.rental_item, "rental_type"),
+		frappe.db.get_value("Item", unit_doc.rental_item, "rental_type"),
 		"overbook_percent",
 	)
 	return base + flt(base * flt(pct) / 100, 6) if flt(pct) > 0 else base

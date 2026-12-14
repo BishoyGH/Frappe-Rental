@@ -28,7 +28,7 @@ class TestMedia(FrappeTestCase):
 
 	def test_gallery_media_lists_rows(self):
 		doc = frappe._dict(
-			images=[
+			rental_images=[
 				frappe._dict(image="/files/a.jpg", caption="A", media_type="Image", embed_url=None),
 				frappe._dict(
 					image="/files/b.jpg", caption="Tour", media_type="Video", embed_url="https://vimeo.com/1"
