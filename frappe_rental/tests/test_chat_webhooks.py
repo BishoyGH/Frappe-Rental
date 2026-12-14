@@ -20,6 +20,7 @@ def set_hook(url=URL, events_text=""):
 class TestChatWebhooks(FrappeTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
+		frappe.db.delete("Rental Automation Rule")  # a lingering "Post to chat" rule would post as well
 
 	def test_posts_alert_events_once(self):
 		set_hook()

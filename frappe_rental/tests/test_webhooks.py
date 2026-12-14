@@ -62,9 +62,9 @@ class TestWebhooks(FrappeTestCase):
 				make_hook(**bad)
 
 	def test_hook_is_configured_from_the_event_list(self):
-		hook = make_hook(rental_events="sla_breached, overdue")
+		hook = make_hook(rental_events="order_cancelled, overdue")
 		self.assertEqual(hook.webhook_docevent, "after_insert")
-		self.assertEqual(hook.condition, 'doc.event in ["sla_breached", "overdue"]')
+		self.assertEqual(hook.condition, 'doc.event in ["order_cancelled", "overdue"]')
 		self.assertEqual(hook.enable_security, 1)
 		self.assertEqual(make_hook().condition, "")  # empty list = every event
 		self.assertEqual(make_hook(webhook_secret=None).enable_security, 0)

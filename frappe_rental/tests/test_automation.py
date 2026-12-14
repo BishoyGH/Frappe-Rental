@@ -24,6 +24,8 @@ def rule(**kw):
 class TestAutomation(FrappeTestCase):
 	def setUp(self):
 		frappe.set_user("Administrator")
+		# other suites commit, so rules from an earlier run may linger and would fire here too
+		frappe.db.delete("Rental Automation Rule")
 
 	def tags(self, doc):
 		return frappe.get_all(

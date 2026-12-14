@@ -51,9 +51,9 @@ MATRIX = {
 		"System Manager": "rwcd",
 	},
 	"Rental Order": {
-		"Rental Admin": "rwcdsx",
-		"Rental Manager": "rwcsx",
-		"Rental Agent": "rwcs",
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 	"Rental Dashboard Layout": {

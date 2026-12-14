@@ -10,7 +10,7 @@ class TestOnboarding(FrappeTestCase):
 	def test_module_onboarding_synced(self):
 		self.assertTrue(frappe.db.exists("Module Onboarding", "Rental"))
 		titles = frappe.get_all("Onboarding Step Map", filters={"parent": "Rental"}, pluck="step")
-		self.assertEqual(len(titles), 7)
+		self.assertEqual(len(titles), 6)
 		for t in titles:
 			self.assertEqual(frappe.db.get_value("Onboarding Step", t, "action"), "Create Entry")
 

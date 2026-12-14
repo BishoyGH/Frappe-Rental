@@ -54,6 +54,6 @@ class TestCustomerLanguage(FrappeTestCase):
 			),
 		):
 			doc = frappe._dict(doctype="Customer", name=customer, customer=customer, status=None)
-			self.assertTrue(events.emit("contract_notice", doc, key="f199"))
+			self.assertTrue(events.emit("order_signed", doc, key="f199"))
 		self.assertEqual(seen["lang"], "ar")
 		self.assertNotEqual(seen["staff"], "ar")  # staff messages keep the staff language
