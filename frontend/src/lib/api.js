@@ -4,8 +4,11 @@ import { call } from 'frappe-ui'
 export const api = (method, params = {}) => call(`frappe_rental.api.${method}`, params)
 
 // Methods on a document (Rental Order, Rental Handover) are called the native way.
-export const docCall = (doctype, name, method, args = {}) =>
-  call('run_doc_method', { dt: doctype, dn: name, method, args: JSON.stringify(args) })
+// run_doc_method answers {docs, message}; frappe-ui's call() hands back that whole object, so unwrap it.
+export const docCall = async (doctype, name, method, args = {}) => {
+  const res = await call('run_doc_method', { dt: doctype, dn: name, method, args: JSON.stringify(args) })
+  return res && typeof res === 'object' && 'docs' in res ? res.message : res
+}
 
 // Whitelisted module functions of a DocType controller.
 export const doctypeCall = (doctype, method, params = {}) => {
