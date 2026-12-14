@@ -1151,3 +1151,8 @@ Hour,ساعة
 Quantity Available,الكمية المتاحة
 Tax Template,قالب الضريبة
 Timing,التوقيت
+Bill Timesheets,فوترة سجلات الوقت
+Timesheet charges queued,تمت جدولة رسوم سجلات الوقت
+"{0} hours worked ({1})","{0} ساعات عمل ({1})"
+"Order {0} has no hourly rate to bill hours at","الطلب {0} ليس له سعر بالساعة لفوترة الساعات"
+Create a Company first (ERPNext setup wizard),أنشئ شركة أولاً (معالج إعداد ERPNext)

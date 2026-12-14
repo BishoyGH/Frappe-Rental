@@ -33,6 +33,14 @@ class RentalOrder(Document):
 		lifecycle.sign(self, signed_by)
 
 	@frappe.whitelist()
+	def bill_timesheets(self):
+		"""Queue the hours logged on this order's Timesheets as charges (guard posts)."""
+		self.check_permission("write")
+		from frappe_rental.services.orders import visits
+
+		return visits.bill_timesheets(self.name)
+
+	@frappe.whitelist()
 	def complete(self):
 		self.check_permission("write")
 		lifecycle.complete(self)

@@ -6,6 +6,7 @@
 #                                               e.g. test 16 --module frappe_rental.tests.test_foo
 #   scripts/cloud-bench.sh lint                 ruff check + format check
 #   scripts/cloud-bench.sh frontend             yarn install + build (frontend/)
+#   scripts/cloud-bench.sh manual [15|16]       seed the sample data, serve the site and regenerate the manual figures
 #   scripts/cloud-bench.sh demo  [15|16]        sync the tree into the bench and migrate the test site (rental<major>.localhost)
 #   scripts/cloud-bench.sh shots [15|16]        built frontend + Playwright smoke of every screen; PNGs land in e2e/screens/
 #   scripts/cloud-bench.sh services             (re)start MariaDB and Redis
@@ -106,6 +107,16 @@ case "$cmd" in
     M="$1"; use_node "$M"; B="$HOME/bench-v$M"
     rsync -a --delete --exclude .git --exclude node_modules --exclude 'frontend/dist' --exclude __pycache__ "$ROOT/" "$B/apps/frappe_rental/"
     (cd "$B" && bench --site "rental$M.localhost" migrate >/tmp/migrate-$M.log 2>&1 || { tail -20 /tmp/migrate-$M.log; exit 1; }) ;;
+  manual) # sample data + figures of the manual (website/public/figures), English UI
+    M="$(major "${1:-}")"; services; as_frappe _demo "$M"
+    ( use_node 16; cd "$ROOT/frontend" && yarn install --frozen-lockfile && yarn build )
+    as_frappe _seed "$M"; as_frappe _serve "$M"
+    use_node 16; cd "$ROOT/e2e" && yarn install --frozen-lockfile
+    rc=0; PW_CHROMIUM="${PW_CHROMIUM:-/opt/pw-browsers/chromium}" BASE_URL=http://127.0.0.1:8000 node "$ROOT/scripts/manual_shots.js" || rc=$?
+    as_frappe _stop "$M"; exit $rc ;;
+  _seed)
+    M="$1"; use_node "$M"; B="$HOME/bench-v$M"
+    (cd "$B" && bench --site "rental$M.localhost" execute frappe_rental.services.setup.sample_data.seed_demo) ;;
   shots) # the app tree is root's, so root builds the frontend and runs Playwright; the frappe user seeds and serves
     M="$(major "${1:-}")"; services; as_frappe _demo "$M"
     ( use_node 16; cd "$ROOT/frontend" && yarn install --frozen-lockfile && yarn build )

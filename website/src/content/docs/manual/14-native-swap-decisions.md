@@ -46,6 +46,13 @@ No custom Rental Location DocType is needed.
 - **Maintenance** is a Rental Block plus a repair Task. When the unit is an Asset, finishing the repair files a native Asset Repair. Asset Maintenance schedules are not used: a renter's units rarely have the asset data it needs, and the Task already carries the date and the person.
 - **Waitlist, booking templates and packages** are small own DocTypes. Nothing native holds "tell this customer when the item frees up", "start an order like that one" or "these lines at one price".
 
+## Staff app, release and sample data (R6 to R8)
+
+- **The staff app is a thin Vue shell over a small API** (`frappe_rental.api`, 19 methods). Each method checks permission and calls a service. Setup stays in the Desk, where the native forms already do the job, so there is no custom setup UI.
+- **Reports are native Script Reports** listed in the Rental workspace. Nothing is built in a custom report page.
+- **Guard hours are native Timesheets.** *Bill Timesheets* on the order turns each sheet into a Timesheet charge at the hourly rate (one charge per sheet). Payroll is not touched.
+- **Sample data is code, not fixtures.** `seed_demo` creates the six starters with rate cards, items, units (Serial Nos, Employees) and a customer through the normal documents, so it follows every validation and is safe to run twice.
+
 ## Online access
 
 The online access pack (portal, public site, magic links, e-sign, API) is removed completely. There is no pack, no stub and nothing planned for it.
