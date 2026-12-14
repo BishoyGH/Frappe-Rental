@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.services.contracts import approvals
-from frappe_rental.tests.test_staff_alerts import staff_user
+from frappe_rental.tests.alert_helpers import staff_user
 
 
 class TestApprovals(FrappeTestCase):

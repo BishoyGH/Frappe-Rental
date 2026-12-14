@@ -19,37 +19,21 @@ doc_events = {
 			"Rental Rate Card",
 			"Rental Item",
 			"Rental Unit",
-			"Rental Booking",
+			"Rental Order",
 			"Rental Alert Rule",
-			"Rental Contract",
 		)
 	},
-	"Sales Invoice": {
-		"before_insert": [
-			"frappe_rental.services.billing.split_billing.invoice_before_insert",
-			"frappe_rental.services.core.credit.invoice_before_insert",
-		],
-		"after_insert": [
-			"frappe_rental.services.billing.split_billing.invoice_after_insert",
-			"frappe_rental.services.core.credit.invoice_after_insert",
-		],
-		"on_submit": "frappe_rental.services.billing.split_billing.invoice_on_submit",
-		"on_cancel": [
-			"frappe_rental.services.core.credit.invoice_on_cancel",
-			"frappe_rental.services.billing.split_billing.invoice_on_cancel",
-		],
+	"Sales Invoice": {"on_cancel": "frappe_rental.services.orders.invoicing.on_invoice_cancel"},
+	"Payment Entry": {
+		"on_submit": "frappe_rental.services.orders.invoicing.on_payment_entry",
+		"on_cancel": "frappe_rental.services.orders.invoicing.on_payment_entry",
 	},
 	"Location": {
 		"validate": "frappe_rental.services.core.location.validate",
 		"after_insert": "frappe_rental.services.core.location.after_insert",
 	},
 	"Company": {"after_insert": "frappe_rental.install.company_after_insert"},
-	"Communication": {"after_insert": "frappe_rental.services.operations.inbound_email.on_communication"},
 	"Item": {"on_update": "frappe_rental.services.core.rental_item.item_on_update"},
-	"Timesheet": {
-		"before_submit": "frappe_rental.services.contracts.timesheets.before_submit",
-		"on_cancel": "frappe_rental.services.contracts.timesheets.on_cancel",
-	},
 }
 
 
@@ -85,29 +69,15 @@ rental_pricing_hooks = []
 scheduler_events = {
 	"cron": {
 		"*/5 * * * *": [
-			"frappe_rental.services.core.lifecycle.expire_holds",
+			"frappe_rental.services.orders.lifecycle.expire_holds",
 			"frappe_rental.services.operations.events.remind_expiring_holds",
 		]
 	},
 	"daily": [
-		"frappe_rental.services.billing.invoicing.run_due_invoices",
-		"frappe_rental.services.billing.statement.send_reminders",
-		"frappe_rental.services.core.waitlist.expire",
-		"frappe_rental.services.contracts.renewal.run",
-		"frappe_rental.services.operations.digest.send_daily",
-		"frappe_rental.services.operations.digest.send_weekly",
+		"frappe_rental.services.orders.invoicing.run_due",
+		"frappe_rental.services.orders.renewal.run",
+		"frappe_rental.services.orders.lifecycle.complete_ended",
 		"frappe_rental.services.core.unit_expiry.check",
-		"frappe_rental.services.setup.retention.purge_expired",
-		"frappe_rental.services.contracts.milestones.run",
-		"frappe_rental.services.contracts.payment_plans.mark_overdue",
-		"frappe_rental.services.operations.anomalies.run",
-		"frappe_rental.services.core.booking_archive.run_due",
-	],
-	"hourly": [
-		"frappe_rental.services.core.lifecycle.mark_no_shows",
-		"frappe_rental.services.core.handover.check_overdue",
-		"frappe_rental.services.operations.visits.check_sla",
-		"frappe_rental.services.core.staff_alerts.escalate_unread",
 	],
 }
 

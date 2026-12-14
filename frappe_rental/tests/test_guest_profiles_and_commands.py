@@ -1,13 +1,12 @@
-"""Guest profiles (F071), command palette (F092)."""
+"""Guest profiles (F071) and the deposit refund approval limit."""
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.services.core import guest_profiles
-from frappe_rental.services.setup import commands
 
 
-class TestGuestProfilesAndCommands(FrappeTestCase):
+class TestGuestProfiles(FrappeTestCase):
 	def test_companions_round_trip(self):
 		out = guest_profiles.save([{"full_name": " Sam ", "relation": "friend", "junk": 1}])
 		self.assertEqual(out[0]["full_name"], "Sam")
@@ -15,14 +14,6 @@ class TestGuestProfilesAndCommands(FrappeTestCase):
 		self.assertEqual(guest_profiles.get(), out)
 		with self.assertRaises(frappe.ValidationError):
 			guest_profiles.save([{"relation": "x"}])
-
-	def test_commands_filtered_by_permission(self):
-		self.assertEqual(commands.available()[0]["id"], "bookings")
-		frappe.set_user("Guest")
-		try:
-			self.assertEqual(commands.available(), [])
-		finally:
-			frappe.set_user("Administrator")
 
 
 class TestRefundApproval(FrappeTestCase):

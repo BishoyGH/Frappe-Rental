@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Billing</b></span>\", \"col\": 12}}, {\"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Instalments\", \"col\": 4}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Billable Event\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cancellation Policy\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cash Session\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Charge\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Credit Entry\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Deposit\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Billing\", \"col\": 12}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Billing</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Billable Event\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Cancellation Policy\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Charge\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Deposit\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Billing\", \"col\": 12}}]",
  "creation": "2026-12-07 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -15,12 +15,7 @@
  "modified_by": "Administrator",
  "module": "Rental Billing",
  "name": "Rental Billing",
- "number_cards": [
-  {
-   "label": "Overdue Instalments",
-   "number_card_name": "Overdue Instalments"
-  }
- ],
+ "number_cards": [],
  "owner": "Administrator",
  "parent_page": "",
  "public": 1,
@@ -56,18 +51,8 @@
    "type": "DocType"
   },
   {
-   "label": "Rental Cash Session",
-   "link_to": "Rental Cash Session",
-   "type": "DocType"
-  },
-  {
    "label": "Rental Charge",
    "link_to": "Rental Charge",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Credit Entry",
-   "link_to": "Rental Credit Entry",
    "type": "DocType"
   },
   {
@@ -112,31 +97,9 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Rental Cash Session",
-   "link_count": 0,
-   "link_to": "Rental Cash Session",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Rental Charge",
    "link_count": 0,
    "link_to": "Rental Charge",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Credit Entry",
-   "link_count": 0,
-   "link_to": "Rental Credit Entry",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -159,39 +122,6 @@
    "label": "Rental Deposit Rule",
    "link_count": 0,
    "link_to": "Rental Deposit Rule",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Discount Rule",
-   "link_count": 0,
-   "link_to": "Rental Discount Rule",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Payment Plan",
-   "link_count": 0,
-   "link_to": "Rental Payment Plan",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Price Change",
-   "link_count": 0,
-   "link_to": "Rental Price Change",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

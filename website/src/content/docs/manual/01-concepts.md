@@ -8,7 +8,7 @@ Read this page once. Every later page uses these words.
 
 ## What Frappe Rental does
 
-Frappe Rental lets you **rent out anything that has a time range**: a camera for two days, a flat for a year, a photographer for an afternoon, a copier on a monthly lease. It sits on top of ERPNext, so every booking can become an ERPNext Sales Order and every bill an ERPNext Sales Invoice.
+Frappe Rental lets you **rent out anything that has a time range**: a camera for two days, a flat for a year, a photographer for an afternoon, a copier on a monthly lease. It sits on top of ERPNext, so every bill is an ERPNext Sales Invoice and every payment an ERPNext Payment Entry.
 
 ## The things you rent
 
@@ -26,15 +26,14 @@ One **item** has many **units**. A customer books the item; the app picks a free
 | Word | Plain meaning |
 |---|---|
 | **Customer** | An ERPNext Customer. One record serves rentals, invoices and statements. |
-| **Booking** | A reservation of one or more units for a time range. It moves through *Draft, Hold, Confirmed, Checked out, Returned, Closed* (or *Cancelled*). |
-| **Contract** | A longer agreement that can cover many bookings, a billing plan, allowances and renewals. |
+| **Rental Order** | One document for the reservation and the agreement: customer, period (or open-ended), lines, billing schedule, deposit and an optional contract tab with terms. It moves through *Draft, Hold, Confirmed, Active, Completed* (or *Cancelled*). See [Rental Orders and billing](/Frappe-Rental/manual/03-rental-orders/). |
 
 ## How a rental flows
 
 1. **Check** what is free for the dates (Availability or Calendar).
-2. **Book**: save a draft, or hold the unit for a short time.
-3. **Confirm** the booking. The unit is now reserved and a Sales Order exists.
-4. **Hand over** the unit, then **take it back** and inspect it.
+2. **Order**: save a draft, or hold the units for a short time.
+3. **Confirm** the order. The units are reserved and the billing schedule is planned.
+4. **Hand over** (rent starts at handover for lines supplied after signing), then take it back.
 5. **Invoice** and collect payment. A deposit is held and released.
 
 ## Where things live

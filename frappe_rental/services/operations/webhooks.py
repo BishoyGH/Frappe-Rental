@@ -46,12 +46,12 @@ def catalogue() -> list[dict]:
 	"""The events a webhook can listen to, with the payload keys each one carries (F146)."""
 	base = ["event", "doctype", "name", "customer", "status", "at"]
 	extra = {
-		"booking": ["from_datetime", "to_datetime", "rental_type", "currency", "grand_total", "items"],
+		"order": ["start_datetime", "end_datetime", "rental_type", "currency", "grand_total", "items"],
 		"invoice": ["grand_total", "currency", "due_date"],
 	}
 	out = []
 	for event in events.EVENTS:
-		kind = "booking" if event.startswith(("booking_", "hold_", "pre_arrival", "returned")) else None
+		kind = "order" if event.startswith(("order_", "hold_", "returned")) else None
 		kind = "invoice" if event in ("invoice_created", "payment_reminder") else kind
 		out.append({"event": event, "payload_keys": base + extra.get(kind, [])})
 	return out

@@ -158,19 +158,26 @@ def free_units(
 	return [u for u in units if is_available(u, start, end, qty, rental_type, exclude, overbook=overbook)]
 
 
-def reserve_booking(doc) -> None:
-	"""Write cache rows for every line of a booking. Assigns a free unit to lines without one.
+def reserve_order(doc) -> None:
+	"""Write cache rows for every placed line of a Rental Order. Assigns a free unit to lines without one.
 
-	Idempotent: the booking's previous rows are replaced. Raises UnavailableError on a clash.
+	Lines that are still requests (Requested or Sourcing, no unit yet) reserve nothing. An open-ended order
+	reserves to no end date. Idempotent: the order's previous rows are replaced. Raises UnavailableError on a clash.
 	"""
-	source = ("Rental Booking", doc.name)
+	source = ("Rental Order", doc.name)
 	# Lock before any plain read: MariaDB 11.8 (innodb_snapshot_isolation) rejects a locking read of
 	# rows changed after the transaction's snapshot, so the snapshot must start after the lock.
-	lock_units_for(doc.lines)
+	lines = [line for line in doc.lines if not is_open_request(line)]
+	lock_units_for(lines)
 	try:
-		_reserve_lines(doc, source)
+		_reserve_lines(doc, lines, source)
 	except frappe.QueryDeadlockError as e:
 		raise UnavailableError(_("Units changed while booking; please try again")) from e
+
+
+def is_open_request(line) -> bool:
+	"""A line supplied after signing that has no unit yet (R046)."""
+	return line.get("request_status") in ("Requested", "Sourcing") and not line.get("rental_unit")
 
 
 def lock_units_for(lines) -> None:
@@ -183,23 +190,24 @@ def lock_units_for(lines) -> None:
 		lock_unit(unit)
 
 
-def _reserve_lines(doc, source) -> None:
-	release(*source)
-	for line in doc.lines:
-		start = line.from_datetime or doc.from_datetime
-		end = line.to_datetime or doc.to_datetime
+def line_period(doc, line):
+	"""The line's own dates, else the order's. The end is None for an open-ended order."""
+	return line.get("from_datetime") or doc.start_datetime, line.get("to_datetime") or doc.end_datetime
+
+
+def _reserve_lines(doc, lines, source) -> None:
+	release(*source)  # the order's own earlier rows are gone, so two of its lines cannot share a unit
+	for line in lines:
+		start, end = line_period(doc, line)
 		if not line.rental_unit:
-			candidates = free_units(line.rental_item, start, end, line.qty, doc.rental_type, source)
+			candidates = free_units(line.rental_item, start, end, line.qty, doc.rental_type)
 			if not candidates:
 				raise UnavailableError(_("Row {0}: no free unit of {1}").format(line.idx, line.rental_item))
 			line.rental_unit = candidates[0]
-			if line.name:
+			if line.name and not doc.is_new():
 				line.db_set("rental_unit", line.rental_unit, update_modified=False)
 		lock_unit(line.rental_unit)
-		from frappe_rental.services.core import calloff
-
-		excludes = [source, *calloff.own_allocation_sources(doc, line)]
-		if not is_available(line.rental_unit, start, end, line.qty, doc.rental_type, excludes, locking=True):
+		if not is_available(line.rental_unit, start, end, line.qty, doc.rental_type, locking=True):
 			raise UnavailableError(
 				_("Row {0}: unit {1} is not available for that period").format(line.idx, line.rental_unit)
 			)

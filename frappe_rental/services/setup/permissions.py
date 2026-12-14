@@ -7,12 +7,6 @@ rights on master data yet; their portal access arrives with the portal tasks.
 PERMS = {"r": "read", "w": "write", "c": "create", "d": "delete", "s": "submit", "x": "cancel"}
 
 MATRIX = {
-	"Rental Contract": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
 	"Rental Clause": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
@@ -23,24 +17,6 @@ MATRIX = {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Waitlist Entry": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwcd",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Damage Report": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "rw",
-	},
-	"Rental Handover": {
-		"Rental Admin": "rwcdsx",
-		"Rental Manager": "rwcsx",
-		"Rental Agent": "rwcs",
 		"Rental Accountant": "r",
 	},
 	"Rental Deposit": {
@@ -61,12 +37,6 @@ MATRIX = {
 		"Rental Accountant": "r",
 		"System Manager": "rd",
 	},
-	"Rental Price Change": {
-		"Rental Admin": "r",
-		"Rental Manager": "r",
-		"Rental Accountant": "r",
-		"System Manager": "rd",
-	},
 	"Rental Block": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwcd",
@@ -80,10 +50,10 @@ MATRIX = {
 		"Rental Accountant": "r",
 		"System Manager": "rwcd",
 	},
-	"Rental Booking": {
-		"Rental Admin": "rwcdsx",
-		"Rental Manager": "rwcsx",
-		"Rental Agent": "rwcs",
+	"Rental Order": {
+		"Rental Admin": "rwcd",
+		"Rental Manager": "rwc",
+		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 	"Rental Dashboard Layout": {
@@ -114,61 +84,7 @@ MATRIX = {
 		"Rental Agent": "r",
 		"Rental Accountant": "r",
 	},
-	"Rental Discount Rule": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Check In": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rw",
-		"Rental Accountant": "r",
-	},
-	"Rental Customer Document": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rw",
-		"Rental Accountant": "r",
-	},
-	"Rental Renewal Request": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rw",
-		"Rental Accountant": "r",
-	},
-	"Rental Amendment Request": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Clause Version": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Occupancy Rule": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Rate Agreement": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
 	"Rental Tax Rule": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Package": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "r",
@@ -180,38 +96,10 @@ MATRIX = {
 		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
-	"Rental Cash Session": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Stay Change": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Booking Message": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
-		"Rental Accountant": "r",
-	},
-	"Rental Booking Archive": {
-		"Rental Admin": "r",
-		"Rental Manager": "r",
-	},
 	"Rental Automation Rule": {
 		"Rental Admin": "rwcd",
 		"Rental Manager": "rwc",
 		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Booking Template": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 	"Rental Cancellation Policy": {
@@ -244,18 +132,6 @@ MATRIX = {
 		"System Manager": "rwc",
 		"Rental Admin": "rwc",
 		"Rental Manager": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Credit Entry": {
-		"Rental Admin": "rwc",
-		"Rental Manager": "rwc",
-		"Rental Agent": "r",
-		"Rental Accountant": "r",
-	},
-	"Rental Payment Plan": {
-		"Rental Admin": "rwcd",
-		"Rental Manager": "rwc",
-		"Rental Agent": "rwc",
 		"Rental Accountant": "r",
 	},
 }

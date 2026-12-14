@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Operations</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Approval Request\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Check In\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Damage Report\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Handover\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Operations\", \"col\": 12}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Operations</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Approval Request\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Operations\", \"col\": 12}}]",
  "creation": "2026-12-07 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -44,21 +44,6 @@
    "label": "Rental Approval Request",
    "link_to": "Rental Approval Request",
    "type": "DocType"
-  },
-  {
-   "label": "Rental Check In",
-   "link_to": "Rental Check In",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Damage Report",
-   "link_to": "Rental Damage Report",
-   "type": "DocType"
-  },
-  {
-   "label": "Rental Handover",
-   "link_to": "Rental Handover",
-   "type": "DocType"
   }
  ],
  "title": "Rental Operations",
@@ -78,50 +63,6 @@
    "label": "Rental Approval Request",
    "link_count": 0,
    "link_to": "Rental Approval Request",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Check In",
-   "link_count": 0,
-   "link_to": "Rental Check In",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Damage Report",
-   "link_count": 0,
-   "link_to": "Rental Damage Report",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Handover",
-   "link_count": 0,
-   "link_to": "Rental Handover",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Stay Change",
-   "link_count": 0,
-   "link_to": "Rental Stay Change",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

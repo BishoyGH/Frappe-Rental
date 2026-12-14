@@ -1,26 +1,25 @@
-"""Unit warranty and document expiry (F223, F229) and the fuel level on handover lines (F224)."""
+"""Unit warranty and document expiry (F223, F229)."""
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.utils import add_days, getdate
 
-from frappe_rental.tests import test_erpnext_sync as t16
-from frappe_rental.tests import test_handover as t27
+from frappe_rental.services.core import unit_expiry
+from frappe_rental.tests.order_fixtures import OrderCase
 
 
-class TestUnitExpiry(FrappeTestCase):
-	_tax_template = t16.TestErpnextSync.__dict__["_tax_template"]
-	make_fixtures = t16.TestErpnextSync.__dict__["make_fixtures"]
-	book = t27.TestHandover.book
-	handover = t27.TestHandover.handover
-
-	@classmethod
-	def setUpClass(cls):
-		super().setUpClass()
-		cls.make_fixtures()
-
-	def setUp(self):
-		frappe.set_user("Administrator")
-
-	def test_fuel_level_on_handover_line(self):
-		meta = frappe.get_meta("Rental Handover Line")
-		self.assertEqual(meta.get_field("fuel_level").fieldtype, "Percent")
+class TestUnitExpiry(OrderCase):
+	def test_expiring_documents_fire_once_per_date(self):
+		rtype = self.make_type()
+		_, units = self.make_item(rtype, self.make_card())
+		unit = frappe.get_doc("Rental Unit", units[0])
+		unit.insurance_expiry = add_days(getdate(), 10)
+		unit.warranty_expiry = add_days(getdate(), 400)  # far away: not due
+		unit.save()
+		rows = [r for r in unit_expiry.due() if r["unit"] == unit.name]
+		self.assertEqual([r["document"] for r in rows], ["insurance_expiry"])
+		before = unit_expiry.check()
+		self.assertGreaterEqual(before, 1)
+		self.assertEqual(unit_expiry.check(), 0)  # the same date does not fire again
+		unit.insurance_expiry = add_days(getdate(), 11)
+		unit.save()
+		self.assertGreaterEqual(unit_expiry.check(), 1)  # a new date does

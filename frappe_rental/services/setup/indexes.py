@@ -12,18 +12,17 @@ INDEXES = {
 		["rental_unit", "busy_from", "busy_to"],
 		["source_doctype", "source_name"],
 	],
-	# invoicing job: Planned rows due by date; per-booking lookups
-	"Rental Billing Schedule": [["status", "invoice_date"], ["parent", "status"]],
+	# invoicing job: Planned rows due by date
+	"Rental Order Schedule": [["status", "invoice_date"], ["parent", "status"]],
 	# pending events per booking, leftovers by date, idempotency by source
 	"Rental Billable Event": [
-		["rental_booking", "status"],
+		["rental_order", "status"],
 		["status", "event_date"],
 		["source_doctype", "source_name", "event_type"],
 	],
 	# calendars, lists, reports
-	"Rental Booking": [["from_datetime", "to_datetime"], ["customer", "docstatus"], ["status"]],
-	"Rental Booking Line": [["rental_unit", "parent"]],
-	"Rental Contract Visit": [["status", "planned_date"]],
+	"Rental Order": [["start_datetime", "end_datetime"], ["customer", "status"], ["status"]],
+	"Rental Order Line": [["rental_unit", "parent"]],
 }
 
 

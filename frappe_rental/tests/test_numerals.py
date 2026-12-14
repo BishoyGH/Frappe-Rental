@@ -4,7 +4,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from frappe_rental.services.core import user_prefs
-from frappe_rental.services.setup import numerals, print_layouts
+from frappe_rental.services.setup import numerals
 
 
 class TestNumerals(FrappeTestCase):
@@ -43,14 +43,6 @@ class TestNumerals(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			user_prefs.save({"numerals": "Roman"})
 
-	def test_jinja_helper_and_print_layouts_use_it(self):
+	def test_jinja_helper(self):
 		frappe.db.set_single_value("Rental Settings", "numerals", "Arabic-Indic")
 		self.assertEqual(frappe.render_template("{{ show('RB-0042') }}", {}), "RB-٠٠٤٢")
-		for html in (print_layouts.BOOKING_HTML, print_layouts.HANDOVER_HTML, print_layouts.CONTRACT_HTML):
-			self.assertIn("show(doc.name)", html)
-
-	def test_boot_carries_the_mode(self):
-		from frappe_rental.www import rental
-
-		frappe.db.set_single_value("Rental Settings", "numerals", "Arabic-Indic")
-		self.assertEqual(rental.portal_boot()["numerals"], "Arabic-Indic")

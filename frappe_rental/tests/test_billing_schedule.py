@@ -1,12 +1,10 @@
-"""Billing plan and schedule (T22). Generator tests are pure; the last class uses the database."""
+"""Billing plan and schedule (T22). Everything here is pure."""
 
 import random
 from datetime import date, timedelta
 
-import frappe
 from frappe.tests.utils import FrappeTestCase
 
-from frappe_rental.services.billing import billing
 from frappe_rental.services.billing.billing_schedule import BillingPlanError, generate, periods, regenerate
 
 D = date
@@ -135,18 +133,3 @@ class TestGenerator(FrappeTestCase):
 		# Shortened below what is billed: a credit row.
 		credit = regenerate(rows, QUARTERLY, D(2026, 1, 1), D(2026, 2, 28), 2400)
 		self.assertEqual(credit[0]["amount"], -1200)
-
-
-class TestBookingSchedule(FrappeTestCase):
-	def test_booking_plan_precedence_and_rebuild(self):
-		doc = frappe._dict(
-			rental_type=None,
-			billing_plan=[frappe._dict(frequency="Monthly", alignment="Calendar period start")],
-			from_datetime="2026-01-01 00:00:00",
-			to_datetime="2026-04-01 00:00:00",
-			net_total=300,
-		)
-		rows = billing.preview(doc)
-		self.assertEqual([r["amount"] for r in rows], [100, 100, 100])
-		doc.billing_plan = []
-		self.assertEqual(billing.resolve_plan(doc), billing.DEFAULT_PLAN)

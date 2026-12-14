@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Setup</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Automation Rule\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Availability Cache\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Booking Archive\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Dashboard Layout\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Setup\", \"col\": 12}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Rental Setup</b></span>\", \"col\": 12}}, {\"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Automation Rule\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Availability Cache\", \"col\": 3}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rental Dashboard Layout\", \"col\": 3}}, {\"type\": \"card\", \"data\": {\"card_name\": \"Rental Setup\", \"col\": 12}}]",
  "creation": "2026-12-07 00:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -51,11 +51,6 @@
    "type": "DocType"
   },
   {
-   "label": "Rental Booking Archive",
-   "link_to": "Rental Booking Archive",
-   "type": "DocType"
-  },
-  {
    "label": "Rental Dashboard Layout",
    "link_to": "Rental Dashboard Layout",
    "type": "DocType"
@@ -97,17 +92,6 @@
    "dependencies": "",
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Rental Booking Archive",
-   "link_count": 0,
-   "link_to": "Rental Booking Archive",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
    "label": "Rental Dashboard Layout",
    "link_count": 0,
    "link_to": "Rental Dashboard Layout",
@@ -122,17 +106,6 @@
    "label": "Rental Event Log",
    "link_count": 0,
    "link_to": "Rental Event Log",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Rental Occupancy Rule",
-   "link_count": 0,
-   "link_to": "Rental Occupancy Rule",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

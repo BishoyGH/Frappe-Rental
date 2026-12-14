@@ -4,7 +4,7 @@
 event fire once, however often the code path runs. Integrations hook in three ways, with no fork:
 
 - Python: apps list handlers under ``rental_event_handlers`` in their ``hooks.py``; each gets ``(event, log)``.
-- Frappe Notification on Rental Event Log, event "New", condition ``doc.event == "booking_confirmed"``.
+- Frappe Notification on Rental Event Log, event "New", condition ``doc.event == "order_confirmed"``.
   Default templates for the common events ship disabled (see ``install_notifications``).
 - Frappe Webhook on Rental Event Log, doc event ``after_insert``. The payload is documented in the retired events note.
 """
@@ -16,9 +16,9 @@ from frappe.utils import add_to_date, now_datetime
 
 LOG = "Rental Event Log"
 EVENTS = (
-	"booking_held",
-	"booking_confirmed",
-	"booking_cancelled",
+	"order_held",
+	"order_confirmed",
+	"order_cancelled",
 	"hold_expiring",
 	"invoice_created",
 	"deposit_requested",
@@ -27,28 +27,15 @@ EVENTS = (
 	"returned",
 	"overdue",
 	"payment_reminder",
-	"waitlist_available",
-	"contract_signature_requested",
-	"contract_signature_reminder",
-	"contract_signed",
-	"contract_notice",
-	"contract_renewed",
-	"contract_ended",
+	"order_signed",
+	"order_renewed",
+	"order_completed",
+	"request_assigned",
 	"damage_reported",
-	"sla_breached",
 	"unit_document_expiring",
-	"pre_arrival",
-	"contract_milestone",
-	"anomaly_detected",
 	"issue_reported",
-	"amendment_requested",
-	"amendment_decided",
-	"rent_escalation_notice",
 	"approval_requested",
 	"approval_decided",
-	"booking_message_received",
-	"renewal_requested",
-	"renewal_decided",
 )
 
 
@@ -105,11 +92,11 @@ def payload(event: str, doc, extra: dict | None = None) -> dict:
 		"status": doc.get("status"),
 		"at": now_datetime(),
 	}
-	if doc.doctype == "Rental Booking":
+	if doc.doctype == "Rental Order":
 		out.update(
 			{
-				"from_datetime": doc.from_datetime,
-				"to_datetime": doc.to_datetime,
+				"start_datetime": doc.start_datetime,
+				"end_datetime": doc.end_datetime,
 				"rental_type": doc.rental_type,
 				"currency": doc.currency,
 				"grand_total": doc.grand_total,
@@ -119,16 +106,6 @@ def payload(event: str, doc, extra: dict | None = None) -> dict:
 					{"rental_item": ln.rental_item, "rental_unit": ln.rental_unit, "qty": ln.qty}
 					for ln in doc.lines
 				],
-			}
-		)
-	elif doc.doctype == "Rental Waitlist Entry":
-		out.update(
-			{
-				"rental_item": doc.rental_item,
-				"rental_unit": doc.rental_unit,
-				"from_datetime": doc.from_datetime,
-				"to_datetime": doc.to_datetime,
-				"qty": doc.qty,
 			}
 		)
 	elif doc.doctype == "Sales Invoice":
@@ -147,7 +124,7 @@ def remind_expiring_holds(now=None, minutes: int = 15) -> int:
 	"""Scheduler: fire ``hold_expiring`` once for every hold that expires within ``minutes``."""
 	now = now or now_datetime()
 	names = frappe.get_all(
-		"Rental Booking",
+		"Rental Order",
 		filters={
 			"docstatus": 0,
 			"status": "Hold",
@@ -157,36 +134,28 @@ def remind_expiring_holds(now=None, minutes: int = 15) -> int:
 	)
 	fired = 0
 	for name in names:
-		doc = frappe.get_doc("Rental Booking", name)
+		doc = frappe.get_doc("Rental Order", name)
 		if emit("hold_expiring", doc, key=str(doc.hold_expires_on)):
 			fired += 1
 	return fired
 
 
 TEMPLATES = {
-	"booking_confirmed": ("Rental: booking confirmed", "Your booking {{ doc.reference_name }} is confirmed."),
+	"order_confirmed": ("Rental: order confirmed", "Your order {{ doc.reference_name }} is confirmed."),
 	"hold_expiring": (
 		"Rental: hold expiring",
 		"Your hold {{ doc.reference_name }} expires soon. Confirm it to keep the dates.",
 	),
 	"overdue": (
 		"Rental: return overdue",
-		"Booking {{ doc.reference_name }} is overdue. Please return the item.",
+		"Order {{ doc.reference_name }} is overdue. Please return the item.",
 	),
 	"payment_reminder": (
 		"Rental: payment reminder",
 		"Invoice {{ doc.reference_name }} is overdue. Please pay as soon as you can.",
 	),
 	"invoice_created": ("Rental: invoice", "Invoice {{ doc.reference_name }} is ready."),
-	"waitlist_available": (
-		"Rental: waitlist available",
-		"Good news: what you asked for is free again. Contact us to book it before someone else does.",
-	),
-	"pre_arrival": (
-		"Rental: arriving soon",
-		"Your booking {{ doc.reference_name }} starts tomorrow. Please bring your ID and booking reference.",
-	),
-	"deposit_requested": ("Rental: deposit due", "A deposit is due for booking {{ doc.reference_name }}."),
+	"deposit_requested": ("Rental: deposit due", "A deposit is due for order {{ doc.reference_name }}."),
 }
 
 

@@ -24,45 +24,45 @@ from frappe_rental.services.operations import events
 DOCTYPE = "Rental Deposit"
 
 
-def request(booking) -> str | None:
-	"""Create the booking's deposit request once (status Requested). None if no deposit is due."""
-	if not flt(booking.deposit_required):
+def request(order) -> str | None:
+	"""Create the order's deposit request once (status Requested). None if no deposit is due."""
+	if not flt(order.deposit_required):
 		return None
-	name = frappe.db.get_value(DOCTYPE, {"rental_booking": booking.name})
+	name = frappe.db.get_value(DOCTYPE, {"rental_order": order.name})
 	if name:
 		if frappe.db.get_value(DOCTYPE, name, "status") in ("Requested", "Partly Received"):
-			frappe.db.set_value(DOCTYPE, name, "amount_required", flt(booking.deposit_required))
+			frappe.db.set_value(DOCTYPE, name, "amount_required", flt(order.deposit_required))
 		return name
 	refundable = 1
-	rule = frappe.db.get_value("Rental Type", booking.rental_type, "deposit_rule")
+	rule = frappe.db.get_value("Rental Type", order.rental_type, "deposit_rule")
 	if rule:
 		refundable = frappe.db.get_value("Rental Deposit Rule", rule, "refundable")
 		refundable = 1 if refundable is None else refundable
 	doc = frappe.get_doc(
 		{
 			"doctype": DOCTYPE,
-			"rental_booking": booking.name,
-			"amount_required": flt(booking.deposit_required),
-			"liability_account": liability_account(booking, required=False),
+			"rental_order": order.name,
+			"amount_required": flt(order.deposit_required),
+			"liability_account": liability_account(order, required=False),
 			"refundable": refundable,
 		}
 	)
-	doc.flags.ignore_permissions = True  # made by the permitted hold or confirm of the booking
+	doc.flags.ignore_permissions = True  # made by the permitted hold or confirm of the order
 	doc.insert()
 	events.emit("deposit_requested", doc)
 	return doc.name
 
 
-def liability_account(booking, required: bool = True) -> str | None:
+def liability_account(order, required: bool = True) -> str | None:
 	account = None
-	rule = frappe.db.get_value("Rental Type", booking.rental_type, "deposit_rule")
+	rule = frappe.db.get_value("Rental Type", order.rental_type, "deposit_rule")
 	if rule:
 		account = frappe.db.get_value("Rental Deposit Rule", rule, "liability_account")
 	account = account or frappe.db.get_single_value("Rental Settings", "deposit_liability_account")
-	if account and frappe.db.get_value("Account", account, "company") == booking.company:
+	if account and frappe.db.get_value("Account", account, "company") == order.company:
 		return account
 	if required:
-		frappe.throw(_("Set a deposit liability account for {0} in Rental Settings").format(booking.company))
+		frappe.throw(_("Set a deposit liability account for {0} in Rental Settings").format(order.company))
 	return None
 
 
@@ -73,7 +73,7 @@ def collect(
 	doc = lock_doc(DOCTYPE, deposit)
 	amount = _positive(amount)
 	if not doc.liability_account:
-		doc.liability_account = liability_account(frappe.get_doc("Rental Booking", doc.rental_booking))
+		doc.liability_account = liability_account(frappe.get_doc("Rental Order", doc.rental_order))
 	cash = _cash_account(doc.company, cash_account, mode_of_payment)
 	je = _journal(
 		doc, [(cash, amount, 0, None), (doc.liability_account, 0, amount, None)], "Collect", reference
@@ -222,14 +222,14 @@ def _journal(doc, rows, action: str, reference=None) -> str:
 			"company": doc.company,
 			"posting_date": nowdate(),
 			"rental_deposit": doc.name,
-			"user_remark": _("Rental deposit {0}: {1} for booking {2}").format(
-				doc.name, _(action), doc.rental_booking
+			"user_remark": _("Rental deposit {0}: {1} for order {2}").format(
+				doc.name, _(action), doc.rental_order
 			),
 		}
 	)
 	if reference:
 		je.cheque_no, je.cheque_date = reference, nowdate()
-	cost_center = frappe.db.get_value("Rental Booking", doc.rental_booking, "cost_center")
+	cost_center = frappe.db.get_value("Rental Order", doc.rental_order, "cost_center")
 	for account, debit, credit, extra in rows:
 		row = {
 			"account": account,
@@ -262,10 +262,4 @@ def _finish(doc, action: str, amount: float, je: str) -> None:
 		doc.status = "Held"
 	doc.flags.ignore_permissions = True
 	doc.save()
-	grand_total = frappe.db.get_value("Rental Booking", doc.rental_booking, "grand_total")
-	frappe.db.set_value(
-		"Rental Booking",
-		doc.rental_booking,
-		{"deposit_paid": received, "balance": flt(flt(grand_total) - received, _precision())},
-		update_modified=False,
-	)
+	frappe.db.set_value("Rental Order", doc.rental_order, "deposit_paid", received, update_modified=False)

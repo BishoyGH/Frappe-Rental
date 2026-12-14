@@ -17,7 +17,7 @@ from frappe import _
 from frappe.utils import flt, get_datetime
 
 from frappe_rental.services.core import availability, pricing, search_cache
-from frappe_rental.services.core import booking as booking_service
+from frappe_rental.services.orders import quoting
 
 ITEM_FILTER_FIELDS = ("rental_type", "location", "is_published", "capacity_people")
 
@@ -211,14 +211,14 @@ def _free_qty(unit, rows, window) -> float:
 
 def _prices(items, start, end, qty, location) -> dict:
 	timezone = location and frappe.db.get_value("Location", location, "rental_timezone")
-	precision = booking_service._precision(None)
+	precision = quoting.precision()
 	out = {}
 	for item in items:
 		card_name = frappe.db.get_value("Rental Item", item, "rate_card")
 		if not card_name:
 			continue
 		try:
-			card = booking_service.load_rate_card(card_name)
+			card = quoting.load_rate_card(card_name)
 			result = pricing.quote_with_hooks(
 				{
 					"from_datetime": start,

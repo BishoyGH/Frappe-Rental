@@ -8,11 +8,7 @@
   "default_company",
   "default_price_list",
   "hold_expiry_minutes",
-  "auto_invoice",
   "late_return_section",
-  "grace_period_minutes",
-  "no_show_after_hours",
-  "late_fee_rate",
   "accounts_section",
   "rental_income_account",
   "deposit_liability_account",
@@ -24,41 +20,28 @@
   "write_off_limit",
   "discount_approval_limit",
   "rented_out_warehouse",
-  "submit_scheduled_invoices",
   "payments_section",
   "price_rounding",
   "refund_approval_threshold",
   "alerts_section",
-  "daily_digest",
   "escalate_after_hours",
   "alert_rules",
   "webhooks_section",
   "chat_webhook_url",
   "chat_webhook_events",
   "credit_section",
-  "auto_apply_credit",
   "privacy_section",
-  "id_retention_days",
-  "archive_after_days",
-  "archive_with_invoices",
   "anomaly_section",
-  "anomaly_discount_pct",
-  "anomaly_refund_factor",
   "branding_section",
   "brand_name",
   "brand_logo",
   "brand_color",
   "timesheet_section",
-  "timesheet_approval_required",
-  "unbilled_hours_days",
-  "timesheet_rates",
   "calendar_section",
   "extra_calendar",
   "calendar_overrides",
   "numerals",
-  "line_text_section",
-  "rent_line_template",
-  "overage_line_template"
+  "line_text_section"
  ],
  "fields": [
   {
@@ -66,20 +49,6 @@
    "fieldtype": "Section Break",
    "label": "Privacy",
    "collapsible": 0
-  },
-  {
-   "fieldname": "id_retention_days",
-   "fieldtype": "Int",
-   "label": "Keep ID documents (days after the booking ends)",
-   "default": "0",
-   "description": "A daily job deletes check-in ID images and numbers this many days after the booking ends. 0 keeps them."
-  },
-  {
-   "fieldname": "archive_after_days",
-   "fieldtype": "Int",
-   "label": "Archive finished bookings (days after they end)",
-   "default": "0",
-   "description": "A daily job moves finished bookings with no invoice to the archive table. 0 keeps everything live."
   },
   {
    "fieldname": "general_section",
@@ -105,34 +74,9 @@
    "label": "Hold Expiry (minutes)"
   },
   {
-   "default": "0",
-   "fieldname": "auto_invoice",
-   "fieldtype": "Check",
-   "label": "Auto Invoice"
-  },
-  {
    "fieldname": "late_return_section",
    "fieldtype": "Section Break",
    "label": "Late Return"
-  },
-  {
-   "default": "0",
-   "fieldname": "grace_period_minutes",
-   "fieldtype": "Int",
-   "label": "Grace Period (minutes)"
-  },
-  {
-   "fieldname": "no_show_after_hours",
-   "fieldtype": "Int",
-   "label": "Mark No Show After (hours)",
-   "default": "0",
-   "description": "Confirmed bookings not collected this many hours after their start become No Show and free their units. 0 turns it off."
-  },
-  {
-   "default": "0",
-   "fieldname": "late_fee_rate",
-   "fieldtype": "Percent",
-   "label": "Late Fee Rate (%)"
   },
   {
    "fieldname": "accounts_section",
@@ -196,13 +140,6 @@
    "options": "Warehouse"
   },
   {
-   "fieldname": "submit_scheduled_invoices",
-   "fieldtype": "Check",
-   "label": "Submit scheduled invoices",
-   "default": "1",
-   "description": "Off: the daily billing job leaves invoices in draft for review"
-  },
-  {
    "fieldname": "payments_section",
    "fieldtype": "Section Break",
    "label": "Online payments",
@@ -226,12 +163,6 @@
    "fieldtype": "Section Break",
    "label": "Staff alerts",
    "collapsible": 1
-  },
-  {
-   "fieldname": "daily_digest",
-   "fieldtype": "Check",
-   "label": "Email a daily digest to managers",
-   "description": "Arrivals, departures and overdue returns, sent each morning to Rental Managers."
   },
   {
    "fieldname": "alert_rules",
@@ -271,31 +202,10 @@
    "collapsible": 1
   },
   {
-   "fieldname": "auto_apply_credit",
-   "fieldtype": "Check",
-   "label": "Apply credit to new invoices",
-   "default": "0",
-   "description": "A new rental invoice takes the customer's credit balance off as a discount, up to the invoice total"
-  },
-  {
    "fieldname": "anomaly_section",
    "fieldtype": "Section Break",
    "label": "Anomaly alerts",
    "collapsible": 1
-  },
-  {
-   "fieldname": "anomaly_discount_pct",
-   "fieldtype": "Percent",
-   "label": "Flag discounts from",
-   "default": "30",
-   "description": "A booking line discounted this much or more raises an anomaly alert. 0 turns it off."
-  },
-  {
-   "fieldname": "anomaly_refund_factor",
-   "fieldtype": "Float",
-   "label": "Flag refunds above (times the average)",
-   "default": "3",
-   "description": "A deposit refund this many times the average refund raises an anomaly alert. 0 turns it off."
   },
   {
    "fieldname": "branding_section",
@@ -326,25 +236,6 @@
    "collapsible": 1
   },
   {
-   "fieldname": "timesheet_approval_required",
-   "fieldtype": "Check",
-   "label": "Timesheets need manager approval",
-   "description": "Hours logged on the time entry screen wait for approval before they are submitted and billed."
-  },
-  {
-   "fieldname": "unbilled_hours_days",
-   "fieldtype": "Int",
-   "label": "Flag unbilled hours after (days)",
-   "default": "3"
-  },
-  {
-   "fieldname": "timesheet_rates",
-   "fieldtype": "Table",
-   "label": "Hourly rate rules",
-   "options": "Rental Timesheet Rate",
-   "description": "Most specific row wins: contract, then provider, then rental type, then a row with none of them."
-  },
-  {
    "fieldname": "calendar_section",
    "fieldtype": "Section Break",
    "label": "Calendars",
@@ -371,13 +262,6 @@
    "description": "One per line: key year = 2027-05-02 or key year = 2027-02-01..2027-03-20. Corrects computed feast, fast and school term dates."
   },
   {
-   "fieldname": "archive_with_invoices",
-   "fieldtype": "Check",
-   "label": "Archive bookings that have paid invoices",
-   "default": "0",
-   "description": "Settled invoices and orders stay where they are; their names are kept in the archive row."
-  },
-  {
    "fieldname": "accounts_advanced_section",
    "fieldtype": "Section Break",
    "label": "More Accounts and Limits",
@@ -388,18 +272,6 @@
    "fieldtype": "Section Break",
    "label": "Invoice line text",
    "collapsible": 1
-  },
-  {
-   "fieldname": "rent_line_template",
-   "fieldtype": "Small Text",
-   "label": "Rent line text",
-   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
-  },
-  {
-   "fieldname": "overage_line_template",
-   "fieldtype": "Small Text",
-   "label": "Over-use line text",
-   "description": "Placeholders in curly braces, for example {unit} {period}. Leave empty for the default text."
   }
  ],
  "issingle": 1,

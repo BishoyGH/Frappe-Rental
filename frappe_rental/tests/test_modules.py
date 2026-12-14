@@ -40,4 +40,4 @@ class TestModules(FrappeTestCase):
 			for link in frappe.get_doc("Workspace", m).links
 			if link.link_type == "DocType"
 		}
-		self.assertIn("Rental Contract", linked)
+		self.assertIn("Rental Order", linked)

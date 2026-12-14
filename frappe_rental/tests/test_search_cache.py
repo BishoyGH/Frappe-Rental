@@ -67,24 +67,23 @@ class TestSearchCache(FrappeTestCase):
 		self.assertEqual(len(self.run_search(day)), 1)
 		doc = frappe.get_doc(
 			{
-				"doctype": "Rental Booking",
+				"doctype": "Rental Order",
 				"customer": self.customer,
 				"rental_type": "T181 Type",
-				"from_datetime": f"{day} 10:00:00",
-				"to_datetime": f"{day} 14:00:00",
+				"start_datetime": f"{day} 10:00:00",
+				"end_datetime": f"{day} 14:00:00",
 				"lines": [{"rental_item": self.item.name, "rental_unit": self.unit.name}],
 			}
 		).insert()
-		from frappe_rental.services.core import lifecycle
-
-		lifecycle.place_hold(doc)
+		doc.hold()
 		self.assertEqual(self.run_search(day), [])
-		lifecycle.cancel(frappe.get_doc("Rental Booking", doc.name))
+		doc.reload()
+		doc.cancel_order()
 		self.assertEqual(len(self.run_search(day)), 1)
 
 	def test_release_and_unit_changes_bump_the_generation(self):
 		before = search_cache.generation()
-		availability.release("Rental Booking", "NOPE")  # nothing released: no bump
+		availability.release("Rental Order", "NOPE")  # nothing released: no bump
 		self.assertEqual(search_cache.generation(), before)
 		self.unit.db_set("status", self.unit.status)
 		unit = frappe.get_doc("Rental Unit", self.unit.name)

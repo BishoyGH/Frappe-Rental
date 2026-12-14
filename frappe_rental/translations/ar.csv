@@ -400,3 +400,46 @@ Machine kind {0} is listed twice,النوع {0} مذكور مرتين
 Overage tier {0}: quantity and price cannot be negative,شريحة الزيادة {0}: الكمية والسعر لا يمكن أن يكونا سالبين
 Row {0}: prices cannot be negative,الصف {0}: الأسعار لا يمكن أن تكون سالبة
 Two overage tiers start at {0},شريحتان للزيادة تبدآن عند {0}
+A billable event needs an order,يحتاج الحدث القابل للفوترة إلى أمر
+A {0} order cannot be signed,لا يمكن توقيع أمر بحالة {0}
+A {0} order cannot take new lines,لا يمكن إضافة بنود إلى أمر بحالة {0}
+Agreed rate,السعر المتفق عليه
+An open-ended order has no end to renew; change its prices or end it,الأمر المفتوح لا نهاية له للتجديد؛ غيّر أسعاره أو أنهِه
+An open-ended order needs a billing frequency other than One-off,يحتاج الأمر المفتوح إلى دورية فوترة غير الدفعة الواحدة
+"An open-ended order needs a billing frequency, for example Monthly",يحتاج الأمر المفتوح إلى دورية فوترة، مثل شهري
+An order that is {0} cannot become {1},لا يمكن أن يتحول أمر بحالة {0} إلى {1}
+Assign a unit to line {0} before handing it over,عيّن وحدة للبند {0} قبل التسليم
+Cancel the whole order instead of its last line,ألغِ الأمر كله بدلاً من آخر بند فيه
+Confirm the order before handing anything over,أكّد الأمر قبل تسليم أي شيء
+End must be after Start,يجب أن تكون النهاية بعد البداية
+Extra use {0}: {1} over {2} included ({3}),استخدام إضافي {0}: {1} فوق {2} مشمولة ({3})
+Line {0} is not a request,البند {0} ليس طلباً
+Line {0} is not on order {1},البند {0} ليس في الأمر {1}
+Only a confirmed or active order can be renewed,يمكن تجديد الأمر المؤكد أو النشط فقط
+Only a draft or held order can be confirmed,يمكن تأكيد الأمر المسودة أو المحجوز فقط
+"Only a held, confirmed or active order can be cancelled",يمكن إلغاء الأمر المحجوز أو المؤكد أو النشط فقط
+Only a request that is not yet assigned can be cancelled for free,يمكن إلغاء الطلب مجاناً قبل تعيينه فقط
+Only a requested line can move to Sourcing,يمكن نقل البند المطلوب فقط إلى مرحلة التوفير
+Order,أمر
+Order signed: {0},تم توقيع الأمر: {0}
+Order {0} is cancelled,الأمر {0} ملغى
+Rental deposit {0}: {1} for order {2},وديعة الإيجار {0}: {1} للأمر {2}
+Rental renewal failed for {0},فشل تجديد الإيجار للأمر {0}
+Return overdue: order {0},تأخر الإرجاع: الأمر {0}
+Row {0}: an assigned line needs a unit,الصف {0}: البند المعيّن يحتاج إلى وحدة
+Row {0}: choose a Rental Item,الصف {0}: اختر صنف إيجار
+"Row {0}: choose a Rental Item with an Item, or set the Rent Item on {1}",الصف {0}: اختر صنف إيجار له صنف، أو حدد صنف الإيجار في {1}
+Row {0}: dates must fall inside the order period,الصف {0}: يجب أن تقع التواريخ ضمن مدة الأمر
+"Row {0}: say what is asked for: an item, a kind or a model",الصف {0}: حدد المطلوب: صنف أو نوع أو طراز
+"Row {0}: set a rate, or choose a Rental Item with a rate card",الصف {0}: حدد سعراً أو اختر صنف إيجار له بطاقة أسعار
+"Say what is asked for: a kind, a model or an item",حدد المطلوب: نوع أو طراز أو صنف
+Unit {0} does not exist,الوحدة {0} غير موجودة
+Unit {0} is not a {1},الوحدة {0} ليست {1}
+Use the buttons on the order to change its status,استخدم أزرار الأمر لتغيير حالته
+{0} orders can only end on: {1},أوامر {0} لا تنتهي إلا في: {1}
+{0} orders can only start on: {1},أوامر {0} لا تبدأ إلا في: {1}
+{0} orders must be held before they are confirmed,يجب حجز أوامر {0} قبل تأكيدها
+{0} orders need signed terms before they are confirmed,تحتاج أوامر {0} إلى شروط موقعة قبل التأكيد
+{0} orders starting {1} allow at most {2} days,أوامر {0} التي تبدأ في {1} تسمح بحد أقصى {2} يوماً
+{0} orders starting {1} need at least {2} days,أوامر {0} التي تبدأ في {1} تحتاج إلى {2} يوماً على الأقل
+{0} was already renewed as {1},تم تجديد {0} سابقاً باسم {1}
