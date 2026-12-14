@@ -21,6 +21,12 @@ test('guest is sent to login', async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?redirect-to=/)
 })
 
+// frappe-ui selects are comboboxes: open, then pick the option by its label
+async function choose(page, testid, label) {
+  await page.getByTestId(testid).click()
+  await page.getByRole('option', { name: label, exact: true }).click()
+}
+
 test.describe('staff screens', () => {
   test.beforeEach(async ({ page }) => {
     const res = await page.request.post('/api/method/login', { data: { usr: 'Administrator', pwd: ADMIN_PASSWORD } })
@@ -50,7 +56,7 @@ test.describe('staff screens', () => {
     await page.goto('/rental')
     await expect(page.getByTestId('sidebar')).toBeVisible()
     await expect(page.getByTestId('page-title')).toHaveText('Today')
-    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(12) // 11 screens and the Desk link
+    await expect(page.getByTestId('sidebar').getByRole('link')).toHaveCount(11) // the 11 screens; Desk is in the user menu
     await shot(page, 'today')
   })
 
@@ -58,8 +64,8 @@ test.describe('staff screens', () => {
     await open(page, '/book', 'New booking')
     await page.getByTestId('bk-customer').fill(seed.customer)
     await page.getByRole('listbox').getByRole('option', { name: seed.customer }).first().click()
-    await page.getByTestId('bk-type').selectOption(seed.type)
-    await page.getByTestId('bk-item').selectOption(seed.item.name)
+    await choose(page, 'bk-type', seed.type)
+    await choose(page, 'bk-item', `Smoke item ${RUN}`)
     await shot(page, 'book-1')
     await page.getByTestId('bk-next').click()
     await page.getByTestId('bk-start').fill(`${stamp(3)}T09:00`)

@@ -7,17 +7,13 @@
     <ErrorLine :message="error" />
     <section v-if="step === 1" class="max-w-md space-y-3">
       <label class="block text-sm">{{ __('Customer') }}<LinkPicker v-model="customer" doctype="Customer" data-testid="bk-customer" /></label>
-      <label class="block text-sm">{{ __('Type') }}<br />
-        <select :aria-label="__('Type')" v-model="type" :class="inputClass" data-testid="bk-type"><option value="">{{ __('Choose') }}</option><option v-for="t in options?.types || []" :key="t">{{ t }}</option></select>
-      </label>
-      <label class="block text-sm">{{ __('Item') }}<br />
-        <select :aria-label="__('Item')" v-model="item" :class="inputClass" data-testid="bk-item"><option value="">{{ __('Choose') }}</option><option v-for="i in items" :key="i.name" :value="i.name">{{ i.item_name }}</option></select>
-      </label>
+      <FormControl v-model="type" type="select" :label="__('Type')" :options="typeOptions(__('Choose'))" data-testid="bk-type" />
+      <FormControl v-model="item" type="select" :label="__('Item')" :options="itemOptions" data-testid="bk-item" />
       <Button variant="solid" :disabled="!(customer && type && item)" data-testid="bk-next" @click="step = 2">{{ __('Next') }}</Button>
     </section>
     <section v-else-if="step === 2" class="max-w-md space-y-3">
-      <label class="block text-sm">{{ __('From') }}<br /><input v-model="start" type="datetime-local" :class="inputClass" data-testid="bk-start" /></label>
-      <label class="block text-sm">{{ __('To') }}<br /><input v-model="end" type="datetime-local" :class="inputClass" data-testid="bk-end" /></label>
+      <FormControl v-model="start" type="datetime-local" :label="__('From')" data-testid="bk-start" />
+      <FormControl v-model="end" type="datetime-local" :label="__('To')" data-testid="bk-end" />
       <div class="flex gap-2">
         <Button @click="step = 1">{{ __('Back') }}</Button>
         <Button variant="solid" :loading="checking" data-testid="bk-check" @click="check">{{ __('Check availability') }}</Button>
@@ -36,7 +32,7 @@
   </div>
 </template>
 <script setup>
-import { Button } from 'frappe-ui'
+import { Button, FormControl } from 'frappe-ui'
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import ErrorLine from '../components/ErrorLine.vue'
@@ -44,7 +40,7 @@ import LinkPicker from '../components/LinkPicker.vue'
 import PageHeader from '../components/PageHeader.vue'
 import { api } from '../lib/api'
 import { __ } from '../lib/translate'
-import { inputClass, localInput, toServer } from '../lib/use'
+import { localInput, toServer } from '../lib/use'
 
 const router = useRouter()
 const step = ref(1)
@@ -55,10 +51,12 @@ const now = new Date()
 const start = ref(localInput(new Date(now.getTime() + 24 * 3600e3)))
 const end = ref(localInput(new Date(now.getTime() + 48 * 3600e3)))
 const options = ref(null)
+const typeOptions = (first) => [{ label: first, value: '' }, ...(options.value?.types || []).map((t) => ({ label: t, value: t }))]
 const unit = ref(null)
 const error = ref('')
 const checking = ref(false)
 const saving = ref(false)
+const itemOptions = computed(() => [{ label: __('Choose'), value: '' }, ...items.value.map((i) => ({ label: i.item_name, value: i.name }))])
 const items = computed(() => (options.value?.items || []).filter((i) => !type.value || i.rental_type === type.value))
 
 async function check() {

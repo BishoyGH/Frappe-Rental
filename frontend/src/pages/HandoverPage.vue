@@ -2,10 +2,8 @@
   <PageHeader :title="__('Handover')" :hint="__('Check units out to the customer or take them back.')" />
   <div class="flex-1 space-y-4 overflow-auto p-4 text-sm">
     <form class="flex flex-wrap items-end gap-3" @submit.prevent="load()">
-      <label>{{ __('Order') }}<br /><input :aria-label="__('Order')" v-model="order" required :class="inputClass" data-testid="ho-order" /></label>
-      <label>{{ __('Kind') }}<br />
-        <select :aria-label="__('Kind')" v-model="kind" :class="inputClass" data-testid="ho-kind"><option value="Check-out">{{ __('Check-out') }}</option><option value="Return">{{ __('Return') }}</option></select>
-      </label>
+      <FormControl v-model="order" :label="__('Order')" required data-testid="ho-order" />
+      <FormControl v-model="kind" type="select" :label="__('Kind')" :options="kindOptions" data-testid="ho-kind" />
       <Button type="submit" data-testid="ho-load">{{ __('Load') }}</Button>
     </form>
     <ErrorLine :message="error" />
@@ -15,19 +13,19 @@
       <table class="w-full">
         <tr v-for="u in rows" :key="u.rental_unit" class="border-t">
           <td class="p-2"><label><input v-model="u.on" type="checkbox" /> {{ u.rental_unit }}</label></td>
-          <td class="p-2"><select v-model="u.condition" :class="inputClass" :aria-label="__('Condition')"><option v-for="c in ['Good', 'Damaged', 'Missing']" :key="c" :value="c">{{ __(c) }}</option></select></td>
-          <td class="p-2"><input v-model="u.meter_reading" type="number" :placeholder="__('Meter')" :aria-label="__('Meter')" :class="inputClass" /></td>
+          <td class="p-2"><FormControl v-model="u.condition" type="select" :options="conditionOptions" :aria-label="__('Condition')" /></td>
+          <td class="p-2"><FormControl v-model="u.meter_reading" type="number" :placeholder="__('Meter')" :aria-label="__('Meter')" /></td>
         </tr>
       </table>
       <ul class="space-y-1"><li v-for="c in form.checks" :key="c"><label><input v-model="ticked" type="checkbox" :value="c" /> {{ c }}</label></li></ul>
-      <label class="block">{{ __('Signed by') }}<br /><input :aria-label="__('Signed by')" v-model="signedBy" :class="inputClass" data-testid="ho-signed" /></label>
+      <FormControl v-model="signedBy" class="max-w-sm" :label="__('Signed by')" data-testid="ho-signed" />
       <SignaturePad v-model="signature" />
       <Button variant="solid" data-testid="ho-complete" :loading="saving" @click="complete">{{ __('Complete handover') }}</Button>
     </template>
   </div>
 </template>
 <script setup>
-import { Button } from 'frappe-ui'
+import { Button, FormControl } from 'frappe-ui'
 import { onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import ErrorLine from '../components/ErrorLine.vue'
@@ -75,4 +73,6 @@ async function complete() {
   }
 }
 onMounted(() => order.value && load())
+const kindOptions = [{ label: __('Check-out'), value: 'Check-out' }, { label: __('Return'), value: 'Return' }]
+const conditionOptions = ['Good', 'Damaged', 'Missing'].map((c) => ({ label: __(c), value: c }))
 </script>

@@ -1156,3 +1156,10 @@ Timesheet charges queued,تمت جدولة رسوم سجلات الوقت
 "{0} hours worked ({1})","{0} ساعات عمل ({1})"
 "Order {0} has no hourly rate to bill hours at","الطلب {0} ليس له سعر بالساعة لفوترة الساعات"
 Create a Company first (ERPNext setup wizard),أنشئ شركة أولاً (معالج إعداد ERPNext)
+Digits,الأرقام
+Display,العرض
+Go to,انتقال إلى
+Low-bandwidth mode,وضع النطاق المنخفض
+None,لا شيء
+Switch to Desk,التبديل إلى سطح المكتب
+User menu,قائمة المستخدم

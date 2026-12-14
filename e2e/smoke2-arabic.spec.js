@@ -57,7 +57,7 @@ test.describe('Arabic', () => {
       const box = await page.getByTestId('sidebar').boundingBox()
       expect(box.x + box.width / 2).toBeGreaterThan(page.viewportSize().width / 2)
       const menu = await page.getByTestId('sidebar').getByRole('link').allInnerTexts()
-      const english = menu.concat(await page.getByTestId('sidebar').locator('button').allInnerTexts()).filter((t) => /[A-Za-z]{2}/.test(t))
+      const english = menu.concat(await page.getByTestId('sidebar').locator('button:not([data-testid="user-menu-button"])').allInnerTexts()).filter((t) => /[A-Za-z]{2}/.test(t))
       expect(english, 'untranslated menu text').toEqual([])
       await page.waitForTimeout(300)
       fs.mkdirSync(SHOTS, { recursive: true })
