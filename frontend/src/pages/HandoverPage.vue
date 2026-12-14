@@ -31,7 +31,7 @@ import { useRoute } from 'vue-router'
 import ErrorLine from '../components/ErrorLine.vue'
 import PageHeader from '../components/PageHeader.vue'
 import SignaturePad from '../components/SignaturePad.vue'
-import { api } from '../lib/api'
+import { docCall, doctypeCall } from '../lib/api'
 import { __ } from '../lib/translate'
 import { inputClass } from '../lib/use'
 
@@ -51,7 +51,7 @@ async function load(keepDone = false) {
   error.value = ''
   if (keepDone !== true) done.value = ''
   try {
-    form.value = await api('handover_form', { order_name: order.value, handover_type: kind.value })
+    form.value = await docCall('Rental Order', order.value, 'handover_form', { handover_type: kind.value })
     rows.value = form.value.units.map((u) => ({ ...u, on: true, condition: 'Good', meter_reading: null }))
     ticked.value = []
   } catch (e) {
@@ -63,7 +63,7 @@ async function complete() {
   error.value = ''
   saving.value = true
   try {
-    const res = await api('handover', { order_name: order.value, handover_type: kind.value, units: JSON.stringify(rows.value.filter((u) => u.on).map(({ rental_unit, condition, meter_reading }) => ({ rental_unit, condition, meter_reading }))), checks: JSON.stringify(ticked.value), signed_by: signedBy.value, signature: signature.value })
+    const res = await doctypeCall('Rental Handover', 'create_and_complete', { order_name: order.value, handover_type: kind.value, units: JSON.stringify(rows.value.filter((u) => u.on).map(({ rental_unit, condition, meter_reading }) => ({ rental_unit, condition, meter_reading }))), checks: JSON.stringify(ticked.value), signed_by: signedBy.value, signature: signature.value })
     done.value = res.name
     await load(true)
   } catch (e) {

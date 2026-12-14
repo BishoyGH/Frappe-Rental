@@ -19,6 +19,7 @@ Before the native-first rewrite, each candidate swap was prototyped on real Frap
 | Meter (one counter per machine) | none | Keep ours | The only native meter-like doctype is Asset Maintenance Log. Nothing holds black-and-white and colour channels per machine. One small Meter Reading DocType. |
 | Lines supplied after signing | Sales Order, Update Items | Fits | Adding a line by saving a submitted order is blocked. The native Update Items action (`update_child_qty_rate`) adds a line to a submitted order on both versions. Requested, Sourcing and Assigned stay as a custom status on the line. |
 | Extra fields on contract lines | Custom Field on Sales Order Item | Fits | Unit link, meter channel and rent start date as custom fields shipped as fixtures. |
+| Staff API (order, handover, booking) | Whitelisted DocType methods | Fits | Order detail, hold, confirm, sign, complete, cancel, cancellation preview, assign unit and handover form are methods on Rental Order, called with `run_doc_method`. Booking is `rental_order.book`, handover is `rental_handover.create_and_complete`. Permission checks come with the document. The flat `api` module keeps only what is not bound to one document: availability, calendar, today, booking options, link search, and the list screens and inbox until the native views replace them (Phase 2). |
 
 ## Where stock is held and where it is deployed
 
